@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="200" viewBox="0 0 480 200">
+  <style>
+    .ink { stroke:#d8d8d8; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+    .ink-thin { stroke:#d8d8d8; fill:none; stroke-width:1.6; stroke-linecap:round; }
+    .soft { fill:#d8d8d8; fill-opacity:0.18; stroke:none; }
+    @media (prefers-color-scheme: light) {
+      .ink, .ink-thin { stroke:#1a1a1a; }
+      .soft { fill:#1a1a1a; }
+    }
+  </style>
+
+  <!-- wooden base -->
+  <rect class="ink" x="20" y="160" width="440" height="14" rx="2"/>
+  <path class="ink-thin" d="M 30 160 L 46 150 H 434 L 450 160"/>
+
+  <!-- pegs -->
+  <path class="ink" d="M 126 46 V 34 Q 126 30 130 30 Q 134 30 134 34 V 46"/>
+  <rect class="ink" x="286" y="44" width="8" height="106" rx="3"/>
+  <rect class="ink" x="396" y="44" width="8" height="106" rx="3"/>
+
+  <!-- eight disks on the first peg, largest at the bottom -->
+  <rect class="soft" x="58" y="137" width="144" height="13" rx="6"/>
+  <rect class="ink"  x="58" y="137" width="144" height="13" rx="6"/>
+  <rect class="soft" x="66" y="124" width="128" height="13" rx="6"/>
+  <rect class="ink"  x="66" y="124" width="128" height="13" rx="6"/>
+  <rect class="soft" x="74" y="111" width="112" height="13" rx="6"/>
+  <rect class="ink"  x="74" y="111" width="112" height="13" rx="6"/>
+  <rect class="soft" x="82" y="98" width="96" height="13" rx="6"/>
+  <rect class="ink"  x="82" y="98" width="96" height="13" rx="6"/>
+  <rect class="soft" x="90" y="85" width="80" height="13" rx="6"/>
+  <rect class="ink"  x="90" y="85" width="80" height="13" rx="6"/>
+  <rect class="soft" x="98" y="72" width="64" height="13" rx="6"/>
+  <rect class="ink"  x="98" y="72" width="64" height="13" rx="6"/>
+  <rect class="soft" x="106" y="59" width="48" height="13" rx="6"/>
+  <rect class="ink"  x="106" y="59" width="48" height="13" rx="6"/>
+  <rect class="soft" x="113" y="46" width="34" height="13" rx="6"/>
+  <rect class="ink"  x="113" y="46" width="34" height="13" rx="6"/>
+</svg>

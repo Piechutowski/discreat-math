@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="236" viewBox="0 0 740 236">
+  <style>
+    .ink { stroke:#d8d8d8; fill:none; stroke-width:1.6; }
+    .txt { fill:#d8d8d8; stroke:none; font-family:Helvetica,Arial,sans-serif; }
+    .idx { fill:#d8d8d8; fill-opacity:0.75; }
+    .acc { fill:#7fb2ff; font-weight:bold; }
+    @media (prefers-color-scheme: light) {
+      .ink { stroke:#1a1a1a; }
+      .txt, .idx { fill:#1a1a1a; }
+      .acc { fill:#1f5fbf; }
+    }
+  </style>
+
+  <!-- the whole list, positions 1 to 8 -->
+  <g transform="translate(10,10)">
+    <path class="ink" d="M 0 0 H 720 V 34 H 0 Z M 90 0 V 34 M 180 0 V 34 M 270 0 V 34 M 360 0 V 34 M 450 0 V 34 M 540 0 V 34 M 630 0 V 34"/>
+    <g class="txt idx" font-size="10">
+      <text x="3" y="11">1</text><text x="93" y="11">2</text><text x="183" y="11">3</text><text x="273" y="11">4</text>
+      <text x="363" y="11">5</text><text x="453" y="11">6</text><text x="543" y="11">7</text><text x="633" y="11">8</text>
+    </g>
+    <g class="txt" font-size="15" text-anchor="middle">
+      <text x="45" y="23">Anna</text><text x="135" y="23">Beata</text><text x="225" y="23">Celina</text><text x="315" y="23">Dorota</text>
+      <text class="acc" x="405" y="23">Emilia</text><text x="495" y="23">Faustyna</text><text x="585" y="23">Gabriela</text><text x="675" y="23">Halina</text>
+    </g>
+  </g>
+
+  <!-- step 1 leaves positions 5 to 8 -->
+  <g transform="translate(370,74)">
+    <path class="ink" d="M 0 0 H 360 V 34 H 0 Z M 90 0 V 34 M 180 0 V 34 M 270 0 V 34"/>
+    <g class="txt idx" font-size="10">
+      <text x="3" y="11">5</text><text x="93" y="11">6</text><text x="183" y="11">7</text><text x="273" y="11">8</text>
+    </g>
+    <g class="txt" font-size="15" text-anchor="middle">
+      <text class="acc" x="45" y="23">Emilia</text><text x="135" y="23">Faustyna</text><text x="225" y="23">Gabriela</text><text x="315" y="23">Halina</text>
+    </g>
+  </g>
+
+  <!-- step 2 leaves positions 5 and 6 -->
+  <g transform="translate(370,138)">
+    <path class="ink" d="M 0 0 H 180 V 34 H 0 Z M 90 0 V 34"/>
+    <g class="txt idx" font-size="10">
+      <text x="3" y="11">5</text><text x="93" y="11">6</text>
+    </g>
+    <g class="txt" font-size="15" text-anchor="middle">
+      <text class="acc" x="45" y="23">Emilia</text><text x="135" y="23">Faustyna</text>
+    </g>
+  </g>
+
+  <!-- step 3 leaves position 5 only -->
+  <g transform="translate(370,192)">
+    <path class="ink" d="M 0 0 H 90 V 34 H 0 Z"/>
+    <text class="txt idx" font-size="10" x="3" y="11">5</text>
+    <text class="txt acc" font-size="15" text-anchor="middle" x="45" y="23">Emilia</text>
+  </g>
+</svg>

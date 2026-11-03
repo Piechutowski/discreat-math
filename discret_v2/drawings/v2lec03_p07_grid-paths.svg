@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="320" viewBox="0 0 410 320">
+  <style>
+    .ink { stroke:#d8d8d8; fill:none; stroke-width:2; stroke-linecap:square; }
+    .ink-thin { stroke:#d8d8d8; fill:none; stroke-width:1.2; }
+    .txt { fill:#d8d8d8; stroke:none; font-family:Helvetica,Arial,sans-serif; }
+    .soft { fill:#d8d8d8; fill-opacity:0.22; stroke:none; }
+    @media (prefers-color-scheme: light) {
+      .ink, .ink-thin { stroke:#1a1a1a; }
+      .txt, .soft { fill:#1a1a1a; }
+    }
+  </style>
+
+  <!-- start cell A = (1,1) and end cell B = (m,n) -->
+  <rect class="soft" x="10" y="10" width="30" height="30"/>
+  <rect class="soft" x="370" y="280" width="30" height="30"/>
+
+  <!-- 10 rows by 13 columns -->
+  <path class="ink-thin" d="M 40 10 V 310 M 70 10 V 310 M 100 10 V 310 M 130 10 V 310 M 160 10 V 310 M 190 10 V 310 M 220 10 V 310 M 250 10 V 310 M 280 10 V 310 M 310 10 V 310 M 340 10 V 310 M 370 10 V 310"/>
+  <path class="ink-thin" d="M 10 40 H 400 M 10 70 H 400 M 10 100 H 400 M 10 130 H 400 M 10 160 H 400 M 10 190 H 400 M 10 220 H 400 M 10 250 H 400 M 10 280 H 400"/>
+  <rect class="ink" x="10" y="10" width="390" height="300"/>
+
+  <text class="txt" x="25" y="32" font-size="20" text-anchor="middle">A</text>
+  <text class="txt" x="385" y="302" font-size="20" text-anchor="middle">B</text>
+</svg>
