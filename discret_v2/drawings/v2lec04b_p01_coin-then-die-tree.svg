@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="470" height="480" viewBox="0 0 470 480">
+  <style>
+    .ink { stroke:#d8d8d8; fill:none; stroke-width:1.6; stroke-linecap:round; }
+    .ink-thin { stroke:#d8d8d8; fill:none; stroke-width:1.2; stroke-linecap:round; }
+    .txt { fill:#d8d8d8; stroke:none; font-family:Helvetica,Arial,sans-serif; }
+    .bold { font-weight:bold; }
+    .dashed { stroke-dasharray:4 4; }
+    @media (prefers-color-scheme: light) {
+      .ink, .ink-thin { stroke:#1a1a1a; }
+      .txt { fill:#1a1a1a; }
+    }
+  </style>
+
+  <!-- column labels -->
+  <text class="txt bold" x="88" y="22" font-size="15">Coin</text>
+  <text class="txt bold" x="228" y="22" font-size="15">Die</text>
+  <text class="txt bold" x="350" y="22" font-size="15">Outcomes</text>
+
+  <!-- root to Head / Tail -->
+  <line class="ink" x1="20" y1="255" x2="92" y2="140"/>
+  <line class="ink" x1="20" y1="255" x2="92" y2="370"/>
+  <text class="txt" x="96" y="145" font-size="16">Head</text>
+  <text class="txt" x="96" y="375" font-size="16">Tail</text>
+
+  <!-- Head branches -->
+  <g class="ink">
+    <line x1="140" y1="140" x2="232" y2="50"/>
+    <line x1="140" y1="140" x2="232" y2="86"/>
+    <line x1="140" y1="140" x2="232" y2="122"/>
+    <line x1="140" y1="140" x2="232" y2="158"/>
+    <line x1="140" y1="140" x2="232" y2="194"/>
+    <line x1="140" y1="140" x2="232" y2="230"/>
+  </g>
+  <!-- Tail branches -->
+  <g class="ink">
+    <line x1="134" y1="370" x2="232" y2="280"/>
+    <line x1="134" y1="370" x2="232" y2="316"/>
+    <line x1="134" y1="370" x2="232" y2="352"/>
+    <line x1="134" y1="370" x2="232" y2="388"/>
+    <line x1="134" y1="370" x2="232" y2="424"/>
+    <line x1="134" y1="370" x2="232" y2="460"/>
+  </g>
+
+  <g class="txt" font-size="16">
+    <text x="238" y="56">1</text>
+    <text x="238" y="92">2</text>
+    <text x="238" y="128">3</text>
+    <text x="238" y="164">4</text>
+    <text x="238" y="200">5</text>
+    <text x="238" y="236">6</text>
+    <text x="238" y="286">1</text>
+    <text x="238" y="322">2</text>
+    <text x="238" y="358">3</text>
+    <text x="238" y="394">4</text>
+    <text x="238" y="430">5</text>
+    <text x="238" y="466">6</text>
+  </g>
+
+  <g class="ink-thin dashed">
+    <line x1="256" y1="50" x2="344" y2="50"/>
+    <line x1="256" y1="86" x2="344" y2="86"/>
+    <line x1="256" y1="122" x2="344" y2="122"/>
+    <line x1="256" y1="158" x2="344" y2="158"/>
+    <line x1="256" y1="194" x2="344" y2="194"/>
+    <line x1="256" y1="230" x2="344" y2="230"/>
+    <line x1="256" y1="280" x2="344" y2="280"/>
+    <line x1="256" y1="316" x2="344" y2="316"/>
+    <line x1="256" y1="352" x2="344" y2="352"/>
+    <line x1="256" y1="388" x2="344" y2="388"/>
+    <line x1="256" y1="424" x2="344" y2="424"/>
+    <line x1="256" y1="460" x2="344" y2="460"/>
+  </g>
+
+  <g class="txt" font-size="16">
+    <text x="352" y="56">(H, 1)</text>
+    <text x="352" y="92">(H, 2)</text>
+    <text x="352" y="128">(H, 3)</text>
+    <text x="352" y="164">(H, 4)</text>
+    <text x="352" y="200">(H, 5)</text>
+    <text x="352" y="236">(H, 6)</text>
+    <text x="352" y="286">(T, 1)</text>
+    <text x="352" y="322">(T, 2)</text>
+    <text x="352" y="358">(T, 3)</text>
+    <text x="352" y="394">(T, 4)</text>
+    <text x="352" y="430">(T, 5)</text>
+    <text x="352" y="466">(T, 6)</text>
+  </g>
+</svg>

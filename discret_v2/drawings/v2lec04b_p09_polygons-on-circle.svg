@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="320" viewBox="0 0 360 320">
+  <style>
+    .ink { stroke:#d8d8d8; fill:none; stroke-width:2; }
+    .tri { stroke:#4cc38a; fill:none; stroke-width:2; stroke-dasharray:8 5; }
+    .quad { stroke:#6b9bff; fill:none; stroke-width:2; }
+    .pt { fill:#ff6b6b; stroke:none; }
+    @media (prefers-color-scheme: light) {
+      .ink { stroke:#1a1a1a; }
+      .tri { stroke:#1f9254; }
+      .quad { stroke:#2f55c8; }
+      .pt { fill:#d22c2c; }
+    }
+  </style>
+  <!-- original image coordinates scaled by 0.5, shifted -->
+  <circle class="ink" cx="180" cy="160" r="141"/>
+  <!-- a triangle -->
+  <polygon class="tri" points="110,39 319,180 114,285"/>
+  <!-- a quadrilateral -->
+  <polygon class="quad" points="65,81 263,48 198,300 44,198"/>
+  <g class="pt">
+    <circle cx="110" cy="39" r="5"/>
+    <circle cx="263" cy="48" r="5"/>
+    <circle cx="65" cy="81" r="5"/>
+    <circle cx="319" cy="180" r="5"/>
+    <circle cx="44" cy="198" r="5"/>
+    <circle cx="114" cy="285" r="5"/>
+    <circle cx="198" cy="300" r="5"/>
+  </g>
+</svg>
