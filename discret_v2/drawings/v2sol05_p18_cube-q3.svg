@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="300" viewBox="0 0 440 300">
+  <style>
+    .ink { stroke:#d8d8d8; fill:none; stroke-width:2.2; stroke-linecap:round; }
+    .txt { fill:#d8d8d8; stroke:none; font-family:Helvetica, Arial, sans-serif; font-size:16px; }
+    .fill { fill:#d8d8d8; stroke:none; }
+    @media (prefers-color-scheme: light) {
+      .ink { stroke:#1a1a1a; }
+      .txt, .fill { fill:#1a1a1a; }
+    }
+  </style>
+  <!-- edges: pairs of words that differ in exactly one position -->
+  <line class="ink" x1="110" y1="250" x2="270" y2="250"/>
+  <line class="ink" x1="110" y1="100" x2="270" y2="100"/>
+  <line class="ink" x1="190" y1="190" x2="350" y2="190"/>
+  <line class="ink" x1="190" y1="40" x2="350" y2="40"/>
+  <line class="ink" x1="110" y1="250" x2="110" y2="100"/>
+  <line class="ink" x1="270" y1="250" x2="270" y2="100"/>
+  <line class="ink" x1="190" y1="190" x2="190" y2="40"/>
+  <line class="ink" x1="350" y1="190" x2="350" y2="40"/>
+  <line class="ink" x1="110" y1="250" x2="190" y2="190"/>
+  <line class="ink" x1="270" y1="250" x2="350" y2="190"/>
+  <line class="ink" x1="110" y1="100" x2="190" y2="40"/>
+  <line class="ink" x1="270" y1="100" x2="350" y2="40"/>
+  <!-- vertices -->
+  <circle class="fill" cx="110" cy="250" r="5"/>
+  <circle class="fill" cx="270" cy="250" r="5"/>
+  <circle class="fill" cx="110" cy="100" r="5"/>
+  <circle class="fill" cx="270" cy="100" r="5"/>
+  <circle class="fill" cx="190" cy="190" r="5"/>
+  <circle class="fill" cx="350" cy="190" r="5"/>
+  <circle class="fill" cx="190" cy="40" r="5"/>
+  <circle class="fill" cx="350" cy="40" r="5"/>
+  <!-- labels -->
+  <text class="txt" x="64" y="268">000</text>
+  <text class="txt" x="282" y="268">100</text>
+  <text class="txt" x="64" y="104">010</text>
+  <text class="txt" x="232" y="94">110</text>
+  <text class="txt" x="198" y="210">001</text>
+  <text class="txt" x="362" y="200">101</text>
+  <text class="txt" x="148" y="34">011</text>
+  <text class="txt" x="362" y="40">111</text>
+</svg>
