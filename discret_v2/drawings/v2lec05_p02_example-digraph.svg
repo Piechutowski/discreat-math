@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="230" viewBox="0 0 270 230">
+  <style>
+    .ink { stroke:#d8d8d8; fill:none; stroke-width:2.2; stroke-linecap:round; }
+    .ink-thin { stroke:#d8d8d8; fill:none; stroke-width:1.8; stroke-linecap:round; }
+    .txt { fill:#d8d8d8; stroke:none; font-family:Helvetica,Arial,sans-serif; font-style:italic; }
+    .fill { fill:#d8d8d8; stroke:none; }
+    @media (prefers-color-scheme: light) {
+      .ink, .ink-thin { stroke:#1a1a1a; }
+      .txt, .fill { fill:#1a1a1a; }
+    }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="fill" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+  <circle class="ink" cx="70" cy="60" r="26"/>
+  <circle class="ink" cx="210" cy="60" r="26"/>
+  <circle class="ink" cx="90" cy="180" r="26"/>
+  <circle class="ink" cx="210" cy="180" r="26"/>
+  <text class="txt" x="70" y="67" font-size="20" text-anchor="middle">a</text>
+  <text class="txt" x="210" y="67" font-size="20" text-anchor="middle">d</text>
+  <text class="txt" x="90" y="187" font-size="20" text-anchor="middle">b</text>
+  <text class="txt" x="210" y="187" font-size="20" text-anchor="middle">c</text>
+  <path class="ink-thin" d="M 86.7 40.1 C 118 12, 140 72, 96.3 69.6" marker-end="url(#ah)"/>
+  <path class="ink-thin" d="M 74.3 85.6 L 85.4 152.4" marker-end="url(#ah)"/>
+  <path class="ink-thin" d="M 116 180 L 182 180" marker-end="url(#ah)"/>
+  <path class="ink-thin" d="M 191.6 78.4 L 109.8 160.2" marker-end="url(#ah)"/>
+  <path class="ink-thin" d="M 202 86 L 202 152" marker-end="url(#ah)"/>
+  <path class="ink-thin" d="M 218 154 L 218 88" marker-end="url(#ah)"/>
+</svg>
