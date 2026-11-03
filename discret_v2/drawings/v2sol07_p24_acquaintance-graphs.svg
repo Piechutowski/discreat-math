@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="290" viewBox="0 0 660 290">
+  <style>
+    .ink { stroke:#d8d8d8; fill:none; stroke-width:2; stroke-linecap:round; }
+    .txt { fill:#d8d8d8; stroke:none; font-family:Helvetica, Arial, sans-serif; }
+    .fill { fill:#d8d8d8; stroke:none; }
+    @media (prefers-color-scheme: light) {
+      .ink { stroke:#1a1a1a; }
+      .txt, .fill { fill:#1a1a1a; }
+    }
+  </style>
+  <defs>
+    <g id="people">
+      <circle class="fill" cx="100" cy="30" r="6"/>
+      <circle class="fill" cx="176" cy="85" r="6"/>
+      <circle class="fill" cx="147" cy="175" r="6"/>
+      <circle class="fill" cx="53" cy="175" r="6"/>
+      <circle class="fill" cx="24" cy="85" r="6"/>
+      <text class="txt" x="100" y="16" font-size="15" text-anchor="middle">Ania</text>
+      <text class="txt" x="186" y="90" font-size="15">Bartek</text>
+      <text class="txt" x="152" y="198" font-size="15">Czarek</text>
+      <text class="txt" x="48" y="198" font-size="15" text-anchor="end">Dagmara</text>
+      <text class="txt" x="14" y="90" font-size="15" text-anchor="end">Emilia</text>
+    </g>
+  </defs>
+  <g transform="translate(80,50)">
+    <path class="ink" d="M 176 85 L 100 30 M 176 85 L 147 175 M 176 85 L 53 175 M 176 85 L 24 85 M 100 30 L 147 175 M 100 30 L 53 175"/>
+    <use href="#people"/>
+    <text class="txt" x="100" y="232" font-size="16" text-anchor="middle">(b) "knows"</text>
+  </g>
+  <g transform="translate(410,50)">
+    <path class="ink" d="M 100 30 L 24 85 M 147 175 L 53 175 M 147 175 L 24 85 M 53 175 L 24 85"/>
+    <use href="#people"/>
+    <text class="txt" x="100" y="232" font-size="16" text-anchor="middle">(c) "does not know"</text>
+  </g>
+</svg>

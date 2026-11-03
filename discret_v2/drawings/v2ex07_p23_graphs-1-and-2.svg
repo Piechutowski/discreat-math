@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="420" viewBox="0 0 500 420">
+  <style>
+    .ink { stroke:#d8d8d8; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .txt { fill:#d8d8d8; stroke:none; font-family:Helvetica, Arial, sans-serif; }
+    .it { font-style:italic; }
+    .fill { fill:#d8d8d8; stroke:none; }
+    @media (prefers-color-scheme: light) {
+      .ink { stroke:#1a1a1a; }
+      .txt, .fill { fill:#1a1a1a; }
+    }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path class="fill" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+
+  <!-- Graph 1 (undirected) -->
+  <text class="txt" x="20" y="45" font-size="20" font-weight="bold">1.</text>
+  <line class="ink" x1="110" y1="50" x2="330" y2="50"/>
+  <line class="ink" x1="110" y1="50" x2="230" y2="120"/>
+  <path class="ink" d="M 230 120 C 240 178, 305 168, 285 130 C 272 108, 245 106, 230 120"/>
+  <circle class="fill" cx="110" cy="50" r="5"/>
+  <circle class="fill" cx="330" cy="50" r="5"/>
+  <circle class="fill" cx="440" cy="50" r="5"/>
+  <circle class="fill" cx="230" cy="120" r="5"/>
+  <text class="txt it" x="212" y="38" font-size="17">e<tspan dy="4" font-size="12">1</tspan></text>
+  <text class="txt it" x="148" y="104" font-size="17">e<tspan dy="4" font-size="12">2</tspan></text>
+  <text class="txt it" x="298" y="168" font-size="17">e<tspan dy="4" font-size="12">3</tspan></text>
+  <text class="txt it" x="88" y="76" font-size="17">v<tspan dy="4" font-size="12">1</tspan></text>
+  <text class="txt it" x="322" y="76" font-size="17">v<tspan dy="4" font-size="12">2</tspan></text>
+  <text class="txt it" x="200" y="128" font-size="17">v<tspan dy="4" font-size="12">3</tspan></text>
+  <text class="txt it" x="432" y="76" font-size="17">v<tspan dy="4" font-size="12">4</tspan></text>
+
+  <!-- Graph 2 (directed) -->
+  <text class="txt" x="20" y="245" font-size="20" font-weight="bold">2.</text>
+  <line class="ink" x1="225.7" y1="367.4" x2="106" y2="293.7" marker-end="url(#arr)"/>
+  <path class="ink" d="M 228 364 Q 202 292 227.5 221.5" marker-end="url(#arr)"/>
+  <path class="ink" d="M 232 221 Q 258 292 232.5 363.5" marker-end="url(#arr)"/>
+  <line class="ink" x1="234.3" y1="367.5" x2="363.9" y2="293.5" marker-end="url(#arr)"/>
+  <path class="ink" d="M 372 284 C 392 248, 455 280, 428 312 C 410 332, 378 318, 374 297" marker-end="url(#arr)"/>
+  <circle class="fill" cx="100" cy="290" r="5"/>
+  <circle class="fill" cx="230" cy="370" r="5"/>
+  <circle class="fill" cx="230" cy="215" r="5"/>
+  <circle class="fill" cx="370" cy="290" r="5"/>
+  <text class="txt it" x="150" y="350" font-size="17">e<tspan dy="4" font-size="12">1</tspan></text>
+  <text class="txt it" x="186" y="298" font-size="17">e<tspan dy="4" font-size="12">2</tspan></text>
+  <text class="txt it" x="256" y="298" font-size="17">e<tspan dy="4" font-size="12">3</tspan></text>
+  <text class="txt it" x="300" y="352" font-size="17">e<tspan dy="4" font-size="12">4</tspan></text>
+  <text class="txt it" x="432" y="340" font-size="17">e<tspan dy="4" font-size="12">5</tspan></text>
+  <text class="txt it" x="76" y="314" font-size="17">v<tspan dy="4" font-size="12">1</tspan></text>
+  <text class="txt it" x="222" y="398" font-size="17">v<tspan dy="4" font-size="12">2</tspan></text>
+  <text class="txt it" x="222" y="203" font-size="17">v<tspan dy="4" font-size="12">3</tspan></text>
+  <text class="txt it" x="352" y="276" font-size="17">v<tspan dy="4" font-size="12">4</tspan></text>
+</svg>

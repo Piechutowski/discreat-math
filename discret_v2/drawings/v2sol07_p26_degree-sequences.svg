@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="350" viewBox="0 0 840 350">
+  <style>
+    .ink { stroke:#d8d8d8; fill:none; stroke-width:2; stroke-linecap:round; }
+    .txt { fill:#d8d8d8; stroke:none; font-family:Helvetica, Arial, sans-serif; }
+    .it { font-style:italic; }
+    .fill { fill:#d8d8d8; stroke:none; }
+    @media (prefers-color-scheme: light) {
+      .ink { stroke:#1a1a1a; }
+      .txt, .fill { fill:#1a1a1a; }
+    }
+  </style>
+  <!-- (i) multigraph with degrees 3,3,5,5,5,5 -->
+  <g transform="translate(20,10)">
+    <path class="ink" d="M 130 60 L 130 220 M 130 60 L 290 60 M 130 60 L 290 220 M 130 220 L 290 60 M 130 220 L 290 220 M 290 60 L 290 220"/>
+    <path class="ink" d="M 130 60 Q 100 140 130 220"/>
+    <path class="ink" d="M 290 60 Q 320 140 290 220"/>
+    <path class="ink" d="M 30 140 L 130 60 M 30 140 L 130 220 M 390 140 L 290 60 M 390 140 L 290 220"/>
+    <path class="ink" d="M 30 140 C 40 330, 380 330, 390 140"/>
+    <circle class="fill" cx="30" cy="140" r="6"/>
+    <circle class="fill" cx="390" cy="140" r="6"/>
+    <circle class="fill" cx="130" cy="60" r="6"/>
+    <circle class="fill" cx="130" cy="220" r="6"/>
+    <circle class="fill" cx="290" cy="60" r="6"/>
+    <circle class="fill" cx="290" cy="220" r="6"/>
+    <text class="txt" x="22" y="122" font-size="15" text-anchor="middle"><tspan class="it">a</tspan> (3)</text>
+    <text class="txt" x="398" y="122" font-size="15" text-anchor="middle"><tspan class="it">b</tspan> (3)</text>
+    <text class="txt" x="130" y="42" font-size="15" text-anchor="middle"><tspan class="it">c</tspan> (5)</text>
+    <text class="txt" x="290" y="42" font-size="15" text-anchor="middle"><tspan class="it">e</tspan> (5)</text>
+    <text class="txt" x="150" y="245" font-size="15"><tspan class="it">d</tspan> (5)</text>
+    <text class="txt" x="230" y="245" font-size="15"><tspan class="it">f</tspan> (5)</text>
+    <text class="txt" x="210" y="335" font-size="16" text-anchor="middle">(i) a multigraph, 13 edges</text>
+  </g>
+  <!-- (ii) simple graph with degrees 2,3,3,4,5,5 -->
+  <g transform="translate(490,10)">
+    <path class="ink" d="M 80 40 L 240 40 M 80 40 L 300 150 M 80 40 L 240 260 M 80 40 L 80 260 M 80 40 L 20 150"/>
+    <path class="ink" d="M 240 40 L 300 150 M 240 40 L 240 260 M 240 40 L 80 260 M 240 40 L 20 150"/>
+    <path class="ink" d="M 300 150 L 240 260 M 300 150 L 80 260"/>
+    <circle class="fill" cx="80" cy="40" r="6"/>
+    <circle class="fill" cx="240" cy="40" r="6"/>
+    <circle class="fill" cx="300" cy="150" r="6"/>
+    <circle class="fill" cx="240" cy="260" r="6"/>
+    <circle class="fill" cx="80" cy="260" r="6"/>
+    <circle class="fill" cx="20" cy="150" r="6"/>
+    <text class="txt" x="80" y="24" font-size="15" text-anchor="middle"><tspan class="it">A</tspan> (5)</text>
+    <text class="txt" x="240" y="24" font-size="15" text-anchor="middle"><tspan class="it">B</tspan> (5)</text>
+    <text class="txt" x="310" y="155" font-size="15"><tspan class="it">C</tspan> (4)</text>
+    <text class="txt" x="240" y="285" font-size="15" text-anchor="middle"><tspan class="it">D</tspan> (3)</text>
+    <text class="txt" x="80" y="285" font-size="15" text-anchor="middle"><tspan class="it">E</tspan> (3)</text>
+    <text class="txt" x="10" y="155" font-size="15" text-anchor="end"><tspan class="it">F</tspan> (2)</text>
+    <text class="txt" x="160" y="335" font-size="16" text-anchor="middle">(ii) a simple graph, 11 edges</text>
+  </g>
+</svg>

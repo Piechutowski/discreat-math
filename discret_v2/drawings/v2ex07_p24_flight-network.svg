@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="310" viewBox="0 0 860 310">
+  <style>
+    .ink { stroke:#d8d8d8; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .txt { fill:#d8d8d8; stroke:none; font-family:Helvetica, Arial, sans-serif; }
+    .fill { fill:#d8d8d8; stroke:none; }
+    @media (prefers-color-scheme: light) {
+      .ink { stroke:#1a1a1a; }
+      .txt, .fill { fill:#1a1a1a; }
+    }
+  </style>
+  <!-- cities: London (230,70), Warsaw (520,60), New York (90,250), Paris (290,250), Rome (560,250), Prague (760,250) -->
+
+  <!-- New York - London: 3 flights -->
+  <line class="ink" x1="90" y1="250" x2="230" y2="70"/>
+  <path class="ink" d="M 90 250 Q 131.6 138 230 70"/>
+  <path class="ink" d="M 90 250 Q 103.1 116.1 230 70"/>
+  <!-- New York - Paris: 3 flights -->
+  <line class="ink" x1="90" y1="250" x2="290" y2="250"/>
+  <path class="ink" d="M 90 250 Q 190 196 290 250"/>
+  <path class="ink" d="M 90 250 Q 190 304 290 250"/>
+  <!-- London - Paris: 1 flight -->
+  <line class="ink" x1="230" y1="70" x2="290" y2="250"/>
+  <!-- London - Warsaw: 2 flights -->
+  <line class="ink" x1="230" y1="70" x2="520" y2="60"/>
+  <path class="ink" d="M 230 70 Q 375 -10 520 60"/>
+  <!-- London - Rome: 2 flights -->
+  <line class="ink" x1="230" y1="70" x2="560" y2="250"/>
+  <path class="ink" d="M 230 70 Q 371 214 560 250"/>
+  <!-- Warsaw - Paris: 3 flights -->
+  <line class="ink" x1="520" y1="60" x2="290" y2="250"/>
+  <path class="ink" d="M 520 60 Q 436 192 290 250"/>
+  <path class="ink" d="M 520 60 Q 374 118 290 250"/>
+  <!-- Warsaw - Rome: 1 flight -->
+  <line class="ink" x1="520" y1="60" x2="560" y2="250"/>
+  <!-- Warsaw - Prague: 1 flight -->
+  <line class="ink" x1="520" y1="60" x2="760" y2="250"/>
+  <!-- Rome - Prague: 2 flights -->
+  <line class="ink" x1="560" y1="250" x2="760" y2="250"/>
+  <path class="ink" d="M 560 250 Q 660 196 760 250"/>
+
+  <circle class="fill" cx="230" cy="70" r="6"/>
+  <circle class="fill" cx="520" cy="60" r="6"/>
+  <circle class="fill" cx="90" cy="250" r="6"/>
+  <circle class="fill" cx="290" cy="250" r="6"/>
+  <circle class="fill" cx="560" cy="250" r="6"/>
+  <circle class="fill" cx="760" cy="250" r="6"/>
+
+  <text class="txt" x="200" y="48" font-size="18" text-anchor="end">London</text>
+  <text class="txt" x="545" y="44" font-size="18">Warsaw</text>
+  <text class="txt" x="78" y="256" font-size="18" text-anchor="end">New York</text>
+  <text class="txt" x="300" y="300" font-size="18">Paris</text>
+  <text class="txt" x="545" y="285" font-size="18">Rome</text>
+  <text class="txt" x="772" y="256" font-size="18">Prague</text>
+</svg>

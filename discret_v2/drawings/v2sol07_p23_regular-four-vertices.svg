@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="530" height="425" viewBox="0 0 530 425">
+  <style>
+    .ink { stroke:#d8d8d8; fill:none; stroke-width:2; stroke-linecap:round; }
+    .txt { fill:#d8d8d8; stroke:none; font-family:Helvetica, Arial, sans-serif; }
+    .fill { fill:#d8d8d8; stroke:none; }
+    @media (prefers-color-scheme: light) {
+      .ink { stroke:#1a1a1a; }
+      .txt, .fill { fill:#1a1a1a; }
+    }
+  </style>
+  <defs>
+    <g id="dots">
+      <circle class="fill" cx="40" cy="40" r="5"/>
+      <circle class="fill" cx="120" cy="40" r="5"/>
+      <circle class="fill" cx="120" cy="120" r="5"/>
+      <circle class="fill" cx="40" cy="120" r="5"/>
+    </g>
+  </defs>
+
+  <!-- (a) 1: C4 -->
+  <g transform="translate(20,15)">
+    <path class="ink" d="M 40 40 H 120 V 120 H 40 Z"/>
+    <use href="#dots"/>
+    <text class="txt" x="80" y="185" font-size="16" text-anchor="middle">(a) 1</text>
+  </g>
+  <!-- (a) 2: triangle + loop -->
+  <g transform="translate(190,15)">
+    <path class="ink" d="M 40 40 H 120 V 120 Z"/>
+    <path class="ink" d="M 40 120 C 24.4 158.2, 1.8 135.6, 40 120"/>
+    <use href="#dots"/>
+    <text class="txt" x="80" y="185" font-size="16" text-anchor="middle">(a) 2</text>
+  </g>
+  <!-- (a) 3: two double edges -->
+  <g transform="translate(360,15)">
+    <path class="ink" d="M 40 40 Q 80 20 120 40 M 40 40 Q 80 60 120 40"/>
+    <path class="ink" d="M 40 120 Q 80 100 120 120 M 40 120 Q 80 140 120 120"/>
+    <use href="#dots"/>
+    <text class="txt" x="80" y="185" font-size="16" text-anchor="middle">(a) 3</text>
+  </g>
+  <!-- (a) 4: double edge + two loops -->
+  <g transform="translate(20,220)">
+    <path class="ink" d="M 40 40 Q 80 20 120 40 M 40 40 Q 80 60 120 40"/>
+    <path class="ink" d="M 40 120 C 24.4 158.2, 1.8 135.6, 40 120"/>
+    <path class="ink" d="M 120 120 C 135.6 158.2, 158.2 135.6, 120 120"/>
+    <use href="#dots"/>
+    <text class="txt" x="80" y="185" font-size="16" text-anchor="middle">(a) 4</text>
+  </g>
+  <!-- (a) 5: four loops -->
+  <g transform="translate(190,220)">
+    <path class="ink" d="M 40 40 C 24.4 1.8, 1.8 24.4, 40 40"/>
+    <path class="ink" d="M 120 40 C 158.2 24.4, 135.6 1.8, 120 40"/>
+    <path class="ink" d="M 40 120 C 24.4 158.2, 1.8 135.6, 40 120"/>
+    <path class="ink" d="M 120 120 C 135.6 158.2, 158.2 135.6, 120 120"/>
+    <use href="#dots"/>
+    <text class="txt" x="80" y="185" font-size="16" text-anchor="middle">(a) 5</text>
+  </g>
+  <!-- (b): K4 -->
+  <g transform="translate(360,220)">
+    <path class="ink" d="M 40 40 H 120 V 120 H 40 Z M 40 40 L 120 120 M 120 40 L 40 120"/>
+    <use href="#dots"/>
+    <text class="txt" x="80" y="185" font-size="16" text-anchor="middle">(b) <tspan font-style="italic">K</tspan><tspan dy="4" font-size="12">4</tspan></text>
+  </g>
+</svg>

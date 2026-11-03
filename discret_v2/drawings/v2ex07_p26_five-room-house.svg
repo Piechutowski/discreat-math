@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="400" viewBox="0 0 680 400">
+  <style>
+    .wall { stroke:#d8d8d8; fill:none; stroke-width:7; stroke-linecap:square; }
+    .txt { fill:#d8d8d8; stroke:none; font-family:Helvetica, Arial, sans-serif; }
+    .it { font-style:italic; }
+    @media (prefers-color-scheme: light) {
+      .wall { stroke:#1a1a1a; }
+      .txt { fill:#1a1a1a; }
+    }
+  </style>
+  <g transform="translate(40,40)">
+    <!-- outer walls (gaps are doors) -->
+    <path class="wall" d="M 0 0 H 122 M 158 0 H 422 M 458 0 H 600"/>
+    <path class="wall" d="M 0 300 H 57 M 93 300 H 272 M 308 300 H 497 M 533 300 H 600"/>
+    <path class="wall" d="M 0 0 V 57 M 0 93 V 207 M 0 243 V 300"/>
+    <path class="wall" d="M 600 0 V 57 M 600 93 V 207 M 600 243 V 300"/>
+    <!-- long interior wall -->
+    <path class="wall" d="M 0 150 H 57 M 93 150 H 197 M 233 150 H 337 M 373 150 H 497 M 533 150 H 600"/>
+    <!-- dividers -->
+    <path class="wall" d="M 280 0 V 57 M 280 93 V 150"/>
+    <path class="wall" d="M 150 150 V 207 M 150 243 V 300"/>
+    <path class="wall" d="M 430 150 V 207 M 430 243 V 300"/>
+
+    <text class="txt it" x="110" y="82" font-size="26">A</text>
+    <text class="txt it" x="420" y="82" font-size="26">B</text>
+    <text class="txt it" x="65" y="262" font-size="26">C</text>
+    <text class="txt it" x="280" y="262" font-size="26">D</text>
+    <text class="txt it" x="505" y="262" font-size="26">E</text>
+    <text class="txt" x="300" y="345" font-size="17" text-anchor="middle">(outside the house all around)</text>
+  </g>
+</svg>

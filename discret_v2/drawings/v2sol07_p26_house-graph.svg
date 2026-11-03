@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="410" viewBox="0 0 640 410">
+  <style>
+    .ink { stroke:#d8d8d8; fill:none; stroke-width:2; stroke-linecap:round; }
+    .txt { fill:#d8d8d8; stroke:none; font-family:Helvetica, Arial, sans-serif; }
+    .it { font-style:italic; }
+    .fill { fill:#d8d8d8; stroke:none; }
+    @media (prefers-color-scheme: light) {
+      .ink { stroke:#1a1a1a; }
+      .txt, .fill { fill:#1a1a1a; }
+    }
+  </style>
+  <!-- A (170,90), B (430,90), C (90,230), D (300,230), E (510,230), O (300,350) -->
+  <!-- interior doors -->
+  <path class="ink" d="M 170 90 L 430 90 M 170 90 L 90 230 M 170 90 L 300 230 M 430 90 L 300 230 M 430 90 L 510 230 M 90 230 L 300 230 M 300 230 L 510 230"/>
+  <!-- outside doors -->
+  <line class="ink" x1="300" y1="350" x2="300" y2="230"/>
+  <path class="ink" d="M 300 350 Q 182.6 311.7 90 230 M 300 350 Q 207.4 268.3 90 230"/>
+  <path class="ink" d="M 300 350 Q 417.4 311.7 510 230 M 300 350 Q 392.6 268.3 510 230"/>
+  <path class="ink" d="M 300 350 C 40 400, -10 180, 170 90 M 300 350 C 10 440, -50 160, 170 90"/>
+  <path class="ink" d="M 300 350 C 560 400, 610 180, 430 90 M 300 350 C 590 440, 650 160, 430 90"/>
+  <circle class="fill" cx="170" cy="90" r="7"/>
+  <circle class="fill" cx="430" cy="90" r="7"/>
+  <circle class="fill" cx="90" cy="230" r="7"/>
+  <circle class="fill" cx="300" cy="230" r="7"/>
+  <circle class="fill" cx="510" cy="230" r="7"/>
+  <circle class="fill" cx="300" cy="350" r="7"/>
+  <text class="txt" x="170" y="70" font-size="17" text-anchor="middle"><tspan class="it">A</tspan> (5)</text>
+  <text class="txt" x="430" y="70" font-size="17" text-anchor="middle"><tspan class="it">B</tspan> (5)</text>
+  <text class="txt" x="112" y="222" font-size="17"><tspan class="it">C</tspan> (4)</text>
+  <text class="txt" x="308" y="256" font-size="17"><tspan class="it">D</tspan> (5)</text>
+  <text class="txt" x="488" y="222" font-size="17" text-anchor="end"><tspan class="it">E</tspan> (4)</text>
+  <text class="txt" x="300" y="384" font-size="17" text-anchor="middle"><tspan class="it">O</tspan> (9), outside</text>
+</svg>
