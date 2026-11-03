@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="260" viewBox="0 0 640 260">
+  <style>
+    .ink { stroke:#d8d8d8; fill:none; stroke-width:2.2; stroke-linecap:round; }
+    .txt { fill:#d8d8d8; stroke:none; font-family:Helvetica, Arial, sans-serif; font-size:16px; }
+    .ttl { fill:#d8d8d8; stroke:none; font-family:Helvetica, Arial, sans-serif; font-size:16px; font-weight:bold; font-style:italic; }
+    .fill { fill:#d8d8d8; stroke:none; }
+    @media (prefers-color-scheme: light) {
+      .ink { stroke:#1a1a1a; }
+      .txt, .ttl, .fill { fill:#1a1a1a; }
+    }
+  </style>
+
+  <!-- Left panel: universal affirmative, inclusion of classes -->
+  <text class="ttl" x="150" y="28" text-anchor="middle">Every doughnut is fresh.</text>
+  <rect class="ink" x="40" y="48" width="220" height="190"/>
+  <text class="txt" x="60" y="76">Fresh things</text>
+  <rect class="ink" x="120" y="128" width="120" height="88"/>
+  <text class="txt" x="180" y="177" text-anchor="middle">Doughnuts</text>
+
+  <!-- Right panel: particular affirmative, one individual with both properties -->
+  <text class="ttl" x="470" y="28" text-anchor="middle">Some doughnuts are fresh.</text>
+  <text class="txt" x="340" y="76">Here is a thing which</text>
+  <text class="txt" x="360" y="102">• is a doughnut,</text>
+  <text class="txt" x="360" y="126">• is fresh.</text>
+  <circle class="fill" cx="470" cy="170" r="10"/>
+</svg>
