@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="140" viewBox="0 0 520 140">
+  <style>
+    .ink { stroke:#d8d8d8; fill:none; stroke-width:1.6; stroke-linecap:round; }
+    .ink-bold { stroke:#d8d8d8; fill:none; stroke-width:2.4; stroke-linecap:round; }
+    .txt { fill:#d8d8d8; stroke:none; font-family:Helvetica,Arial,sans-serif; }
+    .math { font-style:italic; }
+    .shadow { fill:#555555; stroke:none; }
+    .card { fill:none; stroke:#d8d8d8; stroke-width:2.2; }
+    @media (prefers-color-scheme: light) {
+      .ink, .ink-bold, .card { stroke:#1a1a1a; }
+      .txt { fill:#1a1a1a; }
+      .shadow { fill:#cfcfcf; }
+    }
+  </style>
+  <polygon class="shadow" points="116,22 128,22 128,122 32,122 32,110 116,110"/>
+  <rect class="card" x="20" y="10" width="96" height="100" fill="none"/>
+  <text class="txt" x="68" y="78" font-size="52" text-anchor="middle">P</text>
+  <polygon class="shadow" points="240,22 252,22 252,122 156,122 156,110 240,110"/>
+  <rect class="card" x="144" y="10" width="96" height="100" fill="none"/>
+  <text class="txt" x="192" y="78" font-size="52" text-anchor="middle">M</text>
+  <polygon class="shadow" points="364,22 376,22 376,122 280,122 280,110 364,110"/>
+  <rect class="card" x="268" y="10" width="96" height="100" fill="none"/>
+  <text class="txt" x="316" y="78" font-size="52" text-anchor="middle">3</text>
+  <polygon class="shadow" points="488,22 500,22 500,122 404,122 404,110 488,110"/>
+  <rect class="card" x="392" y="10" width="96" height="100" fill="none"/>
+  <text class="txt" x="440" y="78" font-size="52" text-anchor="middle">5</text>
+</svg>
