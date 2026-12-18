@@ -1,40 +1,41 @@
-# Discrete Mathematics (dr Popieluch): Recurrences
+# Discrete Mathematics (dr Popieluch): Recurrences (*Rekurencje*)
 
 > Translated from `pdf/REKURENCJE.pdf` (17 pages, typed lecture notes, WSB Merito Warsaw, lecturer dr Mariusz Popieluch).
-> Subtitle of the original: *An introduction to recurrence relations*.
+> Subtitle of the original: *An introduction to recurrence relations* (*Wprowadzenie do zależności rekurencyjnych*).
+> Polish terms are given in italics in parentheses, e.g. **characteristic equation** (*równanie charakterystyczne*), so you can match them with the original.
 > A few slips in the formulas of the original are corrected here; each correction is marked with a *Translator's note*.
 > The table of contents lists the method of generating functions, but the notes end (page 17) before that section.
 
 ## Table of contents
 
 - Introduction
-- **Recursive definitions, recurrence equations**
-- "Recursive thinking", that is, **finding a recurrence relation** for
+- **Recursive definitions, recurrence equations** (*definicje rekurencyjne, równania rekurencyjne*)
+- "Recursive thinking" (*myślenie rekurencyjne*), that is, **finding a recurrence relation** for
   - parameters of processes and algorithms
   - properties of sequences and sets
 - **Solving recurrence relations (equations)** (finding an explicit formula)
-  - Explicit form (explicit formula)
-  - **The iteration method**
-  - **The method of characteristic equations**
-  - The method of generating functions
+  - Explicit form (*forma jawna*), explicit formula (*wzór jawny*)
+  - **The iteration method** (*metoda iteracyjna*)
+  - **The method of characteristic equations** (*metoda równań charakterystycznych*)
+  - The method of generating functions (*metoda funkcji tworzących*)
 
 ## Introduction
 
 Recurrences are a powerful tool that permeates many areas of computer science and discrete mathematics. We will soon discover that the solutions of many programming problems, such as sorting, searching and even optimisation algorithms, are based on recursive structures and relations.
 
-What is recursion? It is a technique in which the solution of a problem depends on the solutions of its smaller subproblems. In computer science we often meet programs or algorithms that "call themselves", and in this way break a complicated problem into pieces that are easier to solve. For example, recursive sorting algorithms such as quicksort or merge sort split the data set into smaller and smaller parts, until the individual pieces are so simple that sorting them is trivial.
+What is recursion? It is a technique in which the solution of a problem depends on the solutions of its smaller subproblems. In computer science we often meet programs or algorithms that "call themselves", and in this way break a complicated problem into pieces that are easier to solve. For example, recursive sorting algorithms such as quicksort (*szybkie sortowanie*) or merge sort (*sortowanie przez scalanie*) split the data set into smaller and smaller parts, until the individual pieces are so simple that sorting them is trivial.
 
 But recursion is not only algorithms, it is also mathematics. In discrete mathematics recurrence relations let us model many problems, from counting subsets, through population growth, to the analysis of algorithms. One of our main goals will be to understand how to write such relations down and how to find their solutions using various methods.
 
-## Recurrence relation
+## Recurrence relation (*relacja (zależność) rekurencyjna*)
 
-**Definition.** A **recurrence relation** is an equation that expresses each element of a sequence as a function of the preceding elements. More precisely, in the case where only the immediately preceding element is taken into account, a recurrence relation has the form
+**Definition.** A **recurrence relation** (*relacja rekurencyjna*) is an equation that expresses each element of a sequence as a function of the preceding elements. More precisely, in the case where only the immediately preceding element is taken into account, a recurrence relation has the form
 
 $$
 a_n = \varphi(n, a_{n-1}) \quad \text{for } n > 0,
 $$
 
-where $\varphi\colon \mathbb{N} \times X \longrightarrow X$ is a function and $X$ is the set to which the elements of the sequence belong. For any $a_0 \in X$ this definition uniquely determines a sequence with $a_0$ as its first element, called the **initial value** (initial condition, or boundary condition). This defines a recurrence relation of the **first order**.
+where $\varphi\colon \mathbb{N} \times X \longrightarrow X$ is a function and $X$ is the set to which the elements of the sequence belong. For any $a_0 \in X$ this definition uniquely determines a sequence with $a_0$ as its first element, called the **initial value** (*wartość początkowa*), or initial condition (*warunek początkowy*), or boundary condition (*warunek brzegowy*). This defines a recurrence relation of the **first order** (*pierwszego rzędu*).
 
 **Example.** $a_n = 2a_{n-1} + 3n$, $a_0 = 1$, where $\varphi\colon \mathbb{N} \times \mathbb{N} \longrightarrow \mathbb{N}$.
 
@@ -42,14 +43,14 @@ $$
 a_1 = 2 + 3 = 5, \qquad a_2 = 10 + 6 = 16, \qquad \dots
 $$
 
-**Example.** The *factorial* sequence $1, 1, 2, 6, 24, 120, 720, \dots$ can be defined recursively as follows:
+**Example.** The *factorial* sequence (*ciąg silnia*) $1, 1, 2, 6, 24, 120, 720, \dots$ can be defined recursively as follows:
 
 | | | |
 |---|---|---|
-| (P) | $S_0 = 1$, | (initial / boundary condition) |
-| (R) | $S_n = n \cdot S_{n-1}$ for $n \in \mathbb{N}$. | (recurrence equation) |
+| (P) | $S_0 = 1$, | initial / boundary condition (*warunek początkowy/brzegowy*) |
+| (R) | $S_n = n \cdot S_{n-1}$ for $n \in \mathbb{N}$. | recurrence equation (*równanie rekurencyjne*) |
 
-It is easy to modify this definition to obtain sequences starting from a term with an index higher than $1$. A recurrence relation **of order $k$** has the form
+It is easy to modify this definition to obtain sequences starting from a term with an index higher than $1$. A recurrence relation **of order $k$** (*rzędu $k$*) has the form
 
 $$
 a_n = \varphi(n, a_{n-1}, a_{n-2}, \dots, a_{n-k}) \quad \text{for } n \geq k,
@@ -67,27 +68,27 @@ $a_0 = 0,\ a_1 = 1,\ a_2 = 1,\ a_3 = 2$, where $\varphi\colon \mathbb{N} \times 
 | (P) | $F_0 = F_1 = 1$ | (initial conditions) |
 | (R) | $F_n = F_{n-1} + F_{n-2}$ | (recurrence equation) |
 
-**Example.** Linear non-homogeneous recurrence equations have the following form:
+**Example.** Linear non-homogeneous recurrence equations (*liniowe niejednorodne równania rekurencyjne*) have the following form:
 
 $$
 x_n = c_1 x_{n-1} + c_2 x_{n-2} + \dots + c_k x_{n-k} + f(n) + b,
 $$
 
-where $c_1, c_2, \dots, c_k$ are real numbers, $f(n)$ is a function of $n$ independent of the earlier terms of the sequence, and $b$ is a free term (a constant). In our lecture we will focus mainly on **first-order non-homogeneous** linear recurrence equations and on **second-order homogeneous linear recurrence equations with constant coefficients**.
+where $c_1, c_2, \dots, c_k$ are real numbers, $f(n)$ is a function of $n$ independent of the earlier terms of the sequence, and $b$ is a free term (*wyraz wolny*), i.e. a constant. In our lecture we will focus mainly on **first-order non-homogeneous** linear recurrence equations and on **second-order homogeneous linear recurrence equations with constant coefficients** (*jednorodne drugiego rzędu ze stałymi współczynnikami*).
 
-## Recursive definitions
+## Recursive definitions (*definicje rekurencyjne*)
 
-We say that a sequence of terms (e.g. symbols, numbers, sets, structures, processes) is **defined recursively** if:
+We say that a sequence of terms (e.g. symbols, numbers, sets, structures, processes) is **defined recursively** (*zdefiniowany rekurencyjnie*) if:
 
-> (P) A certain finite set of terms of the sequence is specified, usually the first few terms or the first term.
+> \(P) A certain finite set of terms of the sequence is specified, usually the first few terms or the first term.
 >
-> (R) The remaining terms of the sequence are defined by means of the preceding terms.
+> \(R) The remaining terms of the sequence are defined by means of the preceding terms.
 
-A formula defining a sequence in this way is called a formula, a **recurrence equation** or a **recurrence relation**. Condition (P) contains the beginning, or initial step, of the definition. The remaining terms of the sequence are determined one after another by the rule (R).
+A formula defining a sequence in this way is called a formula, a **recurrence equation** (*równanie rekurencyjne*) or a **recurrence relation** (*zależność rekurencyjna*). Condition (P) contains the beginning, or initial step (*krok początkowy*), of the definition. The remaining terms of the sequence are determined one after another by the rule (R).
 
 The examples of recurrence relations given above satisfy these conditions, so they are recursive definitions of sequences of elements of an arbitrary set.
 
-Not only sequences can be defined recursively, but also sets (that is, where the order of the elements does not matter, only the content of the set). In this case we have one initial condition, several recursive conditions, and a closing condition.
+Not only sequences can be defined recursively, but also sets (that is, where the order of the elements does not matter, only the content of the set). In this case we have one initial condition, several recursive conditions (*warunki rekurencyjne*), and a closing condition (*warunek końcowy*).
 
 **Example.** The set of all formulas (*For*) of **propositional calculus (KRZ)** is defined as follows:
 
@@ -101,13 +102,13 @@ Not only sequences can be defined recursively, but also sets (that is, where the
 | **R.5** | If $\alpha, \beta \in For$, then $(\alpha \equiv \beta) \in For$. |
 | **T** | Every formula of KRZ is built from propositional variables, connectives and brackets according to the rules given in points P and R.1 to R.5. |
 
-The **closing condition T** is needed in the above definition because all the conditions in this definition are merely sufficient conditions, so we have to add that nothing other than the formulas admitted by these conditions belongs to the set *For*. We could have formulated this definition differently, and then the closing condition would not be needed.
+The **closing condition T** is needed in the above definition because all the conditions in this definition are merely sufficient conditions (*warunki wystarczające*), so we have to add that nothing other than the formulas admitted by these conditions belongs to the set *For*. We could have formulated this definition differently, and then the closing condition would not be needed.
 
-## Example: the Towers of Hanoi
+## Example: the Towers of Hanoi (*Wieże Hanoi*)
 
 ![[v2lec03_p04_hanoi-toy.svg|420]]
 
-**The Towers of Hanoi** is a problem that consists of rebuilding, while keeping its shape, a tower of disks of different diameters (a popular puzzle). While moving the disks one may use a buffer (represented here by an additional peg), under the general rule that a disk with a larger diameter may never be placed on a smaller one, and several disks may not be moved at once. It is an example of a task whose *computational complexity* grows extremely fast as the input parameter, i.e. the number of elements of the tower, increases.
+**The Towers of Hanoi** (*Wieże Hanoi*) is a problem that consists of rebuilding, while keeping its shape, a tower of disks (*krążki*) of different diameters (a popular puzzle). While moving the disks one may use a buffer (*bufor*), represented here by an additional peg (*słupek*), under the general rule that a disk with a larger diameter may never be placed on a smaller one, and several disks may not be moved at once. It is an example of a task whose *computational complexity* (*złożoność obliczeniowa*) grows extremely fast as the input parameter (*parametr wejściowy*), i.e. the number of elements of the tower, increases.
 
 **The question is: how many moves are needed to move 64 disks?**
 
@@ -133,11 +134,11 @@ $$
 
 ![[v2lec03_p05_hanoi-recursion.svg|440]]
 
-**(!) "Recursive thinking":** It is enough to assume that the term (value) $a_{n-1}$ of the sequence is known, and only to express $a_n$ appropriately under this assumption. (The **induction hypothesis** in mathematical induction works similarly.)
+**(!) "Recursive thinking":** It is enough to assume that the term (value) $a_{n-1}$ of the sequence is known, and only to express $a_n$ appropriately under this assumption. The **induction hypothesis** (*hipoteza indukcyjna*) in mathematical induction (*indukcja matematyczna*) works similarly.
 
 Computing some sets may turn out to be difficult, or even quite tedious, with combinatorial methods (which we will meet soon), but very simple if the set can be defined recursively, after which a machine can do the work for us.
 
-## Example: the rabbit counting problem, the origin of the Fibonacci sequence
+## Example: the rabbit counting problem, the origin of the Fibonacci sequence (*ciąg Fibonacciego*)
 
 One cannot discuss recurrence relations without discussing the famous Fibonacci sequence and where it comes from.
 
@@ -169,7 +170,7 @@ $$
 
 And of course, $2F_{n-1} - (F_{n-1} - F_{n-2}) = F_{n-1} + F_{n-2}$.
 
-**Exercise.** In how many ways $s_n$ can one climb a staircase of $n$ steps if at each step one can go up 1 or 2 stairs? Give a recursive formula for $s_n$.
+**Exercise.** In how many ways $s_n$ can one climb a staircase of $n$ steps if at each step one can go up 1 or 2 stairs? Give a recursive formula (*wzór rekurencyjny*) for $s_n$.
 
 *Hint:* think recursively!
 
@@ -181,7 +182,7 @@ And of course, $2F_{n-1} - (F_{n-1} - F_{n-2}) = F_{n-1} + F_{n-2}$.
 
 ## Example: ordering $2^n$ distinct integers by merging, **merge sort**
 
-We will first solve the problem of so-called sorting by merging. We have $2^n$ distinct integers. Our task is to arrange all the numbers in order from the largest to the smallest. We will do it in the following way. First we split the set of numbers into two parts of $2^{n-1}$ numbers each.
+We will first solve the problem of so-called sorting by merging (*sortowanie przez łączenie*). We have $2^n$ distinct integers. Our task is to arrange all the numbers in order from the largest to the smallest. We will do it in the following way. First we split the set of numbers into two parts of $2^{n-1}$ numbers each.
 
 Next, we order each of these parts in the same way, from the largest to the smallest. Then we compare the largest numbers of both parts and put the larger of them aside as the largest of all. Then we compare the largest numbers of both parts (one of these parts is now smaller, because one number has been removed from it). We put the larger number aside as the second one. And so on.
 
@@ -191,7 +192,7 @@ We still need to explain how we order the two parts. Well, we do it in the same 
 
 ![[v2lec03_p08_merge-sort.svg|620]]
 
-Finally we reach parts containing only two numbers, and then a single comparison is enough to order such a small part. **How many comparisons are needed to order all the numbers in a set of $2^n$ numbers with this method?** We are interested in the maximal number of comparisons: we do not assume that we will be lucky (example\*) with the original unordered arrangement of the numbers.
+Finally we reach parts containing only two numbers, and then a single comparison is enough to order such a small part. **How many comparisons** (*porównania*) **are needed to order all the numbers in a set of $2^n$ numbers with this method?** We are interested in the maximal number of comparisons: we do not assume that we will be lucky (example\*) with the original unordered arrangement of the numbers.
 
 \***Example:** Suppose that the set $\{1,2,3,4,5,6,7,8\}$ is already partly ordered. We have two parts of 4 numbers each, where all are ordered within their part.
 
@@ -226,7 +227,7 @@ $$
 \left\lfloor \frac{4}{2} \right\rfloor = 2 \ (\text{sixth element}) > 5,
 $$
 
-(*translator's clarification:* the 2nd element of the remaining part 5 to 8, i.e. the sixth element of the list), so we continue searching in the part 5 to 6 of the list, ignoring the part 7 to 8.
+(translator's clarification: the 2nd element of the remaining part 5 to 8, i.e. the sixth element of the list), so we continue searching in the part 5 to 6 of the list, ignoring the part 7 to 8.
 
 **Step 3:**
 
@@ -236,7 +237,7 @@ $$
 
 The end.
 
-**Example.** Searching an ordered list of length $2^k$, $k \in \mathbb{N}$: **binary search**.
+**Example.** Searching an ordered list (*uporządkowana lista*) of length $2^k$, $k \in \mathbb{N}$: **binary search**.
 
 The recursive formula for the maximal number of comparisons:
 
@@ -244,7 +245,7 @@ $$
 P_{2n} = P_n + 1 \qquad \text{or} \qquad P_n = P_{n/2} + 1
 $$
 
-Initial term: in the case of a single element we make 0 comparisons.
+Initial term (*wyraz początkowy*): in the case of a single element we make 0 comparisons.
 
 $$
 P_1 = 0
@@ -252,7 +253,7 @@ $$
 
 ## Example: words without two consecutive letters $a$
 
-**Example.** Let $\Sigma = \{a, b, c\}$. We are interested in the number $s_n$ of words of length $n$ in which two letters $a$ do not occur in a row, that is, words that do not contain the string $aa$. We want to find a recurrence equation for $s_n$.
+**Example.** Let $\Sigma = \{a, b, c\}$. We are interested in the number $s_n$ of words (*słowa*) of length $n$ in which two letters $a$ do not occur in a row, that is, words that do not contain the string (*ciąg znaków*) $aa$. We want to find a recurrence equation for $s_n$.
 
 **Solution.** Let $B_n$ be the set of words in $\Sigma^n$ in which the string $aa$ does not occur, and let $s_n$ denote the number of words in $B_n$.
 
@@ -283,7 +284,7 @@ We can check that the first few terms of the sequence $s_n$ agree for both versi
 
 ## A harder example (or maybe not so hard after all?)
 
-**Example 6.** Find a recurrence equation for the number $t_n$ of words of length $n$ over the three-letter alphabet $\Sigma = \{a, b, c\}$ containing an even number of symbols $a$.
+**Example 6.** Find a recurrence equation for the number $t_n$ of words of length $n$ over the three-letter alphabet (*trzyliterowy alfabet*) $\Sigma = \{a, b, c\}$ containing an even number of symbols $a$.
 
 **Solution.** Let $B_n$ be the set of words in $\Sigma^n$ in which an even number of symbols $a$ occurs, and let $t_n$ denote the number of words in $B_n$.
 
@@ -313,22 +314,22 @@ $$
 
 (Ross, Wright, p. 232.)
 
-## Explicit form, explicit formula, and THE ITERATION METHOD
+## Explicit form, explicit formula, and THE ITERATION METHOD (*forma jawna, wzór jawny i metoda iteracyjna*)
 
-In the theory of recurrences an important issue is solving a recurrence relation in ***explicit form***, that is, obtaining an expression in which the sought value $R(n)$ depends only on $n$. One of the methods of determining the explicit form is called ***the iteration method***.
+In the theory of recurrences an important issue is solving a recurrence relation in ***explicit form*** (*jawna forma*), that is, obtaining an expression in which the sought value $R(n)$ depends only on $n$. One of the methods of determining the explicit form is called ***the iteration method*** (*metoda iteracyjna*).
 
 **Example (explicit form of a recurrence relation).**
 
-Arithmetic and geometric sequences.
+Arithmetic and geometric sequences (*ciągi arytmetyczne i geometryczne*).
 
-A numerical sequence $(a_n)$ is called an **arithmetic sequence** if for some number $r$ (called the common difference of the sequence) we have ($\forall n \geq 1$):
+A numerical sequence (*ciąg liczbowy*) $(a_n)$ is called an **arithmetic sequence** (*ciąg arytmetyczny*) if for some number $r$, called the common difference (*różnica ciągu*) of the sequence, we have ($\forall n \geq 1$):
 
 | | |
 |---|---|
 | **Recurrence relation:** | $a_{n+1} = a_n + r$ |
 | **Explicit form:** | $a_{n+1} = a_1 + nr$ |
 
-A numerical sequence $(a_n)$ is called a **geometric sequence** if there is a constant $q$, called the common ratio of the sequence, for which the following formula holds ($\forall n \geq 1$):
+A numerical sequence $(a_n)$ is called a **geometric sequence** (*ciąg geometryczny*) if there is a constant $q$, called the common ratio (*iloraz ciągu*) of the sequence, for which the following formula holds ($\forall n \geq 1$):
 
 | | |
 |---|---|
@@ -360,7 +361,7 @@ $$
 R_n = 2^{n-1} + 2^{n-2} + \dots + 2^2 + 2 + 1.
 $$
 
-Now, applying the theorem on the *geometric series*
+Now, applying the theorem on the *geometric series* (*szereg geometryczny*)
 
 $$
 \sum_{k=0}^{n-1} ar^k = S_n = a + ar + ar^2 + ar^3 + \dots + ar^{n-1} = \frac{a(1 - r^n)}{1 - r}
@@ -376,7 +377,7 @@ $$
 
 We should check that the formula is correct, to be sure. We will prove it by mathematical induction.
 
-**Hypothesis:** $R_n = 2R_{n-1} + 1 = 2^n - 1$
+**Hypothesis** (*hipoteza*): $R_n = 2R_{n-1} + 1 = 2^n - 1$
 
 **Proof (by induction).**
 
@@ -390,7 +391,7 @@ $$
 R_n = 2R_{n-1} + 1
 $$
 
-We substitute $2^{n-1} - 1$ in place of $R_{n-1}$, according to the induction hypothesis:
+We substitute $2^{n-1} - 1$ in place of $R_{n-1}$, according to the induction assumption (*założenie indukcyjne*):
 
 $$
 \begin{aligned}
@@ -400,11 +401,11 @@ R_n &= 2^n - 1
 \end{aligned}
 $$
 
-## The "divide and conquer" paradigm of algorithms and the substitution method
+## The "divide and conquer" paradigm of algorithms and the substitution method (*metoda przez podstawianie*)
 
-**Divide and conquer** (in Polish *dziel i zwyciężaj*) is one of the main methods of designing algorithms in computer science, leading to very efficient solutions. The name comes from the Latin maxim divide and rule (Latin *divide et impera*). In this strategy the problem is divided recursively into two or more smaller subproblems of the same (or a similar) type, until the pieces become simple enough to be solved directly. Then the solutions obtained for the subproblems are combined, giving the solution of the whole task. We have already discussed two examples of algorithms of this type in a preliminary way: *binary search* and *merge sort*.
+**Divide and conquer** (*dziel i zwyciężaj*) is one of the main methods of designing algorithms in computer science, leading to very efficient solutions. The name comes from the Latin maxim divide and rule (Latin *divide et impera*). In this strategy the problem is divided recursively into two or more smaller subproblems (*podproblemy*) of the same (or a similar) type, until the pieces become simple enough to be solved directly. Then the solutions obtained for the subproblems are combined, giving the solution of the whole task. We have already discussed two examples of algorithms of this type in a preliminary way: *binary search* and *merge sort*.
 
-The general recursive scheme of divide and conquer algorithms has the following form:
+The general recursive scheme (*ogólny schemat rekurencyjny*) of divide and conquer algorithms has the following form:
 
 $$
 P_n = aP_{n/b} + f(n),
@@ -448,15 +449,15 @@ So $P_n = P_1 + k = \log n$.
 
 **Exercise.** Solve the *merge sort* recurrence by the substitution method.
 
-## Linear homogeneous recurrence equations with constant coefficients
+## Linear homogeneous recurrence equations with constant coefficients (*równania liniowe jednorodne rekurencyjne o stałych współczynnikach*)
 
-**Definition:** A *linear homogeneous recurrence equation of order $p$ with constant coefficients* is an equation of the form
+**Definition:** A *linear homogeneous recurrence equation of order $p$ with constant coefficients* (*liniowe, jednorodne równanie rekurencyjne rzędu $p$ o stałych współczynnikach*) is an equation of the form
 
 $$
 (1) \qquad x_n = c_1 x_{n-1} + c_2 x_{n-2} + \dots + c_p x_{n-p}
 $$
 
-for some constants $c_1, c_2, \dots, c_p \in \mathbb{R} \setminus \{0\}$. The *initial (boundary) condition* of equation (1) is the set of equalities that fix the first $p$ terms of the sequence, $x_0, x_1, \dots, x_{p-1}$. A *solution of the recurrence equation* (1) is any numerical sequence $(r_n)_{n \geq 0}$ that satisfies (1).
+for some constants $c_1, c_2, \dots, c_p \in \mathbb{R} \setminus \{0\}$. The *initial (boundary) condition* of equation (1) is the set of equalities that fix the first $p$ terms of the sequence, $x_0, x_1, \dots, x_{p-1}$. A *solution of the recurrence equation* (*rozwiązanie równania rekurencyjnego*) (1) is any numerical sequence $(r_n)_{n \geq 0}$ that satisfies (1).
 
 The following discussion, and the theorems and methodology it contains, apply to equations of any order, but for simplicity we will focus on linear homogeneous recurrence equations with constant coefficients *of the second order*.
 
@@ -498,11 +499,11 @@ $$
 t^2 - At - B = 0.
 $$
 
-This is a quadratic equation, and the values of $t$ are the roots that satisfy it. We also call it the **characteristic equation** of the recurrence relation (2).
+This is a quadratic equation (*równanie kwadratowe*), and the values of $t$ are the roots (*pierwiastki*) that satisfy it. We also call it the **characteristic equation** (*równanie charakterystyczne*) of the recurrence relation (2).
 
 A few more formal steps are needed to justify the following theorem, but their details are not crucial for us. For those interested, I recommend reading the following material: Susanna Epp (section 5.8), Ross & Wright (section 4.4).
 
-### Case 1: Two roots
+### Case 1: Two roots (*dwa pierwiastki*)
 
 > **Theorem:** Suppose that the sequence $a_0, a_1, a_2, \dots$ satisfies the recurrence relation
 >
@@ -518,7 +519,7 @@ A few more formal steps are needed to justify the following theorem, but their d
 >
 > where $c_1, c_2$ are arbitrary constants whose values can be determined from the initial conditions $a_0$ and $a_1$.
 
-### Case 2: One root
+### Case 2: One root (*jeden pierwiastek*)
 
 > **Theorem:** Suppose that the sequence $a_0, a_1, a_2, \dots$ satisfies the recurrence relation
 >
@@ -538,7 +539,7 @@ A few more formal steps are needed to justify the following theorem, but their d
 
 **Example (2 distinct roots):** Consider the recurrence relation $s_n = s_{n-1} + 2s_{n-2}$ with the initial conditions $s_0 = s_1 = 3$. So $A = 1$, $B = 2$.
 
-The characteristic equation $x^2 - x - 2 = 0$ has the solutions $r_1 = 2$, $r_2 = -1$, because $x^2 - x - 2 = (x - 2)(x + 1)$. So the case of the theorem concerning two solutions applies. That is, the general solution has the form
+The characteristic equation $x^2 - x - 2 = 0$ has the solutions $r_1 = 2$, $r_2 = -1$, because $x^2 - x - 2 = (x - 2)(x + 1)$. So the case of the theorem concerning two solutions applies. That is, the general solution (*rozwiązanie ogólne*) has the form
 
 $$
 s_n = c_1 2^n + c_2 (-1)^n
@@ -634,7 +635,7 @@ $$
 
 for $n \in \mathbb{N}$.
 
-(Nota bene, $r_1$ is the so-called *golden number*, arising from the *golden ratio*.)
+Nota bene, $r_1$ is the so-called *golden number* (*złota liczba*), arising from the *golden ratio* (*złoty podział*).
 
 When determining $c_1$ and $c_2$ it will be more convenient to keep the notation $r_1$ and $r_2$. Substituting $n = 0$ and $n = 1$, together with the fact that $F_0 = F_1 = 1$, we get
 
