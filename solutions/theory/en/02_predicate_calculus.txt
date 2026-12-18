@@ -1,0 +1,104 @@
+= 2. Logic: predicate calculus
+
+=== The language of predicate calculus
+Besides the connectives and the sentential variables of propositional calculus, the language of predicate calculus contains:
+- **name variables** (individual variables): $x, y, z, u, v, w, x_1, y_1, z_1, \ldots$,
+- **name constants** (individual constants): $a, b, c, \ldots, 1, 2, 3, \ldots$, Warsaw, Socrates, $\ldots$,
+- **predicates** (relation symbols): $P, Q, R, P_1, Q_1, R_1, \ldots$,
+- **function symbols**: $f, g, h, \ldots$,
+- **quantifiers**: $\forall$ (universal) and $\exists$ (existential).
+
+$\forall x$ is read “for every $x$”, and $\exists x$ is read “for some $x$”, “there exists at least one $x$”. Sentential variables refer to sentences, and name variables refer to objects of the domain.
+
+An **atomic formula** is a predicate applied to constants, variables or function expressions, e.g. $2 < 5$, $F(s)$, $L(p, m)$, $m = f(ch)$. From atomic formulas we build compound formulas with the connectives of propositional calculus, e.g. $\neg(s(2, 3) = 7)$ or $P(2) \land E(2)$. One may write $Fx$ or $F(x)$, and $xRy$ or $R(x, y)$, as long as one sticks to one convention.
+
+=== The set of formulas of predicate calculus
+The set of formulas $\text{For}^*$ is defined in the same way as the set $\text{For}$ of propositional calculus, treating atomic formulas in the same way as sentential variables, and adding the condition:
+- (N) if $\varphi \in \text{For}^*$ and $x$ is a name variable, then $\forall x (\varphi), \exists x (\varphi) \in \text{For}^*$.
+
+Quantifiers bind more strongly than connectives: $\forall x P(x) \land p$ is read as $(\forall x (P(x))) \land p$. The brackets around the scope are omitted when the scope is an atomic formula: $\forall x P(x)$ instead of $\forall x (P(x))$.
+
+=== Scope of a quantifier, free and bound variables
+The **scope of a quantifier** is the formula in the brackets after the quantifier. Every occurrence of the variable $x$ within the scope of the quantifier $\forall x$ or $\exists x$ is a **bound occurrence**.
+
+A variable $x$ is a **bound variable** in a formula $\varphi$ if every occurrence of $x$ in $\varphi$ is bound, or if $x$ does not occur in $\varphi$ at all. A variable which is not bound, that is, which occurs at least once outside the scope of a quantifier binding it, is a **free variable**.
+
+Example: in the formula $\forall x S(x, y) \to \forall y (A(y) \to \exists z (R(x, y, z) \land \neg S(x, z)))$ the variables $x$ and $y$ are free, and $z$ is bound.
+
+An **open formula** contains free variables. A **closed formula** (a sentence) has all its variables bound. Only a closed formula has a definite truth value in every interpretation. E.g. in $\N$ the formula $0 \le x$ has no value, while the sentence $\forall x (0 \le x)$ is true.
+
+=== Translation schemas
+Categorical sentences, for the predicates $S$ (subject) and $P$ (predicate):
+| Type | Sentence | Schema |
+| universal affirmative | Every $S$ is $P$. | $\forall x (S(x) \to P(x))$ |
+| particular affirmative | Some $S$ are $P$. | $\exists x (S(x) \land P(x))$ |
+| universal negative | No $S$ is $P$. | $\forall x (S(x) \to \neg P(x))$ |
+| particular negative | Some $S$ are not $P$. | $\exists x (S(x) \land \neg P(x))$ |
+The schemas of universal sentences contain implications, while the schemas of particular sentences contain conjunctions.
+
+Examples: “Everybody loves somebody” is $\forall x \exists y K(x, y)$. “Nobody loves anybody” is $\forall x \forall y \neg K(x, y)$, equivalently $\neg \exists x \exists y K(x, y)$. “There is no greatest number” is $\neg \exists x \forall y (y < x)$.
+
+**The order of quantifiers** matters: in $\forall x \exists y$ the value of $y$ may be chosen separately for each $x$, while in $\exists y \forall x$ one $y$ must be common to all $x$.
+
+**Restricted quantifiers**:
+$$ \forall_{x \in A} \varphi \;\equiv\; \forall x (x \in A \to \varphi), \qquad \exists_{x \in A} \varphi \;\equiv\; \exists x (x \in A \land \varphi) $$
+
+**The number of objects** with the property $P$:
+| How many | Schema |
+| at least one | $\exists x P(x)$ |
+| exactly one | $\exists x (P(x) \land \forall y (P(y) \to y = x))$ |
+| at most one | $\forall x \forall y ((P(x) \land P(y)) \to x = y)$ |
+| at least two | $\exists x \exists y (P(x) \land P(y) \land \neg(x = y))$ |
+| exactly two | $\exists x \exists y (P(x) \land P(y) \land \neg(x = y) \land \forall z (P(z) \to (z = x \lor z = y)))$ |
+| at most two | $\forall x \forall y \forall z ((P(x) \land P(y) \land P(z)) \to (x = y \lor x = z \lor y = z))$ |
+“There exists at least one thing” is $\exists x (x = x)$, and “there exists only one thing” is $\exists x \forall y (y = x)$.
+
+=== Interpretation and model
+An **interpretation** in predicate calculus is an assignment of meanings to the symbols of the language, that is, a specification of:
+- the **domain** (universe), that is, the set of objects we are talking about,
+- the objects of the domain assigned to the constants,
+- the functions on objects of the domain assigned to the function symbols,
+- the relations (sets of tuples of objects of the domain) assigned to the predicates.
+
+Example: the domain $\N$, $a$ is 2, $b$ is 3, $P(x)$ is “$x$ is an even number”, $R(x, y)$ is “$x$ is less than $y$”. Then $P(a)$ is true, $P(b)$ is false, and of $R(a, b), R(b, a), R(a, a), R(b, b)$ only $R(a, b)$ is true.
+
+A **model** of a formula is an interpretation in which the formula is true. The same sentence may be true in one domain and false in another: $\forall x \exists y (x = y^2)$ is false in $\N$, $\Z$ and $\Q$, and true in the set of non-negative real numbers.
+
+The sentence $\forall x \varphi(x)$ is true when $\varphi$ holds for every object of the domain, so one counterexample is enough to refute it. The sentence $\exists x \varphi(x)$ is true when $\varphi$ holds for some object of the domain, so one example is enough to show it.
+
+=== Number domains
+- $\N$ is a **semiring** with addition and multiplication, without inverse elements with respect to addition and multiplication.
+- $\Z$ is a **commutative ring with unity**: it has inverse elements with respect to addition, but not every element has an inverse with respect to multiplication.
+- $\Q$ is a **field**: addition and multiplication have inverse elements, except for 0 in the case of multiplication. The same holds for $\R$.
+
+=== Logical laws of the quantifiers
+A **law of logic** is a formula which is true in every admissible interpretation, for all possible values of the free variables.
+
+**De Morgan's laws for quantifiers**
+$$ \neg \forall x \varphi(x) \equiv \exists x \neg \varphi(x), \qquad \neg \exists x \varphi(x) \equiv \forall x \neg \varphi(x) $$
+**Defining one quantifier by means of the other**
+$$ \forall x \varphi(x) \equiv \neg \exists x \neg \varphi(x), \qquad \exists x \varphi(x) \equiv \neg \forall x \neg \varphi(x) $$
+**Laws of exchanging quantifiers**
+$$ \forall x \forall y \varphi(x, y) \equiv \forall y \forall x \varphi(x, y), \qquad \exists x \exists y \varphi(x, y) \equiv \exists y \exists x \varphi(x, y) $$
+$$ \exists x \forall y \varphi(x, y) \to \forall y \exists x \varphi(x, y) $$
+The converse implication $\forall y \exists x \varphi(x, y) \to \exists x \forall y \varphi(x, y)$ is not a law. A counterexample in $\Z$: $\forall y \exists x (x > y) \to \exists x \forall y (x > y)$.
+
+**Distributivity of quantifiers**
+$$ \forall x (P(x) \land Q(x)) \equiv (\forall x P(x) \land \forall x Q(x)) $$
+$$ \exists x (P(x) \lor Q(x)) \equiv (\exists x P(x) \lor \exists x Q(x)) $$
+$$ (\forall x P(x) \lor \forall x Q(x)) \to \forall x (P(x) \lor Q(x)) $$
+$$ \exists x (P(x) \land Q(x)) \to (\exists x P(x) \land \exists x Q(x)) $$
+In the last two laws the implications cannot be reversed.
+
+**Syllogism** (the law of modus ponens): $\forall x (P(x) \to Q(x)) \land P(a) \to Q(a)$.
+
+**Law of scope**: $\forall x (\varphi \to P(x)) \to (\varphi \to \forall x P(x))$, if $x$ is not a free variable in $\varphi$.
+
+**EI** (Existential introduction): $\varphi(a) \to \exists x \varphi(x)$, e.g. $7 \ge 2 \to \exists x (x \ge 2)$.
+
+**UI** (Universal instantiation): $\forall x \varphi(x) \to \varphi(a)$, e.g. $\forall x (x = x) \to 42 = 42$.
+
+=== Sample languages of theories
+**Arithmetic** $\{0, s, +, \times, <, =\}$: $s$ is the successor function, $s(x) = x + 1$, so $1 = s(0)$, $2 = s(s(0))$. The formula from class for a prime number:
+$$ P(x) \equiv x > s(0) \land \neg \exists y \exists z (y > s(0) \land z > s(0) \land y \times z = x) $$
+**Set theory** $\{\in, =\}$: two sets are equal when they have the same elements, $x = y \equiv \forall t (t \in x \equiv t \in y)$, and $x$ is a subset of $y$ when $\forall t (t \in x \to t \in y)$.

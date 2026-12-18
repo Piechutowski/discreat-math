@@ -8,8 +8,8 @@ Relacja $R$ na zbiorze $A$ jest:
 
 Domknięcie przechodnie $R^+$ to najmniejsza relacja przechodnia zawierająca $R$: $x R^+ y$ wtedy i tylko wtedy, gdy z $x$ do $y$ prowadzi ciąg co najmniej jednego kroku relacji $R$.
 
-+ Zadanie 1
-Dla następujących relacji binarnych, określonych na zbiorze $A = \{0, 1, 2, 3\}$, zapisz każdą relację jako zbiór par uporządkowanych oraz określ, które z własności (**zwrotność, przeciwzwrotność, symetria, antysymetria, przechodniość**) spełniają te relacje:
++ Zadanie \textcolor{red}{1}
+\textcolor{red}{Dla} następujących relacji binarnych, określonych na zbiorze $A = \{0, 1, 2, 3\}$, zapisz każdą relację jako zbiór par uporządkowanych oraz określ, które z własności (**zwrotność, przeciwzwrotność, symetria, antysymetria, przechodniość**) spełniają te relacje:
 - a) $(m, n) \in R$, jeśli $m + n = 3$,
 - b) $(m, n) \in R$, jeśli $m - n$ jest liczbą parzystą,
 - c) $(m, n) \in R$: $m + n \in A$,
@@ -66,7 +66,7 @@ Na każde pytanie szukaj małego przykładu lub kontrprzykładu na zbiorze 2 lub
 - (iii) **Nie zawsze.** Na $A = \{1, 2, 3\}$ relacja $R = \{(1, 1), (2, 2), (3, 3), (1, 2), (2, 1), (2, 3), (3, 2)\}$ jest zwrotna i symetryczna, ale $(1, 2), (2, 3) \in R$, a $(1, 3) \notin R$.
 - (iv) **Nie zawsze.** Relacja $\{(1, 2), (2, 1)\}$ jest symetryczna, ale $(1, 2), (2, 1) \in R$, a $(1, 1) \notin R$.
 
-+ Zadanie 13*
++ Zadanie \textcolor{red}{13*}
 Niech $A$ będzie niepustym zbiorem o mocy $n$. Ile jest możliwych relacji (i) zwrotnych (przeciwzwrotnych), (ii) symetrycznych, (iii) antysymetrycznych, które można określić na $A$? (Podpowiedź: do zliczania może się przydać uwzględnienie reprezentacji macierzy sąsiedztwa.)
 ?
 Relacja to macierz $n \times n$ z zerami i jedynkami. Policz, które pola są wymuszone, a które wolne. Na przekątnej jest $n$ pól, poza nią $n^2 - n$, czyli $\binom{n}{2}$ par symetrycznych pól. Dla antysymetrii każda para pól $\{(x, y), (y, x)\}$ ma 3 dozwolone stany.
@@ -81,7 +81,7 @@ Zestaw podaje odpowiedź na końcu rozdziału, w części „Odpowiedzi do wybra
 == 5.1. Relacje równoważności
 
 + Zadanie 4.1
-Dana jest relacja binarna określona na zbiorze $\{0, 1\}^3$, taka że $(a, b) \in R$, jeśli $a$ i $b$ różnią się symbolem w dokładnie jednym miejscu, np. $(001, 011) \in R$. Jakie własności ma $R$? To znaczy, ustal, czy $R$ jest relacją (i) zwrotną, (ii) przeciwzwrotną, (iii) symetryczną, (iv) antysymetryczną, (v) przechodnią, oraz (vi) czy $R$ jest relacją równoważności. Jeśli jest relacją równoważności, to opisz jej klasy abstrakcji.
+Dana jest relacja binarna określona na zbiorze $\{0, 1\}^3$, taka że \textcolor{red}{$(a, b) \in R$, jeśli $a$ i $b$ różnią się symbolem w dokładnie jednym miejscu}, np. $(001, 011) \in R$. Jakie własności ma $R$? To znaczy, ustal, czy $R$ jest relacją (i) zwrotną, (ii) przeciwzwrotną, (iii) symetryczną, (iv) antysymetryczną, (v) przechodnią, oraz (vi) czy $R$ jest relacją równoważności. Jeśli jest relacją równoważności, to opisz jej klasy abstrakcji.
 ?
 „Różnią się w dokładnie jednym miejscu” to odległość Hamminga równa 1, czyli sąsiedztwo w sześcianie $Q_3$. Sprawdź, czy słowo różni się od siebie samego, i znajdź łańcuch dwóch kroków, który zmienia dwa bity.
 !
@@ -93,7 +93,7 @@ Dana jest relacja binarna określona na zbiorze $\{0, 1\}^3$, taka że $(a, b) \
 - (vi) Nie jest relacją równoważności.
 
 + Zadanie 4.2
-Dana jest relacja binarna określona na zbiorze $\{0, 1\}^3$, taka że $(a, b) \in R$, jeśli suma jedynek w $a$ i $b$ jest równa, np. $(101, 011) \in R$. Jakie własności ma $R$? To znaczy, ustal, czy $R$ jest relacją (i) zwrotną, (ii) przeciwzwrotną, (iii) symetryczną, (iv) antysymetryczną, (v) przechodnią, oraz (vi) czy $R$ jest relacją równoważności. Jeśli jest relacją równoważności, to opisz jej klasy abstrakcji.
+Dana jest relacja binarna określona na zbiorze $\{0, 1\}^3$, taka że \textcolor{red}{$(a, b) \in R$, jeśli suma jedynek w $a$ i $b$ jest równa}, np. $(101, 011) \in R$. Jakie własności ma $R$? To znaczy, ustal, czy $R$ jest relacją (i) zwrotną, (ii) przeciwzwrotną, (iii) symetryczną, (iv) antysymetryczną, (v) przechodnią, oraz (vi) czy $R$ jest relacją równoważności. Jeśli jest relacją równoważności, to opisz jej klasy abstrakcji.
 ?
 „Suma jedynek w $a$ i $b$ jest równa” znaczy, że $a$ i $b$ mają tyle samo jedynek. Relacja postaci „$f(a) = f(b)$” (tu $f$ = liczba jedynek) jest zawsze relacją równoważności, a jej klasy to zbiory słów o tej samej wartości $f$.
 !
@@ -101,7 +101,7 @@ $aRb \iff w(a) = w(b)$, gdzie $w$ to liczba jedynek. Relacja jest (i) zwrotna, (
 $$ \{000\}, \quad \{001, 010, 100\}, \quad \{011, 101, 110\}, \quad \{111\}. $$
 
 + Zadanie 4.3
-Dana jest relacja binarna określona na zbiorze $\{0, 1\}^4$, taka że $(a, b) \in R$, jeśli różnica liczby jedynek w $a$ i $b$ jest podzielna przez 3, np. $(0010, 1111) \in R$, $(0000, 1011) \in R$. Jakie własności ma $R$? To znaczy, ustal (i uzasadnij prostym argumentem), czy $R$ jest relacją (i) zwrotną, (ii) przeciwzwrotną, (iii) symetryczną, (iv) antysymetryczną, (v) przechodnią, oraz (vi) czy $R$ jest relacją równoważności. Jeśli jest relacją równoważności, to opisz jej klasy abstrakcji.
+Dana jest relacja binarna określona na zbiorze $\{0, 1\}^4$, taka że \textcolor{red}{$(a, b) \in R$, jeśli różnica liczby jedynek w $a$ i $b$ jest podzielna przez 3}, np. $(0010, 1111) \in R$, $(0000, 1011) \in R$. Jakie własności ma $R$? To znaczy, ustal (i uzasadnij prostym argumentem), czy $R$ jest relacją (i) zwrotną, (ii) przeciwzwrotną, (iii) symetryczną, (iv) antysymetryczną, (v) przechodnią, oraz (vi) czy $R$ jest relacją równoważności. Jeśli jest relacją równoważności, to opisz jej klasy abstrakcji.
 ?
 $3 \mid w(a) - w(b)$ znaczy $w(a) \equiv w(b) \; (\text{mod } 3)$, czyli znowu „równe wartości” funkcji $f(a) = w(a) \mod 3$. Liczby jedynek to $0, \ldots, 4$; pogrupuj je według reszty z dzielenia przez 3 i policz słowa ($\binom{4}{k}$ słów ma $k$ jedynek).
 !
@@ -111,7 +111,7 @@ Relacja to $w(a) \mod 3 = w(b) \mod 3$, więc jest (i) zwrotna ($0$ dzieli się 
 - reszta 2 (2 jedynki): $\{0011, 0101, 0110, 1001, 1010, 1100\}$, 6 słów.
 
 + Zadanie 4.4
-Dana jest relacja binarna określona na zbiorze $\{0, 1\}^4$, taka że $(a, b) \in R$, jeśli różnica liczby jedynek w $a$ i $b$ jest podzielna przez 2, np. $(1010, 1111) \in R$, $(0001, 1011) \in R$. Jakie własności ma $R$? To znaczy, ustal (i uzasadnij prostym argumentem), czy $R$ jest relacją (i) zwrotną, (ii) przeciwzwrotną, (iii) symetryczną, (iv) antysymetryczną, (v) przechodnią, oraz (vi) czy $R$ jest relacją równoważności. Jeśli jest relacją równoważności, to opisz jej klasy abstrakcji.
+Dana jest relacja binarna określona na zbiorze $\{0, 1\}^4$, taka że \textcolor{red}{$(a, b) \in R$, jeśli różnica liczby jedynek w $a$ i $b$ jest podzielna przez 2}, np. $(1010, 1111) \in R$, $(0001, 1011) \in R$. Jakie własności ma $R$? To znaczy, ustal (i uzasadnij prostym argumentem), czy $R$ jest relacją (i) zwrotną, (ii) przeciwzwrotną, (iii) symetryczną, (iv) antysymetryczną, (v) przechodnią, oraz (vi) czy $R$ jest relacją równoważności. Jeśli jest relacją równoważności, to opisz jej klasy abstrakcji.
 ?
 Tak jak w zadaniu 4.3, tylko modulo 2: liczy się parzystość liczby jedynek.
 !
@@ -132,14 +132,14 @@ $nm \ge 0$ oznacza „liczby nie mają przeciwnych znaków”. Zwróć uwagę na
 - (vi) Nie jest relacją równoważności (brak przechodniości przez zero). Gdyby usunąć zero, czyli rozważać $\Z \setminus \{0\}$, byłaby równoważnością z klasami „dodatnie” i „ujemne”.
 
 + Zadanie 6
-Czy następująca relacja jest relacją równoważności (czyli zwrotna, symetryczna i przechodnia)? Relacja $R(a, b)$ określona na zbiorze wszystkich ludzi oznacza, że $a$ i $b$ mają wspólnego rodzica. Uzasadnij swoją odpowiedź.
+Czy następująca relacja jest relacją równoważności (czyli zwrotna, symetryczna i przechodnia)? Relacja $R(a, b)$ określona na zbiorze wszystkich ludzi oznacza, że $a$ i $b$ mają \textcolor{red}{wspólnego rodzica}. Uzasadnij swoją odpowiedź.
 ?
 Zwrotność i symetria są oczywiste. Dla przechodniości pomyśl o rodzeństwie przyrodnim: $a$ i $b$ mają wspólną matkę, $b$ i $c$ wspólnego ojca.
 !
 **Nie jest.** Relacja jest zwrotna (każdy ma z sobą wspólnych rodziców) i symetryczna. Nie jest przechodnia: niech $b$ ma matkę $M$ i ojca $O$, niech $a$ będzie dzieckiem $M$ i innego ojca, a $c$ dzieckiem $O$ i innej matki. Wtedy $R(a, b)$ (wspólna matka) i $R(b, c)$ (wspólny ojciec), ale $a$ i $c$ nie mają wspólnego rodzica.
 
 + Zadanie 6.1
-Czy następująca relacja jest relacją równoważności? Relacja $R(a, b)$ określona na zbiorze wszystkich ludzi oznacza, że $a$ i $b$ mają wspólnych rodziców (są rodzeństwem). Jeśli $R$ jest relacją równoważności, to opisz jej klasy abstrakcji.
+Czy następująca relacja jest relacją równoważności? Relacja $R(a, b)$ określona na zbiorze wszystkich ludzi oznacza, że $a$ i $b$ mają \textcolor{red}{wspólnych rodziców} (są rodzeństwem). Jeśli $R$ jest relacją równoważności, to opisz jej klasy abstrakcji.
 ?
 „Obaj rodzice wspólni” to „ta sama para rodziców”, czyli relacja postaci $f(a) = f(b)$, gdzie $f(a)$ = (matka $a$, ojciec $a$).
 !
@@ -186,8 +186,8 @@ $R$ ma postać $f(m) = f(n)$ dla $f(m) = m^2 \mod 5$, więc jest relacją równo
 
 Klasy są trzy.
 
-+ Zadanie 10
-Ile jest relacji równoważności w zbiorze $\{0, 1, 2, 3\}$? Wskazówka: zliczaj podziały nieuporządkowane. Dlaczego to rozwiązuje problem?
++ \textcolor{red}{Zadanie 10}
+\textcolor{red}{Ile jest relacji równoważności w zbiorze $\{0, 1, 2, 3\}$? Wskazówka: zliczaj podziały nieuporządkowane. Dlaczego to rozwiązuje problem?}
 ?
 Relacje równoważności na $A$ odpowiadają wzajemnie jednoznacznie podziałom zbioru $A$ (klasy abstrakcji tworzą podział, a każdy podział wyznacza relację „bycia w tym samym bloku”). Policz podziały zbioru 4-elementowego według typu rozmiarów bloków: $1 + 1 + 1 + 1$, $2 + 1 + 1$, $2 + 2$, $3 + 1$, $4$.
 !
@@ -219,8 +219,8 @@ Kongruencja modulo 3: $m R n \iff m \equiv n \; (\text{mod } 3)$. Reszty liczb u
 Zwrotność: $3 \mid 0$. Symetria: $3 \mid d \Rightarrow 3 \mid -d$. Przechodniość: $3 \mid m - n$ i $3 \mid n - p$ daje $3 \mid (m - n) + (n - p) = m - p$. Klasy abstrakcji:
 $$ [0] = \{-3, 0, 3\}, \qquad [1] = \{-2, 1, 4\}, \qquad [2] = \{-4, -1, 2\}. $$
 
-+ Zadanie 12.1
-Dana jest relacja binarna $R$ określona na zbiorze $A = \{-7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7\}$, zdefiniowana w następujący sposób: $(m, n) \in R$, jeśli $5 \mid (m - n)$, czyli jeśli 5 dzieli (bez reszty) różnicę $m$ i $n$. Sprawdź, że $R$ jest relacją równoważności i opisz klasy abstrakcji.
++ \textcolor{red}{Zadanie 12.1}
+\textcolor{red}{Dana jest relacja binarna $R$ określona na zbiorze $A = \{-7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7\}$, zdefiniowana w następujący sposób: $(m, n) \in R$, jeśli $5 \mid (m - n)$, czyli jeśli 5 dzieli (bez reszty) różnicę $m$ i $n$. Sprawdź, że $R$ jest relacją równoważności i opisz klasy abstrakcji.}
 ?
 Jak w zadaniu 12, tylko modulo 5. Dla każdej reszty $r \in \{0, \ldots, 4\}$ wypisz elementy $A$ postaci $5k + r$.
 !
@@ -240,7 +240,7 @@ Tak jak w zadaniu 12: $5 \mid 0$; $5 \mid d \Rightarrow 5 \mid -d$; $5 \mid m - 
 $$ [r] = \{5k + r : k \in \Z\}, \qquad r = 0, 1, 2, 3, 4, $$
 np. $[2] = \{\ldots, -8, -3, 2, 7, 12, \ldots\}$.
 
-+ Zadanie 13*
++ Zadanie \textcolor{red}{13*}
 Niech $A$ będzie niepustym zbiorem o mocy $n$. Ile jest możliwych relacji (i) zwrotnych (przeciwzwrotnych), (ii) symetrycznych, (iii) antysymetrycznych, które można określić na $A$? (Podpowiedź: do zliczania może się przydać uwzględnienie reprezentacji macierzy sąsiedztwa.)
 ?
 To samo zadanie zestaw drukuje już wcześniej w tym rozdziale, po zadaniu 4. Podpowiedź jest tam: relacja to macierz $n \times n$ z zerami i jedynkami; policz pola wymuszone i wolne.

@@ -243,8 +243,8 @@ Rachunkowo: sprowadź prawą stronę do wspólnego mianownika $k! \, (n-k)!$. Ko
 **Dowód rachunkowy** (dla $1 \le k \le n - 1$):
 $$ \binom{n-1}{k} + \binom{n-1}{k-1} = \frac{(n-1)!}{k! \, (n-1-k)!} + \frac{(n-1)!}{(k-1)! \, (n-k)!} = \frac{(n-1)! \, ((n-k) + k)}{k! \, (n-k)!} = \frac{n!}{k! \, (n-k)!}. $$
 
-+ Zadanie 2f
-Udowodnij $A \setminus B = A \setminus (A \cap B)$ dla dowolnych zbiorów $A$ i $B$.
++ \textcolor{red}{Zadanie 2f}
+\textcolor{red}{Udowodnij $A \setminus B = A \setminus (A \cap B)$ dla dowolnych zbiorów $A$ i $B$.}
 ?
 Pokaż, że $x$ należy do lewej strony wtedy i tylko wtedy, gdy należy do prawej. Przetłumacz działania na spójniki: $x \in A \setminus B \iff x \in A \land x \notin B$, a $x \notin A \cap B \iff x \notin A \lor x \notin B$. Potem prawo rozdzielności.
 !

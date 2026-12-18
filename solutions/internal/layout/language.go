@@ -22,6 +22,12 @@ type Language struct {
 	labelStatement    string
 	linkToSolution    string
 	linkToTask        string
+	theoryBookTitle   string
+	theoryTitle       string
+	theorySubtitle    string
+	theoryParagraphs  []string
+	theoryLabel       string
+	theoryPage        string
 }
 
 func Polish() Language {
@@ -52,6 +58,16 @@ func Polish() Language {
 		labelStatement:    "Treść",
 		linkToSolution:    "rozwiązanie →",
 		linkToTask:        "← treść i podpowiedź",
+		theoryBookTitle:   "Matematyka dyskretna: teoria potrzebna do rozwiązywania zadań",
+		theoryTitle:       "Matematyka dyskretna",
+		theorySubtitle:    "Teoria potrzebna do rozwiązywania zadań",
+		theoryParagraphs: []string{
+			"Zwięzłe zestawienie definicji, twierdzeń i wzorów z wykładów, których wymagają zadania z zestawu " +
+				"ćwiczeń. Rozdziały idą w tej samej kolejności co zestaw zadań.",
+			"Zakładki pliku PDF prowadzą do każdego rozdziału i każdego śródtytułu.",
+		},
+		theoryLabel: "Teoria",
+		theoryPage:  "s. ",
 	}
 	languageCheck(language)
 	return language
@@ -85,6 +101,16 @@ func English() Language {
 		labelStatement:    "Statement",
 		linkToSolution:    "solution →",
 		linkToTask:        "← statement and hint",
+		theoryBookTitle:   "Discrete Mathematics: theory needed for the exercises",
+		theoryTitle:       "Discrete Mathematics",
+		theorySubtitle:    "Theory needed for the exercises",
+		theoryParagraphs: []string{
+			"A compact summary of the definitions, theorems and formulas from the lectures that the exercises " +
+				"need. The chapters follow the order of the exercise set.",
+			"The bookmarks of the PDF file lead to every chapter and every subheading.",
+		},
+		theoryLabel: "Theory",
+		theoryPage:  "p. ",
 	}
 	languageCheck(language)
 	return language
@@ -103,11 +129,13 @@ func LanguageFind(code string) (Language, error) {
 func languageCheck(language Language) {
 	assert.That(len(language.code) == 2, "a language code has two letters")
 	assert.That(len(language.coverParagraphs) > 0, "a cover explains the book")
+	assert.That(len(language.theoryParagraphs) > 0, "a theory cover explains the theory")
 	for _, text := range []string{
 		language.bookTitle, language.coverTitle, language.coverSubtitle, language.contents,
 		language.contentsTasks, language.contentsSolutions, language.partTasks, language.partSolutions,
 		language.labelHint, language.labelSolution, language.labelStatement, language.linkToSolution,
-		language.linkToTask,
+		language.linkToTask, language.theoryBookTitle, language.theoryTitle, language.theorySubtitle,
+		language.theoryLabel, language.theoryPage,
 	} {
 		assert.That(text != "", "every interface text is set")
 	}

@@ -48,7 +48,13 @@ func Build(document markup.Document, language Language) (draw.Book, error) {
 	if err != nil {
 		return draw.Book{}, err
 	}
-	book := draw.Book{Title: language.bookTitle, Width: pageWidth, Height: pageHeight}
+	return bookAssemble(language.bookTitle, cover, content, outline), nil
+}
+
+func bookAssemble(title string, cover draw.Page, content paged, outline []outlineItem) draw.Book {
+	assert.That(title != "", "a book has a title")
+	assert.That(len(content.pages) == len(content.headers), "every content page has a header")
+	book := draw.Book{Title: title, Width: pageWidth, Height: pageHeight}
 	book.Pages = append(book.Pages, cover)
 	for index, ops := range content.pages {
 		decorated := append(ops[:len(ops):len(ops)], pageDecoration(content.headers[index], index+2)...)
@@ -64,7 +70,7 @@ func Build(document markup.Document, language Language) (draw.Book, error) {
 	}
 	book.Outline = outlineResolve(outline, content.anchors)
 	assert.That(len(book.Pages) == len(content.pages)+1, "the cover comes first")
-	return book, nil
+	return book
 }
 
 func anchorsPlan(document markup.Document, counter anchors) ([]chapterAnchors, anchors) {

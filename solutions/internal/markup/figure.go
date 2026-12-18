@@ -17,6 +17,7 @@ const (
 	ShapeLabel
 	ShapeLine
 	ShapeCircle
+	ShapeRect
 )
 
 type Anchor uint8
@@ -43,6 +44,7 @@ type Shape struct {
 	Angle     float64
 	Directed  bool
 	Highlight bool
+	Color     Color
 	Anchor    Anchor
 	Label     []Inline
 }
@@ -87,8 +89,18 @@ func figureParse(lines []sourceLine) (Block, error) {
 	}
 	vertices := map[string]point{}
 	shapes := make([]Shape, 0, len(body))
+	color := ColorNone
 	for _, line := range body {
-		if strings.TrimSpace(line.text) == "" {
+		fields := strings.Fields(line.text)
+		if len(fields) == 0 {
+			continue
+		}
+		if fields[0] == "c" {
+			next, err := figureColorParse(fields)
+			if err != nil {
+				return nil, fmt.Errorf("wiersz %d: %w", line.number, err)
+			}
+			color = next
 			continue
 		}
 		shape, name, err := shapeParse(line.text, vertices)
@@ -98,9 +110,27 @@ func figureParse(lines []sourceLine) (Block, error) {
 		if shape.Kind == ShapeVertex {
 			vertices[name] = point{x: shape.X1, y: shape.Y1}
 		}
+		shape.Color = color
 		shapes = append(shapes, shape)
 	}
+	assert.That(len(shapes) <= len(body), "every shape comes from one line")
 	return Figure{Width: width, Height: height, Shapes: shapes}, nil
+}
+
+func figureColorParse(fields []string) (Color, error) {
+	assert.That(len(fields) > 0 && fields[0] == "c", "a colour line starts with c")
+	if len(fields) != 2 {
+		return ColorNone, fmt.Errorf("kolor rysunku to: c nazwa albo c -")
+	}
+	if fields[1] == "-" {
+		return ColorNone, nil
+	}
+	color, ok := colorFind(fields[1])
+	if !ok {
+		return ColorNone, fmt.Errorf("nieznany kolor %q", fields[1])
+	}
+	assert.That(color != ColorNone && color < ColorCount, "a found colour is a real colour")
+	return color, nil
 }
 
 func shapeParse(text string, vertices map[string]point) (Shape, string, error) {
@@ -124,6 +154,9 @@ func shapeParse(text string, vertices map[string]point) (Shape, string, error) {
 		return shape, "", err
 	case "o":
 		shape, err := circleParse(fields)
+		return shape, "", err
+	case "r":
+		shape, err := rectParse(fields)
 		return shape, "", err
 	}
 	return Shape{}, "", fmt.Errorf("nieznane polecenie rysunku %q", command)
@@ -262,4 +295,20 @@ func circleParse(fields []string) (Shape, error) {
 	}
 	assert.That(len(numbers) == 3, "a circle has a center and a radius")
 	return Shape{Kind: ShapeCircle, X1: numbers[0], Y1: numbers[1], X2: numbers[2]}, nil
+}
+
+func rectParse(fields []string) (Shape, error) {
+	if len(fields) != 5 {
+		return Shape{}, fmt.Errorf("prostokąt to: r x1 y1 x2 y2")
+	}
+	numbers, err := numbersParse(fields[1:5])
+	if err != nil {
+		return Shape{}, err
+	}
+	if numbers[0] == numbers[2] || numbers[1] == numbers[3] {
+		return Shape{}, fmt.Errorf("prostokąt musi mieć dodatnią szerokość i wysokość")
+	}
+	shape := Shape{Kind: ShapeRect, X1: numbers[0], Y1: numbers[1], X2: numbers[2], Y2: numbers[3]}
+	assert.That(shape.X1 != shape.X2 && shape.Y1 != shape.Y2, "a rectangle has an area")
+	return shape, nil
 }

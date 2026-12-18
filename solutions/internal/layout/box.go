@@ -142,9 +142,9 @@ func inlinePartBox(inline markup.Inline, face fonts.Face, size float64, role dra
 		if face == fonts.FaceBold {
 			partFace = faceBolder(partFace)
 		}
-		return textBox(typed.Content, partFace, size, role)
+		return textBox(typed.Content, partFace, size, colorRole(typed.Color, role))
 	case markup.MathInline:
-		return mathBox(typed.Math, size, role)
+		return mathBox(typed.Math, size, colorRole(typed.Color, role))
 	}
 	assert.Fail("unknown inline %T", inline)
 	return box{}, nil

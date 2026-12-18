@@ -1,0 +1,100 @@
+= 4. Proof methods
+
+=== Direct proof
+
+**A direct proof** (classical, ordinary proof) consists in showing that the following logical relation holds between the conjunction of the hypotheses (assumptions) and the conclusion:
+
+$$ \models H_1 \land H_2 \land \ldots \land H_n \to K $$
+
+Basic logical principles needed in proofs:
+
+- **Modus ponens (MP)**: $\{p, p \to q\} \models q$, that is, from the assumptions $p$ and $p \to q$ follows $q$.
+- **The deduction theorem**: if $B$ can be proved from the assumption $A$, then the implication $A \to B$ is a theorem. The whole of direct proof rests on this: to prove $A \to B$, we assume $A$ and show that $B$ follows from that assumption.
+- **Generalisation (Gen)**: if an arbitrary object $a$ of the domain has the property $P$, then $\forall x \, P(x)$. In practice we choose an arbitrary $a$ for which $P(a)$ holds, prove $Q(a)$ and conclude $\forall x \, (P(x) \to Q(x))$.
+
+=== Parity, divisibility, prime numbers
+
+- **An even number**: $n = 2k$ for some $k \in \Z$. **An odd number**: $n = 2k + 1$ for some $k \in \Z$.
+- **Divisibility**: for $p \ne 0$ the notation $p \mid a$ means that $a = pk$ for some $k \in \Z$.
+- If $p \mid a$ and $p \mid b$, then $p \mid a + b$ and $p \mid a - b$, because $a = pk$, $b = pj$ give $a - b = p(k - j)$, where $k - j \in \Z$.
+- If $p \mid a$, then $p \mid ma$ for every $m \in \Z$.
+- **Transitivity of divisibility**: if $p \mid a$ and $a \mid b$, then $p \mid b$.
+- Among $m$ consecutive integers exactly one is divisible by $m$.
+- **A prime number** is a natural number greater than 1 whose only natural divisors are 1 and itself. A **composite** number $n > 1$ is a product $n = ab$, where $1 < a < n$ and $1 < b < n$. So a prime number is not a product of two numbers greater than 1.
+
+=== Indirect proofs
+
+**A proof by contraposition** shows $\models H_1 \land H_2 \land \ldots \land H_n \to K$ by proving the logically equivalent form
+
+$$ \models \neg K \to \neg(H_1 \land H_2 \land \ldots \land H_n) $$
+
+This is justified by the law $\models (p \to q) \equiv (\neg q \to \neg p)$. Example: the theorem “if $n^2$ is even, then $n$ is even” is proved as “if $n$ is odd, then $n^2$ is odd”: from $n = 2k + 1$ we get $n^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1$.
+
+**A proof by contradiction** (__reductio ad absurdum__): we assume the negation $\neg A$ of the theorem $A$ and derive from it a contradiction $F$, that is, a sentence that is always false. Since
+
+$$ \models (\neg A \to F) \to A, $$
+
+the theorem $A$ is true. Example (Euclid): there are infinitely many prime numbers. If there were only $p_1, p_2, \ldots, p_n$, then $P = p_1 \cdot p_2 \cdot \ldots \cdot p_n + 1$ would be divisible by some $p_i$, and then $p_i$ would also divide $P - 1$ and the difference $P - (P - 1) = 1$, which is impossible.
+
+=== Mathematical induction
+
+**The principle of mathematical induction (PMI).** For every $n \in \N$ let $P(n)$ be a sentence. If
+
+- (1) $P(1)$ is a true sentence and
+- (2) $P(k) \Rightarrow P(k+1)$ is a true sentence for every $k \in \N$,
+
+then $P(n)$ is a true sentence for every $n \in \N$. The principle follows from the fact that $\N$ is a well-ordered set: every non-empty subset of $\N$ has a least element. In the language of second-order predicate calculus, for $\N$ starting at zero:
+
+$$ \forall P \, [(P(0) \land \forall k \, (P(k) \to P(k+1))) \to \forall n \, P(n)] $$
+
+**The scheme of a proof by induction** for the theorem “$P(n)$ for every $n \ge n_0$”:
+
+- **Base step (base of the induction)**: we prove directly that $P(n_0)$ holds. Sometimes several initial values $P(n_0), P(n_0 + 1), \ldots, P(m)$ must be checked.
+- **Inductive step**: for an arbitrary $k \ge n_0$ we assume that $P(k)$ holds (this assumption is called the **inductive hypothesis**, the induction assumption) and prove that $P(k+1)$ holds. The deduction theorem gives $P(k) \to P(k+1)$, and the principle of generalisation gives $\forall k \, (P(k) \to P(k+1))$.
+- **Conclusion**: by the PMI, $P(n)$ holds for every $n \ge n_0$.
+
+**Why it works.** $P(1)$ together with $P(1) \to P(2)$ gives $P(2)$ by modus ponens, then $P(2)$ together with $P(2) \to P(3)$ gives $P(3)$, and so on. For every fixed number $n$ a finite number of applications of modus ponens is enough.
+
+**Example.** $1 + 2 + \cdots + n = \frac{n(n+1)}{2}$ for $n \ge 1$. Base: $P(1)$: $\frac{1 \cdot 2}{2} = 1$. Step: from the inductive hypothesis $1 + 2 + \cdots + k = \frac{k(k+1)}{2}$ we get
+
+$$ 1 + 2 + \cdots + k + (k+1) = \frac{k(k+1)}{2} + (k+1) = \frac{(k+1)(k+2)}{2}, $$
+
+and this is exactly $P(k+1)$.
+
+**Typical inductive steps:**
+
+- **Sum**: to the sum for $k$, known from the hypothesis, we add the next term and transform the result into the formula for $k + 1$.
+- **Product**: we multiply the result for $k$, known from the hypothesis, by the next factor.
+- **Divisibility**: we write the hypothesis as an equality with an integer, and the expression for $k + 1$ as a multiple of the expression for $k$ plus an expression that is clearly divisible, e.g. $a^{k+1} - 1 = a(a^k - 1) + (a - 1)$.
+- **Inequality**: we start from one side of the inequality for $k + 1$, split off the side for $k$, apply the hypothesis and close the chain with a simpler inequality. That simpler inequality often holds only from some $n_0$ onwards, and this is where the base comes from.
+- **Step of 2**: when the theorem concerns, e.g., only odd numbers, the step leads from $P(k)$ to $P(k + 2)$. When the step uses the two preceding cases, the base covers two values.
+
+**Strong induction.** Instead of assuming that the theorem holds for $k$, we assume that it holds for all $i$ such that $i_0 \le i < n$, where $i_0$ is the value proved in the base step, and prove $P(n)$. Example: every integer greater than 1 is divisible by a prime number. If $n$ is not prime, then $n = ab$, where $2 \le a < n$; by the assumption $a$ has a prime divisor $p$, and by the transitivity of divisibility $p \mid n$.
+
+=== Sums, products, factorial
+
+- $\sum_{k=1}^{n} a_k = a_1 + a_2 + \cdots + a_n$ and $\sum_{k=1}^{n+1} a_k = \sum_{k=1}^{n} a_k + a_{n+1}$.
+- $\prod_{k=1}^{n} a_k = a_1 \cdot a_2 \cdot \ldots \cdot a_n$ and $\prod_{k=1}^{n+1} a_k = (\prod_{k=1}^{n} a_k) \cdot a_{n+1}$.
+- **Factorial**: $0! = 1$, $n! = 1 \cdot 2 \cdot \ldots \cdot n$, hence $(n+1)! = (n+1) \cdot n!$.
+- Special products: $(k+1)^2 = k^2 + 2k + 1$, $(k+1)^3 = k^3 + 3k^2 + 3k + 1$.
+
+=== Binomial coefficient
+
+- **Binomial coefficient**: $\binom{n}{k} = \frac{n!}{k! \, (n-k)!}$ for $0 \le k \le n$. It is the number of $k$-element subsets of an $n$-element set.
+- **The binomial theorem**: $(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^k b^{n-k}$.
+
+=== Equality of sets
+
+**Equality of sets.** $A = B$ if and only if $\forall x \, (x \in A \iff x \in B)$. So we prove that an arbitrary element $x$ belongs to the left-hand side if and only if it belongs to the right-hand side, translating the operations on sets into connectives:
+
+| set | $x$ belongs to the set if and only if |
+| $A \cup B$ | $x \in A \lor x \in B$ |
+| $A \cap B$ | $x \in A \land x \in B$ |
+| $A \setminus B$ | $x \in A \land x \notin B$ |
+| $A^c$ (complement) | $x \notin A$ |
+
+Hence, for example, $A \setminus B = A \cap B^c$. Laws of logic used in such proofs:
+
+- de Morgan's laws: $\neg(p \lor q) \equiv \neg p \land \neg q$ and $\neg(p \land q) \equiv \neg p \lor \neg q$;
+- the distributive laws: $p \land (q \lor r) \equiv (p \land q) \lor (p \land r)$ and $p \lor (q \land r) \equiv (p \lor q) \land (p \lor r)$;
+- the law of the excluded middle: $p \lor \neg p$ is a tautology, so $p \land (q \lor \neg q) \equiv p$.

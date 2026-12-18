@@ -6,17 +6,17 @@ Przyjmujemy $\N = \{0, 1, 2, \ldots\}$. Tam, gdzie odpowiedź zależy od tego, c
 
 + Zadanie 1
 Mając do dyspozycji stałe nazwowe $b$: Bolesław Chrobry, $m$: Mieszko I, funkcje $f(x)$: ojciec osoby $x$, oraz predykaty $Z(x)$: $x$ jest zielone, $D(x)$: $x$ jest z drewna, $M(x)$: $x$ jest z metalu, $P(x, y)$: $x$ jest przyczyną $y$, $L(x, y)$: $x$ lubi $y$, $LT(x, y, z)$: $x$ lubi $y$ w momencie $z$, $P(x)$: $x$ jest pączkiem, $x = y$: $x$ jest równe $y$ (lub $x$ jest $y$), wyrazić następujące zdania w języku KRP:
-- a) Wszystko jest zielone.
-- b) Niektóre rzeczy są z drewna.
-- c) Każda zielona rzecz jest z drewna.
-- d) Niektóre drewniane rzeczy nie są zielone.
-- e) Wszystko ma jakąś przyczynę.
-- f) Niektóre zielone rzeczy nie mają przyczyny.
-- g) Jeśli istnieje przyczyna wszystkiego, to wszystko ma jakąś przyczynę.
-- h) Jeśli wszystko ma jakąś przyczynę, to istnieje przyczyna wszystkiego.
-- i) Każda lubiana osoba odwzajemnia to uczucie.
-- j) Każda lubiana osoba też kogoś lubi.
-- k) (*) Każda lubiana osoba też kogoś lubi, ale bez odwzajemnienia.
+- \textcolor{blue}{a) Wszystko jest zielone.}
+- \textcolor{blue}{b) Niektóre rzeczy są z drewna.}
+- \textcolor{blue}{c) Każda zielona rzecz jest z drewna.}
+- \textcolor{blue}{d) Niektóre drewniane rzeczy nie są zielone.}
+- \textcolor{purple}{e) Wszystko ma jakąś przyczynę.}
+- \textcolor{purple}{f) Niektóre zielone rzeczy nie mają przyczyny.}
+- \textcolor{purple}{g) Jeśli istnieje przyczyna wszystkiego, to wszystko ma jakąś przyczynę.}
+- \textcolor{purple}{h) Jeśli wszystko ma jakąś przyczynę, to istnieje przyczyna wszystkiego.}
+- \textcolor{green}{i) Każda lubiana osoba odwzajemnia to uczucie.}
+- \textcolor{green}{j) Każda lubiana osoba też kogoś lubi.}
+- \textcolor{green}{k) (*) Każda lubiana osoba też kogoś lubi, ale bez odwzajemnienia.}
 - l) Mieszko I jest ojcem Bolesława Chrobrego.
 - m) Każdy kogoś kiedyś lubił.
 - n) Nikt nikogo nigdy nie lubił.
@@ -58,12 +58,12 @@ W punktach e) do h) zapis $P(y, x)$ czytamy: „$y$ jest przyczyną $x$”.
 + Zadanie 2
 Podaj wartości logiczne następujących wyrażeń, gdzie dziedziną jest zbiór $\N$.
 - (a) $\forall m \exists n (2n = m)$, (b) $\exists n \forall m (2m = n)$, (c) $\forall m \exists n (2m = n)$, (d) $\exists n \forall m (2m = n)$,
-- (e′) $\neg \exists m \exists n (2n = m)$, (e) $\forall m \forall n \neg(2n = m)$, (f) $\forall n \exists m (n < m)$, (g) $\exists m \forall n (n < m)$.
+- \textcolor{blue}{(e′) $\neg \exists m \exists n (2n = m)$}, (e) $\forall m \forall n \neg(2n = m)$, \textcolor{red}{(f) $\forall n \exists m (n < m)$}, \textcolor{red}{(g) $\exists m \forall n (n < m)$}.
 
 Podaj wartości logiczne następujących wyrażeń, gdzie dziedziną jest zbiór $\R$.
 - (a) $\forall x \exists y (xy = 1)$, (b) $\exists y \forall x (xy = 1)$, (c) $\exists x \exists y (xy = 1)$, (d) $\forall x \forall y [(x + y)^2 = x^2 + y^2]$,
 - (e) $\forall x \exists y [(x + y)^2 = x^2 + y^2]$, (f) $\exists y \forall x [(x + y)^2 = x^2 + y^2]$,
-- (g) $\exists x \exists y [(x + 2y = 4) \land (2x - y = 2)]$, (h) $\exists x \exists y [x^2 + y^2 + 1 = 2xy]$.
+- (g) $\exists x \exists y [(x + 2y = 4) \land (2x - y = 2)]$, (h) $\exists x \exists y [x^2 + y^2 + 1 = 2xy]$ \textcolor{grey}{(nie w $\R$)}.
 ?
 Aby obalić $\forall$, wystarczy jeden kontrprzykład. Aby wykazać $\exists$, wystarczy jeden przykład. Przy $\forall x \exists y$ wolno dobrać $y$ zależnie od $x$, przy $\exists y \forall x$ jedno $y$ musi działać dla wszystkich $x$. Przydatne: $(x + y)^2 = x^2 + 2xy + y^2$ oraz $x^2 - 2xy + y^2 = (x - y)^2 \ge 0$.
 !
@@ -105,8 +105,8 @@ Kwantyfikator ograniczony: $\exists_{x \in A} \varphi$ znaczy $\exists x (x \in 
 
 + Zadanie 4
 Poniższe wyrażenia są prawami rachunku kwantyfikatorów. Podaj przykłady na to, że implikacji nie można zastąpić równoważnościami. Czyli podaj kontrprzykłady implikacji przeciwnych.
-- (a) $\models [(\forall x P(x)) \lor (\forall x Q(x))] \to [\forall x (P(x) \lor Q(x))]$,
-- (b) $\models [\exists x (P(x) \land Q(x))] \to [(\exists x P(x)) \land (\exists x Q(x))]$,
+- (a) $\models [(\forall x P(x)) \lor (\forall x Q(x))] \to [\forall x (P(x) \lor Q(x))]$ \textcolor{grey}{(ale nie odwrotnie)},
+- (b) $\models [\exists x (P(x) \land Q(x))] \to [(\exists x P(x)) \land (\exists x Q(x))]$ \textcolor{grey}{(ale nie odwrotnie)},
 - (c) $\models [\exists x \forall y \varphi(x, y)] \to [\forall y \exists x \varphi(x, y)]$ (prawo przestawiania kwantyfikatorów).
 ?
 Kontrprzykład to interpretacja: dziedzina oraz znaczenie predykatów, w której implikacja odwrotna ma prawdziwy poprzednik i fałszywy następnik. Dobra dziedzina to $\N$ z predykatami „parzysta” i „nieparzysta”, a dla (c) relacja porządku $<$ lub $>$.

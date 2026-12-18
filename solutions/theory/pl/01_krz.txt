@@ -1,0 +1,122 @@
+= 1. Elementy logiki (KRZ)
+
+=== Zdanie w sensie logicznym
+**Zdanie w sensie logicznym** to zdanie oznajmujące, któremu przypisana jest dokładnie jedna z dwóch wartości logicznych: prawda (1) albo fałsz (0). Nie musimy znać tej wartości, wystarczy, że zdanie ją ma. Zdaniami w sensie logicznym nie są pytania, zdania normatywne, zdania rozkazujące i zdania oceniające.
+
+=== Spójniki zdaniowe
+| Spójnik | Zapis | Czytamy |
+| negacja | $\neg \alpha$ | nieprawda, że $\alpha$ |
+| implikacja | $\alpha \to \beta$ | jeżeli $\alpha$, to $\beta$ |
+| alternatywa | $\alpha \lor \beta$ | $\alpha$ lub $\beta$ |
+| koniunkcja | $\alpha \land \beta$ | $\alpha$ i $\beta$ |
+| równoważność | $\alpha \equiv \beta$ | $\alpha$ wtedy i tylko wtedy, gdy $\beta$ |
+W implikacji $\alpha \to \beta$ zdanie $\alpha$ nazywamy **poprzednikiem**, a zdanie $\beta$ **następnikiem**.
+
+**Zdanie proste** nie zawiera spójnika w roli funktora głównego. **Zdanie złożone** zawiera spójnik w roli funktora głównego i jest odpowiednio negacyjne, implikacyjne, alternatywne, koniunkcyjne albo równoważnościowe. Zmiennych zdaniowych $p, q, r, \ldots$ używamy wyłącznie do reprezentowania zdań prostych.
+
+=== Zbiór formuł (definicja rekurencyjna)
+Niech $P = \{p_n : n \in \N\}$ będzie zbiorem zmiennych zdaniowych. **Zbiór wszystkich formuł** $\text{For}$ określony jest następująco:
+- (i) zmienne zdaniowe są formułami, $P \subseteq \text{For}$,
+- (ii) jeśli $\alpha \in \text{For}$, to $(\neg \alpha) \in \text{For}$,
+- (iii) jeśli $\alpha, \beta \in \text{For}$, to $((\alpha) \to (\beta)), ((\alpha) \lor (\beta)), ((\alpha) \land (\beta)), ((\alpha) \equiv (\beta)) \in \text{For}$,
+- (iv) nic innego poza elementami określonymi w punktach od (i) do (iii) nie jest formułą KRZ.
+
+Formułę można zbudować krok po kroku od zmiennych, numerując kroki i podając regułę: np. $\neg q$ z $q$, potem $\neg q \lor \neg r$ z $\neg q$ i $\neg r$, potem $p \to (\neg q \lor \neg r)$.
+
+=== Siła wiązania spójników
+Od najsilniej do najsłabiej wiążącego:
+- 1. $\neg$,
+- 2. $\land$ oraz $\lor$, wiążące jednakowo; o kolejności decyduje pozycja w formule, od lewej do prawej,
+- 3. $\to$,
+- 4. $\equiv$.
+
+Przykłady: $\neg p \land q$ to $(\neg p) \land q$, $p \land q \lor r$ to $(p \land q) \lor r$, $p \land q \to r$ to $(p \land q) \to r$, $p \equiv q \to r$ to $p \equiv (q \to r)$. Spójnik, który działa jako ostatni, to **spójnik główny** formuły.
+
+=== Tabelki prawdziwościowe
+| $\alpha$ | $\beta$ | $\neg \alpha$ | $\alpha \to \beta$ | $\alpha \lor \beta$ | $\alpha \land \beta$ | $\alpha \equiv \beta$ |
+| 1 | 1 | 0 | 1 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 0 | 1 | 0 | 0 |
+| 0 | 1 | 1 | 1 | 1 | 0 | 0 |
+| 0 | 0 | 1 | 1 | 0 | 0 | 1 |
+- $\neg \alpha$ jest prawdziwe wtedy i tylko wtedy, gdy $\alpha$ jest fałszywe.
+- $\alpha \to \beta$ jest fałszywe wtedy i tylko wtedy, gdy $\alpha$ jest prawdziwe i $\beta$ jest fałszywe.
+- $\alpha \lor \beta$ jest fałszywe wtedy i tylko wtedy, gdy $\alpha$ i $\beta$ są fałszywe.
+- $\alpha \land \beta$ jest prawdziwe wtedy i tylko wtedy, gdy $\alpha$ i $\beta$ są prawdziwe.
+- $\alpha \equiv \beta$ jest prawdziwe wtedy i tylko wtedy, gdy $\alpha$ i $\beta$ mają tę samą wartość logiczną.
+
+Wnioski z tabelki implikacji: implikacja o prawdziwym poprzedniku ma wartość następnika, $v(1 \to \beta) = v(\beta)$, a implikacja o fałszywym następniku ma wartość negacji poprzednika, $v(\alpha \to 0) = v(\neg \alpha)$.
+
+**Modus ponens** (reguła odrywania): z $\alpha \to \beta$ oraz $\alpha$ wynika $\beta$. **Modus tollens**: z $\alpha \to \beta$ oraz $\neg \beta$ wynika $\neg \alpha$. Schemat „z $\alpha \to \beta$ oraz $\beta$ wynika $\alpha$” **nie jest** niezawodny.
+
+=== Wartościowanie i interpretacja
+**Wartościowanie** to funkcja $v : P \to \{0, 1\}$, która nadaje wartości zmiennym zdaniowym. Dla $n$ zmiennych jest $2^n$ różnych wartościowań, czyli $2^n$ wierszy tabelki.
+
+**Interpretacja** to rozszerzenie wartościowania (indukcyjnie) do funkcji $v : \text{For} \to \{0, 1\}$:
+- $v(\neg \alpha) = 1$ wtedy i tylko wtedy, gdy $v(\alpha) = 0$,
+- $v(\alpha \to \beta) = 0$ wtedy i tylko wtedy, gdy $v(\alpha) = 1$ i $v(\beta) = 0$,
+- $v(\alpha \lor \beta) = 0$ wtedy i tylko wtedy, gdy $v(\alpha) = 0$ i $v(\beta) = 0$,
+- $v(\alpha \land \beta) = 1$ wtedy i tylko wtedy, gdy $v(\alpha) = 1$ i $v(\beta) = 1$,
+- $v(\alpha \equiv \beta) = 1$ wtedy i tylko wtedy, gdy $v(\alpha) = v(\beta)$.
+
+Każde wartościowanie rozszerza się dokładnie do jednej interpretacji.
+
+=== Metoda tabelek (zero-jedynkowa)
+- Wypisz wszystkie różne zmienne zdaniowe formuły.
+- Wypisz wszystkie $2^n$ kombinacje ich wartości.
+- Wypisz podformuły w kolejności budowy formuły, od najprostszych do całej formuły.
+- Licz wartości podformuł wyłącznie według tabelek spójników.
+
+Przykład dla $\neg p \to (p \lor q)$:
+| $p$ | $q$ | $\neg p$ | $p \lor q$ | $\neg p \to (p \lor q)$ |
+| 1 | 1 | 0 | 1 | 1 |
+| 0 | 1 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 1 | 1 |
+| 0 | 0 | 1 | 0 | 0 |
+
+=== Semantyczne własności formuł
+Formuła jest:
+- **spełniona** przy danym wartościowaniu, jeśli przyjmuje przy nim wartość 1,
+- **spełnialna**, jeśli istnieje wartościowanie, przy którym jest spełniona,
+- **tautologią** (zawsze prawdziwa), jeśli jest spełniona przy każdym wartościowaniu; zapisujemy $\models \alpha$,
+- **sprzeczna** (zawsze fałszywa), jeśli nie istnieje wartościowanie, przy którym jest spełniona.
+
+Przykłady: $p \land q$ jest spełnialna, $p \lor \neg p$ jest tautologią, $p \land \neg p$ jest sprzeczna.
+
+**Dowód nie wprost**, że $\models \alpha$: zakładamy, że istnieje $v$, dla którego $v(\alpha) = 0$, i pokazujemy, że prowadzi to do sprzeczności. Jeśli takie $v$ istnieje, to jest **kontrprzykładem** i $\alpha$ nie jest tautologią. Np. $v(p \to (p \lor q)) = 0$ wymaga $v(p) = 1$ i $v(p \lor q) = 0$, a z tego $v(p) = 0$, sprzeczność. Zatem $\models p \to (p \lor q)$.
+
+=== Relacje logiczne między formułami
+Para formuł $\alpha, \beta$ jest:
+- **równoważna**, jeśli przy każdym wartościowaniu obie formuły mają tę samą wartość, czyli $\alpha \equiv \beta$ jest tautologią,
+- **sprzeczna**, jeśli przy każdym wartościowaniu obie formuły mają przeciwne wartości.
+
+**Przeciwieństwem** formuły $\alpha$ jest formuła $\beta$ wtedy i tylko wtedy, gdy przy żadnym wartościowaniu $\alpha$ i $\beta$ nie są razem spełnione, czyli nie mogą być razem prawdziwe, ale mogą być razem fałszywe.
+
+Formuła $\alpha$ **logicznie implikuje** (tautologicznie implikuje) formułę $\beta$ wtedy i tylko wtedy, gdy każde wartościowanie spełniające $\alpha$ spełnia też $\beta$, czyli gdy $\alpha \to \beta$ jest tautologią.
+
+Przykłady: $\neg(p \lor q)$ i $\neg p \land \neg q$ są równoważne, $p \lor q$ i $\neg p \land \neg q$ są sprzeczne, $p \land q$ logicznie implikuje $p \lor q$.
+
+Formuły równoważne są wzajemnie wymienialne w dowolnej formule bez zmiany jej własności logicznych. Np. $\alpha \to \beta$, $\neg \alpha \lor \beta$ oraz $\neg(\alpha \land \neg \beta)$ są równoważne, więc każda z nich może służyć za definicję implikacji. Każda formuła $\varphi(p_1, \ldots, p_n)$ wyznacza spójnik $n$-argumentowy, opisany jedną kolumną tabelki.
+
+=== Ważne prawa (tautologie)
+| Nazwa | Prawo |
+| prawo De Morgana dla alternatywy | $\neg(p \lor q) \equiv (\neg p \land \neg q)$ |
+| prawo De Morgana dla koniunkcji | $\neg(p \land q) \equiv (\neg p \lor \neg q)$ |
+| implikacja przez alternatywę | $(p \to q) \equiv (\neg p \lor q)$ |
+| implikacja przez koniunkcję | $(p \to q) \equiv \neg(p \land \neg q)$ |
+| kontrapozycja | $(p \to q) \equiv (\neg q \to \neg p)$ |
+| podwójne przeczenie | $\neg \neg p \equiv p$ |
+| wyłączony środek | $p \lor \neg p$ |
+| niesprzeczność | $\neg(p \land \neg p)$ |
+| modus ponens | $((p \to q) \land p) \to q$ |
+| modus tollens | $((p \to q) \land \neg q) \to \neg p$ |
+| sylogizm hipotetyczny | $((p \to q) \land (q \to r)) \to (p \to r)$ |
+| dylemat konstrukcyjny | $((p \to r) \land (q \to r) \land (p \lor q)) \to r$ |
+
+=== Spójność i wynikanie logiczne
+**Zbiór formuł jest spójny** (niesprzeczny) wtedy i tylko wtedy, gdy istnieje wartościowanie, przy którym wszystkie formuły tego zbioru są spełnione.
+
+**Wynikanie logiczne** (poprawne wnioskowanie). Wniosek $q$ logicznie wynika ze zbioru przesłanek $\{p_1, p_2, \ldots, p_n\}$, co zapisujemy $\{p_1, p_2, \ldots, p_n\} \models q$, wtedy i tylko wtedy, gdy
+$$ \models (p_1 \land p_2 \land \ldots \land p_n) \to q . $$
+Inaczej: każde wartościowanie, które spełnia wszystkie przesłanki, spełnia też wniosek.
+
+**Kontrprzykład** dla wnioskowania to sytuacja (wartościowanie), w której wszystkie przesłanki są prawdziwe, a wniosek jest fałszywy. Wnioskowanie jest poprawne dokładnie wtedy, gdy kontrprzykład nie istnieje. Stąd $\Gamma \models \beta$ wtedy i tylko wtedy, gdy zbiór $\Gamma \cup \{\neg \beta\}$ nie jest spójny.

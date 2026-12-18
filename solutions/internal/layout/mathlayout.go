@@ -45,8 +45,9 @@ func mathBox(math markup.Math, size float64, role draw.Role) (box, error) {
 	assert.That(len(math.Nodes) > 0, "math has nodes")
 	assert.That(size >= sizeMin, "math size must not be tiny")
 	layouts := make([]nodeLayout, len(math.Nodes))
+	roles := mathRoles(math, role)
 	for index := range math.Nodes {
-		layout, err := nodeLayoutCompute(math, layouts[:index], index, size, role)
+		layout, err := nodeLayoutCompute(math, layouts[:index], index, size, roles[index])
 		if err != nil {
 			return box{}, err
 		}
@@ -57,6 +58,70 @@ func mathBox(math markup.Math, size float64, role draw.Role) (box, error) {
 	result := box{width: layouts[root].width, ascent: layouts[root].ascent, descent: layouts[root].descent, ops: ops}
 	assert.That(result.width >= 0, "math has a width")
 	return result, nil
+}
+
+func mathRoles(math markup.Math, role draw.Role) []draw.Role {
+	assert.That(role < draw.RoleCount, "the base role must be known")
+	roles := make([]draw.Role, len(math.Nodes))
+	reached := make([]bool, len(math.Nodes))
+	for index := range roles {
+		roles[index] = role
+	}
+	root := math.Root()
+	roles[root] = colorRole(math.Nodes[root].Color, role)
+	reached[root] = true
+	for index := int(root); index >= 0; index-- {
+		if !reached[index] {
+			continue
+		}
+		for _, child := range mathChildren(math.Nodes[index]) {
+			assert.That(int(child) < index, "children come before their parents")
+			reached[child] = true
+			roles[child] = colorRole(math.Nodes[child].Color, roles[index])
+		}
+	}
+	assert.That(len(roles) == len(math.Nodes), "every node has a role")
+	return roles
+}
+
+func mathChildren(node markup.Node) []int32 {
+	switch node.Kind {
+	case markup.NodeRow:
+		return node.Children
+	case markup.NodeFraction, markup.NodeBinom:
+		return []int32{node.First, node.Second}
+	case markup.NodeSqrt:
+		return []int32{node.First}
+	case markup.NodeScripts:
+		children := make([]int32, 0, 3)
+		for _, child := range []int32{node.First, node.Second, node.Third} {
+			if child != markup.NodeNone {
+				children = append(children, child)
+			}
+		}
+		return children
+	}
+	return nil
+}
+
+func colorRole(color markup.Color, fallback draw.Role) draw.Role {
+	assert.That(color < markup.ColorCount, "the colour must be known")
+	assert.That(fallback < draw.RoleCount, "the fallback role must be known")
+	switch color {
+	case markup.ColorRed:
+		return draw.RoleColorRed
+	case markup.ColorBlue:
+		return draw.RoleColorBlue
+	case markup.ColorNavy:
+		return draw.RoleColorNavy
+	case markup.ColorGreen:
+		return draw.RoleColorGreen
+	case markup.ColorPurple:
+		return draw.RoleColorPurple
+	case markup.ColorGrey:
+		return draw.RoleColorGrey
+	}
+	return fallback
 }
 
 func nodeLayoutCompute(

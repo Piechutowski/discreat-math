@@ -115,8 +115,8 @@ Digits may repeat (otherwise question (b) would make no sense). “Some repetiti
 - (c) The last digit is 4 or 6: $5^3 \cdot 2 = 250$.
 - (d) The first digit is 5, 6 or 7 (every such number is at least 5333): $3 \cdot 5^3 = 375$.
 
-+ Exercise 5
-Two sets are given: $X = \{a, b, c\}$ and $Y = \{1, 2, 3, 4, 5, 6, 7, 8\}$. (a) How many injective functions are there that are defined on the set $Y$ and take values in the set $X$? (b) How many injective functions are there that are defined on the set $X$ and take values in the set $Y$? (c) How many functions in total are there that are defined on the set $X$ and take values in the set $Y$?
++ Exercise \textcolor{grey}{5}
+\textcolor{grey}{Two sets are given: $X = \{a, b, c\}$ and $Y = \{1, 2, 3, 4, 5, 6, 7, 8\}$. (a) How many injective functions are there that are defined on the set $Y$ and take values in the set $X$? (b) How many injective functions are there that are defined on the set $X$ and take values in the set $Y$? (c) How many functions in total are there that are defined on the set $X$ and take values in the set $Y$?}
 ?
 A function $f: A \to B$ is a choice of a value for every element of $A$: $|B|^{|A|}$ possibilities. Injective: the values must be different, so $|B|(|B|-1)\cdots$, and when $|A| > |B|$ there is no such function (the pigeonhole principle).
 !
@@ -178,16 +178,18 @@ There are $10!$ arrangements in a row, and every arrangement at a round table co
 7 points have been marked on a circle. a) How many triangles are there whose vertices are three of these points on the circle? b) How many polygons in total are there whose vertices are chosen from these points on the circle?
 @rys 180 122
 o 90 60 50
-w p0 90 110 c
-w p1 50.91 91.17 c
-w p2 41.26 48.87 c
-w p3 68.31 14.95 c
-w p4 111.69 14.95 c
-w p5 138.74 48.87 c
-w p6 129.09 91.17 c
-kh p0 p2 0
-kh p2 p4 0
-kh p4 p0 0
+c red
+w p0 72.90 106.98 c
+w p1 108.73 106.36 c
+w p2 136.68 77.92 c
+w p3 125.97 25.27 c
+w p4 72.90 13.02 c
+w p5 49.55 30.61 c
+w p6 42.45 75.45 c
+c green
+k p1 p3 0
+k p3 p5 0
+k p5 p1 0
 @
 ?
 No three points of a circle are collinear, and points on a circle joined in order form a convex polygon. So a polygon is determined by a choice of at least 3 points. The identity $\sum_{k=0}^{n} \binom{n}{k} = 2^n$ is useful.
@@ -237,6 +239,7 @@ l 30 39 150 39
 l 30 63 150 63
 l 30 87 150 87
 l 30 111 150 111
+c red
 lh 30 15 30 63
 lh 30 63 78 63
 lh 78 63 78 87
@@ -244,8 +247,10 @@ lh 78 87 102 87
 lh 102 87 102 111
 lh 102 111 150 111
 w a 30 15 sw $A$
+c green
 w b 150 111 ne $B$
-w c 102 63 se $C$
+c blue
+w c 102 63 se \textcolor{blue}{$C$}
 @
 ?
 The grid has 5 steps to the right and 4 upwards. A shortest path is a word made of 5 letters $R$ and 4 letters $U$; it is enough to choose the positions of the letters $U$. Paths through $C$: the rule of product (from $A$ to $C$, then from $C$ to $B$).
@@ -284,15 +289,15 @@ The rule of product: $\binom{n}{2} \cdot \binom{6}{2} = 150$.
 !
 $\binom{6}{2} = 15$, so $\binom{n}{2} = 10$, that is $n(n-1) = 20$ and $n = 5$. There are **5** apples in the basket.
 
-+ Exercise 21
-How many teams of 7 people chosen from a group of 12 people can be formed?
++ Exercise \textcolor{red}{21}
+\textcolor{red}{How many teams of 7 people chosen from a group of 12 people can be formed?}
 ?
 The order within a team does not matter: combinations.
 !
 $\binom{12}{7} = \binom{12}{5} = 792$.
 
-+ Exercise 22
-How many teams of 5 people chosen from a group of 12 people can be formed, assuming that a) two of them, Alicja and Beata, do not want to be in the same team? b) Ania and Beata from the group of 12 insist on working as a pair (so each team must contain both of them or neither)?
++ Exercise \textcolor{red}{22}
+\textcolor{red}{How many teams of 5 people chosen from a group of 12 people can be formed, assuming that a) two of them, Alicja and Beata, do not want to be in the same team? b) Ania and Beata from the group of 12 insist on working as a pair (so each team must contain both of them or neither)?}
 ?
 a) The complement: from all teams subtract those that contain both of them. b) Two disjoint cases: both are in the team or neither is.
 !
@@ -349,14 +354,14 @@ Identical objects, distinguishable recipients: the number of solutions of $x_1 +
 20 stars and 2 bars: $\binom{22}{2} = 231$.
 
 + Chocolates 2
-In how many ways can 20 __identical__ chocolates be distributed among four children so that each child receives exactly 5 chocolates?
+\textcolor{red}{In how many ways can 20 __identical__ chocolates be distributed among four children so that each child receives exactly 5 chocolates?}
 ?
 The chocolates are indistinguishable. Is there any choice here at all?
 !
 There is exactly **1** way: each child gets 5 chocolates, and the chocolates cannot be told apart.
 
 + Chocolates 3
-In how many ways can 20 __different__ chocolates be distributed among four children so that each child receives exactly 5 chocolates?
+\textcolor{red}{In how many ways can 20 __different__ chocolates be distributed among four children so that each child receives exactly 5 chocolates?}
 ?
 Choose step by step: 5 chocolates out of 20 for the first child, then 5 out of 15 for the second, and so on. This is the multinomial coefficient $\frac{20!}{5! \, 5! \, 5! \, 5!}$.
 !

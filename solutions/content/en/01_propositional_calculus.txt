@@ -29,8 +29,8 @@ The results in order: $0, 1, 1, 1$.
 
 + Exercise 2
 Evaluate the following formulas for all valuations. That is, determine and show by the truth table method which of the following propositional calculus formulas are tautologies, contradictions, satisfiable.
-$$ (p \lor q) \to p, \qquad p \to (p \land q), \qquad (p \to (p \land q)) \to (\neg p \lor (p \land q)) $$
-$$ ((p \to p) \to p) \equiv \neg p, \qquad (((p \to r) \land (q \to r)) \land (p \lor q)) \to r $$
+$$ (p \lor q) \to p, \qquad \textcolor{red}{p \to (p \land q)}, \qquad (p \to (p \land q)) \to (\neg p \lor (p \land q)) $$
+$$ \textcolor{red}{((p \to p) \to p) \equiv \neg p}, \qquad \textcolor{red}{(((p \to r) \land (q \to r)) \land (p \lor q)) \to r} $$
 ?
 A tautology has the value 1 in every row of the table, a contradiction has the value 0 in every row, a satisfiable formula has the value 1 in at least one row. With two variables the table has 4 rows, with three it has 8. The law $(\alpha \to \beta) \equiv (\neg\alpha \lor \beta)$ is useful, and so is the fact that an implication is false only in the case $1 \to 0$.
 !
@@ -72,10 +72,10 @@ Summary: formulas 1 and 2 are satisfiable (neither tautologies nor contradiction
 
 + Exercise 3
 Determine and show by the truth table method the logical relation between the following pairs of formulas $\alpha, \beta$: are they contradictory, contraries, equivalent, does the first logically imply the second or the other way round, or does none of these relations hold?
-- $\alpha: p \to q$, $\beta: \neg q \to \neg p$,
+- \textcolor{red}{$\alpha: p \to q$, $\beta: \neg q \to \neg p$},
 - $\alpha: \neg(p \to (p \land q))$, $\beta: p \land (\neg p \lor \neg q)$,
-- $\alpha: p \land q$, $\beta: \neg p \lor \neg q$,
-- $\alpha: p \land q$, $\beta: p \lor q$,
+- \textcolor{red}{$\alpha: p \land q$, $\beta: \neg p \lor \neg q$},
+- \textcolor{red}{$\alpha: p \land q$, $\beta: p \lor q$},
 - $\alpha: p \land (p \to q)$, $\beta: p \land \neg q$.
 ?
 Make one common table for $\alpha$ and $\beta$ and compare the columns.

@@ -243,8 +243,8 @@ By calculation: bring the right-hand side to the common denominator $k! \, (n-k)
 **A proof by calculation** (for $1 \le k \le n - 1$):
 $$ \binom{n-1}{k} + \binom{n-1}{k-1} = \frac{(n-1)!}{k! \, (n-1-k)!} + \frac{(n-1)!}{(k-1)! \, (n-k)!} = \frac{(n-1)! \, ((n-k) + k)}{k! \, (n-k)!} = \frac{n!}{k! \, (n-k)!}. $$
 
-+ Exercise 2f
-Prove $A \setminus B = A \setminus (A \cap B)$ for arbitrary sets $A$ and $B$.
++ \textcolor{red}{Exercise 2f}
+\textcolor{red}{Prove $A \setminus B = A \setminus (A \cap B)$ for arbitrary sets $A$ and $B$.}
 ?
 Show that $x$ belongs to the left-hand side if and only if it belongs to the right-hand side. Translate the operations into connectives: $x \in A \setminus B \iff x \in A \land x \notin B$, and $x \notin A \cap B \iff x \notin A \lor x \notin B$. Then use the distributive law.
 !

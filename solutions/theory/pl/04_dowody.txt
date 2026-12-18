@@ -1,0 +1,100 @@
+= 4. Metody dowodzenia
+
+=== Dowód wprost
+
+**Dowód wprost** (klasyczny, zwyczajny) polega na wskazaniu, że zachodzi następująca relacja logiczna pomiędzy koniunkcją hipotez (założeń) i konkluzją (wnioskiem):
+
+$$ \models H_1 \land H_2 \land \ldots \land H_n \to K $$
+
+Podstawowe zasady logiczne potrzebne w dowodzeniu:
+
+- **Modus ponens (MP)**: $\{p, p \to q\} \models q$, czyli z założenia $p$ oraz $p \to q$ wynika $q$.
+- **Twierdzenie o dedukcji**: jeśli można dowieść $B$ z założenia $A$, to implikacja $A \to B$ jest twierdzeniem. Na tym opiera się cały dowód wprost: aby dowieść $A \to B$, zakładamy $A$ i wykazujemy, że $B$ wynika z tego założenia.
+- **Generalizacja (Gen)**: jeśli dowolny obiekt $a$ z dziedziny ma własność $P$, to $\forall x \, P(x)$. W praktyce wybieramy dowolny $a$, dla którego zachodzi $P(a)$, dowodzimy $Q(a)$ i wnioskujemy $\forall x \, (P(x) \to Q(x))$.
+
+=== Parzystość, podzielność, liczby pierwsze
+
+- **Liczba parzysta**: $n = 2k$ dla pewnego $k \in \Z$. **Liczba nieparzysta**: $n = 2k + 1$ dla pewnego $k \in \Z$.
+- **Podzielność**: dla $p \ne 0$ zapis $p \mid a$ oznacza, że $a = pk$ dla pewnego $k \in \Z$.
+- Jeśli $p \mid a$ oraz $p \mid b$, to $p \mid a + b$ i $p \mid a - b$, bo z $a = pk$, $b = pj$ mamy $a - b = p(k - j)$, gdzie $k - j \in \Z$.
+- Jeśli $p \mid a$, to $p \mid ma$ dla każdego $m \in \Z$.
+- **Przechodniość podzielności**: jeśli $p \mid a$ oraz $a \mid b$, to $p \mid b$.
+- Wśród $m$ kolejnych liczb całkowitych dokładnie jedna jest podzielna przez $m$.
+- **Liczba pierwsza** to liczba naturalna większa od 1, której jedynymi dzielnikami naturalnymi są 1 i ona sama. Liczba **złożona** $n > 1$ jest iloczynem $n = ab$, gdzie $1 < a < n$ i $1 < b < n$. Liczba pierwsza nie jest więc iloczynem dwóch liczb większych od 1.
+
+=== Dowody nie wprost
+
+**Dowód przez kontrapozycję** polega na wskazaniu $\models H_1 \land H_2 \land \ldots \land H_n \to K$ przez dowód logicznie równoważnej formy
+
+$$ \models \neg K \to \neg(H_1 \land H_2 \land \ldots \land H_n) $$
+
+Jest to uzasadnione prawem $\models (p \to q) \equiv (\neg q \to \neg p)$. Przykład: twierdzenie „jeśli $n^2$ jest parzyste, to $n$ jest parzyste” dowodzimy jako „jeśli $n$ jest nieparzyste, to $n^2$ jest nieparzyste”: z $n = 2k + 1$ mamy $n^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1$.
+
+**Dowód przez sprowadzenie do sprzeczności** (__reductio ad absurdum__): zakładamy zaprzeczenie $\neg A$ twierdzenia $A$ i wyprowadzamy z niego sprzeczność $F$, czyli zdanie zawsze fałszywe. Ponieważ
+
+$$ \models (\neg A \to F) \to A, $$
+
+twierdzenie $A$ jest prawdziwe. Przykład (Euklides): liczb pierwszych jest nieskończenie wiele. Gdyby były tylko $p_1, p_2, \ldots, p_n$, to $P = p_1 \cdot p_2 \cdot \ldots \cdot p_n + 1$ byłaby podzielna przez któreś $p_i$, a wtedy $p_i$ dzieliłaby też $P - 1$ i różnicę $P - (P - 1) = 1$, co jest niemożliwe.
+
+=== Indukcja matematyczna
+
+**Zasada indukcji matematycznej (ZIM).** Dla każdego $n \in \N$ niech $P(n)$ będzie zdaniem. Jeśli
+
+- (1) $P(1)$ jest zdaniem prawdziwym oraz
+- (2) $P(k) \Rightarrow P(k+1)$ jest zdaniem prawdziwym dla każdego $k \in \N$,
+
+to $P(n)$ jest zdaniem prawdziwym dla każdego $n \in \N$. Zasada wynika z tego, że $\N$ jest zbiorem dobrze uporządkowanym: każdy niepusty podzbiór $\N$ ma najmniejszy element. W języku KRP drugiego rzędu, dla $\N$ od zera:
+
+$$ \forall P \, [(P(0) \land \forall k \, (P(k) \to P(k+1))) \to \forall n \, P(n)] $$
+
+**Schemat dowodu indukcyjnego** dla twierdzenia „$P(n)$ dla każdego $n \ge n_0$”:
+
+- **Krok bazowy (baza indukcji)**: dowodzimy wprost, że zachodzi $P(n_0)$. Niekiedy trzeba sprawdzić kilka początkowych wartości $P(n_0), P(n_0 + 1), \ldots, P(m)$.
+- **Krok indukcyjny**: dla dowolnego $k \ge n_0$ zakładamy, że zachodzi $P(k)$ (to założenie nazywamy **hipotezą indukcyjną**, założeniem indukcyjnym), i dowodzimy, że zachodzi $P(k+1)$. Twierdzenie o dedukcji daje $P(k) \to P(k+1)$, a zasada generalizacji $\forall k \, (P(k) \to P(k+1))$.
+- **Wniosek**: na mocy ZIM $P(n)$ zachodzi dla każdego $n \ge n_0$.
+
+**Dlaczego to działa.** $P(1)$ wraz z $P(1) \to P(2)$ daje przez modus ponens $P(2)$, potem $P(2)$ wraz z $P(2) \to P(3)$ daje $P(3)$ i tak dalej. Dla każdej ustalonej liczby $n$ wystarcza skończona liczba zastosowań modus ponens.
+
+**Przykład.** $1 + 2 + \cdots + n = \frac{n(n+1)}{2}$ dla $n \ge 1$. Baza: $P(1)$: $\frac{1 \cdot 2}{2} = 1$. Krok: z hipotezy indukcyjnej $1 + 2 + \cdots + k = \frac{k(k+1)}{2}$ mamy
+
+$$ 1 + 2 + \cdots + k + (k+1) = \frac{k(k+1)}{2} + (k+1) = \frac{(k+1)(k+2)}{2}, $$
+
+a to jest dokładnie $P(k+1)$.
+
+**Typowe kroki indukcyjne:**
+
+- **Suma**: do sumy dla $k$, znanej z hipotezy, dodajemy kolejny składnik i przekształcamy wynik do wzoru dla $k + 1$.
+- **Iloczyn**: wynik dla $k$, znany z hipotezy, mnożymy przez kolejny czynnik.
+- **Podzielność**: hipotezę zapisujemy jako równość z liczbą całkowitą, a wyrażenie dla $k + 1$ jako wielokrotność wyrażenia dla $k$ plus wyrażenie oczywiście podzielne, np. $a^{k+1} - 1 = a(a^k - 1) + (a - 1)$.
+- **Nierówność**: zaczynamy od jednej strony nierówności dla $k + 1$, wydzielamy z niej stronę dla $k$, stosujemy hipotezę i domykamy łańcuch prostszą nierównością. Ta prostsza nierówność często zachodzi dopiero od pewnego $n_0$ i stąd bierze się baza.
+- **Krok o 2**: gdy twierdzenie dotyczy np. tylko liczb nieparzystych, krok prowadzi od $P(k)$ do $P(k + 2)$. Gdy krok korzysta z dwóch poprzednich przypadków, baza obejmuje dwie wartości.
+
+**Silna indukcja.** Zamiast założenia, że twierdzenie zachodzi dla $k$, zakładamy, że zachodzi ono dla wszystkich $i$ takich, że $i_0 \le i < n$, gdzie $i_0$ jest wartością udowodnioną w kroku bazowym, i dowodzimy $P(n)$. Przykład: każda liczba całkowita większa od 1 jest podzielna przez liczbę pierwszą. Jeśli $n$ nie jest pierwsza, to $n = ab$, gdzie $2 \le a < n$; z założenia $a$ ma dzielnik pierwszy $p$, a z przechodniości podzielności $p \mid n$.
+
+=== Sumy, iloczyny, silnia
+
+- $\sum_{k=1}^{n} a_k = a_1 + a_2 + \cdots + a_n$ oraz $\sum_{k=1}^{n+1} a_k = \sum_{k=1}^{n} a_k + a_{n+1}$.
+- $\prod_{k=1}^{n} a_k = a_1 \cdot a_2 \cdot \ldots \cdot a_n$ oraz $\prod_{k=1}^{n+1} a_k = (\prod_{k=1}^{n} a_k) \cdot a_{n+1}$.
+- **Silnia**: $0! = 1$, $n! = 1 \cdot 2 \cdot \ldots \cdot n$, a więc $(n+1)! = (n+1) \cdot n!$.
+- Wzory skróconego mnożenia: $(k+1)^2 = k^2 + 2k + 1$, $(k+1)^3 = k^3 + 3k^2 + 3k + 1$.
+
+=== Symbol Newtona
+
+- **Symbol Newtona**: $\binom{n}{k} = \frac{n!}{k! \, (n-k)!}$ dla $0 \le k \le n$. Jest to liczba $k$-elementowych podzbiorów zbioru $n$-elementowego.
+- **Dwumian Newtona**: $(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^k b^{n-k}$.
+
+=== Równość zbiorów
+
+**Równość zbiorów.** $A = B$ wtedy i tylko wtedy, gdy $\forall x \, (x \in A \iff x \in B)$. Dowodzimy więc, że dowolny element $x$ należy do lewej strony wtedy i tylko wtedy, gdy należy do prawej, tłumacząc działania na zbiorach na spójniki:
+
+| zbiór | $x$ należy do zbioru wtedy i tylko wtedy, gdy |
+| $A \cup B$ | $x \in A \lor x \in B$ |
+| $A \cap B$ | $x \in A \land x \in B$ |
+| $A \setminus B$ | $x \in A \land x \notin B$ |
+| $A^c$ (dopełnienie) | $x \notin A$ |
+
+Stąd na przykład $A \setminus B = A \cap B^c$. Prawa logiki używane w takich dowodach:
+
+- prawa de Morgana: $\neg(p \lor q) \equiv \neg p \land \neg q$ oraz $\neg(p \land q) \equiv \neg p \lor \neg q$;
+- prawa rozdzielności: $p \land (q \lor r) \equiv (p \land q) \lor (p \land r)$ oraz $p \lor (q \land r) \equiv (p \lor q) \land (p \lor r)$;
+- prawo wyłączonego środka: $p \lor \neg p$ jest tautologią, więc $p \land (q \lor \neg q) \equiv p$.

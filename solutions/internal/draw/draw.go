@@ -25,6 +25,12 @@ const (
 	RoleTableHeader
 	RoleFigure
 	RoleFigureHighlight
+	RoleColorRed
+	RoleColorBlue
+	RoleColorNavy
+	RoleColorGreen
+	RoleColorPurple
+	RoleColorGrey
 
 	RoleCount
 )
@@ -205,6 +211,12 @@ func ThemeDark() Theme {
 		RoleTableHeader:         {40, 46, 58},
 		RoleFigure:              {226, 229, 236},
 		RoleFigureHighlight:     {255, 122, 133},
+		RoleColorRed:            {255, 112, 112},
+		RoleColorBlue:           {64, 196, 255},
+		RoleColorNavy:           {128, 128, 250},
+		RoleColorGreen:          {110, 214, 130},
+		RoleColorPurple:         {205, 140, 255},
+		RoleColorGrey:           {146, 152, 164},
 	}
 	themeCheck(theme)
 	return theme
@@ -216,6 +228,9 @@ func themeCheck(theme Theme) {
 	text := theme.Colors[RoleText]
 	assert.That(page != text, "text must differ from the page")
 	assert.That(!colorLight(page) && colorLight(text), "light text must stand on a dark page")
+	for role := RoleColorRed; role <= RoleColorGrey; role++ {
+		assert.That(colorLight(theme.Colors[role]), "a text colour must be light on a dark page")
+	}
 }
 
 func colorLight(color Color) bool {

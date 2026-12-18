@@ -1,0 +1,122 @@
+= 3. Recurrences
+
+=== Recursive definition
+
+**Recursive definition.** A sequence of terms (e.g. symbols, numbers, sets, structures, processes) is defined recursively if:
+
+- (P) some finite set of terms of the sequence is given, usually the first few terms or the first term;
+- (R) the remaining terms of the sequence are defined by means of the preceding terms of the sequence.
+
+A formula that defines a sequence in this way is called a **recurrence equation** or a **recurrence relation**. Condition (P) gives the **initial values** (initial conditions, boundary conditions), and rule (R) determines the remaining terms one after another.
+
+**A first-order recurrence relation** expresses each term by the term immediately preceding it:
+
+$$ a_n = \varphi(n, a_{n-1}) \quad \text{for } n > 0, $$
+
+where $\varphi: \N \times X \to X$ is a function and $X$ is the set to which the terms of the sequence belong. For any $a_0 \in X$ this definition determines the sequence uniquely.
+
+**A recurrence relation of order $k$** uses the $k$ preceding terms:
+
+$$ a_n = \varphi(n, a_{n-1}, a_{n-2}, \ldots, a_{n-k}) \quad \text{for } n \ge k. $$
+
+The sequence then needs $k$ initial values. Examples: the factorial $S_0 = 1$, $S_n = n \cdot S_{n-1}$ for $n \ge 1$; the Fibonacci sequence $F_0 = F_1 = 1$, $F_n = F_{n-1} + F_{n-2}$ for $n \ge 2$.
+
+**A linear recurrence equation** has the form
+
+$$ x_n = c_1 x_{n-1} + c_2 x_{n-2} + \cdots + c_k x_{n-k} + f(n) + b, $$
+
+where $c_1, c_2, \ldots, c_k$ are real numbers, $f(n)$ is a function of $n$ independent of the earlier terms, and $b$ is the constant term. We mainly solve linear non-homogeneous equations of the first order and homogeneous equations of the second order with constant coefficients.
+
+=== Recursive thinking
+
+**Recursive thinking.** It is enough to assume that the term $a_{n-1}$ (and the earlier ones) is known and to express $a_n$ under that assumption. The induction hypothesis in mathematical induction works in a similar way.
+
+Usually we look at the last step, the last element or the edge of an object of size $n$ and split all possibilities into disjoint cases. Each case leaves a smaller object of the same kind, so its count is an earlier term of the sequence. The result is the sum of the counts of the cases.
+
+- **Towers of Hanoi.** To move $n$ discs, we move $n - 1$ discs onto the buffer ($R_{n-1}$ moves), the bottom disc (1 move) and again $n - 1$ discs ($R_{n-1}$ moves): $R_1 = 1$, $R_n = 2R_{n-1} + 1$.
+- **Fibonacci's rabbits.** At the beginning of the $n$-th month there are all the pairs from the previous month ($F_{n-1}$) and the new pairs, one from each pair that is at least two months old ($F_{n-2}$): $F_n = F_{n-1} + F_{n-2}$.
+
+=== Words over an alphabet
+
+**Words.** $\Sigma$ is an alphabet (a finite set of symbols), $\Sigma^n$ is the set of words of length $n$ over $\Sigma$, and $\lambda$ is the empty word, the only word of length 0. There are $|\Sigma^n| = |\Sigma|^n$ words of length $n$ in total.
+
+**Counting words recursively.** Let $B_n$ be the set of words in $\Sigma^n$ that satisfy the condition, and let $s_n = |B_n|$. We find the values $s_0, s_1, s_2$ by listing the words, e.g. $B_0 = \{\lambda\}$. We split the words in $B_n$ by their last letter:
+
+- if a word in $B_n$ ends with a letter that may be appended to any word in $B_{n-1}$, there are $s_{n-1}$ such words;
+- if the last letter imposes a condition on the one before it, we go back one more letter and count by means of $s_{n-2}$ (or further terms);
+- the number of words that do not satisfy a condition is counted as a complement: all words of the given length minus the words that satisfy it, e.g. the words with an odd number of the symbol $a$ are all words minus the words with an even number of $a$.
+
+=== Explicit form
+
+**Explicit form (explicit formula).** To solve a recurrence relation is to find an expression in which the sought value $a_n$ depends only on $n$ (and on the initial values), not on the preceding terms.
+
+| sequence | recurrence relation | explicit form |
+| arithmetic, common difference $r$ | $a_{n+1} = a_n + r$ | $a_{n+1} = a_1 + nr$ |
+| geometric, common ratio $q$ | $a_{n+1} = q a_n$ | $a_{n+1} = q^n a_1$ |
+
+=== Useful sums
+
+**The sum of consecutive natural numbers:**
+
+$$ 1 + 2 + 3 + \cdots + n = \frac{n(n+1)}{2}, \quad n \in \N $$
+
+**The geometric series** (the sum of $n$ consecutive terms of a geometric sequence):
+
+$$ \sum_{k=0}^{n-1} a r^k = a + ar + ar^2 + \cdots + ar^{n-1} = a \frac{1 - r^n}{1 - r}, \quad r \ne 1 $$
+
+For example, for $a = 1$, $r = 2$: $1 + 2 + 2^2 + \cdots + 2^{n-1} = \frac{1 - 2^n}{1 - 2} = 2^n - 1$.
+
+=== The iteration method
+
+**The iteration method.** We substitute the recurrence equation into itself repeatedly (or list the successive terms without carrying out the operations) until a pattern shows. Then we write $a_n$ by means of the initial value and a sum that we know how to compute. We check the resulting formula by mathematical induction.
+
+Example (Towers of Hanoi), $R_1 = 1$, $R_n = 2R_{n-1} + 1$:
+
+$$ R_n = 2(2R_{n-2} + 1) + 1 = \cdots = 2^{n-1} + 2^{n-2} + \cdots + 2^2 + 2 + 1 = 2^n - 1 $$
+
+The inductive step of the proof: from the assumption $R_{n-1} = 2^{n-1} - 1$ we get $R_n = 2(2^{n-1} - 1) + 1 = 2^n - 1$.
+
+**Typical results of iteration** (for a sequence starting at $a_0$; when $a_1$ is given, there are $n - 1$ steps):
+
+- for $a_n = a_{n-1} + f(n)$ we get $a_n = a_0 + f(1) + f(2) + \cdots + f(n)$;
+- for $a_n = c \, a_{n-1} + d$ we get $a_n = c^n a_0 + d(c^{n-1} + \cdots + c + 1)$, and the bracket is a geometric sum.
+
+=== Linear homogeneous equations with constant coefficients
+
+**Definition.** A linear homogeneous recurrence equation of order $p$ with constant coefficients is an equation of the form
+
+$$ x_n = c_1 x_{n-1} + c_2 x_{n-2} + \cdots + c_p x_{n-p} $$
+
+for some constants $c_1, c_2, \ldots, c_p \in \R$, $c_p \ne 0$. The initial (boundary) condition consists of the equalities that fix the first $p$ terms of the sequence $x_0, x_1, \ldots, x_{p-1}$. A **solution** of the equation is any sequence of numbers $(x_n)_{n \ge 0}$ that satisfies it.
+
+**The second-order equation**, linear and homogeneous with constant coefficients:
+
+$$ a_n = A a_{n-1} + B a_{n-2}, \quad A, B \in \R, \; B \ne 0 $$
+
+**The characteristic equation.** If the sequence $1, t, t^2, \ldots, t^n, \ldots$ with $t \ne 0$ satisfies this equation, then $t^n = A t^{n-1} + B t^{n-2}$, and after dividing by $t^{n-2}$:
+
+$$ t^2 = At + B, \quad \text{that is} \quad t^2 - At - B = 0 $$
+
+**Theorem (case 1, two distinct roots).** If the characteristic equation has two distinct roots $r_1, r_2 \in \R$, then a sequence satisfying $a_n = A a_{n-1} + B a_{n-2}$ has the explicit formula
+
+$$ a_n = c_1 r_1^n + c_2 r_2^n $$
+
+**Theorem (case 2, one root).** If the characteristic equation has one (double) root $r \in \R$, then
+
+$$ a_n = c_1 r^n + c_2 n r^n $$
+
+In both cases $c_1, c_2$ are constants that we find from the initial conditions: we substitute $n = 0$ and $n = 1$ and solve the system of two equations with $a_0$ and $a_1$.
+
+**Roots of the quadratic equation** $ax^2 + bx + c = 0$, $a \ne 0$:
+
+$$ x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} $$
+
+There are two distinct real roots when $b^2 - 4ac > 0$ and one double root when $b^2 - 4ac = 0$.
+
+**Example (two roots).** $s_n = s_{n-1} + 2s_{n-2}$, $s_0 = s_1 = 3$. The equation $t^2 - t - 2 = (t - 2)(t + 1) = 0$ gives $s_n = c_1 \cdot 2^n + c_2 \cdot (-1)^n$. From $c_1 + c_2 = 3$ and $2c_1 - c_2 = 3$ we get $c_1 = 2$, $c_2 = 1$, that is, $s_n = 2^{n+1} + (-1)^n$.
+
+**Example (one root).** $s_n = 6s_{n-1} - 9s_{n-2}$, $s_0 = 1$, $s_1 = -3$. The equation $t^2 - 6t + 9 = (t - 3)^2 = 0$ gives $s_n = c_1 \cdot 3^n + c_2 \cdot n 3^n$. From $c_1 = 1$ and $3c_1 + 3c_2 = -3$ we get $c_2 = -2$, that is, $s_n = 3^n - 2n 3^n$.
+
+**The Fibonacci sequence** $F_0 = F_1 = 1$, $F_n = F_{n-1} + F_{n-2}$. The characteristic equation $t^2 - t - 1 = 0$ has the roots $r_1 = \frac{1 + \sqrt{5}}{2}$ (the golden number) and $r_2 = \frac{1 - \sqrt{5}}{2}$. The initial conditions give $c_1 = \frac{r_1}{\sqrt{5}}$, $c_2 = -\frac{r_2}{\sqrt{5}}$, so
+
+$$ F_n = \frac{1}{\sqrt{5}} (r_1^{n+1} - r_2^{n+1}) $$

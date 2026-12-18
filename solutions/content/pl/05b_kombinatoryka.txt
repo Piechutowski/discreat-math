@@ -40,8 +40,8 @@ Mieszanka to multizbiór: liczy się tylko, ile jest cukierków każdego rodzaju
 !
 $x_1 + x_2 + x_3 + x_4 = 10$: $\binom{13}{3} = 286$ mieszanek.
 
-+ Zadanie 5 (Fajne pytanie: Praca domowa)
-(a) Na ile sposobów można rozmieścić 14 przedmiotów w 3 pudełkach tak, by w jednym z pudełek znalazło się co najmniej 8 przedmiotów? (b) Na ile sposobów można rozmieścić 14 przedmiotów w 3 pudełkach tak, by w żadnym z pudełek nie znalazło się więcej niż 7 przedmiotów? (Wskazówka: odpowiedź z części (a) może się przydać.) (c) Ile jest liczb między 0 a 999, których suma cyfr jest równa 20? (Wskazówka: każda z cyfr musi być co najmniej 2. Można zastosować strategię z części (b).)
++ Zadanie \textcolor{red}{5 (Fajne pytanie: Praca domowa)}
+\textcolor{red}{(a) Na ile sposobów można rozmieścić 14 przedmiotów w 3 pudełkach tak, by w jednym z pudełek znalazło się co najmniej 8 przedmiotów? (b) Na ile sposobów można rozmieścić 14 przedmiotów w 3 pudełkach tak, by w żadnym z pudełek nie znalazło się więcej niż 7 przedmiotów? (Wskazówka: odpowiedź z części (a) może się przydać.) (c) Ile jest liczb między 0 a 999, których suma cyfr jest równa 20? (Wskazówka: każda z cyfr musi być co najmniej 2. Można zastosować strategię z części (b).)}
 ?
 - Przedmioty traktuj jako identyczne: liczy się tylko, ile przedmiotów trafia do każdego pudełka.
 - (a) Dwa pudełka nie mogą mieć po co najmniej 8 przedmiotów ($16 > 14$), więc przypadki „to pudełko ma co najmniej 8” są rozłączne. Wybierz pudełko, włóż do niego 8, resztę rozdziel dowolnie.
@@ -75,8 +75,8 @@ Układ to multizbiór 4 liczb z $\{1, \ldots, 6\}$. Policz, ile razy wypadła ka
 !
 $x_1 + \cdots + x_6 = 4$: $\binom{4 + 5}{5} = \binom{9}{4} = 126$ układów.
 
-+ Zadanie 9*. Praca domowa
-Ile ciągów (i) binarnych oraz (ii) ternarnych długości 200 zawiera dokładnie 100 zer w 7 seriach? Seria zer to ciąg zer, przed którym nie stoi zero i po którym nie stoi zero.
++ Zadanie \textcolor{red}{9*. Praca domowa}
+\textcolor{red}{Ile ciągów (i) binarnych oraz (ii) ternarnych długości 200 zawiera dokładnie 100 zer w 7 seriach? Seria zer to ciąg zer, przed którym nie stoi zero i po którym nie stoi zero.}
 ?
 Rozbij zadanie na dwa niezależne wybory. Długości 7 serii to rozkład liczby 100 na 7 dodatnich składników. Pozostałe 100 symboli niezerowych dzieli się na 8 grup: przed pierwszą serią, między seriami (6 grup, każda niepusta) i za ostatnią serią. W przypadku ternarnym każdy symbol niezerowy to 1 albo 2.
 !
@@ -89,24 +89,24 @@ Rozbij zadanie na dwa niezależne wybory. Długości 7 serii to rozkład liczby 
 
 == Podziały zbiorów
 
-+ Zadanie 1
-Ile jest (a) podziałów uporządkowanych i (b) podziałów nieuporządkowanych zbioru złożonego z $2n$ elementów na dwa zbiory, po $n$ elementów w każdym?
++ Zadanie \textcolor{red}{1}
+\textcolor{red}{Ile jest (a) podziałów uporządkowanych i (b) podziałów nieuporządkowanych zbioru złożonego z $2n$ elementów na dwa zbiory, po $n$ elementów w każdym?}
 ?
 Uporządkowany podział to para (pierwszy zbiór, drugi zbiór): wystarczy wybrać pierwszy zbiór. W podziale nieuporządkowanym zamiana zbiorów miejscami daje ten sam podział.
 !
 - (a) $\binom{2n}{n} = \frac{(2n)!}{n! \, n!}$.
 - (b) Każdy podział nieuporządkowany odpowiada dokładnie dwóm uporządkowanym (bo $n \ge 1$ i oba zbiory są różne): $\frac{1}{2} \binom{2n}{n} = \frac{(2n)!}{n! \, n! \, 2!}$.
 
-+ Zadanie 2
-Na ile sposobów da się utworzyć 4 rozłączne komisje (do różnych spraw) z osób wybranych z 15-osobowej grupy, jeśli dwie z nich muszą być 3-osobowe, jedna 5-osobowa i jedna 4-osobowa?
++ Zadanie \textcolor{red}{2}
+\textcolor{red}{Na ile sposobów da się utworzyć 4 rozłączne komisje (do różnych spraw) z osób wybranych z 15-osobowej grupy, jeśli dwie z nich muszą być 3-osobowe, jedna 5-osobowa i jedna 4-osobowa?}
 ?
 Komisje mają różne zadania, więc są rozróżnialne (także dwie trzyosobowe). Rozmiary sumują się do 15, więc każda osoba trafia do dokładnie jednej komisji. Współczynnik wielomianowy.
 !
 $$ \binom{15}{3} \binom{12}{3} \binom{9}{5} \binom{4}{4} = \frac{15!}{3! \, 3! \, 5! \, 4!} = 12\,612\,600. $$
 Uporządkowanie wynika z tego, że każda komisja odpowiada za co innego, więc zamiana składów dwóch komisji trzyosobowych daje inny wynik.
 
-+ Zadanie 3
-W turnieju bierze udział 16 drużyn. Ile jest sposobów zestawienia tych drużyn w 8 par?
++ Zadanie \textcolor{red}{3}
+\textcolor{red}{W turnieju bierze udział 16 drużyn. Ile jest sposobów zestawienia tych drużyn w 8 par?}
 ?
 Pary są nieuporządkowane i kolejność par też nie ma znaczenia. Policz podziały uporządkowane na 8 dwuelementowych bloków, a potem podziel przez $8!$ (kolejność par).
 !
@@ -121,8 +121,8 @@ Permutacje z powtórzeniami: flagi tego samego koloru są nierozróżnialne.
 !
 $\frac{9!}{3! \, 2! \, 4!} = 1260$ sygnałów.
 
-+ Zadanie 22
-Z grona 15 osób mają być wybrane 3 komisje składające się odpowiednio z 3, 4 i 5 osób. (a) Ile takich zbiorów komisji można utworzyć, jeśli żadna z osób nie może pracować w więcej niż jednej komisji? (b) Ile takich zbiorów komisji można utworzyć, jeśli nie ma ograniczeń?
++ Zadanie \textcolor{blue}{22}
+\textcolor{blue}{Z grona 15 osób mają być wybrane 3 komisje składające się odpowiednio z 3, 4 i 5 osób. (a) Ile takich zbiorów komisji można utworzyć, jeśli żadna z osób nie może pracować w więcej niż jednej komisji? (b) Ile takich zbiorów komisji można utworzyć, jeśli nie ma ograniczeń?}
 ?
 Komisje mają różne rozmiary, więc są rozróżnialne. (a) wybieraj kolejno z malejącej puli osób. (b) każdą komisję wybieraj niezależnie z całej piętnastki.
 !

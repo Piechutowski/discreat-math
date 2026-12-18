@@ -6,9 +6,9 @@ The iteration method substitutes the recurrence equation into itself again and a
 
 + Exercise 1 Number of operations of an algorithm
 A certain computer algorithm performs twice as many operations when it is run with input data of size $k$ as when it is run with input data of size $k - 1$ (where $k \ge 1$). When the algorithm is run with input data of size 1, it performs 7 operations.
-- (i) Find the recurrence equation for the number of operations $p_n$ for input data of size $n$.
+- (i) Find the recurrence equation for the number of operations $\textcolor{red}{p_n}$ for input data of size $n$.
 - (ii) Find the explicit form of this relation by the iteration method.
-- (iii) Prove the correctness of the explicit form by mathematical induction.
+- \textcolor{grey}{(iii) Prove the correctness of the explicit form by mathematical induction.}
 ?
 “Twice as many as for $k - 1$” means $p_k = 2 p_{k-1}$. When iterating, you multiply by 2 as many times as there are steps between $n$ and the initial value $p_1$. This is a geometric sequence.
 !
@@ -23,9 +23,6 @@ Find a recursive formula for the number of edges $K_n$ in the $n$-th iteration o
 l 4.00 17.93 100.00 17.93
 l 100.00 17.93 52.00 101.07
 l 52.00 101.07 4.00 17.93
-lh 148.00 31.79 180.00 31.79
-lh 196.00 59.50 180.00 87.21
-lh 148.00 87.21 132.00 59.50
 l 116.00 31.79 148.00 31.79
 l 148.00 31.79 164.00 4.07
 l 164.00 4.07 180.00 31.79
@@ -38,18 +35,6 @@ l 164.00 114.93 148.00 87.21
 l 148.00 87.21 116.00 87.21
 l 116.00 87.21 132.00 59.50
 l 132.00 59.50 116.00 31.79
-lh 238.67 31.79 249.33 31.79
-lh 265.33 22.55 270.67 13.31
-lh 281.33 13.31 286.67 22.55
-lh 302.67 31.79 313.33 31.79
-lh 318.67 41.02 313.33 50.26
-lh 313.33 68.74 318.67 77.98
-lh 313.33 87.21 302.67 87.21
-lh 286.67 96.45 281.33 105.69
-lh 270.67 105.69 265.33 96.45
-lh 249.33 87.21 238.67 87.21
-lh 233.33 77.98 238.67 68.74
-lh 238.67 50.26 233.33 41.02
 l 228.00 31.79 238.67 31.79
 l 238.67 31.79 244.00 22.55
 l 244.00 22.55 249.33 31.79
@@ -98,54 +83,6 @@ l 244.00 59.50 238.67 50.26
 l 238.67 50.26 228.00 50.26
 l 228.00 50.26 233.33 41.02
 l 233.33 41.02 228.00 31.79
-lh 343.56 31.79 347.11 31.79
-lh 352.44 28.71 354.22 25.63
-lh 357.78 25.63 359.56 28.71
-lh 364.89 31.79 368.44 31.79
-lh 373.78 28.71 375.56 25.63
-lh 375.56 19.47 373.78 16.39
-lh 375.56 13.31 379.11 13.31
-lh 384.44 10.23 386.22 7.15
-lh 389.78 7.15 391.56 10.23
-lh 396.89 13.31 400.44 13.31
-lh 402.22 16.39 400.44 19.47
-lh 400.44 25.63 402.22 28.71
-lh 407.56 31.79 411.11 31.79
-lh 416.44 28.71 418.22 25.63
-lh 421.78 25.63 423.56 28.71
-lh 428.89 31.79 432.44 31.79
-lh 434.22 34.87 432.44 37.95
-lh 432.44 44.10 434.22 47.18
-lh 432.44 50.26 428.89 50.26
-lh 423.56 53.34 421.78 56.42
-lh 421.78 62.58 423.56 65.66
-lh 428.89 68.74 432.44 68.74
-lh 434.22 71.82 432.44 74.90
-lh 432.44 81.05 434.22 84.13
-lh 432.44 87.21 428.89 87.21
-lh 423.56 90.29 421.78 93.37
-lh 418.22 93.37 416.44 90.29
-lh 411.11 87.21 407.56 87.21
-lh 402.22 90.29 400.44 93.37
-lh 400.44 99.53 402.22 102.61
-lh 400.44 105.69 396.89 105.69
-lh 391.56 108.77 389.78 111.85
-lh 386.22 111.85 384.44 108.77
-lh 379.11 105.69 375.56 105.69
-lh 373.78 102.61 375.56 99.53
-lh 375.56 93.37 373.78 90.29
-lh 368.44 87.21 364.89 87.21
-lh 359.56 90.29 357.78 93.37
-lh 354.22 93.37 352.44 90.29
-lh 347.11 87.21 343.56 87.21
-lh 341.78 84.13 343.56 81.05
-lh 343.56 74.90 341.78 71.82
-lh 343.56 68.74 347.11 68.74
-lh 352.44 65.66 354.22 62.58
-lh 354.22 56.42 352.44 53.34
-lh 347.11 50.26 343.56 50.26
-lh 341.78 47.18 343.56 44.10
-lh 343.56 37.95 341.78 34.87
 l 340.00 31.79 343.56 31.79
 l 343.56 31.79 345.33 28.71
 l 345.33 28.71 347.11 31.79
@@ -338,6 +275,70 @@ l 345.33 41.02 343.56 37.95
 l 343.56 37.95 340.00 37.95
 l 340.00 37.95 341.78 34.87
 l 341.78 34.87 340.00 31.79
+c green
+l 148.00 31.79 180.00 31.79
+l 196.00 59.50 180.00 87.21
+l 148.00 87.21 132.00 59.50
+l 238.67 31.79 249.33 31.79
+l 265.33 22.55 270.67 13.31
+l 281.33 13.31 286.67 22.55
+l 302.67 31.79 313.33 31.79
+l 318.67 41.02 313.33 50.26
+l 313.33 68.74 318.67 77.98
+l 313.33 87.21 302.67 87.21
+l 286.67 96.45 281.33 105.69
+l 270.67 105.69 265.33 96.45
+l 249.33 87.21 238.67 87.21
+l 233.33 77.98 238.67 68.74
+l 238.67 50.26 233.33 41.02
+l 343.56 31.79 347.11 31.79
+l 352.44 28.71 354.22 25.63
+l 357.78 25.63 359.56 28.71
+l 364.89 31.79 368.44 31.79
+l 373.78 28.71 375.56 25.63
+l 375.56 19.47 373.78 16.39
+l 375.56 13.31 379.11 13.31
+l 384.44 10.23 386.22 7.15
+l 389.78 7.15 391.56 10.23
+l 396.89 13.31 400.44 13.31
+l 402.22 16.39 400.44 19.47
+l 400.44 25.63 402.22 28.71
+l 407.56 31.79 411.11 31.79
+l 416.44 28.71 418.22 25.63
+l 421.78 25.63 423.56 28.71
+l 428.89 31.79 432.44 31.79
+l 434.22 34.87 432.44 37.95
+l 432.44 44.10 434.22 47.18
+l 432.44 50.26 428.89 50.26
+l 423.56 53.34 421.78 56.42
+l 421.78 62.58 423.56 65.66
+l 428.89 68.74 432.44 68.74
+l 434.22 71.82 432.44 74.90
+l 432.44 81.05 434.22 84.13
+l 432.44 87.21 428.89 87.21
+l 423.56 90.29 421.78 93.37
+l 418.22 93.37 416.44 90.29
+l 411.11 87.21 407.56 87.21
+l 402.22 90.29 400.44 93.37
+l 400.44 99.53 402.22 102.61
+l 400.44 105.69 396.89 105.69
+l 391.56 108.77 389.78 111.85
+l 386.22 111.85 384.44 108.77
+l 379.11 105.69 375.56 105.69
+l 373.78 102.61 375.56 99.53
+l 375.56 93.37 373.78 90.29
+l 368.44 87.21 364.89 87.21
+l 359.56 90.29 357.78 93.37
+l 354.22 93.37 352.44 90.29
+l 347.11 87.21 343.56 87.21
+l 341.78 84.13 343.56 81.05
+l 343.56 74.90 341.78 71.82
+l 343.56 68.74 347.11 68.74
+l 352.44 65.66 354.22 62.58
+l 354.22 56.42 352.44 53.34
+l 347.11 50.26 343.56 50.26
+l 341.78 47.18 343.56 44.10
+l 343.56 37.95 341.78 34.87
 @
 - (i) Find the recurrence equation for this relation.
 - (ii) Find the explicit form of this relation by the iteration method.
@@ -357,31 +358,33 @@ w a1 15 35 c
 t 15 12 $K_1$
 w b1 50 35 w $v_1$
 w b2 100 35 e $v_2$
-k b1 b2 0
 t 75 12 $K_2$
 w c1 152 35 w $v_1$
 w c2 182 87 n $v_2$
 w c3 212 35 e $v_3$
-k c1 c2 0
-k c1 c3 0
-k c2 c3 0
 t 182 12 $K_3$
 w d1 262 35 w $v_1$
 w d2 262 85 w $v_2$
 w d3 312 85 e $v_3$
 w d4 312 35 e $v_4$
-k d1 d2 0
-k d1 d3 0
-k d1 d4 0
-k d2 d3 0
-k d2 d4 0
-k d3 d4 0
 t 287 12 $K_4$
 w e1 379.19 34.11 sw $v_1$
 w e2 367.57 69.89 w $v_2$
 w e3 398.00 92.00 n $v_3$
 w e4 428.43 69.89 e $v_4$
 w e5 416.81 34.11 se $v_5$
+t 398 12 $K_5$
+c blue
+k b1 b2 0
+k c1 c2 0
+k c1 c3 0
+k c2 c3 0
+k d1 d2 0
+k d1 d3 0
+k d1 d4 0
+k d2 d3 0
+k d2 d4 0
+k d3 d4 0
 k e1 e2 0
 k e1 e3 0
 k e1 e4 0
@@ -392,11 +395,10 @@ k e2 e5 0
 k e3 e4 0
 k e3 e5 0
 k e4 e5 0
-t 398 12 $K_5$
 @
 - (iii) Find the recurrence equation for this relation.
 - (iv) Find the explicit form of this relation by the iteration method.
-- (v) Prove the correctness of the explicit form by mathematical induction.
+- \textcolor{grey}{(v) Prove the correctness of the explicit form by mathematical induction.}
 ?
 Build $K_n$ from $K_{n-1}$ by adding one vertex. How many new edges must leave it? When iterating, the sum $1 + 2 + \cdots + (n-1)$ appears.
 !
@@ -408,10 +410,10 @@ $$ \kappa_n = \frac{n(n-1)}{2} = \binom{n}{2}. $$
 This agrees with the figure: $K_1, \ldots, K_5$ have $0, 1, 3, 6, 10$ edges.
 
 + Exercise 3.1
-In how many ways can a set be divided into **two** non-empty sets? Find the recurrence equation for the number $p_n$ of such partitions of an $n$-element set, then find the explicit form of this relation by the iteration method and prove its correctness by mathematical induction. $p_1 = 0$, $p_2 = 1$, $p_n = 2 p_{n-1} + 1$
+In how many ways can a set be divided into **two** non-empty sets? Find the recurrence equation for the number $p_n$ of such partitions of an $n$-element set, then find the explicit form of this relation by the iteration method \textcolor{grey}{and prove its correctness by mathematical induction. $p_1 = 0$, $p_2 = 1$, $p_n = 2 p_{n-1} + 1$}
 - (i) Find the recurrence equation for this relation.
 - (ii) Find the explicit form of this relation by the iteration method.
-- (iii) Prove the correctness of the explicit form by mathematical induction.
+- \textcolor{grey}{(iii) Prove the correctness of the explicit form by mathematical induction.}
 ?
 Look at what happens to the last element $n$. Either it forms a block $\{n\}$ on its own (then the rest is the second block), or it joins one of the two blocks of a partition of the remaining $n - 1$ elements. Result: $p_n = 2 p_{n-1} + 1$.
 !
@@ -438,8 +440,23 @@ $$ p_n = 2 \cdot 3^{n-2} - 2^{n-1} - \frac{3^{n-2} - 1}{2} = \frac{3^{n-1} - 2^n
 Check: $p_3 = \frac{9 - 8 + 1}{2} = 1$, $p_4 = \frac{27 - 16 + 1}{2} = 6$, $p_5 = \frac{81 - 32 + 1}{2} = 25$. These are the Stirling numbers of the second kind $S(n, 3)$.
 
 + Exercise 4
-We have a box of size $2 \times n$. We want to place $1 \times 2$ domino tiles in it so that there are no empty spaces and the box is exactly filled (covered) by the tiles (the tiles are blank, with no dots painted on them). In how many ways can we do this? Find a recursive formula for $k_n$: the number of ways in which we can place the domino tiles in a box of size $2 \times n$. One of the possible arrangements for $n = 12$, i.e. $2 \times 12$, is shown below.
+We have a box of size $2 \times n$. We want to place $1 \times 2$ domino tiles in it so that there are no empty spaces and the box is exactly filled (covered) by the tiles (the tiles are blank, with no dots painted on them). In how many ways can we do this? \textcolor{red}{Find a recursive formula for $k_n$: the number of ways in which we can place the domino tiles in a box of size $2 \times n$.} One of the possible arrangements for $n = 12$, i.e. $2 \times 12$, is shown below.
 @rys 380 70
+c purple
+r 10 5 40 65
+r 40 5 70 65
+r 190 5 220 65
+r 220 5 250 65
+r 250 5 280 65
+r 340 5 370 65
+c green
+r 70 5 130 35
+r 70 35 130 65
+r 130 5 190 35
+r 130 35 190 65
+r 280 5 340 35
+r 280 35 340 65
+c -
 l 10.00 5.00 370.00 5.00
 l 370.00 5.00 370.00 65.00
 l 370.00 65.00 10.00 65.00
@@ -467,6 +484,20 @@ $$ k_n = \frac{\varphi^{n+1} - \psi^{n+1}}{\sqrt{5}}, \qquad \varphi = \frac{1 +
 + Exercise 5
 This is similar to the previous exercise, except that this time we have not only tiles of size $1 \times 2$ but also tiles of size $2 \times 2$. An example arrangement for $n = 12$, i.e. $2 \times 12$, is shown below.
 @rys 380 70
+c purple
+r 10 5 40 65
+r 40 5 70 65
+r 190 5 220 65
+r 340 5 370 65
+c navy
+r 70 5 130 65
+r 220 5 280 65
+c green
+r 130 5 190 35
+r 130 35 190 65
+r 280 5 340 35
+r 280 35 340 65
+c -
 l 10.00 5.00 370.00 5.00
 l 370.00 5.00 370.00 65.00
 l 370.00 65.00 10.00 65.00
@@ -578,8 +609,8 @@ The last stride has length 1 (before it there are $s_{n-1}$ ways of reaching ste
 $$ s_1 = 1, \qquad s_2 = 2, \qquad s_n = s_{n-1} + s_{n-2} \quad (n \ge 3), $$
 that is $s_n = F_{n+1}$ (the Fibonacci numbers): $1, 2, 3, 5, 8, 13, \ldots$ It is also convenient to set $s_0 = 1$ (the empty sequence of strides).
 
-+ Exercise 15
-Let $p_n$ be the number of all subsequences of the sequence $a_1 a_2 a_3 a_4 \ldots a_{n-1} a_n$, where $a_i \ne a_j$ for all $i \ne j$. It should also be added that the empty sequence $\varepsilon$, of length zero, is a subsequence of every sequence.
++ \textcolor{red}{Exercise 15}
+\textcolor{red}{Let $p_n$ be the number of all subsequences of the sequence $a_1 a_2 a_3 a_4 \ldots a_{n-1} a_n$, where $a_i \ne a_j$ for all $i \ne j$. It should also be added that the empty sequence $\varepsilon$, of length zero, is a subsequence of every sequence.}
 ?
 The set asks no explicit question here; the task is to determine $p_n$, best by a recurrence and an explicit formula. A subsequence arises by choosing some of the terms while keeping their order. Since the terms are distinct, different choices give different subsequences. Every subsequence of a sequence of length $n$ either contains $a_n$ or does not.
 !
@@ -616,10 +647,10 @@ Hence $s_2 = 9 - 1 = 8$, $s_3 = 24 - 3 = 21$. Check: there are $3 + 3 = 6$ words
 
 For $\{a, b, c, d\}$: $s_n = 4 s_{n-1} - s_{n-2}$, $s_1 = 4$, $s_2 = 15$, $s_3 = 60 - 4 = 56$ (check: $64 - 8 = 56$).
 
-+ Exercise 18
-Let (i) $\Sigma = \{a, b\}$. We are interested in the number $s_n$ of words of length $n$ that contain an even number of the symbol $a$. First find $s_1, s_2, s_3$, and then find a recurrence equation for $s_n$.
++ \textcolor{red}{Exercise 18}
+\textcolor{red}{Let (i) $\Sigma = \{a, b\}$. We are interested in the number $s_n$ of words of length $n$ that contain an even number of the symbol $a$. First find $s_1, s_2, s_3$, and then find a recurrence equation for $s_n$.}
 
-(ii) Repeat for $\Sigma = \{a, b, c\}$.
+\textcolor{red}{(ii) Repeat for $\Sigma = \{a, b, c\}$.}
 ?
 Look at the last letter. If it is not $a$, the parity of the number of $a$'s does not change; if it is $a$, then the prefix must have an **odd** number of $a$'s, and there are (all prefixes) minus (even ones) such prefixes. Zero is an even number too.
 !

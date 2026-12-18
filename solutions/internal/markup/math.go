@@ -57,6 +57,7 @@ const (
 	LevelMax uint8 = 2
 
 	mathNodeCountMax = 4096
+	mathNodesPerStep = 2
 	mathDepthMax     = 24
 )
 
@@ -68,6 +69,7 @@ type Node struct {
 	Large    bool
 	Level    uint8
 	Mu       int8
+	Color    Color
 	Text     string
 	Children []int32
 	First    int32
@@ -98,6 +100,7 @@ const (
 	tokenClose
 	tokenSup
 	tokenSub
+	tokenColor
 )
 
 type mathToken struct {
@@ -109,12 +112,13 @@ type mathToken struct {
 var (
 	errMathBackslash = errors.New("samotny \\ na końcu wzoru")
 	errMathTextBrace = errors.New("po \\text musi być {...}")
+	errMathColor     = errors.New("po \\textcolor musi być {kolor}{wzór}")
 	errMathTooLarge  = errors.New("wzór ma za dużo elementów")
 	errMathTooDeep   = errors.New("wzór jest zagnieżdżony za głęboko")
 	errMathUnopened  = errors.New("nadmiarowe } we wzorze")
 	errMathOpen      = errors.New("niezamknięte { we wzorze")
 	errMathDangling  = errors.New("niedokończona konstrukcja na końcu wzoru")
-	errMathBrace     = errors.New("oczekiwano { po \\frac, \\binom lub \\sqrt")
+	errMathBrace     = errors.New("oczekiwano { po \\frac, \\binom, \\sqrt lub \\textcolor{kolor}")
 	errMathScript    = errors.New("podwójny indeks ^ lub _")
 )
 
@@ -169,18 +173,27 @@ func mathCommandNext(runes []rune, start int) (mathToken, int, error) {
 	for end = start; end < len(runes) && mathLetter(runes[end]); end++ {
 	}
 	name := string(runes[start:end])
-	if name != "text" {
-		return mathToken{kind: tokenCommand, value: name}, end, nil
+	switch name {
+	case "text":
+		return mathBraced(runes, end, tokenText, errMathTextBrace)
+	case colorCommand[1:]:
+		return mathBraced(runes, end, tokenColor, errMathColor)
 	}
-	if end >= len(runes) || runes[end] != '{' {
-		return mathToken{}, 0, errMathTextBrace
+	return mathToken{kind: tokenCommand, value: name}, end, nil
+}
+
+func mathBraced(runes []rune, start int, kind tokenKind, failure error) (mathToken, int, error) {
+	assert.That(kind == tokenText || kind == tokenColor, "only text and colour take a braced argument")
+	assert.That(start <= len(runes), "the argument starts inside the runes")
+	if start >= len(runes) || runes[start] != '{' {
+		return mathToken{}, 0, failure
 	}
-	for closing := end + 1; closing < len(runes); closing++ {
+	for closing := start + 1; closing < len(runes); closing++ {
 		if runes[closing] == '}' {
-			return mathToken{kind: tokenText, value: string(runes[end+1 : closing])}, closing + 1, nil
+			return mathToken{kind: kind, value: string(runes[start+1 : closing])}, closing + 1, nil
 		}
 	}
-	return mathToken{}, 0, errMathTextBrace
+	return mathToken{}, 0, failure
 }
 
 func mathLetter(character rune) bool {
@@ -200,23 +213,28 @@ const (
 	frameBinomTop
 	frameBinomBottom
 	frameSqrt
+	frameColor
 )
 
 type mathFrame struct {
-	kind  frameKind
-	items []int32
-	level uint8
-	first int32
+	kind   frameKind
+	items  []int32
+	level  uint8
+	first  int32
+	color  Color
+	attach frameKind
 }
 
 type mathParser struct {
-	nodes    []Node
-	stack    []mathFrame
-	expected frameKind
-	script   frameKind
-	carried  int32
-	digits   bool
-	display  bool
+	nodes        []Node
+	stack        []mathFrame
+	expected     frameKind
+	script       frameKind
+	carried      int32
+	digits       bool
+	display      bool
+	colorPending Color
+	colorScript  frameKind
 }
 
 func mathParse(source string, display bool) (Math, error) {
@@ -245,7 +263,7 @@ func mathParse(source string, display bool) (Math, error) {
 
 func (parser *mathParser) step(token mathToken) error {
 	assert.That(len(parser.stack) > 0, "the stack always holds the root")
-	if len(parser.nodes) >= mathNodeCountMax {
+	if len(parser.nodes)+mathNodesPerStep >= mathNodeCountMax {
 		return errMathTooLarge
 	}
 	digit := token.kind == tokenRune && unicode.IsDigit(token.character)
@@ -283,6 +301,8 @@ func (parser *mathParser) step(token mathToken) error {
 		return parser.command(token.value)
 	case tokenText:
 		return parser.atomAdd(Node{Kind: NodeAtom, Variant: VariantUpright, Text: token.value})
+	case tokenColor:
+		return parser.colorOpen(token.value)
 	case tokenRune:
 		return parser.character(token.character)
 	}
@@ -315,13 +335,53 @@ func (parser *mathParser) push(kind frameKind) error {
 	if len(parser.stack) >= mathDepthMax {
 		return errMathTooDeep
 	}
-	frame := mathFrame{kind: kind, level: parser.levelOf(kind), first: NodeNone}
+	frame := mathFrame{kind: kind, level: parser.levelOf(kind), first: NodeNone, attach: frameNone}
 	if kind == frameFractionBottom || kind == frameBinomBottom {
 		assert.That(parser.carried != NodeNone, "a second part follows a first part")
 		frame.first = parser.carried
 		parser.carried = NodeNone
 	}
+	if kind == frameColor {
+		assert.That(parser.colorPending != ColorNone, "a colour frame knows its colour")
+		frame.color = parser.colorPending
+		frame.attach = parser.colorScript
+		if frame.attach != frameNone {
+			frame.level = parser.levelOf(frame.attach)
+		}
+		parser.colorPending = ColorNone
+		parser.colorScript = frameNone
+	}
 	parser.stack = append(parser.stack, frame)
+	return nil
+}
+
+func (parser *mathParser) colorOpen(name string) error {
+	color, ok := colorFind(name)
+	if !ok {
+		return fmt.Errorf("nieznany kolor %q", name)
+	}
+	assert.That(parser.expected == frameNone, "a colour opens only when nothing else is expected")
+	parser.colorPending = color
+	parser.colorScript = parser.script
+	parser.script = frameNone
+	parser.expected = frameColor
+	return nil
+}
+
+func (parser *mathParser) colorClose(frame mathFrame) error {
+	assert.That(frame.kind == frameColor, "only a colour frame closes here")
+	assert.That(frame.color > ColorNone && frame.color < ColorCount, "a colour frame has a known colour")
+	if frame.attach != frameNone {
+		row := parser.nodeAppend(Node{Kind: NodeRow, Level: frame.level, Children: frame.items, First: NodeNone})
+		parser.nodes[row].Color = frame.color
+		return parser.scriptAttach(frame.attach, row)
+	}
+	for _, item := range frame.items {
+		if parser.nodes[item].Color == ColorNone {
+			parser.nodes[item].Color = frame.color
+		}
+		parser.itemAdd(item)
+	}
 	return nil
 }
 
@@ -371,7 +431,7 @@ func (parser *mathParser) scriptAttach(kind frameKind, script int32) error {
 		last := items[len(items)-1]
 		replace = true
 		scripts.First = last
-		if parser.nodes[last].Kind == NodeScripts {
+		if parser.nodes[last].Kind == NodeScripts && parser.nodes[last].Color == ColorNone {
 			scripts = parser.nodes[last]
 		}
 	}
@@ -405,6 +465,9 @@ func (parser *mathParser) close() error {
 		return errMathDangling
 	}
 	parser.stack = parser.stack[:top]
+	if frame.kind == frameColor {
+		return parser.colorClose(frame)
+	}
 	row := parser.nodeAppend(Node{Kind: NodeRow, Level: frame.level, Children: frame.items, First: NodeNone})
 	level := parser.stack[len(parser.stack)-1].level
 	switch frame.kind {

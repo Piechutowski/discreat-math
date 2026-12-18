@@ -37,6 +37,8 @@ const (
 	statementSize    = 9.8
 	labelSize        = 9.5
 	headingSize      = 12.5
+	subheadingSize   = 12.0
+	subheadingGap    = 11.0
 	linkSize         = 8.5
 	sectionSize      = 11.5
 	sectionGap       = 20.0
@@ -138,9 +140,28 @@ func blockRows(block markup.Block, flow flow) ([]row, error) {
 		return tableRows(typed, flow)
 	case markup.Figure:
 		return figureRows(typed, flow)
+	case markup.Heading:
+		return subheadingRows(typed, flow)
 	}
 	assert.Fail("unknown block %T", block)
 	return nil, nil
+}
+
+func subheadingRows(heading markup.Heading, flow flow) ([]row, error) {
+	assert.That(len(heading.Inlines) > 0, "a subheading has text")
+	headingFlow := flow
+	headingFlow.face = fonts.FaceBold
+	headingFlow.size = subheadingSize
+	headingFlow.role = draw.RoleHeading
+	rows, err := paragraphRows(heading.Inlines, headingFlow, 0, subheadingGap)
+	if err != nil {
+		return nil, err
+	}
+	assert.That(len(rows) > 0, "a subheading has a row")
+	for index := range rows {
+		rows[index].keepWithNext = true
+	}
+	return rows, nil
 }
 
 func paragraphRows(inlines []markup.Inline, flow flow, indent float64, gap float64) ([]row, error) {

@@ -8,8 +8,8 @@ A relation $R$ on a set $A$ is:
 
 The transitive closure $R^+$ is the smallest transitive relation containing $R$: $x R^+ y$ if and only if a sequence of at least one step of the relation $R$ leads from $x$ to $y$.
 
-+ Exercise 1
-For the following binary relations, defined on the set $A = \{0, 1, 2, 3\}$, write each relation as a set of ordered pairs and determine which of the properties (**reflexivity, irreflexivity, symmetry, antisymmetry, transitivity**) these relations satisfy:
++ Exercise \textcolor{red}{1}
+\textcolor{red}{For} the following binary relations, defined on the set $A = \{0, 1, 2, 3\}$, write each relation as a set of ordered pairs and determine which of the properties (**reflexivity, irreflexivity, symmetry, antisymmetry, transitivity**) these relations satisfy:
 - a) $(m, n) \in R$ if $m + n = 3$,
 - b) $(m, n) \in R$ if $m - n$ is an even number,
 - c) $(m, n) \in R$: $m + n \in A$,
@@ -66,7 +66,7 @@ For every question look for a small example or counterexample on a set with 2 or
 - (iii) **Not always.** On $A = \{1, 2, 3\}$ the relation $R = \{(1, 1), (2, 2), (3, 3), (1, 2), (2, 1), (2, 3), (3, 2)\}$ is reflexive and symmetric, but $(1, 2), (2, 3) \in R$, while $(1, 3) \notin R$.
 - (iv) **Not always.** The relation $\{(1, 2), (2, 1)\}$ is symmetric, but $(1, 2), (2, 1) \in R$, while $(1, 1) \notin R$.
 
-+ Exercise 13*
++ Exercise \textcolor{red}{13*}
 Let $A$ be a nonempty set of cardinality $n$. How many possible (i) reflexive (irreflexive), (ii) symmetric, (iii) antisymmetric relations can be defined on $A$? (Hint: for the counting it may help to consider the adjacency matrix representation.)
 ?
 A relation is an $n \times n$ matrix of zeros and ones. Count which entries are forced and which are free. There are $n$ entries on the diagonal and $n^2 - n$ off it, that is, $\binom{n}{2}$ pairs of symmetric entries. For antisymmetry every pair of entries $\{(x, y), (y, x)\}$ has 3 allowed states.
@@ -81,7 +81,7 @@ The set gives the answer at the end of the chapter, in “Answers to selected ex
 == 5.1. Equivalence relations
 
 + Exercise 4.1
-A binary relation is defined on the set $\{0, 1\}^3$ such that $(a, b) \in R$ if $a$ and $b$ differ by a symbol in exactly one position, e.g. $(001, 011) \in R$. What properties does $R$ have? That is, determine whether $R$ is (i) reflexive, (ii) irreflexive, (iii) symmetric, (iv) antisymmetric, (v) transitive, and (vi) whether $R$ is an equivalence relation. If it is an equivalence relation, describe its equivalence classes.
+A binary relation is defined on the set $\{0, 1\}^3$ such that \textcolor{red}{$(a, b) \in R$ if $a$ and $b$ differ by a symbol in exactly one position}, e.g. $(001, 011) \in R$. What properties does $R$ have? That is, determine whether $R$ is (i) reflexive, (ii) irreflexive, (iii) symmetric, (iv) antisymmetric, (v) transitive, and (vi) whether $R$ is an equivalence relation. If it is an equivalence relation, describe its equivalence classes.
 ?
 “Differ in exactly one position” means Hamming distance 1, that is, adjacency in the cube $Q_3$. Check whether a word differs from itself, and find a chain of two steps that changes two bits.
 !
@@ -93,7 +93,7 @@ A binary relation is defined on the set $\{0, 1\}^3$ such that $(a, b) \in R$ if
 - (vi) It is not an equivalence relation.
 
 + Exercise 4.2
-A binary relation is defined on the set $\{0, 1\}^3$ such that $(a, b) \in R$ if the number of ones in $a$ and in $b$ is equal, e.g. $(101, 011) \in R$. What properties does $R$ have? That is, determine whether $R$ is (i) reflexive, (ii) irreflexive, (iii) symmetric, (iv) antisymmetric, (v) transitive, and (vi) whether $R$ is an equivalence relation. If it is an equivalence relation, describe its equivalence classes.
+A binary relation is defined on the set $\{0, 1\}^3$ such that \textcolor{red}{$(a, b) \in R$ if the number of ones in $a$ and in $b$ is equal}, e.g. $(101, 011) \in R$. What properties does $R$ have? That is, determine whether $R$ is (i) reflexive, (ii) irreflexive, (iii) symmetric, (iv) antisymmetric, (v) transitive, and (vi) whether $R$ is an equivalence relation. If it is an equivalence relation, describe its equivalence classes.
 ?
 A relation of the form “$f(a) = f(b)$” (here $f$ = the number of ones) is always an equivalence relation, and its classes are the sets of words with the same value of $f$.
 !
@@ -101,7 +101,7 @@ $aRb \iff w(a) = w(b)$, where $w$ is the number of ones. The relation is (i) ref
 $$ \{000\}, \quad \{001, 010, 100\}, \quad \{011, 101, 110\}, \quad \{111\}. $$
 
 + Exercise 4.3
-A binary relation is defined on the set $\{0, 1\}^4$ such that $(a, b) \in R$ if the difference between the numbers of ones in $a$ and in $b$ is divisible by 3, e.g. $(0010, 1111) \in R$, $(0000, 1011) \in R$. What properties does $R$ have? That is, determine (and justify with a simple argument) whether $R$ is (i) reflexive, (ii) irreflexive, (iii) symmetric, (iv) antisymmetric, (v) transitive, and (vi) whether $R$ is an equivalence relation. If it is an equivalence relation, describe its equivalence classes.
+A binary relation is defined on the set $\{0, 1\}^4$ such that \textcolor{red}{$(a, b) \in R$ if the difference between the numbers of ones in $a$ and in $b$ is divisible by 3}, e.g. $(0010, 1111) \in R$, $(0000, 1011) \in R$. What properties does $R$ have? That is, determine (and justify with a simple argument) whether $R$ is (i) reflexive, (ii) irreflexive, (iii) symmetric, (iv) antisymmetric, (v) transitive, and (vi) whether $R$ is an equivalence relation. If it is an equivalence relation, describe its equivalence classes.
 ?
 $3 \mid w(a) - w(b)$ means $w(a) \equiv w(b) \; (\text{mod } 3)$, so again “equal values” of the function $f(a) = w(a) \mod 3$. The numbers of ones are $0, \ldots, 4$; group them by the remainder modulo 3 and count the words ($\binom{4}{k}$ words have $k$ ones).
 !
@@ -111,7 +111,7 @@ The relation is $w(a) \mod 3 = w(b) \mod 3$, so it is (i) reflexive ($0$ is divi
 - remainder 2 (2 ones): $\{0011, 0101, 0110, 1001, 1010, 1100\}$, 6 words.
 
 + Exercise 4.4
-A binary relation is defined on the set $\{0, 1\}^4$ such that $(a, b) \in R$ if the difference between the numbers of ones in $a$ and in $b$ is divisible by 2, e.g. $(1010, 1111) \in R$, $(0001, 1011) \in R$. What properties does $R$ have? That is, determine (and justify with a simple argument) whether $R$ is (i) reflexive, (ii) irreflexive, (iii) symmetric, (iv) antisymmetric, (v) transitive, and (vi) whether $R$ is an equivalence relation. If it is an equivalence relation, describe its equivalence classes.
+A binary relation is defined on the set $\{0, 1\}^4$ such that \textcolor{red}{$(a, b) \in R$ if the difference between the numbers of ones in $a$ and in $b$ is divisible by 2}, e.g. $(1010, 1111) \in R$, $(0001, 1011) \in R$. What properties does $R$ have? That is, determine (and justify with a simple argument) whether $R$ is (i) reflexive, (ii) irreflexive, (iii) symmetric, (iv) antisymmetric, (v) transitive, and (vi) whether $R$ is an equivalence relation. If it is an equivalence relation, describe its equivalence classes.
 ?
 As in Exercise 4.3, only modulo 2: what matters is the parity of the number of ones.
 !
@@ -132,14 +132,14 @@ $nm \ge 0$ means “the numbers do not have opposite signs”. Pay attention to 
 - (vi) It is not an equivalence relation (transitivity fails through zero). If we removed zero, that is, considered $\Z \setminus \{0\}$, it would be an equivalence with the classes “positive” and “negative”.
 
 + Exercise 6
-Is the following relation an equivalence relation (that is, reflexive, symmetric, and transitive)? The relation $R(a, b)$, defined on the set of all people, means that $a$ and $b$ have a common parent. Justify your answer.
+Is the following relation an equivalence relation (that is, reflexive, symmetric, and transitive)? The relation $R(a, b)$, defined on the set of all people, means that $a$ and $b$ have \textcolor{red}{a common parent}. Justify your answer.
 ?
 Reflexivity and symmetry are clear. For transitivity think of half siblings: $a$ and $b$ have a common mother, $b$ and $c$ a common father.
 !
 **No.** The relation is reflexive (everyone shares their parents with themselves) and symmetric. It is not transitive: let $b$ have the mother $M$ and the father $F$, let $a$ be a child of $M$ and another father, and $c$ a child of $F$ and another mother. Then $R(a, b)$ (common mother) and $R(b, c)$ (common father), but $a$ and $c$ have no common parent.
 
 + Exercise 6.1
-Is the following relation an equivalence relation? The relation $R(a, b)$, defined on the set of all people, means that $a$ and $b$ have the same parents (they are siblings). If $R$ is an equivalence relation, describe its equivalence classes.
+Is the following relation an equivalence relation? The relation $R(a, b)$, defined on the set of all people, means that $a$ and $b$ have \textcolor{red}{the same parents} (they are siblings). If $R$ is an equivalence relation, describe its equivalence classes.
 ?
 “Both parents in common” means “the same pair of parents”, so it is a relation of the form $f(a) = f(b)$, where $f(a)$ = (the mother of $a$, the father of $a$).
 !
@@ -186,8 +186,8 @@ $R$ has the form $f(m) = f(n)$ for $f(m) = m^2 \mod 5$, so it is an equivalence 
 
 There are three classes.
 
-+ Exercise 10
-How many equivalence relations are there on the set $\{0, 1, 2, 3\}$? Hint: count the unordered partitions. Why does this solve the problem?
++ \textcolor{red}{Exercise 10}
+\textcolor{red}{How many equivalence relations are there on the set $\{0, 1, 2, 3\}$? Hint: count the unordered partitions. Why does this solve the problem?}
 ?
 Equivalence relations on $A$ correspond one to one to partitions of the set $A$ (the equivalence classes form a partition, and every partition determines the relation “being in the same block”). Count the partitions of a 4-element set by the type of block sizes: $1 + 1 + 1 + 1$, $2 + 1 + 1$, $2 + 2$, $3 + 1$, $4$.
 !
@@ -219,8 +219,8 @@ Congruence modulo 3: $m R n \iff m \equiv n \; (\text{mod } 3)$. Compute the rem
 Reflexivity: $3 \mid 0$. Symmetry: $3 \mid d \Rightarrow 3 \mid -d$. Transitivity: $3 \mid m - n$ and $3 \mid n - p$ give $3 \mid (m - n) + (n - p) = m - p$. The equivalence classes:
 $$ [0] = \{-3, 0, 3\}, \qquad [1] = \{-2, 1, 4\}, \qquad [2] = \{-4, -1, 2\}. $$
 
-+ Exercise 12.1
-A binary relation $R$ is defined on the set $A = \{-7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7\}$ as follows: $(m, n) \in R$ if $5 \mid (m - n)$, that is, if 5 divides (without remainder) the difference of $m$ and $n$. Check that $R$ is an equivalence relation and describe its equivalence classes.
++ \textcolor{red}{Exercise 12.1}
+\textcolor{red}{A binary relation $R$ is defined on the set $A = \{-7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7\}$ as follows: $(m, n) \in R$ if $5 \mid (m - n)$, that is, if 5 divides (without remainder) the difference of $m$ and $n$. Check that $R$ is an equivalence relation and describe its equivalence classes.}
 ?
 As in Exercise 12, only modulo 5. For every remainder $r \in \{0, \ldots, 4\}$ list the elements of $A$ of the form $5k + r$.
 !
@@ -240,7 +240,7 @@ As in Exercise 12: $5 \mid 0$; $5 \mid d \Rightarrow 5 \mid -d$; $5 \mid m - n$ 
 $$ [r] = \{5k + r : k \in \Z\}, \qquad r = 0, 1, 2, 3, 4, $$
 e.g. $[2] = \{\ldots, -8, -3, 2, 7, 12, \ldots\}$.
 
-+ Exercise 13*
++ Exercise \textcolor{red}{13*}
 Let $A$ be a nonempty set of cardinality $n$. How many possible (i) reflexive (irreflexive), (ii) symmetric, (iii) antisymmetric relations can be defined on $A$? (Hint: for the counting it may help to consider the adjacency matrix representation.)
 ?
 The set already prints the same exercise earlier in this chapter, after Exercise 4. The hint is there: a relation is an $n \times n$ matrix of zeros and ones; count the forced and the free entries.

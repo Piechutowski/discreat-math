@@ -182,7 +182,22 @@ func FuzzParse(f *testing.F) {
 	f.Add(exerciseWrap("$\\frac{a}{b}^{2}_{3} \\sqrt{x}$ **b** __i__"))
 	f.Add(exerciseWrap("@rys 50 50\nw a 1 1 n $a$\nps a 45 $p$\n@"))
 	f.Add(exerciseWrap("| $x$ | **y** |\n| 1 | 2 |"))
+	f.Add(exerciseWrap(`a \textcolor{red}{b $\textcolor{blue}{x}^2$ \textcolor{navy}{{c}}} \{d\}`))
+	f.Add(exerciseWrap(`$$ \textcolor{green}{\frac{1}{2}} + x^\textcolor{purple}{n} \textcolor{grey}{\sqrt{y}} $$`))
+	f.Add("= R\n=== \\textcolor{red}{Śródtytuł}\n+ Zadanie \\textcolor{red}{13*}\nt\n?\n=== P\np\n!\nr\n")
+	f.Add("= Teoria\n=== Pojęcia\n- punkt $\\textcolor{red}{a}$\n| \\textcolor{blue}{x} | y |\n")
+	f.Add(exerciseWrap(`\textcolor{red}{a {b} \textcolor{blue}{c`))
+	f.Add(exerciseWrap("@rys 50 50\nc red\nw a 1 1 n\nc -\np a 45\nc navy\nlh 0 0 9 9\nc\n@"))
+	f.Add(exerciseWrap("@rys 50 50\nc green\nr 0 0 20 10\nr 5 5 5 9\nc -\nr -1 2 3\n@"))
 	f.Fuzz(func(t *testing.T, source string) {
+		theory, errTheory := ParseTheory(source)
+		if errTheory == nil {
+			for _, chapter := range theory.Chapters {
+				if len(chapter.Exercises) > 0 {
+					t.Fatalf("an accepted theory has exercises")
+				}
+			}
+		}
 		document, err := Parse(source)
 		if err != nil {
 			return
@@ -191,11 +206,65 @@ func FuzzParse(f *testing.F) {
 			t.Fatalf("an accepted source has no chapter")
 		}
 		for _, chapter := range document.Chapters {
+			blocksColorsCheck(t, chapter.Intro)
 			for _, exercise := range chapter.Exercises {
 				if len(exercise.Statement) == 0 || len(exercise.Hint) == 0 || len(exercise.Solution) == 0 {
 					t.Fatalf("an accepted exercise misses a part at line %d", exercise.Line)
 				}
+				inlinesColorsCheck(t, exercise.Title)
+				blocksColorsCheck(t, exercise.Statement)
+				blocksColorsCheck(t, exercise.Solution)
 			}
 		}
 	})
+}
+
+func blocksColorsCheck(t *testing.T, blocks []Block) {
+	t.Helper()
+	for _, block := range blocks {
+		switch typed := block.(type) {
+		case Paragraph:
+			inlinesColorsCheck(t, typed.Inlines)
+		case Item:
+			inlinesColorsCheck(t, typed.Inlines)
+		case Heading:
+			inlinesColorsCheck(t, typed.Inlines)
+			if typed.Label == "" {
+				t.Fatalf("an accepted subheading has no label")
+			}
+		case Display:
+			mathColorsCheck(t, typed.Math)
+		}
+	}
+}
+
+func inlinesColorsCheck(t *testing.T, inlines []Inline) {
+	t.Helper()
+	for _, inline := range inlines {
+		switch typed := inline.(type) {
+		case Text:
+			if typed.Color >= ColorCount || typed.Content == "" {
+				t.Fatalf("an accepted text has colour %d and content %q", typed.Color, typed.Content)
+			}
+		case MathInline:
+			if typed.Color >= ColorCount {
+				t.Fatalf("an accepted formula has colour %d", typed.Color)
+			}
+			mathColorsCheck(t, typed.Math)
+		}
+	}
+}
+
+func mathColorsCheck(t *testing.T, math Math) {
+	t.Helper()
+	for index, node := range math.Nodes {
+		if node.Color >= ColorCount {
+			t.Fatalf("node %d has colour %d", index, node.Color)
+		}
+		for _, child := range node.Children {
+			if int(child) >= index {
+				t.Fatalf("node %d has the later child %d", index, child)
+			}
+		}
+	}
 }

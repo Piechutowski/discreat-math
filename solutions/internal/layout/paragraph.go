@@ -48,7 +48,8 @@ func piecesBuild(inlines []markup.Inline, face fonts.Face, size float64, role dr
 			if word == "" {
 				continue
 			}
-			part, err := inlinePartBox(markup.Text{Content: word, Style: text.Style}, face, size, role)
+			wordText := markup.Text{Content: word, Style: text.Style, Color: text.Color}
+			part, err := inlinePartBox(wordText, face, size, role)
 			if err != nil {
 				return nil, err
 			}

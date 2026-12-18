@@ -46,7 +46,8 @@ func figureBox(figure markup.Figure) (box, error) {
 func shapeDraw(shape markup.Shape) ([]draw.Op, error) {
 	switch shape.Kind {
 	case markup.ShapeVertex:
-		ops := []draw.Op{circlePath(draw.Point{X: shape.X1, Y: shape.Y1}, vertexRadius, true, draw.RoleFigure)}
+		role := colorRole(shape.Color, draw.RoleFigure)
+		ops := []draw.Op{circlePath(draw.Point{X: shape.X1, Y: shape.Y1}, vertexRadius, true, role)}
 		label, err := labelDraw(shape.Label, draw.Point{X: shape.X1, Y: shape.Y1}, shape.Anchor, vertexRadius+labelGap)
 		return append(ops, label...), err
 	case markup.ShapeEdge:
@@ -56,7 +57,7 @@ func shapeDraw(shape markup.Shape) ([]draw.Op, error) {
 	case markup.ShapeLabel:
 		return labelDraw(shape.Label, draw.Point{X: shape.X1, Y: shape.Y1}, markup.AnchorCenter, 0)
 	case markup.ShapeLine:
-		role, width := strokeStyle(shape.Highlight)
+		role, width := strokeStyle(shape.Highlight, shape.Color)
 		return []draw.Op{draw.LineOp(
 			draw.Point{X: shape.X1, Y: shape.Y1},
 			draw.Point{X: shape.X2, Y: shape.Y2},
@@ -64,17 +65,22 @@ func shapeDraw(shape markup.Shape) ([]draw.Op, error) {
 			role,
 		)}, nil
 	case markup.ShapeCircle:
-		return []draw.Op{circlePath(draw.Point{X: shape.X1, Y: shape.Y1}, shape.X2, false, draw.RoleFigure)}, nil
+		role := colorRole(shape.Color, draw.RoleFigure)
+		return []draw.Op{circlePath(draw.Point{X: shape.X1, Y: shape.Y1}, shape.X2, false, role)}, nil
+	case markup.ShapeRect:
+		return []draw.Op{rectPath(shape)}, nil
 	}
 	assert.Fail("unknown shape kind %d", shape.Kind)
 	return nil, nil
 }
 
-func strokeStyle(highlight bool) (draw.Role, float64) {
+func strokeStyle(highlight bool, color markup.Color) (draw.Role, float64) {
+	assert.That(color < markup.ColorCount, "a stroke colour is known")
+	role, width := draw.RoleFigure, edgeWidth
 	if highlight {
-		return draw.RoleFigureHighlight, edgeWidthStrong
+		role, width = draw.RoleFigureHighlight, edgeWidthStrong
 	}
-	return draw.RoleFigure, edgeWidth
+	return colorRole(color, role), width
 }
 
 func circlePath(center draw.Point, radius float64, fill bool, role draw.Role) draw.Op {
@@ -91,6 +97,19 @@ func circlePath(center draw.Point, radius float64, fill bool, role draw.Role) dr
 	path := draw.PathOp{Segments: segments, Width: edgeWidth, Role: role, Fill: fill, Closed: true}
 	assert.That(len(path.Segments) == 5, "a circle is four arcs")
 	return path
+}
+
+func rectPath(shape markup.Shape) draw.Op {
+	assert.That(shape.Kind == markup.ShapeRect, "only a rectangle becomes a rectangle path")
+	assert.That(shape.X1 != shape.X2 && shape.Y1 != shape.Y2, "a rectangle has an area")
+	segments := []draw.Segment{
+		{Kind: draw.SegmentMove, Points: [3]draw.Point{{X: shape.X1, Y: shape.Y1}}},
+		{Kind: draw.SegmentLine, Points: [3]draw.Point{{X: shape.X2, Y: shape.Y1}}},
+		{Kind: draw.SegmentLine, Points: [3]draw.Point{{X: shape.X2, Y: shape.Y2}}},
+		{Kind: draw.SegmentLine, Points: [3]draw.Point{{X: shape.X1, Y: shape.Y2}}},
+	}
+	role := colorRole(shape.Color, draw.RoleFigure)
+	return draw.PathOp{Segments: segments, Width: edgeWidth, Role: role, Fill: true, Closed: true}
 }
 
 func pointAdd(point draw.Point, x float64, y float64) draw.Point {
@@ -121,7 +140,7 @@ func edgeDraw(shape markup.Shape) ([]draw.Op, error) {
 		tangentX, tangentY := unitVector(control, end)
 		end = pointAdd(end, -tangentX*vertexRadius, -tangentY*vertexRadius)
 	}
-	role, width := strokeStyle(shape.Highlight)
+	role, width := strokeStyle(shape.Highlight, shape.Color)
 	ops := []draw.Op{quadraticPath(start, control, end, width, role)}
 	if shape.Directed {
 		tangentX, tangentY := unitVector(control, end)
@@ -178,7 +197,7 @@ func loopDraw(shape markup.Shape) ([]draw.Op, error) {
 	first := pointAdd(vertex, firstX*loopReach, firstY*loopReach)
 	second := pointAdd(vertex, secondX*loopReach, secondY*loopReach)
 	end := vertex
-	role, width := strokeStyle(false)
+	role, width := strokeStyle(false, shape.Color)
 	if shape.Directed {
 		tangentX, tangentY := unitVector(second, vertex)
 		end = pointAdd(vertex, -tangentX*vertexRadius, -tangentY*vertexRadius)

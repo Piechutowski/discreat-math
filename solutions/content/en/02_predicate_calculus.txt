@@ -6,17 +6,17 @@ We take $\N = \{0, 1, 2, \ldots\}$. Where the answer depends on whether $0 \in \
 
 + Exercise 1
 Using the name constants $b$: Bolesław Chrobry, $m$: Mieszko I, the function $f(x)$: the father of person $x$, and the predicates $Z(x)$: $x$ is green, $D(x)$: $x$ is made of wood, $M(x)$: $x$ is made of metal, $P(x, y)$: $x$ is the cause of $y$, $L(x, y)$: $x$ likes $y$, $LT(x, y, z)$: $x$ likes $y$ at the moment $z$, $P(x)$: $x$ is a doughnut, $x = y$: $x$ is equal to $y$ (or $x$ is $y$), express the following sentences in the language of predicate calculus:
-- a) Everything is green.
-- b) Some things are made of wood.
-- c) Every green thing is made of wood.
-- d) Some wooden things are not green.
-- e) Everything has some cause.
-- f) Some green things have no cause.
-- g) If there is a cause of everything, then everything has some cause.
-- h) If everything has some cause, then there is a cause of everything.
-- i) Every person who is liked returns the feeling.
-- j) Every person who is liked also likes someone.
-- k) (*) Every person who is liked also likes someone, but without reciprocation.
+- \textcolor{blue}{a) Everything is green.}
+- \textcolor{blue}{b) Some things are made of wood.}
+- \textcolor{blue}{c) Every green thing is made of wood.}
+- \textcolor{blue}{d) Some wooden things are not green.}
+- \textcolor{purple}{e) Everything has some cause.}
+- \textcolor{purple}{f) Some green things have no cause.}
+- \textcolor{purple}{g) If there is a cause of everything, then everything has some cause.}
+- \textcolor{purple}{h) If everything has some cause, then there is a cause of everything.}
+- \textcolor{green}{i) Every person who is liked returns the feeling.}
+- \textcolor{green}{j) Every person who is liked also likes someone.}
+- \textcolor{green}{k) (*) Every person who is liked also likes someone, but without reciprocation.}
 - l) Mieszko I is the father of Bolesław Chrobry.
 - m) Everybody has liked somebody at some time.
 - n) Nobody has ever liked anybody.
@@ -58,12 +58,12 @@ In items e) to h) we read $P(y, x)$ as: “$y$ is the cause of $x$”.
 + Exercise 2
 Give the truth values of the following expressions, where the domain is the set $\N$.
 - (a) $\forall m \exists n (2n = m)$, (b) $\exists n \forall m (2m = n)$, (c) $\forall m \exists n (2m = n)$, (d) $\exists n \forall m (2m = n)$,
-- (e′) $\neg \exists m \exists n (2n = m)$, (e) $\forall m \forall n \neg(2n = m)$, (f) $\forall n \exists m (n < m)$, (g) $\exists m \forall n (n < m)$.
+- \textcolor{blue}{(e′) $\neg \exists m \exists n (2n = m)$}, (e) $\forall m \forall n \neg(2n = m)$, \textcolor{red}{(f) $\forall n \exists m (n < m)$}, \textcolor{red}{(g) $\exists m \forall n (n < m)$}.
 
 Give the truth values of the following expressions, where the domain is the set $\R$.
 - (a) $\forall x \exists y (xy = 1)$, (b) $\exists y \forall x (xy = 1)$, (c) $\exists x \exists y (xy = 1)$, (d) $\forall x \forall y [(x + y)^2 = x^2 + y^2]$,
 - (e) $\forall x \exists y [(x + y)^2 = x^2 + y^2]$, (f) $\exists y \forall x [(x + y)^2 = x^2 + y^2]$,
-- (g) $\exists x \exists y [(x + 2y = 4) \land (2x - y = 2)]$, (h) $\exists x \exists y [x^2 + y^2 + 1 = 2xy]$.
+- (g) $\exists x \exists y [(x + 2y = 4) \land (2x - y = 2)]$, (h) $\exists x \exists y [x^2 + y^2 + 1 = 2xy]$ \textcolor{grey}{(not in $\R$)}.
 ?
 To refute $\forall$, one counterexample is enough. To show $\exists$, one example is enough. With $\forall x \exists y$ you may choose $y$ depending on $x$, with $\exists y \forall x$ one $y$ must work for all $x$. Useful: $(x + y)^2 = x^2 + 2xy + y^2$ and $x^2 - 2xy + y^2 = (x - y)^2 \ge 0$.
 !
@@ -105,8 +105,8 @@ A bounded quantifier: $\exists_{x \in A} \varphi$ means $\exists x (x \in A \lan
 
 + Exercise 4
 The following expressions are laws of the calculus of quantifiers. Give examples showing that the implications cannot be replaced by equivalences. That is, give counterexamples to the converse implications.
-- (a) $\models [(\forall x P(x)) \lor (\forall x Q(x))] \to [\forall x (P(x) \lor Q(x))]$,
-- (b) $\models [\exists x (P(x) \land Q(x))] \to [(\exists x P(x)) \land (\exists x Q(x))]$,
+- (a) $\models [(\forall x P(x)) \lor (\forall x Q(x))] \to [\forall x (P(x) \lor Q(x))]$ \textcolor{grey}{(but not conversely)},
+- (b) $\models [\exists x (P(x) \land Q(x))] \to [(\exists x P(x)) \land (\exists x Q(x))]$ \textcolor{grey}{(but not conversely)},
 - (c) $\models [\exists x \forall y \varphi(x, y)] \to [\forall y \exists x \varphi(x, y)]$ (the law of swapping quantifiers).
 ?
 A counterexample is an interpretation: a domain and a meaning of the predicates under which the converse implication has a true antecedent and a false consequent. A good domain is $\N$ with the predicates “even” and “odd”, and for (c) the order relation $<$ or $>$.

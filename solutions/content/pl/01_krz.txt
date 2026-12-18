@@ -29,8 +29,8 @@ Wyniki kolejno: $0, 1, 1, 1$.
 
 + Zadanie 2
 Zbadaj wartości poniższych formuł dla wszystkich wartościowań. Czyli ustal i wskaż metodą tabelek prawdziwościowych, które z poniższych formuł KRZ są tautologiami, sprzecznościami, spełnialne.
-$$ (p \lor q) \to p, \qquad p \to (p \land q), \qquad (p \to (p \land q)) \to (\neg p \lor (p \land q)) $$
-$$ ((p \to p) \to p) \equiv \neg p, \qquad (((p \to r) \land (q \to r)) \land (p \lor q)) \to r $$
+$$ (p \lor q) \to p, \qquad \textcolor{red}{p \to (p \land q)}, \qquad (p \to (p \land q)) \to (\neg p \lor (p \land q)) $$
+$$ \textcolor{red}{((p \to p) \to p) \equiv \neg p}, \qquad \textcolor{red}{(((p \to r) \land (q \to r)) \land (p \lor q)) \to r} $$
 ?
 Tautologia ma wartość 1 w każdym wierszu tabelki, sprzeczność ma wartość 0 w każdym wierszu, formuła spełnialna ma wartość 1 w co najmniej jednym wierszu. Przy dwóch zmiennych tabelka ma 4 wiersze, przy trzech 8. Przyda się prawo $(\alpha \to \beta) \equiv (\neg\alpha \lor \beta)$ oraz to, że implikacja jest fałszywa tylko w przypadku $1 \to 0$.
 !
@@ -72,10 +72,10 @@ Podsumowanie: formuły 1 i 2 są spełnialne (nie są tautologiami ani sprzeczno
 
 + Zadanie 3
 Ustal i wskaż metodą tabelek prawdziwościowych relację logiczną pomiędzy poniższymi parami formuł $\alpha, \beta$ (czy są sprzeczne, przeciwieństwami, równoważne, czy pierwsza logicznie implikuje drugą lub na odwrót, czy żadna z tych relacji nie zachodzi).
-- $\alpha: p \to q$, $\beta: \neg q \to \neg p$,
+- \textcolor{red}{$\alpha: p \to q$, $\beta: \neg q \to \neg p$},
 - $\alpha: \neg(p \to (p \land q))$, $\beta: p \land (\neg p \lor \neg q)$,
-- $\alpha: p \land q$, $\beta: \neg p \lor \neg q$,
-- $\alpha: p \land q$, $\beta: p \lor q$,
+- \textcolor{red}{$\alpha: p \land q$, $\beta: \neg p \lor \neg q$},
+- \textcolor{red}{$\alpha: p \land q$, $\beta: p \lor q$},
 - $\alpha: p \land (p \to q)$, $\beta: p \land \neg q$.
 ?
 Zrób wspólną tabelkę dla $\alpha$ i $\beta$ i porównaj kolumny.

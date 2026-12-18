@@ -115,8 +115,8 @@ Cyfry mogą się powtarzać (inaczej pytanie (b) nie miałoby sensu). „Jakieś
 - (c) Ostatnia cyfra 4 lub 6: $5^3 \cdot 2 = 250$.
 - (d) Pierwsza cyfra 5, 6 lub 7 (każda taka liczba jest co najmniej równa 5333): $3 \cdot 5^3 = 375$.
 
-+ Zadanie 5
-Dane są dwa zbiory $X = \{a, b, c\}$ i $Y = \{1, 2, 3, 4, 5, 6, 7, 8\}$. (a) Ile jest funkcji różnowartościowych określonych na zbiorze $Y$ i przybierających wartości w zbiorze $X$? (b) Ile jest funkcji różnowartościowych określonych na zbiorze $X$ i przybierających wartości w zbiorze $Y$? (c) Ile jest wszystkich funkcji określonych na zbiorze $X$ i przybierających wartości w zbiorze $Y$?
++ Zadanie \textcolor{grey}{5}
+\textcolor{grey}{Dane są dwa zbiory $X = \{a, b, c\}$ i $Y = \{1, 2, 3, 4, 5, 6, 7, 8\}$. (a) Ile jest funkcji różnowartościowych określonych na zbiorze $Y$ i przybierających wartości w zbiorze $X$? (b) Ile jest funkcji różnowartościowych określonych na zbiorze $X$ i przybierających wartości w zbiorze $Y$? (c) Ile jest wszystkich funkcji określonych na zbiorze $X$ i przybierających wartości w zbiorze $Y$?}
 ?
 Funkcja $f: A \to B$ to wybór wartości dla każdego elementu $A$: $|B|^{|A|}$ możliwości. Różnowartościowa: wartości muszą być różne, więc $|B|(|B|-1)\cdots$, a gdy $|A| > |B|$, takiej funkcji nie ma (zasada szufladkowa).
 !
@@ -178,16 +178,18 @@ Ustawień w rzędzie jest $10!$, a każde ustawienie przy okrągłym stole odpow
 Zostało wyznaczonych 7 punktów na okręgu. a) Ile jest trójkątów, których wierzchołki są wyznaczone przez trzy z tych punktów na okręgu? b) Ile jest wszystkich wielokątów, których wierzchołki są wyznaczone przez te punkty na okręgu?
 @rys 180 122
 o 90 60 50
-w p0 90 110 c
-w p1 50.91 91.17 c
-w p2 41.26 48.87 c
-w p3 68.31 14.95 c
-w p4 111.69 14.95 c
-w p5 138.74 48.87 c
-w p6 129.09 91.17 c
-kh p0 p2 0
-kh p2 p4 0
-kh p4 p0 0
+c red
+w p0 72.90 106.98 c
+w p1 108.73 106.36 c
+w p2 136.68 77.92 c
+w p3 125.97 25.27 c
+w p4 72.90 13.02 c
+w p5 49.55 30.61 c
+w p6 42.45 75.45 c
+c green
+k p1 p3 0
+k p3 p5 0
+k p5 p1 0
 @
 ?
 Żadne trzy punkty okręgu nie są współliniowe, a punkty na okręgu połączone w kolejności tworzą wielokąt wypukły. Wielokąt jest więc wyznaczony przez wybór co najmniej 3 punktów. Przyda się $\sum_{k=0}^{n} \binom{n}{k} = 2^n$.
@@ -237,6 +239,7 @@ l 30 39 150 39
 l 30 63 150 63
 l 30 87 150 87
 l 30 111 150 111
+c red
 lh 30 15 30 63
 lh 30 63 78 63
 lh 78 63 78 87
@@ -244,8 +247,10 @@ lh 78 87 102 87
 lh 102 87 102 111
 lh 102 111 150 111
 w a 30 15 sw $A$
+c green
 w b 150 111 ne $B$
-w c 102 63 se $C$
+c blue
+w c 102 63 se \textcolor{blue}{$C$}
 @
 ?
 Kratka ma 5 kroków w prawo i 4 do góry. Najkrótsza ścieżka to słowo z 5 liter $P$ i 4 liter $G$; wystarczy wybrać pozycje liter $G$. Ścieżki przez $C$: reguła mnożenia (od $A$ do $C$, potem od $C$ do $B$).
@@ -284,15 +289,15 @@ Reguła mnożenia: $\binom{n}{2} \cdot \binom{6}{2} = 150$.
 !
 $\binom{6}{2} = 15$, więc $\binom{n}{2} = 10$, czyli $n(n-1) = 20$ i $n = 5$. W koszu jest **5** jabłek.
 
-+ Zadanie 21
-Ile można utworzyć zespołów składających się z 7 osób wybranych z grupy 12-osobowej?
++ Zadanie \textcolor{red}{21}
+\textcolor{red}{Ile można utworzyć zespołów składających się z 7 osób wybranych z grupy 12-osobowej?}
 ?
 Kolejność w zespole nie ma znaczenia: kombinacje.
 !
 $\binom{12}{7} = \binom{12}{5} = 792$.
 
-+ Zadanie 22
-Ile można utworzyć zespołów składających się z 5 osób wybranych z grupy 12-osobowej przy założeniu, że a) dwie z nich, Alicja i Beata, nie chcą być w tym samym zespole? b) Ania i Beata z grupy 12 osób nalegają na pracę w parze (więc każdy zespół musi zawierać je obie lub wcale)?
++ Zadanie \textcolor{red}{22}
+\textcolor{red}{Ile można utworzyć zespołów składających się z 5 osób wybranych z grupy 12-osobowej przy założeniu, że a) dwie z nich, Alicja i Beata, nie chcą być w tym samym zespole? b) Ania i Beata z grupy 12 osób nalegają na pracę w parze (więc każdy zespół musi zawierać je obie lub wcale)?}
 ?
 a) Dopełnienie: od wszystkich zespołów odejmij te, w których są obie. b) Dwa rozłączne przypadki: obie są w zespole albo żadnej nie ma.
 !
@@ -349,14 +354,14 @@ Obiekty identyczne, odbiorcy rozróżnialni: liczba rozwiązań $x_1 + x_2 + x_3
 20 gwiazdek i 2 kreski: $\binom{22}{2} = 231$.
 
 + Czekoladki 2
-Na ile sposobów można rozdać 20 __identycznych__ czekoladek czwórce dzieci tak, że każde dziecko otrzymuje dokładnie po 5 czekoladek?
+\textcolor{red}{Na ile sposobów można rozdać 20 __identycznych__ czekoladek czwórce dzieci tak, że każde dziecko otrzymuje dokładnie po 5 czekoladek?}
 ?
 Czekoladki są nierozróżnialne. Czy jest tu jakikolwiek wybór?
 !
 Jest dokładnie **1** sposób: każde dziecko dostaje 5 czekoladek, a czekoladek nie da się odróżnić.
 
 + Czekoladki 3
-Na ile sposobów można rozdać 20 __różnych__ czekoladek czwórce dzieci tak, że każde dziecko otrzymuje dokładnie po 5 czekoladek?
+\textcolor{red}{Na ile sposobów można rozdać 20 __różnych__ czekoladek czwórce dzieci tak, że każde dziecko otrzymuje dokładnie po 5 czekoladek?}
 ?
 Wybieraj kolejno: 5 czekoladek dla pierwszego dziecka spośród 20, potem 5 spośród 15 dla drugiego, itd. To współczynnik wielomianowy $\frac{20!}{5! \, 5! \, 5! \, 5!}$.
 !

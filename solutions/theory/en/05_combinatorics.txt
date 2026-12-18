@@ -1,0 +1,169 @@
+= 4. Combinatorics and counting methods
+
+=== The product rule and the rule of sum
+
+**The product rule** (the rule of product). If an operation consists of $k$ steps such that step $i$ can be performed in $n_i$ ways regardless of how the previous steps were performed, then the whole operation can be performed in
+$$ n_1 \cdot n_2 \cdot \ldots \cdot n_k $$
+ways. Example: three coin tosses give $2 \cdot 2 \cdot 2 = 2^3$ outcomes, and there are $10^{10}$ passwords of 10 symbols consisting only of digits.
+
+**The rule of sum.** If the objects being counted split into disjoint cases, their number is the sum of the numbers of objects in the individual cases: $|A \cup B| = |A| + |B|$ when $A \cap B = \emptyset$.
+
+=== Permutations and variations
+
+**Permutation.** An ordinary permutation (briefly a permutation) of $n$ elements is any ordering of them. The number of all permutations of $n$ elements is
+$$ P(n) = n! = 1 \cdot 2 \cdot \ldots \cdot n, \qquad 0! = 1. $$
+A permutation of the elements of a set $S$ can also be viewed as a bijection $\sigma: S \to S$.
+
+**Variation without repetition.** Every permutation of $k \le n$ distinct elements chosen from a set of $n$ distinct elements is called a $k$-element variation without repetition (briefly a variation) of $n$ elements. The pool of elements shrinks at every step, so
+$$ V(n, k) = n(n-1)(n-2) \cdots (n-k+1) = \frac{n!}{(n-k)!}. $$
+For $k = n$ we have $V(n, n) = P(n)$. Some textbooks use the notation $P(n, k)$.
+
+**Variation with repetition.** When elements may repeat (the pool of elements does not shrink), the number of $k$-element variations with repetition of $n$ elements is
+$$ n^k. $$
+
+**The number of functions.** A function assigns a value to each argument in turn, so for finite sets $A$ and $B$:
+- there are $|B|^{|A|}$ functions $f: A \to B$ in total (variations with repetition),
+- there are $V(|B|, |A|)$ one-to-one functions $f: A \to B$ (variations without repetition), and none when $|A| > |B|$.
+
+**Elements that must stand together.** Elements that must be adjacent in a fixed order are glued into a single element. Example: the arrangements of the letters of the word KOMPUTER in which K and O stand next to each other in this order are as many as the permutations of the 7 symbols KO, M, P, U, T, E, R, that is $7!$. The probability that a random arrangement has this property is the number of favourable arrangements divided by the number of all arrangements: $\frac{7!}{8!} = \frac{1}{8}$.
+
+**Arrangements at a round table.** When arrangements that differ only by a rotation are regarded as the same, every arrangement at the table corresponds to $n$ arrangements in a row, so $n$ people can be seated in $\frac{n!}{n} = (n-1)!$ ways.
+
+=== Permutations with repetition
+
+**Equivalent permutations.** A set of $n$ distinct elements is split into $m$ disjoint subsets with cardinalities $n_1, n_2, \ldots, n_m \ge 0$, where $n_1 + n_2 + \ldots + n_m = n$. Two permutations are called equivalent if they differ only in the arrangement of elements belonging to the same subset. Example: for the subsets $\{1, 3\}$ and $\{2, 4\}$ the permutations 1324 and 3142 are equivalent, while 1324 and 1234 are not.
+
+**Permutation with repetition.** The set of all mutually equivalent permutations is called a permutation with repetition.
+
+**Theorem.** The number of all mutually non-equivalent permutations is equal to
+$$ P(n, m) = \frac{n!}{n_1! \, n_2! \cdots n_m!}. $$
+From every permutation one can obtain $n_1! \, n_2! \cdots n_m!$ permutations equivalent to it, hence $n_1! \, n_2! \cdots n_m! \cdot P(n, m) = n!$. The same expression is a multinomial coefficient.
+
+Example: the word ABRAKADABRA (A five times, B and R twice each, K and D once each) has $\frac{11!}{5! \, 2! \, 2!} = 83\,160$ distinct permutations.
+
+=== Combinations and the Newton symbol
+
+**The Newton symbol** (Newton's binomial coefficient) is a function of two non-negative integer arguments $n$ and $k$, $0 \le k \le n$:
+$$ \binom{n}{k} = \frac{n!}{k! \, (n-k)!}. $$
+
+**Combination.** A combination of $k$ elements from an $n$-element set does not take order into account, only the content: it is a $k$-element subset. Each such subset can be ordered in $k!$ ways, so $V(n, k) = k! \binom{n}{k}$ and the number of $k$-element subsets of an $n$-element set is
+$$ C(n, k) = \frac{V(n, k)}{k!} = \frac{n!}{k! \, (n-k)!} = \binom{n}{k}. $$
+
+**Characteristic function.** A subset $X \subseteq A$ corresponds to the function that assigns 1 to an element $x \in A$ when $x \in X$, and 0 when $x \in A \setminus X$. Its values written in turn for the elements of $A$ form a binary string of length $|A|$; for example, for $A = \{a_1, a_2, a_3, a_4\}$ and $X = \{a_2, a_3\}$ it is 0110. Hence:
+- there are as many $k$-element subsets of an $n$-element set as there are $n$-bit binary strings with $k$ ones, that is $\binom{n}{k}$,
+- an $n$-element set has $2^n$ subsets in total,
+- the formula for the Newton symbol is a special case of the formula for non-equivalent permutations: $n_1 = k$ ones and $n_2 = n - k$ zeros.
+
+**Typical applications.**
+- Teams and committees: there are $\binom{12}{5}$ teams of 5 people chosen from 12 people.
+- Choosing from several groups at once with the product rule: 3 women out of 12 and 2 men out of 8 give $\binom{12}{3} \binom{8}{2}$ teams.
+- Pairs (games in a tournament, handshakes): $\binom{n}{2} = \frac{n(n-1)}{2}$.
+- Polygons with vertices among $n$ points on a circle: a polygon is determined by a choice of at least 3 points, so there are $\sum_{k=3}^{n} \binom{n}{k} = 2^n - 1 - n - \binom{n}{2}$ of them.
+- Shortest routes in a grid, $a$ steps to the right and $b$ steps up: a word with $a$ letters R and $b$ letters U, that is $\binom{a + b}{b}$ routes.
+
+=== Properties of the Newton symbol
+
+**Boundary values.** $\binom{n}{0} = \binom{n}{n} = 1$, $\binom{n}{1} = n$, $\binom{n}{2} = \frac{n(n-1)}{2}$.
+
+**Symmetry.**
+$$ \binom{n}{k} = \binom{n}{n-k} $$
+The number of $k$-element subsets of an $n$-element set is equal to the number of their complements, that is of the $(n-k)$-element subsets.
+
+**Pascal's rule** (Pascal's formula). The Newton symbol satisfies the following recurrence relation (Pascal's triangle), for $1 \le k \le n - 1$:
+$$ \binom{n}{k} = \binom{n-1}{k} + \binom{n-1}{k-1}. $$
+The $k$-element subsets are split into those that do not contain a fixed element $x$ and those that contain it.
+
+**The sum of Newton symbols.**
+$$ \sum_{k=0}^{n} \binom{n}{k} = 2^n $$
+The left-hand side counts the subsets of an $n$-element set by their cardinality, the right-hand side counts all subsets at once. The proof by induction uses Pascal's rule.
+
+**The number of occurrences of elements in all subsets.**
+$$ \sum_{k=1}^{n} k \binom{n}{k} = n \, 2^{n-1} $$
+The left-hand side adds up the cardinalities of all subsets. The right-hand side: each of the $n$ elements belongs to $2^{n-1}$ subsets.
+
+=== Summary of the formulas
+
+The number of ways to choose $k$ elements from an $n$-element set:
+
+| choice | without repetition | with repetition |
+| order matters | variations $\frac{n!}{(n-k)!}$ | variations $n^k$ |
+| order does not matter | combinations $\binom{n}{k}$ | combinations $\binom{n+k-1}{k}$ |
+| all elements | permutations $n!$ | permutations $\frac{n!}{n_1! \cdots n_m!}$ |
+
+=== Counting by the complement
+
+**Complement.** If $U$ is any non-empty set (the universal set), $A \subseteq U$, and $|X|$ denotes the cardinality of a set $X$, then
+$$ |A| = |U| - |A^c|. $$
+The method is useful when the condition reads “at least one”: its complement is then “none”. Example: there are $9 \cdot 10^3 - 7 \cdot 8^3 = 5416$ positive 4-digit integers containing at least one digit 2 or 3, because $7 \cdot 8^3$ numbers contain neither 2 nor 3.
+
+Example with a block: there are $\frac{8!}{2! \, 3!} - \frac{7!}{3!} = 3360 - 840 = 2520$ arrangements of the letters of the word WARSZAWA in which the letters W are not next to each other: from all arrangements we subtract those in which WW forms a single block.
+
+=== The inclusion-exclusion principle
+
+**The inclusion-exclusion principle.** The cardinality of a union of sets is computed in two steps. Inclusion: we add up the cardinalities of the sets. Exclusion: we subtract the cardinalities of the intersections, so that no element is counted more than once.
+$$ |A \cup B| = |A| + |B| - |A \cap B| $$
+$$ |A \cup B \cup C| = |A| + |B| + |C| - |A \cap B| - |A \cap C| - |B \cap C| + |A \cap B \cap C| $$
+In general we add the cardinalities of the intersections of an odd number of sets and subtract the cardinalities of the intersections of an even number of sets.
+
+**Divisibility.** The set $\{1, 2, \ldots, n\}$ contains $\lfloor n/d \rfloor$ numbers divisible by $d$. The numbers divisible by 3 and by 5 are the numbers divisible by 15, so $\{1, 2, \ldots, 100\}$ contains $33 + 20 - 6 = 47$ numbers divisible by 3 or 5.
+
+**Onto functions.** By the inclusion-exclusion principle for the sets “the value $i$ is not taken”, the number of functions from a $k$-element set onto an $n$-element set (every value is taken) is
+$$ \sum_{i=0}^{n} (-1)^i \binom{n}{i} (n-i)^k. $$
+Example: there are $5^6 - 5 \cdot 4^6 + 10 \cdot 3^6 - 10 \cdot 2^6 + 5 = 1800$ functions from a 6-element set onto a 5-element set.
+
+=== Non-adjacent elements
+
+**The gap method.** To arrange $k$ elements of one kind and $m$ elements of another kind so that no two elements of the first kind are adjacent, we first arrange the $m$ elements of the second kind. They create $m + 1$ gaps: before the first one, between neighbouring ones and after the last one. The elements of the first kind go into different gaps, which gives
+$$ \binom{m+1}{k} $$
+arrangements when elements of the same kind are not distinguished, and $m! \, k! \binom{m+1}{k}$ when all elements are different. Example: four apples and seven pears in a row with no two apples next to each other: the 7 pears create 8 gaps, so there are $\binom{8}{4} = 70$ arrangements.
+
+**Binary strings without adjacent ones.** There are $\binom{n-k+1}{k}$ binary strings of length $n$ with $k$ ones, no two of which stand next to each other, because the $n - k$ zeros create $n - k + 1$ gaps.
+
+=== Combinations with repetition
+
+**Multiset.** A multiset is a set in which an element may occur several times. It is written in angle brackets, for example $\langle a, a, a, a, b, b, c \rangle$. A multiset is characterised not only by its elements but also by how many times they occur: $\langle a, a, b \rangle \ne \langle a, b \rangle$, although $\{a, a, b\} = \{a, b\}$.
+
+**Combination with repetition.** A $k$-element combination with repetition of $n$ elements is a $k$-element multiset with elements from an $n$-element set (a choice of $k$ objects of $n$ kinds). Their number is
+$$ \binom{n + k - 1}{k} = \binom{n + k - 1}{n - 1}. $$
+
+**The stars and bars model** (stars & bars). The chosen objects are $k$ stars, and $n - 1$ bars separate the kinds. For $n = 5$ kinds of cakes and $k = 12$ cakes the notation
+$$ * * * \mid * \mid * * * * * \mid \mid * * * $$
+stands for the multiset $\langle 1, 1, 1, 2, 3, 3, 3, 3, 3, 5, 5, 5 \rangle$. Every string of $k$ stars and $n - 1$ bars corresponds to exactly one multiset, so it is enough to choose the places of the bars among $n + k - 1$ positions. There are $\binom{16}{4} = 1820$ dozens of cakes of 5 kinds.
+
+**Diophantine equation.** The number of solutions of the equation $x_1 + x_2 + \ldots + x_n = k$ in non-negative integers is $\binom{n + k - 1}{n - 1}$: the variable $x_i$ is the number of stars in the $i$-th interval between the bars. Example: the equation $x_1 + x_2 + x_3 + x_4 = 10$ has $\binom{13}{3} = 286$ solutions.
+
+**Bounds on the variables.**
+- A lower bound $x_i \ge c_i$: the substitution $y_i = x_i - c_i \ge 0$ lowers the right-hand side by $c_i$. There are $\binom{k - 1}{n - 1}$ solutions in positive integers ($x_i \ge 1$).
+- An upper bound $x_i \le c$: the complement or the inclusion-exclusion principle for the sets of solutions in which $x_i \ge c + 1$.
+
+**The symmetric version.** Giving out $k$ identical objects to $n$ distinguishable recipients (children, post boxes, boxes) is the same problem: recipient $i$ receives $x_i$ objects. When the objects are different, each of them chooses its recipient independently, which gives $n^k$ ways.
+
+=== Partitions of a set
+
+**Partition of a set.** A partition of an $n$-element set splits it into disjoint non-empty subsets (blocks) whose union is the whole set. A partition into blocks $A, B, C, \ldots$ corresponds to a string of length $n$ over the alphabet $\{A, B, C, \ldots\}$: the letter in position $i$ says which block the element $i$ belongs to. For example, the string AAAABBBCCD corresponds to the partition $\{\{1, 2, 3, 4\}, \{5, 6, 7\}, \{8, 9\}, \{10\}\}$.
+
+**Ordered partition.** When the blocks are distinguishable (for example, every team has a different topic), the number of partitions of an $n$-element set into blocks with cardinalities $n_1, n_2, \ldots, n_m$, where $n_1 + n_2 + \ldots + n_m = n$, equals the number of permutations with repetition:
+$$ \frac{n!}{n_1! \, n_2! \cdots n_m!} = \binom{n}{n_1} \binom{n - n_1}{n_2} \cdots \binom{n_m}{n_m}. $$
+
+**Unordered partition.** When blocks of the same size are indistinguishable, the result is additionally divided by the number of permutations of the blocks of equal sizes. For $a$ blocks of size $n_1$, $b$ blocks of size $n_2$, $c$ blocks of size $n_3$ and so on:
+$$ \frac{n!}{a! \, (n_1!)^a \; b! \, (n_2!)^b \; c! \, (n_3!)^c \cdots} $$
+Example: a 10-element set can be split into blocks of sizes 4, 2, 2, 2 in $\frac{10!}{4! \, 2! \, 2! \, 2! \cdot 3!} = 3150$ ways. Dividing 19 students into 2 teams of 5 people and 3 teams of 3 people: with different topics $\frac{19!}{(5!)^2 (3!)^3}$, with one topic $\frac{19!}{(5!)^2 (3!)^3 \, 2! \, 3!}$.
+
+**Partition into pairs.** A $2n$-element set can be split into $n$ pairs in
+$$ \frac{(2n)!}{n! \, 2^n} = (2n-1)(2n-3) \cdots 3 \cdot 1 $$
+ways; for example, 16 teams can be put together into 8 pairs in $2\,027\,025$ ways.
+
+=== The Dirichlet pigeonhole principle
+
+**The Dirichlet pigeonhole principle.** If we put $m$ objects into $n$ boxes (drawers) and $m > n$, then some box will receive more than one object.
+
+**The function version.** For any finite sets $A$ and $B$ such that $|A| > |B|$, no function $f: A \to B$ is one-to-one.
+
+**The generalised pigeonhole principle.** Let $f: A \to B$, where $A$ and $B$ are finite sets satisfying the inequality $|A| > n |B|$. Then for at least one $b \in B$ its preimage $f^{-1}[b]$ has more than $n$ elements. Equivalently: if $m$ objects are put into $n$ drawers, then some drawer contains at least $\lceil m/n \rceil$ objects.
+
+**How to apply it.**
+- Decide what the objects are and what the drawers are: colours, months of birth, remainders of division, possible sums, degrees of vertices.
+- A difference $a - b$ is divisible by $d$ if and only if $a$ and $b$ leave the same remainder when divided by $d$. The drawers are then the remainders $0, 1, \ldots, d - 1$.
+- A question “how many must be drawn to be certain” is solved by the worst case: the largest configuration that still does not satisfy the condition, plus 1. Example: with socks of two colours, 3 socks guarantee a pair of one colour.
+- Partial sums $s_j = x_1 + \ldots + x_j$: if two of them leave the same remainder when divided by $n$, then their difference, which is the sum of a contiguous block of the sequence, is divisible by $n$.
+- The degrees of the vertices of a simple graph with $n$ vertices belong to $\{0, 1, \ldots, n - 1\}$, and the degrees 0 and $n - 1$ do not occur together, so $n$ vertices fall into $n - 1$ drawers.

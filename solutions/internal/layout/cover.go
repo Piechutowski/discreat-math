@@ -21,6 +21,20 @@ func coverPage(
 	assert.That(len(planned) == len(document.Chapters), "every chapter has anchors")
 	assert.That(language.code != "", "a cover is written in a language")
 	body := flowBody(header{})
+	rows, err := coverHeadRows(language.coverTitle, language.coverSubtitle, language.coverParagraphs, body)
+	if err != nil {
+		return draw.Page{}, err
+	}
+	contentsRows, err := tableOfContentsRows(document, planned, positions, body, language)
+	if err != nil {
+		return draw.Page{}, err
+	}
+	return coverAssemble(append(rows, contentsRows...), positions)
+}
+
+func coverHeadRows(title string, subtitle string, paragraphs []string, body flow) ([]row, error) {
+	assert.That(title != "" && subtitle != "", "a cover has a title and a subtitle")
+	assert.That(len(paragraphs) > 0, "a cover explains the document")
 	rows := []row{body.rowNew(40, 0, 0, nil)}
 	for _, line := range []struct {
 		text string
@@ -28,28 +42,28 @@ func coverPage(
 		size float64
 		role draw.Role
 	}{
-		{language.coverTitle, fonts.FaceBold, titleSizeMain, draw.RoleHeading},
-		{language.coverSubtitle, fonts.FaceRegular, titleSizeSecond, draw.RoleMuted},
+		{title, fonts.FaceBold, titleSizeMain, draw.RoleHeading},
+		{subtitle, fonts.FaceRegular, titleSizeSecond, draw.RoleMuted},
 	} {
 		lineBox, err := textBox(line.text, line.face, line.size, line.role)
 		if err != nil {
-			return draw.Page{}, err
+			return nil, err
 		}
 		rows = append(rows, body.rowNew(line.size, line.size*0.4, 8, draw.OpsTranslate(lineBox.ops, marginLeft, 0)))
 	}
 	rows = append(rows, body.rowNew(12, 0, 0, nil))
-	for _, paragraph := range language.coverParagraphs {
+	for _, paragraph := range paragraphs {
 		paragraphRowsList, err := paragraphRows([]markup.Inline{markup.Text{Content: paragraph}}, body, 0, 6)
 		if err != nil {
-			return draw.Page{}, err
+			return nil, err
 		}
 		rows = append(rows, paragraphRowsList...)
 	}
-	contentsRows, err := tableOfContentsRows(document, planned, positions, body, language)
-	if err != nil {
-		return draw.Page{}, err
-	}
-	rows = append(rows, contentsRows...)
+	return rows, nil
+}
+
+func coverAssemble(rows []row, positions map[int]anchorPosition) (draw.Page, error) {
+	assert.That(len(rows) > 0, "a cover has rows")
 	cover, err := rowsPaginate(rows)
 	if err != nil {
 		return draw.Page{}, err

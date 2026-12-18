@@ -17,15 +17,43 @@ const (
 	StyleBoldItalic
 )
 
+type Color uint8
+
+const (
+	ColorNone Color = iota
+	ColorRed
+	ColorBlue
+	ColorNavy
+	ColorGreen
+	ColorPurple
+	ColorGrey
+
+	ColorCount
+)
+
+var colorNames = [ColorCount]string{"", "red", "blue", "navy", "green", "purple", "grey"}
+
+func colorFind(name string) (Color, bool) {
+	assert.That(len(colorNames) == int(ColorCount), "every colour has a name")
+	for index := ColorRed; index < ColorCount; index++ {
+		if colorNames[index] == name {
+			return index, true
+		}
+	}
+	return ColorNone, false
+}
+
 type Inline interface{ inline() }
 
 type Text struct {
 	Content string
 	Style   Style
+	Color   Color
 }
 
 type MathInline struct {
-	Math Math
+	Math  Math
+	Color Color
 }
 
 func (Text) inline()       {}
@@ -49,11 +77,17 @@ type Table struct {
 	Rows [][][]Inline
 }
 
+type Heading struct {
+	Inlines []Inline
+	Label   string
+}
+
 func (Paragraph) block() {}
 func (Item) block()      {}
 func (Display) block()   {}
 func (Table) block()     {}
 func (Figure) block()    {}
+func (Heading) block()   {}
 
 type Exercise struct {
 	Section   string
@@ -97,6 +131,9 @@ const (
 	lineFigureStart
 	lineFigureBody
 	lineFigureEnd
+	lineSubheading
+
+	lineKindCount
 )
 
 type sourceLine struct {
@@ -130,6 +167,28 @@ func Parse(source string) (Document, error) {
 		return Document{}, err
 	}
 	assert.That(len(document.Chapters) > 0, "a parsed document must have a chapter")
+	return document, nil
+}
+
+func ParseTheory(source string) (Document, error) {
+	lines, err := linesClassify(source)
+	if err != nil {
+		return Document{}, err
+	}
+	for _, line := range lines {
+		switch line.kind {
+		case lineExercise, lineSection, lineHint, lineSolution:
+			return Document{}, fmt.Errorf("wiersz %d: teoria nie ma zadań, sekcji ani znaczników ? i !", line.number)
+		}
+	}
+	document, err := documentBuild(blocksGroup(lines))
+	if err != nil {
+		return Document{}, err
+	}
+	for _, chapter := range document.Chapters {
+		assert.That(len(chapter.Exercises) == 0, "a theory chapter has no exercises")
+	}
+	assert.That(len(document.Chapters) > 0, "a parsed theory must have a chapter")
 	return document, nil
 }
 
@@ -167,6 +226,7 @@ func lineClassify(text string, number int) sourceLine {
 		prefix string
 		kind   lineKind
 	}{
+		{"=== ", lineSubheading},
 		{"== ", lineSection},
 		{"= ", lineChapter},
 		{"+ ", lineExercise},
@@ -219,8 +279,8 @@ func blocksGroup(lines []sourceLine) []rawBlock {
 }
 
 func blockContinues(current lineKind, next lineKind) bool {
-	assert.That(current <= lineFigureEnd, "current kind must be known")
-	assert.That(next <= lineFigureEnd, "next kind must be known")
+	assert.That(current < lineKindCount, "current kind must be known")
+	assert.That(next < lineKindCount, "next kind must be known")
 	switch current {
 	case lineText, lineItem:
 		return next == lineText
@@ -385,8 +445,12 @@ func exerciseComplete(exercise Exercise) error {
 
 func labelPlain(text string) string {
 	assert.That(text != "", "a label needs text")
+	stripped := text
+	for index := ColorRed; index < ColorCount; index++ {
+		stripped = strings.ReplaceAll(stripped, colorCommand+"{"+colorNames[index]+"}", "")
+	}
 	replacer := strings.NewReplacer("$", "", "\\", "", "{", "", "}", "", "^", "", "_", "", "**", "", "__", "")
-	label := strings.Join(strings.Fields(replacer.Replace(text)), " ")
+	label := strings.Join(strings.Fields(replacer.Replace(stripped)), " ")
 	assert.That(len(label) <= len(text), "a label never grows")
 	return label
 }
@@ -414,12 +478,31 @@ func blockConvert(raw rawBlock) (Block, error) {
 			return nil, fmt.Errorf("wiersz %d: %w", number, err)
 		}
 		return Display{Math: math}, nil
+	case lineSubheading:
+		return headingConvert(raw.lines[0])
 	case lineTable:
 		return tableParse(raw.lines)
 	case lineFigureStart:
 		return figureParse(raw.lines)
 	}
 	return nil, fmt.Errorf("wiersz %d: nieoczekiwany rodzaj bloku", number)
+}
+
+func headingConvert(line sourceLine) (Block, error) {
+	assert.That(line.kind == lineSubheading, "only a subheading line converts to a heading")
+	assert.That(line.number > 0, "a subheading knows its line")
+	if line.text == "" {
+		return nil, fmt.Errorf("wiersz %d: pusty śródtytuł", line.number)
+	}
+	inlines, err := inlineParse(line.text)
+	if err != nil {
+		return nil, fmt.Errorf("wiersz %d: %w", line.number, err)
+	}
+	label := labelPlain(line.text)
+	if label == "" {
+		return nil, fmt.Errorf("wiersz %d: śródtytuł nie ma widocznego tekstu", line.number)
+	}
+	return Heading{Inlines: inlines, Label: label}, nil
 }
 
 func tableParse(lines []sourceLine) (Block, error) {

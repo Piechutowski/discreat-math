@@ -1,0 +1,122 @@
+= 3. Rekurencje
+
+=== Definicja rekurencyjna
+
+**Definicja rekurencyjna.** Ciąg wyrazów (np. symboli, liczb, zbiorów, struktur, procesów) jest zdefiniowany rekurencyjnie, jeśli:
+
+- (P) określony jest pewien skończony zbiór wyrazów ciągu, zazwyczaj kilka pierwszych lub pierwszy wyraz;
+- (R) pozostałe wyrazy ciągu są zdefiniowane za pomocą poprzednich wyrazów ciągu.
+
+Wzór definiujący ciąg w taki sposób nazywamy **równaniem rekurencyjnym** lub **zależnością rekurencyjną**. Warunek (P) podaje **wartości początkowe** (warunki początkowe, brzegowe), a reguła (R) wyznacza kolejno pozostałe wyrazy.
+
+**Relacja rekurencyjna pierwszego rzędu** wyraża każdy wyraz przez wyraz bezpośrednio poprzedzający:
+
+$$ a_n = \varphi(n, a_{n-1}) \quad \text{dla } n > 0, $$
+
+gdzie $\varphi: \N \times X \to X$ jest funkcją, a $X$ jest zbiorem, do którego należą wyrazy ciągu. Dla dowolnego $a_0 \in X$ ta definicja wyznacza ciąg jednoznacznie.
+
+**Relacja rekurencyjna rzędu $k$** korzysta z $k$ poprzednich wyrazów:
+
+$$ a_n = \varphi(n, a_{n-1}, a_{n-2}, \ldots, a_{n-k}) \quad \text{dla } n \ge k. $$
+
+Do zdefiniowania ciągu potrzeba wtedy $k$ wartości początkowych. Przykłady: silnia $S_0 = 1$, $S_n = n \cdot S_{n-1}$ dla $n \ge 1$; ciąg Fibonacciego $F_0 = F_1 = 1$, $F_n = F_{n-1} + F_{n-2}$ dla $n \ge 2$.
+
+**Liniowe równanie rekurencyjne** ma postać
+
+$$ x_n = c_1 x_{n-1} + c_2 x_{n-2} + \cdots + c_k x_{n-k} + f(n) + b, $$
+
+gdzie $c_1, c_2, \ldots, c_k$ są liczbami rzeczywistymi, $f(n)$ jest funkcją $n$ niezależną od wcześniejszych wyrazów, a $b$ jest wyrazem wolnym (stałą). Rozwiązujemy przede wszystkim równania liniowe niejednorodne pierwszego rzędu oraz jednorodne drugiego rzędu ze stałymi współczynnikami.
+
+=== Myślenie rekurencyjne
+
+**Myślenie rekurencyjne.** Wystarczy założyć, że wyraz $a_{n-1}$ (i wcześniejsze) jest znany, i wyrazić $a_n$ przy tym założeniu. Hipoteza indukcyjna w indukcji matematycznej działa podobnie.
+
+Zwykle rozpatrujemy ostatni krok, ostatni element albo brzeg obiektu wielkości $n$ i dzielimy wszystkie możliwości na rozłączne przypadki. Każdy przypadek zostawia mniejszy obiekt tego samego rodzaju, więc jego liczność to wcześniejszy wyraz ciągu. Wynik jest sumą liczności przypadków.
+
+- **Wieże Hanoi.** Aby przestawić $n$ krążków, przenosimy $n - 1$ krążków na bufor ($R_{n-1}$ ruchów), dolny krążek (1 ruch) i znów $n - 1$ krążków ($R_{n-1}$ ruchów): $R_1 = 1$, $R_n = 2R_{n-1} + 1$.
+- **Króliki Fibonacciego.** Na początku $n$-tego miesiąca są wszystkie pary z poprzedniego miesiąca ($F_{n-1}$) oraz nowe pary, po jednej od każdej pary, która ma co najmniej dwa miesiące ($F_{n-2}$): $F_n = F_{n-1} + F_{n-2}$.
+
+=== Słowa nad alfabetem
+
+**Słowa.** $\Sigma$ jest alfabetem (skończonym zbiorem symboli), $\Sigma^n$ zbiorem słów długości $n$ nad $\Sigma$, a $\lambda$ słowem pustym, jedynym słowem długości 0. Wszystkich słów długości $n$ jest $|\Sigma^n| = |\Sigma|^n$.
+
+**Liczenie słów rekurencyjnie.** Niech $B_n$ będzie zbiorem słów z $\Sigma^n$ spełniających warunek, a $s_n = |B_n|$. Wartości $s_0, s_1, s_2$ wyznaczamy, wypisując słowa, np. $B_0 = \{\lambda\}$. Słowa z $B_n$ dzielimy według ostatniej litery:
+
+- jeśli słowo z $B_n$ kończy się literą, którą wolno dopisać do dowolnego słowa z $B_{n-1}$, to takich słów jest $s_{n-1}$;
+- jeśli ostatnia litera narzuca warunek na poprzednią, cofamy się o kolejną literę i liczymy przez $s_{n-2}$ (albo dalsze wyrazy);
+- liczbę słów, które nie spełniają warunku, liczymy jako dopełnienie: wszystkie słowa danej długości minus słowa spełniające warunek, np. słowa z nieparzystą liczbą symbolu $a$ to wszystkie słowa minus słowa z parzystą liczbą $a$.
+
+=== Forma jawna
+
+**Forma jawna (wzór jawny).** Rozwiązać zależność rekurencyjną to znaleźć wyrażenie, w którym poszukiwana wartość $a_n$ jest uzależniona tylko od $n$ (i od wartości początkowych), a nie od poprzednich wyrazów.
+
+| ciąg | relacja rekurencyjna | forma jawna |
+| arytmetyczny, różnica $r$ | $a_{n+1} = a_n + r$ | $a_{n+1} = a_1 + nr$ |
+| geometryczny, iloraz $q$ | $a_{n+1} = q a_n$ | $a_{n+1} = q^n a_1$ |
+
+=== Przydatne sumy
+
+**Suma kolejnych liczb naturalnych:**
+
+$$ 1 + 2 + 3 + \cdots + n = \frac{n(n+1)}{2}, \quad n \in \N $$
+
+**Szereg geometryczny** (suma $n$ kolejnych wyrazów ciągu geometrycznego):
+
+$$ \sum_{k=0}^{n-1} a r^k = a + ar + ar^2 + \cdots + ar^{n-1} = a \frac{1 - r^n}{1 - r}, \quad r \ne 1 $$
+
+Na przykład dla $a = 1$, $r = 2$: $1 + 2 + 2^2 + \cdots + 2^{n-1} = \frac{1 - 2^n}{1 - 2} = 2^n - 1$.
+
+=== Metoda iteracyjna
+
+**Metoda iteracyjna.** Wielokrotnie podstawiamy równanie rekurencyjne do samego siebie (albo wypisujemy kolejne wyrazy, nie wykonując działań), aż widać wzorzec. Wtedy $a_n$ zapisujemy przez wartość początkową i sumę, którą umiemy policzyć. Otrzymany wzór sprawdzamy metodą indukcji matematycznej.
+
+Przykład (wieże Hanoi), $R_1 = 1$, $R_n = 2R_{n-1} + 1$:
+
+$$ R_n = 2(2R_{n-2} + 1) + 1 = \cdots = 2^{n-1} + 2^{n-2} + \cdots + 2^2 + 2 + 1 = 2^n - 1 $$
+
+Krok indukcyjny dowodu: z założenia $R_{n-1} = 2^{n-1} - 1$ mamy $R_n = 2(2^{n-1} - 1) + 1 = 2^n - 1$.
+
+**Typowe wyniki iteracji** (dla ciągu zaczynającego się od $a_0$; gdy dane jest $a_1$, kroków jest $n - 1$):
+
+- dla $a_n = a_{n-1} + f(n)$ mamy $a_n = a_0 + f(1) + f(2) + \cdots + f(n)$;
+- dla $a_n = c \, a_{n-1} + d$ mamy $a_n = c^n a_0 + d(c^{n-1} + \cdots + c + 1)$, a nawias jest sumą geometryczną.
+
+=== Równania liniowe jednorodne o stałych współczynnikach
+
+**Definicja.** Liniowym, jednorodnym równaniem rekurencyjnym rzędu $p$ o stałych współczynnikach nazywa się równanie postaci
+
+$$ x_n = c_1 x_{n-1} + c_2 x_{n-2} + \cdots + c_p x_{n-p} $$
+
+dla pewnych stałych $c_1, c_2, \ldots, c_p \in \R$, $c_p \ne 0$. Warunkiem początkowym (brzegowym) są równości określające $p$ początkowych wyrazów ciągu $x_0, x_1, \ldots, x_{p-1}$. **Rozwiązaniem** równania nazywamy każdy ciąg liczbowy $(x_n)_{n \ge 0}$, który je spełnia.
+
+**Równanie drugiego rzędu** liniowe jednorodne ze stałymi współczynnikami:
+
+$$ a_n = A a_{n-1} + B a_{n-2}, \quad A, B \in \R, \; B \ne 0 $$
+
+**Równanie charakterystyczne.** Jeśli ciąg $1, t, t^2, \ldots, t^n, \ldots$ dla $t \ne 0$ spełnia to równanie, to $t^n = A t^{n-1} + B t^{n-2}$, a po podzieleniu przez $t^{n-2}$:
+
+$$ t^2 = At + B, \quad \text{czyli} \quad t^2 - At - B = 0 $$
+
+**Twierdzenie (przypadek 1, dwa różne pierwiastki).** Jeśli równanie charakterystyczne ma dwa różne pierwiastki $r_1, r_2 \in \R$, to ciąg spełniający $a_n = A a_{n-1} + B a_{n-2}$ ma wzór jawny
+
+$$ a_n = c_1 r_1^n + c_2 r_2^n $$
+
+**Twierdzenie (przypadek 2, jeden pierwiastek).** Jeśli równanie charakterystyczne ma jeden (podwójny) pierwiastek $r \in \R$, to
+
+$$ a_n = c_1 r^n + c_2 n r^n $$
+
+W obu przypadkach $c_1, c_2$ są stałymi, które wyznaczamy z warunków początkowych: podstawiamy $n = 0$ i $n = 1$ i rozwiązujemy układ dwóch równań z $a_0$ i $a_1$.
+
+**Pierwiastki równania kwadratowego** $ax^2 + bx + c = 0$, $a \ne 0$:
+
+$$ x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} $$
+
+Dwa różne pierwiastki rzeczywiste są dla $b^2 - 4ac > 0$, jeden pierwiastek podwójny dla $b^2 - 4ac = 0$.
+
+**Przykład (dwa pierwiastki).** $s_n = s_{n-1} + 2s_{n-2}$, $s_0 = s_1 = 3$. Równanie $t^2 - t - 2 = (t - 2)(t + 1) = 0$ daje $s_n = c_1 \cdot 2^n + c_2 \cdot (-1)^n$. Z $c_1 + c_2 = 3$ i $2c_1 - c_2 = 3$ mamy $c_1 = 2$, $c_2 = 1$, czyli $s_n = 2^{n+1} + (-1)^n$.
+
+**Przykład (jeden pierwiastek).** $s_n = 6s_{n-1} - 9s_{n-2}$, $s_0 = 1$, $s_1 = -3$. Równanie $t^2 - 6t + 9 = (t - 3)^2 = 0$ daje $s_n = c_1 \cdot 3^n + c_2 \cdot n 3^n$. Z $c_1 = 1$ i $3c_1 + 3c_2 = -3$ mamy $c_2 = -2$, czyli $s_n = 3^n - 2n 3^n$.
+
+**Ciąg Fibonacciego** $F_0 = F_1 = 1$, $F_n = F_{n-1} + F_{n-2}$. Równanie charakterystyczne $t^2 - t - 1 = 0$ ma pierwiastki $r_1 = \frac{1 + \sqrt{5}}{2}$ (złota liczba) i $r_2 = \frac{1 - \sqrt{5}}{2}$. Z warunków początkowych $c_1 = \frac{r_1}{\sqrt{5}}$, $c_2 = -\frac{r_2}{\sqrt{5}}$, więc
+
+$$ F_n = \frac{1}{\sqrt{5}} (r_1^{n+1} - r_2^{n+1}) $$
