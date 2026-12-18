@@ -110,6 +110,9 @@ math {
   font-family: "DejaVu Math TeX Gyre", math;
   font-size: 0.98em;
 }
+/* Words inside formulas (\text{...}) in the body font, not the math font. */
+mtext { font-family: "Liberation Sans", Arial, Helvetica, sans-serif; }
+
 /* Chromium ignores columnalign/text-align on mtd but honours justify-items
    (needed for aligned equations). */
 mtd[columnalign="right"] { justify-items: end; }
