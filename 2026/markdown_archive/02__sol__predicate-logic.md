@@ -1,7 +1,7 @@
 # Discrete Mathematics (dr Popieluch): Solutions 2, Predicate Logic
 
 > Worked solutions written by Claude, not by the teacher. Check them against your class notes.
-> They solve the exercises in `02__ex__predicate-logic.md` (source: `pdf/Matematyka Dyskretna (ĆWICZENIA KOMPLET) 2026.pdf`, pages 3 to 4).
+> They solve the exercises in `02__ex__predicate-logic.md` (source: `pdf_pl/00__exercises_complete_set.pdf`, pages 3 to 4).
 
 **Conventions.** $\equiv$ between formulas means "if and only if". Where it matters, we say whether $0 \in \mathbb{N}$; the course uses $\mathbb{N} = \{0, 1, 2, \ldots\}$ in Exercise 5 (the language contains the constant $0$), but answers that change with the other convention are flagged.
 

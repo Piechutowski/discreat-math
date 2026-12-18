@@ -1,6 +1,6 @@
 # Logic (dr Popieluch): Classical Propositional Calculus (*Klasyczny rachunek zdań*)
 
-> Translated from `pdf/KLASYCZNY RACHUNEK ZDAŃ (MP) 2024-25.pdf` (27 pages).
+> Translated from `pdf_pl/01a__propositional_calculus.pdf` (27 pages).
 > Polish terms are given in italics in parentheses, e.g. **tautology** (*tautologia*), so you can match them with the original.
 > Every page carries the header *"WSB, Subject: **Logic**, dr Mariusz Popieluch"*. The Polish abbreviation **KRZ** (*klasyczny rachunek zdań*) is translated as **CPC** (classical propositional calculus).
 > Phrases the teacher highlights in colour are rendered here in **bold**; boxed definitions are rendered as quotation blocks.

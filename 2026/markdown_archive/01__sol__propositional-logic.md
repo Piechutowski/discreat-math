@@ -1,7 +1,7 @@
 # Discrete Mathematics (dr Popieluch): Solutions 1, Propositional Logic
 
 > Worked solutions written by Claude, not by the teacher. Check them against your class notes.
-> They solve the exercises in `01__ex__propositional-logic.md` (source: `pdf/Matematyka Dyskretna (ĆWICZENIA KOMPLET) 2026.pdf`, pages 1 to 2).
+> They solve the exercises in `01__ex__propositional-logic.md` (source: `pdf_pl/00__exercises_complete_set.pdf`, pages 1 to 2).
 
 **Conventions used below.** $1$ means true, $0$ means false. A set of formulas is *consistent* when some valuation makes all of them true at once. For a pair $\alpha, \beta$:
 

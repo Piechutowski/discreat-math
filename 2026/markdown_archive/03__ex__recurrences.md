@@ -1,6 +1,6 @@
 # Discrete Mathematics (dr Popieluch): Exercises 3, Recurrences
 
-> Translated from `pdf/Matematyka Dyskretna (ĆWICZENIA KOMPLET) 2026.pdf`, chapter 3 (pages 5 to 7).
+> Translated from `pdf_pl/00__exercises_complete_set.pdf`, chapter 3 (pages 5 to 7).
 
 > **Notes on the original layout:**
 > - Some parts are printed in very light grey in the original (apparently switched off for this year). They are kept here and marked *(greyed out in the original)*.

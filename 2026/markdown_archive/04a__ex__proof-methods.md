@@ -1,6 +1,6 @@
 # Discrete Mathematics (dr Popieluch): Exercises 4a, Proof Methods
 
-> Translated from `pdf/Matematyka Dyskretna (ĆWICZENIA KOMPLET) 2026.pdf`, chapter 4 "Proof methods" (pages 7 to 8).
+> Translated from `pdf_pl/00__exercises_complete_set.pdf`, chapter 4 "Proof methods" (pages 7 to 8).
 
 > **Notes on the original layout:**
 > - The sheet numbers both this chapter and the next one (combinatorics) as "4."; here they are split into `04a` (proof methods) and `04b` (combinatorics).

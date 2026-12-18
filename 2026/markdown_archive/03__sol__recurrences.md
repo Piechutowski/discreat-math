@@ -2,7 +2,7 @@
 
 > Worked solutions written by Claude, not by the teacher. Check them against your class notes.
 
-> Solutions to the exercises in `03__ex__recurrences.md` (chapter 3 of `pdf/Matematyka Dyskretna (ĆWICZENIA KOMPLET) 2026.pdf`). All closed forms below were checked numerically against the recurrences, and the word counts in Exercises 16 to 19 against a brute-force enumeration.
+> Solutions to the exercises in `03__ex__recurrences.md` (chapter 3 of `pdf_pl/00__exercises_complete_set.pdf`). All closed forms below were checked numerically against the recurrences, and the word counts in Exercises 16 to 19 against a brute-force enumeration.
 
 ## Exercise 1: Number of operations of an algorithm
 

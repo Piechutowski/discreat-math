@@ -1,6 +1,6 @@
 # Discrete Mathematics (dr Popieluch): Mock Test with the Teacher's Answers (*Kolokwium próbne, odpowiedzi*)
 
-> Translated from `pdf/Kolokwium próbne ODPOWIEDZI.pdf` (2 pages). Page header: *Vistula | Discrete Mathematics | Mariusz Popieluch*.
+> Translated from `pdf_pl/00__mock_test_answers.pdf` (2 pages). Page header: *Vistula | Discrete Mathematics | Mariusz Popieluch*.
 > The printed questions are the same as in the mock test; the teacher's answers are handwritten on the sheet in blue ink (the truth table in Question 1 of version 1 is in black). They are transcribed below each question, with his Polish remarks translated.
 > Polish terms are given in italics in parentheses, e.g. **tautology** (*tautologia*), so you can match them with the original.
 

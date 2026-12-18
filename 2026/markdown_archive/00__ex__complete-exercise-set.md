@@ -1,6 +1,6 @@
 # Discrete Mathematics (dr Popieluch): Exercises, Complete Set (*Ćwiczenia, komplet*)
 
-> Translated from `pdf/Matematyka Dyskretna (ĆWICZENIA KOMPLET) 2026.pdf` (29 pages), the whole document in one file.
+> Translated from `pdf_pl/00__exercises_complete_set.pdf` (29 pages), the whole document in one file.
 > Polish terms are given in italics in parentheses, e.g. **tautology** (*tautologia*), so you can match them with the original.
 > In the original some items are printed in colour (red, blue, green, purple); this seems to mark items worked through in class. Answers and hints the teacher printed in light grey are kept and marked as the teacher's. Exercise numbers are kept exactly as printed, even where they repeat or are out of order.
 

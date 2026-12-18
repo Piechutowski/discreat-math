@@ -1,6 +1,6 @@
 # Discrete Mathematics (dr Popieluch): Exercises 1, Propositional Logic
 
-> Translated from `pdf/Matematyka Dyskretna (ĆWICZENIA KOMPLET) 2026.pdf`, pages 1 to 2.
+> Translated from `pdf_pl/00__exercises_complete_set.pdf`, pages 1 to 2.
 > The complete exercise set is split by chapter across the files `01__ex__…` to `07__ex__…` in this folder.
 > In the original some items are printed in red or blue; this seems to mark the items worked through in class and carries no other meaning.
 

@@ -2,7 +2,7 @@
 
 > Worked solutions written by Claude, not by the teacher. Check them against your class notes.
 >
-> Solutions to [[08__test__mock-test]] (`pdf/Kolokwium próbne (2 wersje) Vistula 2026-27.pdf`).
+> Solutions to [[08__test__mock-test]] (`pdf_pl/00__mock_test.pdf`).
 
 ## Version 1
 

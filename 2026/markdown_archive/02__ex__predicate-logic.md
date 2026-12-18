@@ -1,6 +1,6 @@
 # Discrete Mathematics (dr Popieluch): Exercises 2, Predicate Logic
 
-> Translated from `pdf/Matematyka Dyskretna (ĆWICZENIA KOMPLET) 2026.pdf`, pages 3 to 4.
+> Translated from `pdf_pl/00__exercises_complete_set.pdf`, pages 3 to 4.
 > In the original some items are printed in colour (blue, purple, green, red); this seems to mark groups of items worked through in class.
 > Faint grey text in the original (hints that were apparently meant to stay hidden) is reproduced here as "hint" notes.
 

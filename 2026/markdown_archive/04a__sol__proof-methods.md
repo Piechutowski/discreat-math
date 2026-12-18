@@ -2,7 +2,7 @@
 
 > Worked solutions written by Claude, not by the teacher. Check them against your class notes.
 
-> Solutions to the exercises in `04a__ex__proof-methods.md` (chapter 4 "Proof methods" of `pdf/Matematyka Dyskretna (ĆWICZENIA KOMPLET) 2026.pdf`).
+> Solutions to the exercises in `04a__ex__proof-methods.md` (chapter 4 "Proof methods" of `pdf_pl/00__exercises_complete_set.pdf`).
 
 > **Convention.** Whether $0 \in \mathbb{N}$ differs between courses. The proofs below start the induction at $n = 0$ where the statement makes sense there (this also covers the case $\mathbb{N} = \{1, 2, \ldots\}$, since a statement proven for all $n \geq 0$ holds for all $n \geq 1$). Where $n = 0$ matters, it is pointed out.
 

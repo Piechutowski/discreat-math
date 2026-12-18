@@ -1,6 +1,6 @@
 # Discrete Mathematics (dr Popieluch): Elements of Combinatorics (*Elementy kombinatoryki*)
 
-> Translated from `pdf/KOMBINATORYKA.docx`.
+> Translated from `pdf_pl/03__combinatorics.pdf`.
 > Polish terms are given in italics in parentheses, e.g. **permutation** (*permutacja*), so you can match them with the original.
 > Every page carries the header *"(WSB) DISCRETE MATHEMATICS: Elements of Combinatorics. Mariusz Popieluch"*.
 > The last page of the original already contains a passage in English (the "LHS / RHS" argument at the end); it is kept as written.

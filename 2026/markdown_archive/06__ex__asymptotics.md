@@ -1,6 +1,6 @@
 # Discrete Mathematics (dr Popieluch): Exercises 6, Asymptotics
 
-> Translated from `pdf/Matematyka Dyskretna (ĆWICZENIA KOMPLET) 2026.pdf`, chapter 6 (pages 20 to 21).
+> Translated from `pdf_pl/00__exercises_complete_set.pdf`, chapter 6 (pages 20 to 21).
 
 > **Notes on this translation.**
 > - The lines listing which functions belong to which class (printed in red on the sheet) are the teacher's answers to the classification task; they are kept in place, between the exercises, as on the sheet.

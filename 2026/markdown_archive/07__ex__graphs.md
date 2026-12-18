@@ -1,6 +1,6 @@
 # Discrete Mathematics (dr Popieluch): Exercises 7, Graphs
 
-> Translated from `pdf/Matematyka Dyskretna (ĆWICZENIA KOMPLET) 2026.pdf`, chapter "7. Grafy" (pages 21 to 29 of the complete exercise set).
+> Translated from `pdf_pl/00__exercises_complete_set.pdf`, chapter "7. Grafy" (pages 21 to 29 of the complete exercise set).
 
 > **Notes on the translation:**
 > - The sheet mixes several numbering sequences (some numbers repeat, e.g. exercise 9 appears twice, and a few short blocks are numbered 1, 2, 3 again). The teacher's numbering is kept exactly as printed.

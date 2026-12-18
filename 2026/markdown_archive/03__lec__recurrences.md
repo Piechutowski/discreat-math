@@ -1,6 +1,6 @@
 # Discrete Mathematics (dr Popieluch): Recurrences (*Rekurencje*)
 
-> Translated from `pdf/REKURENCJE.pdf` (17 pages, typed lecture notes, WSB Merito Warsaw, lecturer dr Mariusz Popieluch).
+> Translated from `pdf_pl/02__recursion.pdf` (17 pages, typed lecture notes, WSB Merito Warsaw, lecturer dr Mariusz Popieluch).
 > Subtitle of the original: *An introduction to recurrence relations* (*Wprowadzenie do zależności rekurencyjnych*).
 > Polish terms are given in italics in parentheses, e.g. **characteristic equation** (*równanie charakterystyczne*), so you can match them with the original.
 > A few slips in the formulas of the original are corrected here; each correction is marked with a *Translator's note*.

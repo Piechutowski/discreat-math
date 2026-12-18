@@ -2,7 +2,7 @@
 
 > Worked solutions written by Claude, not by the teacher. Check them against your class notes.
 >
-> Solutions to [[06__ex__asymptotics]] (chapter 6 of `pdf/Matematyka Dyskretna (ĆWICZENIA KOMPLET) 2026.pdf`).
+> Solutions to [[06__ex__asymptotics]] (chapter 6 of `pdf_pl/00__exercises_complete_set.pdf`).
 
 ## Definitions and the limit method
 

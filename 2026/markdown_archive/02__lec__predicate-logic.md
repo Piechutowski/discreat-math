@@ -1,6 +1,6 @@
 # Logic (dr Popieluch): Predicate Calculus (*Rachunek predykatów*)
 
-> Translated from `pdf/KLASYCZNY RACHUNEK PREDYKATÓW (MP) 2024-25.pdf` (14 pages).
+> Translated from `pdf_pl/01b__predicate_calculus.pdf` (14 pages).
 > Polish terms are given in italics in parentheses, e.g. **free variable** (*zmienna wolna*), so you can match them with the original.
 
 > **Note on abbreviations:** the teacher uses the Polish abbreviations **KRZ** (*klasyczny rachunek zdań*, the classical propositional calculus) and **KRP** (*klasyczny rachunek predykatów*, the classical predicate calculus, also called the calculus of quantifiers). They are kept here as KRZ and KRP. Negation is written $\sim$, as in the original.

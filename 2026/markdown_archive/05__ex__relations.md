@@ -1,6 +1,6 @@
 # Discrete Mathematics (dr Popieluch): Exercises 5, Relations
 
-> Translated from `pdf/Matematyka Dyskretna (ĆWICZENIA KOMPLET) 2026.pdf`, chapter 5 (pages 17 to 20).
+> Translated from `pdf_pl/00__exercises_complete_set.pdf`, chapter 5 (pages 17 to 20).
 
 > **Notes on this translation.**
 > - The exercise numbers are kept exactly as on the sheet, even where they are out of order or repeated (for example, Exercise 13* appears twice, and the section on equivalence relations starts at 4.1).

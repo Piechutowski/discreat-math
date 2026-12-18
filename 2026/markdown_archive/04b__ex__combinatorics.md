@@ -1,6 +1,6 @@
 # Discrete Mathematics (dr Popieluch): Exercises 4b, Combinatorics and Counting Methods
 
-> Translated from `pdf/Matematyka Dyskretna (ĆWICZENIA KOMPLET) 2026.pdf`, pages 8 to 17 (chapter "4. Kombinatoryka i metody zliczania").
+> Translated from `pdf_pl/00__exercises_complete_set.pdf`, pages 8 to 17 (chapter "4. Kombinatoryka i metody zliczania").
 
 > **Notes on this translation:**
 > - The teacher's numbering restarts in every sub-section and sometimes repeats (for example there are two exercises "25." and two "6."). The numbering is kept exactly as in the sheet; the sub-section headings tell them apart.

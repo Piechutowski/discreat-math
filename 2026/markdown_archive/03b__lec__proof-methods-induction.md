@@ -1,6 +1,6 @@
 # Discrete Mathematics (dr Popieluch): Methods of Proving Theorems and Mathematical Induction (*Metody dowodzenia twierdzeń*)
 
-> Translated from `pdf/INDUKCJA_MATEMATYCZNA.pdf` (lecture notes, 17 pages). Original page header: *Discrete Mathematics (WSB). Mariusz Popieluch.*
+> Translated from `pdf_pl/01c__proof_methods_and_induction.pdf` (lecture notes, 17 pages). Original page header: *Discrete Mathematics (WSB). Mariusz Popieluch.*
 > Polish terms are given in italics in parentheses, e.g. **inductive step** (*krok indukcyjny*), so you can match them with the original.
 > Text the teacher highlighted in red or blue is set in **bold** here. Passages printed in light grey in the original are marked *(grey in the original)*. A few slips in the original are pointed out in *Translator's notes*.
 > Pages 13 to 16 contain pasted excerpts from other sources (two in Polish, several already in English); they are reproduced as in the original.

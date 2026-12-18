@@ -2,7 +2,7 @@
 
 > Worked solutions written by Claude, not by the teacher. Check them against your class notes.
 
-> Solutions to `04b__ex__combinatorics.md` (exercise sheet `pdf/Matematyka Dyskretna (ĆWICZENIA KOMPLET) 2026.pdf`, pages 8 to 17). The numbering and sub-section headings follow the exercise file. Every numeric answer below was also checked by a brute-force computer count (or, for the very large numbers, by brute force on smaller cases of the same formula).
+> Solutions to `04b__ex__combinatorics.md` (exercise sheet `pdf_pl/00__exercises_complete_set.pdf`, pages 8 to 17). The numbering and sub-section headings follow the exercise file. Every numeric answer below was also checked by a brute-force computer count (or, for the very large numbers, by brute force on smaller cases of the same formula).
 
 Notation: $\binom{n}{k} = C(n,k) = \dfrac{n!}{k!\,(n-k)!}$, and $V(n,k) = \dfrac{n!}{(n-k)!}$ is the number of $k$-element variations (ordered selections without repetition).
 

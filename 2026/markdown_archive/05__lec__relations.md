@@ -1,6 +1,6 @@
 # Discrete Mathematics (dr Popieluch): Binary Relations (*Relacje binarne*)
 
-> Translated from `pdf/RELACJE.docx` (lecture notes, 7 pages).
+> Translated from `pdf_pl/04__relations.pdf` (lecture notes, 7 pages).
 > Polish terms are given in italics in parentheses, e.g. **reflexive** (*zwrotna*), so you can match them with the original and with the lectures.
 > Original heading: *WSB Merito, Discrete Mathematics. Lecture: Binary relations in discrete mathematics. Lecturer: dr Mariusz Popieluch.*
 

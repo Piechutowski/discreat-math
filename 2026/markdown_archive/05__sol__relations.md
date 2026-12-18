@@ -2,7 +2,7 @@
 
 > Worked solutions written by Claude, not by the teacher. Check them against your class notes.
 >
-> Solutions to [[05__ex__relations]] (chapter 5 of `pdf/Matematyka Dyskretna (ĆWICZENIA KOMPLET) 2026.pdf`). The numbering follows the exercise sheet.
+> Solutions to [[05__ex__relations]] (chapter 5 of `pdf_pl/00__exercises_complete_set.pdf`). The numbering follows the exercise sheet.
 
 ## Definitions used
 

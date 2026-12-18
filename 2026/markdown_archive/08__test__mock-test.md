@@ -1,6 +1,6 @@
 # Discrete Mathematics (dr Popieluch): Mock Test, 2 versions (*Kolokwium próbne*)
 
-> Translated from `pdf/Kolokwium próbne (2 wersje) Vistula 2026-27.pdf`. Page header: *Vistula | Discrete Mathematics | Mariusz Popieluch*.
+> Translated from `pdf_pl/00__mock_test.pdf`. Page header: *Vistula | Discrete Mathematics | Mariusz Popieluch*.
 > Polish terms are given in italics in parentheses, e.g. **tautology** (*tautologia*), so you can match them with the original.
 
 ## Mock test, version 1 (*wersja 1*)

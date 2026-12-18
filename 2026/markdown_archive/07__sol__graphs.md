@@ -2,7 +2,7 @@
 
 > Worked solutions written by Claude, not by the teacher. Check them against your class notes.
 
-> Solutions to `07__ex__graphs.md` (chapter "7. Grafy" of `pdf/Matematyka Dyskretna (ĆWICZENIA KOMPLET) 2026.pdf`). The numbering follows the exercise sheet, including its repeated numbers.
+> Solutions to `07__ex__graphs.md` (chapter "7. Grafy" of `pdf_pl/00__exercises_complete_set.pdf`). The numbering follows the exercise sheet, including its repeated numbers.
 >
 > **Conventions used below.** A *graph* may have loops and multiple edges unless it is called *simple*. A loop adds $2$ to the degree of its vertex. A *walk* may repeat vertices and edges; a *simple path* (Polish *droga prosta*) is a walk with no repeated edge; a *path with distinct vertices* repeats no vertex. Following the textbook these exercises come from (R. J. Wilson, *Introduction to Graph Theory*), a connected graph is **Eulerian** if it has a closed trail through every edge, **semi-Eulerian** if it is not Eulerian but has an (open) trail through every edge, **Hamiltonian** if it has a cycle through every vertex, and **semi-Hamiltonian** if it is not Hamiltonian but has a path through every vertex.
 
