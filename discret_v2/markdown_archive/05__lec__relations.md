@@ -1,6 +1,7 @@
-# Discrete Mathematics (dr Popieluch): Binary Relations
+# Discrete Mathematics (dr Popieluch): Binary Relations (*Relacje binarne*)
 
 > Translated from `pdf/RELACJE.docx` (lecture notes, 7 pages).
+> Polish terms are given in italics in parentheses, e.g. **reflexive** (*zwrotna*), so you can match them with the original and with the lectures.
 > Original heading: *WSB Merito, Discrete Mathematics. Lecture: Binary relations in discrete mathematics. Lecturer: dr Mariusz Popieluch.*
 
 > **Note:** in the original, the sections "Other examples" and "Common order relations in mathematics" (up to the end) are printed in grey, which suggests supplementary or draft material.
@@ -17,19 +18,19 @@ Binary relations appear in areas as diverse as social networks, databases, relat
 
 Binary relations as subsets of a Cartesian product.
 
-**Reminder:** ordered $n$-tuples $(a_1, a_2, \ldots, a_n)$. What determines a set is only its content, whereas in ordered $n$-tuples the order is crucial (*nomen omen*).
+**Reminder:** ordered $n$-tuples (*n-tki uporządkowane*) $(a_1, a_2, \ldots, a_n)$. What determines a set is only its content, whereas in ordered $n$-tuples the order is crucial (*nomen omen*).
 
 **Example:** For $a \neq b$, $\{a, b\} = \{b, a\}$, but $(a, b) \neq (b, a)$.
 
 ### Definition of the Cartesian product
 
-The **Cartesian product** $A \times B$ is the set of all ordered pairs $(a, b)$ such that $a \in A$ and $b \in B$. If $B = A$, we write $A^2$.
+The **Cartesian product** (*iloczyn kartezjański*) $A \times B$ is the set of all ordered pairs $(a, b)$ such that $a \in A$ and $b \in B$. If $B = A$, we write $A^2$.
 
 The Cartesian product can be defined on more than two sets. The Cartesian product $A_1 \times A_2 \times \ldots \times A_n$ is the set of all ordered $n$-tuples $(a_1, a_2, \ldots, a_n)$ such that $a_1 \in A_1, a_2 \in A_2, \ldots, a_n \in A_n$. If $A_1 = A_2 = \ldots = A_n$, we write $A^n$.
 
 ### Definition of a binary relation
 
-A **binary relation** $R$ between sets $A$ and $B$ is any subset of the Cartesian product $A \times B$, i.e. $R \subseteq A \times B$. If $(x, y) \in R$, we say that the element $x$ is **in relation** $R$ with the element $y$, or that the relation $R$ holds between the elements $x, y$.
+A **binary relation** (*relacja binarna*) $R$ between sets $A$ and $B$ is any subset of the Cartesian product $A \times B$, i.e. $R \subseteq A \times B$. If $(x, y) \in R$, we say that the element $x$ is **in relation** (*jest w relacji*) $R$ with the element $y$, or that the relation $R$ holds between the elements $x, y$.
 
 An alternative notation for $(x, y) \in R$ is $xRy$.
 
@@ -39,31 +40,31 @@ An alternative notation for $(x, y) \in R$ is $xRy$.
 
 **Definition:** Let $R \subseteq A \times B$.
 
-The *domain* (or left domain) is:
+The *domain* (*dziedzina*), or left domain (*dziedzina lewostronna*), is:
 
 $$
 D_L(R) = \{a \in A : \exists_{b \in B}\ aRb\}.
 $$
 
-The *image* (or right domain) is:
+The *image* (*obraz*), or right domain (*dziedzina prawostronna*), is:
 
 $$
 D_R(R) = \{b \in B : \exists_{a \in A}\ aRb\}.
 $$
 
-**Definition:** A relation defined on a set. If $R \subseteq A \times B$ with $B = A$, that is $A \times B = A^2$, we say that the relation $R$ is **defined on the set** $A$.
+**Definition:** A relation defined on a set. If $R \subseteq A \times B$ with $B = A$, that is $A \times B = A^2$, we say that the relation $R$ is **defined on the set** (*określona na zbiorze*) $A$.
 
-**Definition:** Relations with many arguments. An **$n$-ary relation** is any subset of a Cartesian product of $n$ sets $A_1 \times A_2 \times \ldots \times A_n$.
+**Definition:** Relations with many arguments (*relacje wieloargumentowe*). An **$n$-ary relation** (*relacja n-argumentowa*) is any subset of a Cartesian product of $n$ sets $A_1 \times A_2 \times \ldots \times A_n$.
 
 ## Representations of binary relations
 
-### Directed graphs
+### Directed graphs (*grafy skierowane*)
 
-We can represent a binary relation on a set by a **directed graph**. The idea is very simple: if two different elements of the domain, e.g. of $\{a, b, c, d\}$, are related, e.g. $(a, b) \in R$, we represent this by a directed edge (an arrow) from vertex $a$ to vertex $b$.
+We can represent a binary relation on a set by a **directed graph** (*graf skierowany*). The idea is very simple: if two different elements of the domain, e.g. of $\{a, b, c, d\}$, are related, e.g. $(a, b) \in R$, we represent this by a directed edge (an arrow) from vertex $a$ to vertex $b$.
 
 ![[v2lec05_p02_edge-a-to-b.svg|110]]
 
-If some element is related to itself, e.g. $(a, a) \in R$, we represent this by a **loop** from $a$ to $a$.
+If some element is related to itself, e.g. $(a, a) \in R$, we represent this by a **loop** (*pętla*) from $a$ to $a$.
 
 ![[v2lec05_p02_loop.svg|130]]
 
@@ -77,9 +78,9 @@ be a binary relation on the set $A = \{a, b, c, d\}$. It therefore has the follo
 
 ![[v2lec05_p02_example-digraph.svg|260]]
 
-### Binary matrices
+### Binary matrices (*macierze binarne*)
 
-The matrix representation of a binary relation on a set is also very intuitive. The only requirement is that the set on which the relation is defined is ordered, which is of course possible for every set, by Zermelo's theorem. In most cases we will deal with finite matrices, i.e. with relations on finite sets. Each matrix entry $a_{i,j}$ is identified with the element $(i, j) \in A \times A$ of the Cartesian product. If $(i, j) \in R$, then $a_{i,j} = 1$; otherwise $a_{i,j} = 0$.
+The matrix representation (*reprezentacja macierzowa*) of a binary relation on a set is also very intuitive. The only requirement is that the set on which the relation is defined is ordered, which is of course possible for every set, by Zermelo's theorem. In most cases we will deal with finite matrices, i.e. with relations on finite sets. Each matrix entry $a_{i,j}$ is identified with the element $(i, j) \in A \times A$ of the Cartesian product. If $(i, j) \in R$, then $a_{i,j} = 1$; otherwise $a_{i,j} = 0$.
 
 **Example:** Let $R = \{(a,a), (a,b), (b,c), (c,d), (d,c), (d,b)\}$ be a binary relation on the set $A = \{a, b, c, d\}$. The matrix representation of this relation is the matrix $M_R$ (rows and columns in the order $a, b, c, d$):
 
@@ -99,11 +100,11 @@ $$
 | $c$ | 0 | 0 | 0 | 1 |
 | $d$ | 0 | 1 | 1 | 0 |
 
-## Properties of binary relations defined on a set
+## Properties of binary relations defined on a set (*własności relacji binarnych*)
 
-### Reflexivity
+### Reflexivity (*zwrotność*)
 
-A relation $R$ on a set $A$ is ***reflexive*** if for every element $x$ belonging to $A$, $(x, x)$ belongs to $R$:
+A relation $R$ on a set $A$ is ***reflexive*** (*zwrotna*) if for every element $x$ belonging to $A$, $(x, x)$ belongs to $R$:
 
 $$
 \forall x \in A\ \big((x, x) \in R\big).
@@ -118,9 +119,9 @@ $$
 
 **Exercise:** How can the matrix representation be used to count all reflexive relations on an $n$-element set?
 
-### Irreflexivity
+### Irreflexivity (*przeciwzwrotność*)
 
-A relation $R$ on a set $A$ is ***irreflexive*** if for every element $a$ belonging to $A$, $(a, a)$ does not belong to $R$:
+A relation $R$ on a set $A$ is ***irreflexive*** (*przeciwzwrotna*) if for every element $a$ belonging to $A$, $(a, a)$ does not belong to $R$:
 
 $$
 \forall a \in A\ \big((a, a) \notin R\big).
@@ -139,9 +140,9 @@ $$
 
 > **Translator's note:** the original sentence literally reads "that is, every binary relation on a non-empty set is reflexive or (exclusively) irreflexive". As the end of the same remark shows, the intended meaning is that no relation on a non-empty set is both.
 
-### Symmetry
+### Symmetry (*symetria*)
 
-A relation $R$ on a set $A$ is ***symmetric*** if for every pair $(a, b)$ belonging to $R$, the pair $(b, a)$ also belongs to $R$:
+A relation $R$ on a set $A$ is ***symmetric*** (*symetryczna*) if for every pair $(a, b)$ belonging to $R$, the pair $(b, a)$ also belongs to $R$:
 
 $$
 \forall a, b \in A\ \big((a, b) \in R \rightarrow (b, a) \in R\big).
@@ -157,9 +158,9 @@ $$
 
 **Exercise:** How can the matrix representation be used to count all symmetric relations on an $n$-element set?
 
-### Antisymmetry
+### Antisymmetry (*antysymetria*)
 
-A relation $R$ on a set $A$ is ***antisymmetric*** if, whenever a pair $(a, b)$ belongs to $R$ and $(b, a)$ belongs to $R$, we have $a = b$. For clarity, here are equivalent formulations:
+A relation $R$ on a set $A$ is ***antisymmetric*** (*antysymetryczna*) if, whenever a pair $(a, b)$ belongs to $R$ and $(b, a)$ belongs to $R$, we have $a = b$. For clarity, here are equivalent formulations:
 
 $$
 \forall a, b \in A\ \big((a, b) \in R \land a \neq b \rightarrow (b, a) \notin R\big)
@@ -179,9 +180,9 @@ $$
 
 **Remark:** Symmetry and antisymmetry are not mutually exclusive properties, e.g. on the empty set or on a one-element set. Moreover, a relation may be neither symmetric nor antisymmetric, e.g. $A = \{a, b, c\}$, $R = \{(a, b), (b, a), (a, c)\}$.
 
-### Transitivity
+### Transitivity (*przechodniość*)
 
-- A relation $R$ on a set $A$ is ***transitive*** if for every pair $(a, b)$ and $(b, c)$ belonging to $R$, the pair $(a, c)$ also belongs to $R$:
+- A relation $R$ on a set $A$ is ***transitive*** (*przechodnia*) if for every pair $(a, b)$ and $(b, c)$ belonging to $R$, the pair $(a, c)$ also belongs to $R$:
 
 $$
 \forall a, b, c \in A\ \big((a, b) \in R \land (b, c) \in R \rightarrow (a, c) \in R\big).
@@ -195,9 +196,9 @@ $$
 
 **Example:** The relation "greater than" on the set of integers (or of real numbers).
 
-### Seriality
+### Seriality (*seryjność*)
 
-A relation $R$ on a set $A$ is ***serial*** if for every element $a \in A$ there exists $b \in A$ such that $(a, b)$ belongs to $R$. This is analogous to a total function.
+A relation $R$ on a set $A$ is ***serial*** (*seryjna*) if for every element $a \in A$ there exists $b \in A$ such that $(a, b)$ belongs to $R$. This is analogous to a total function (*funkcja pełna*).
 
 $$
 \forall a \in A\ \exists b \in A\ \big((a, b) \in R\big)
@@ -215,9 +216,9 @@ $$
 
 **Exercise:** Let $A = \{a, b, c, d\}$ and $R = \{(a, b), (b, c), (d, a)\}$. Is $R$ a serial relation?
 
-### Euclidean property
+### Euclidean property (*euklidesowość*)
 
-A relation $R$ on a set $A$ is ***Euclidean*** if, whenever some element $a \in A$ is related to elements $b, c \in A$, these elements are also related to each other:
+A relation $R$ on a set $A$ is ***Euclidean*** (*euklidesowa*) if, whenever some element $a \in A$ is related to elements $b, c \in A$, these elements are also related to each other:
 
 $$
 \forall a, b, c \in A\ \Big[\big((a, b) \in R \land (a, c) \in R\big) \rightarrow (b, c) \in R\Big].
@@ -227,13 +228,13 @@ Note that it would also follow from this that $(c, b) \in R$.
 
 **Example:** Belonging to the same group. $(x, y) \in R$ if student $x$ belongs to the same group as student $y$.
 
-**Example:** The congruence relation (mod $n$) is Euclidean.
+**Example:** The congruence relation (*relacja przystawania*) (mod $n$) is Euclidean.
 
-**Exercise:** Prove that if $R$ is a Euclidean relation, then for every $x$ the relation $R$ restricted to the image $R[x]$ is universal.
+**Exercise:** Prove that if $R$ is a Euclidean relation, then for every $x$ the relation $R$ restricted to the image $R[x]$ is universal (*uniwersalna*).
 
-## Transitive closure
+## Transitive closure (*domknięcie przechodnie*)
 
-The **transitive closure** $R^+$ of a binary relation $R$ on a set $A$ is the smallest transitive relation containing $R$.
+The **transitive closure** (*domknięcie przechodnie*) $R^+$ of a binary relation $R$ on a set $A$ is the smallest transitive relation containing $R$.
 
 In other words, the transitive closure extends the relation $R$ by all pairs $(a, c)$ for which there exists a path going through elements $b_1, b_2, \ldots, b_n$ such that $(a, b_1), (b_1, b_2), \ldots, (b_n, c)$ belong to $R$.
 
@@ -243,9 +244,9 @@ If the relation $R$ on the set of people means "is an ancestor of", then the tra
 
 Closures for other properties, i.e. reflexivity, symmetry, equivalence, can be defined similarly.
 
-## Equivalence relations
+## Equivalence relations (*relacje równoważności*)
 
-- A relation $R$ on a set $A$ is an **equivalence relation** if it is reflexive, symmetric and transitive.
+- A relation $R$ on a set $A$ is an **equivalence relation** (*relacja równoważności*) if it is reflexive, symmetric and transitive.
 
 **Example:** The relation $R$ on the set $\{1, 2, 3\}$, $R = \{(1,1), (2,2), (3,3), (2,3), (3,2)\}$.
 
@@ -255,7 +256,7 @@ Closures for other properties, i.e. reflexivity, symmetry, equivalence, can be d
 
 **Exercise:** What properties do the graph representations of equivalence relations have?
 
-**Example:** The relation "is congruent modulo" on the set of integers: $a \equiv b \pmod{n}$ if $n$ divides the difference of $a$ and $b$, i.e. $n \mid a - b$. The notation $a \equiv b \pmod{n}$ is read "$a$ is congruent to $b$ modulo $n$". In other words, $a$ and $b$ differ by a multiple of $n$. For example $5 \equiv 20 \pmod{5}$, $7 \equiv 22 \pmod{5}$, $-1 \equiv 4 \pmod{5}$.
+**Example:** The relation "is congruent modulo" (*jest kongruentna modulo*) on the set of integers: $a \equiv b \pmod{n}$ if $n$ divides (*dzieli*) the difference of $a$ and $b$, i.e. $n \mid a - b$. The notation $a \equiv b \pmod{n}$ is read "$a$ is congruent to $b$ modulo $n$" (*a przystaje do b modulo n*). In other words, $a$ and $b$ differ by a multiple of $n$. For example $5 \equiv 20 \pmod{5}$, $7 \equiv 22 \pmod{5}$, $-1 \equiv 4 \pmod{5}$.
 
 ***Proof***
 
@@ -271,9 +272,9 @@ Closures for other properties, i.e. reflexivity, symmetry, equivalence, can be d
 
 **Example:** The relation "is equivalent to" on the set of linear equations. In linear algebra, the relation "is equivalent to" makes it possible to group equations that have the same solutions.
 
-## Equivalence classes
+## Equivalence classes (*klasy abstrakcji*)
 
-- **Equivalence classes** (literally "abstraction classes", *klasy abstrakcji*) are the division of the set $A$ into groups of elements that are equivalent with respect to a given equivalence relation, i.e. letting $R$ be a relation on the set $A$,
+- **Equivalence classes** (*klasy abstrakcji*, literally "abstraction classes") are the division of the set $A$ into groups of elements that are equivalent with respect to a given equivalence relation, i.e. letting $R$ be a relation on the set $A$,
 
 $$
 [a] = \{b \in A : b \sim a\}.
@@ -293,7 +294,7 @@ $$
 \end{aligned}
 $$
 
-**Definition:** The **quotient set** (quotient space) is the set of all equivalence classes of a given relation.
+**Definition:** The **quotient set**, or quotient space (*przestrzeń ilorazowa*), is the set of all equivalence classes of a given relation.
 
 **Example:**
 
@@ -321,19 +322,19 @@ To finish the proof it suffices to show that $R_A$ is an equivalence relation (t
 
 **Example:** Similarly $\mathbb{Z} = [0]_\equiv \cup [1]_\equiv$, where $\equiv$ is the congruence relation modulo 2; that is, $[0]_\equiv$ is the set of even numbers and $[1]_\equiv$ is the set of odd numbers.
 
-## Common order relations in mathematics
+## Common order relations in mathematics (*relacje porządku*)
 
-### Partial order
+### Partial order (*porządek częściowy*)
 
 **Example:** A partial order on the set of natural numbers.
 
-The relation $\leq$ on the set of natural numbers is a partial order, because it satisfies the conditions of reflexivity, antisymmetry and transitivity.
+The relation $\leq$ on the set of natural numbers is a **partial order** (*porządek częściowy*), because it satisfies the conditions of reflexivity, antisymmetry and transitivity.
 
-**Example:** The subset relation.
+**Example:** The subset relation (*relacja podzbioru*, inclusion).
 
-### Linear order
+### Linear order (*porządek liniowy*)
 
-A **linear order** is a partial order in which for any two elements $a$ and $b$ of $A$, either $(a, b)$ belongs to $R$ or $(b, a)$ belongs to $R$.
+A **linear order** (*porządek liniowy*) is a partial order in which for any two elements $a$ and $b$ of $A$, either $(a, b)$ belongs to $R$ or $(b, a)$ belongs to $R$.
 
 In other words, a linear order defines a relation in which the elements are comparable and can be put in order.
 
