@@ -1,6 +1,6 @@
-= 6. Relacje
+= 5. Relacje
 
-W zestawie ćwiczeń ten dział ma numer 5. Relacja $R$ na zbiorze $A$ jest:
+Relacja $R$ na zbiorze $A$ jest:
 - zwrotna, gdy $\forall x \; xRx$; przeciwzwrotna, gdy $\forall x \; \neg xRx$,
 - symetryczna, gdy $xRy \to yRx$; antysymetryczna, gdy $(xRy \land yRx) \to x = y$,
 - przechodnia, gdy $(xRy \land yRz) \to xRz$,
@@ -8,15 +8,13 @@ W zestawie ćwiczeń ten dział ma numer 5. Relacja $R$ na zbiorze $A$ jest:
 
 Domknięcie przechodnie $R^+$ to najmniejsza relacja przechodnia zawierająca $R$: $x R^+ y$ wtedy i tylko wtedy, gdy z $x$ do $y$ prowadzi ciąg co najmniej jednego kroku relacji $R$.
 
-== Własności relacji
-
 + Zadanie 1
-Dla następujących relacji binarnych, określonych na zbiorze $A = \{0, 1, 2, 3\}$, zapisz każdą relację jako zbiór par uporządkowanych oraz określ, które z własności (zwrotność, przeciwzwrotność, symetria, antysymetria, przechodniość) spełniają te relacje:
+Dla następujących relacji binarnych, określonych na zbiorze $A = \{0, 1, 2, 3\}$, zapisz każdą relację jako zbiór par uporządkowanych oraz określ, które z własności (**zwrotność, przeciwzwrotność, symetria, antysymetria, przechodniość**) spełniają te relacje:
 - a) $(m, n) \in R$, jeśli $m + n = 3$,
 - b) $(m, n) \in R$, jeśli $m - n$ jest liczbą parzystą,
-- c) $(m, n) \in R$, jeśli $m + n \in A$,
-- d) $(m, n) \in R$, jeśli $mn = m$,
-- e) $(m, n) \in R$, jeśli $m = \max\{n, 1\}$.
+- c) $(m, n) \in R$: $m + n \in A$,
+- d) $(m, n) \in R$: $mn = m$,
+- e) $(m, n) \in R$: $m = \max\{n, 1\}$.
 ?
 Wypisz pary, a potem sprawdzaj własności na konkretnych parach. Zwrotność: czy są wszystkie pary $(x, x)$. Symetria: czy każda para ma „lustrzaną”. Antysymetria: czy nie ma dwóch lustrzanych par z różnymi elementami. Przechodniość: dla każdych $(x, y), (y, z)$ szukaj $(x, z)$; jeden brak wystarczy jako kontrprzykład. Pomaga też macierz sąsiedztwa.
 !
@@ -34,10 +32,11 @@ W tabeli: Z = zwrotna, PZ = przeciwzwrotna, S = symetryczna, AS = antysymetryczn
 - e) $n = 0 \Rightarrow m = 1$, $n = 1 \Rightarrow m = 1$, $n = 2 \Rightarrow m = 2$, $n = 3 \Rightarrow m = 3$: $R = \{(1, 0), (1, 1), (2, 2), (3, 3)\}$. Nie zwrotna ($(0, 0) \notin R$), nie przeciwzwrotna, nie symetryczna ($(1, 0)$ bez $(0, 1)$), antysymetryczna, przechodnia (jedyne złożenia to $(1, 1), (1, 0)$ dające $(1, 0) \in R$ oraz złożenia z pętlami).
 
 + Zadanie 2.1
-Podaj domknięcia przechodnie wszystkich relacji w zadaniu 2 (w zestawie nie ma zadania 2 o relacjach, więc chodzi o relacje z zadania 1).
+Podaj domknięcia przechodnie wszystkich relacji w zadaniu 2.
 ?
-Jeśli relacja jest już przechodnia, jest swoim domknięciem. W przeciwnym razie dokładaj pary $(x, z)$ dla każdych $(x, y), (y, z)$ tak długo, aż nic nowego nie przybywa. Patrz na relację jak na graf skierowany: $x R^+ y$, gdy z $x$ da się dojść do $y$.
+W tym rozdziale nie ma zadania 2, więc najpewniej chodzi o relacje z zadania 1. Jeśli relacja jest już przechodnia, jest swoim domknięciem. W przeciwnym razie dokładaj pary $(x, z)$ dla każdych $(x, y), (y, z)$ tak długo, aż nic nowego nie przybywa. Patrz na relację jak na graf skierowany: $x R^+ y$, gdy z $x$ da się dojść do $y$.
 !
+W zestawie nie ma zadania 2 o relacjach, dlatego liczymy domknięcia relacji z zadania 1.
 - a) $R = \{(0, 3), (3, 0), (1, 2), (2, 1)\}$. Z $0$ dochodzimy do $3$ i z powrotem do $0$, podobnie dla $1, 2$. Domknięcie: $R^+ = \{0, 3\}^2 \cup \{1, 2\}^2 = \{(0, 0), (0, 3), (3, 0), (3, 3), (1, 1), (1, 2), (2, 1), (2, 2)\}$.
 - b) Relacja jest przechodnia, więc $R^+ = R$.
 - c) Każdy element jest w relacji z $0$ i $0$ z każdym, więc z $(x, 0), (0, y)$ dostajemy $(x, y)$ dla wszystkich $x, y$: $R^+ = A \times A$ (16 par).
@@ -45,7 +44,9 @@ Jeśli relacja jest już przechodnia, jest swoim domknięciem. W przeciwnym razi
 - e) Relacja jest przechodnia, $R^+ = R$.
 
 + Zadanie 3
-Niech $A$ będzie niepustym zbiorem. Opisz wszystkie własności (zwrotność, przeciwzwrotność, symetria, antysymetria, przechodniość), które spełniają następujące relacje: a) relacja pusta $R = \emptyset$ określona na zbiorze $A$, b) relacja pełna, czyli $R = A \times A$.
+Niech $A$ będzie niepustym zbiorem, opisz wszystkie własności (zwrotność, przeciwzwrotność, …, etc), które spełniają następujące relacje:
+- a) Relacji pustej $R = \emptyset$ określonej na zbiorze $A$
+- b) Relacji pełnej, i.e. $R = A \times A$
 ?
 Własności symetrii, antysymetrii i przechodniości mają postać implikacji: gdy poprzednik nigdy nie zachodzi, implikacja jest prawdziwa. Zwrotność i przeciwzwrotność zależą od tego, czy $A$ ma elementy, oraz od liczby elementów.
 !
@@ -53,7 +54,10 @@ Własności symetrii, antysymetrii i przechodniości mają postać implikacji: g
 - b) $R = A \times A$: zwrotna, nie przeciwzwrotna, symetryczna, przechodnia, więc jest relacją równoważności z jedną klasą $A$. Antysymetryczna tylko wtedy, gdy $|A| = 1$ (dla dwóch różnych $x, y$ mamy $xRy$ i $yRx$).
 
 + Zadanie 4
-(i) Czy relacja antysymetryczna jest przeciwzwrotna? (ii) Czy relacja symetryczna może być antysymetryczna? (iii) Czy relacja symetryczna i zwrotna jest przechodnia? (iv) Czy relacja symetryczna jest przechodnia?
+- (i) Czy relacja antysymetryczna jest przeciwzwrotna?
+- (ii) Czy relacja symetryczna może być antysymetryczna?
+- (iii) Czy relacja symetryczna i zwrotna jest przechodnia?
+- (iv) Czy relacja symetryczna jest przechodnia?
 ?
 Na każde pytanie szukaj małego przykładu lub kontrprzykładu na zbiorze 2 lub 3 elementowym. Dobre przykłady: $\le$, relacja tożsamościowa, relacja „sąsiedztwa” na prostej.
 !
@@ -63,7 +67,7 @@ Na każde pytanie szukaj małego przykładu lub kontrprzykładu na zbiorze 2 lub
 - (iv) **Nie zawsze.** Relacja $\{(1, 2), (2, 1)\}$ jest symetryczna, ale $(1, 2), (2, 1) \in R$, a $(1, 1) \notin R$.
 
 + Zadanie 13*
-Niech $A$ będzie niepustym zbiorem o mocy $n$. Ile jest możliwych relacji (i) zwrotnych (przeciwzwrotnych), (ii) symetrycznych, (iii) antysymetrycznych, które można określić na $A$? (Podpowiedź: do zliczania może się przydać uwzględnienie reprezentacji macierzy sąsiedztwa.) To zadanie występuje w zestawie dwukrotnie, raz także jako zadanie 9* w odpowiedziach.
+Niech $A$ będzie niepustym zbiorem o mocy $n$. Ile jest możliwych relacji (i) zwrotnych (przeciwzwrotnych), (ii) symetrycznych, (iii) antysymetrycznych, które można określić na $A$? (Podpowiedź: do zliczania może się przydać uwzględnienie reprezentacji macierzy sąsiedztwa.)
 ?
 Relacja to macierz $n \times n$ z zerami i jedynkami. Policz, które pola są wymuszone, a które wolne. Na przekątnej jest $n$ pól, poza nią $n^2 - n$, czyli $\binom{n}{2}$ par symetrycznych pól. Dla antysymetrii każda para pól $\{(x, y), (y, x)\}$ ma 3 dozwolone stany.
 !
@@ -72,12 +76,12 @@ Relacja to macierz $n \times n$ z zerami i jedynkami. Policz, które pola są wy
 $$ 2^n \cdot 2^{\frac{n^2 - n}{2}} = 2^{\frac{n^2 + n}{2}}. $$
 - (iii) Antysymetryczna: przekątna dowolna ($2^n$), a para pól $(x, y), (y, x)$ może być w stanie: żadne, tylko $(x, y)$, tylko $(y, x)$, czyli 3 stany:
 $$ 2^n \cdot 3^{\binom{n}{2}}. $$
-Zgadza się to z odpowiedziami w zestawie.
+Zestaw podaje odpowiedź na końcu rozdziału, w części „Odpowiedzi do wybranych zadań”, pod nagłówkiem „Zadanie 9*”. Chodzi o to zadanie: wyniki $2^{n^2 - n}$, $2^n 2^{\frac{n^2 - n}{2}} = 2^{\frac{n^2 + n}{2}}$ i $2^n 3^{\binom{n}{2}}$ zgadzają się z powyższymi. Zestaw drukuje to zadanie dwa razy; drugie wystąpienie jest po zadaniu 12.2.
 
-== Relacje równoważności
+== 5.1. Relacje równoważności
 
 + Zadanie 4.1
-Dana jest relacja binarna określona na zbiorze $\{0, 1\}^3$, taka że $(a, b) \in R$, jeśli $a$ i $b$ różnią się symbolem w dokładnie jednym miejscu, np. $(001, 011) \in R$. Jakie własności ma $R$? To znaczy, ustal czy $R$ jest relacją (i) zwrotną, (ii) przeciwzwrotną, (iii) symetryczną, (iv) antysymetryczną, (v) przechodnią oraz (vi) czy $R$ jest relacją równoważności. Jeśli jest relacją równoważności, to opisz jej klasy abstrakcji.
+Dana jest relacja binarna określona na zbiorze $\{0, 1\}^3$, taka że $(a, b) \in R$, jeśli $a$ i $b$ różnią się symbolem w dokładnie jednym miejscu, np. $(001, 011) \in R$. Jakie własności ma $R$? To znaczy, ustal, czy $R$ jest relacją (i) zwrotną, (ii) przeciwzwrotną, (iii) symetryczną, (iv) antysymetryczną, (v) przechodnią, oraz (vi) czy $R$ jest relacją równoważności. Jeśli jest relacją równoważności, to opisz jej klasy abstrakcji.
 ?
 „Różnią się w dokładnie jednym miejscu” to odległość Hamminga równa 1, czyli sąsiedztwo w sześcianie $Q_3$. Sprawdź, czy słowo różni się od siebie samego, i znajdź łańcuch dwóch kroków, który zmienia dwa bity.
 !
@@ -89,15 +93,15 @@ Dana jest relacja binarna określona na zbiorze $\{0, 1\}^3$, taka że $(a, b) \
 - (vi) Nie jest relacją równoważności.
 
 + Zadanie 4.2
-Dana jest relacja binarna określona na zbiorze $\{0, 1\}^3$, taka że $(a, b) \in R$, jeśli suma jedynek w $a$ i $b$ jest równa (tzn. $a$ i $b$ mają tyle samo jedynek), np. $(101, 011) \in R$. Jakie własności ma $R$? Ustal (i) zwrotność, (ii) przeciwzwrotność, (iii) symetrię, (iv) antysymetrię, (v) przechodniość oraz (vi) czy $R$ jest relacją równoważności. Jeśli jest, opisz jej klasy abstrakcji.
+Dana jest relacja binarna określona na zbiorze $\{0, 1\}^3$, taka że $(a, b) \in R$, jeśli suma jedynek w $a$ i $b$ jest równa, np. $(101, 011) \in R$. Jakie własności ma $R$? To znaczy, ustal, czy $R$ jest relacją (i) zwrotną, (ii) przeciwzwrotną, (iii) symetryczną, (iv) antysymetryczną, (v) przechodnią, oraz (vi) czy $R$ jest relacją równoważności. Jeśli jest relacją równoważności, to opisz jej klasy abstrakcji.
 ?
-Relacja postaci „$f(a) = f(b)$” (tu $f$ = liczba jedynek) jest zawsze relacją równoważności, a jej klasy to zbiory słów o tej samej wartości $f$.
+„Suma jedynek w $a$ i $b$ jest równa” znaczy, że $a$ i $b$ mają tyle samo jedynek. Relacja postaci „$f(a) = f(b)$” (tu $f$ = liczba jedynek) jest zawsze relacją równoważności, a jej klasy to zbiory słów o tej samej wartości $f$.
 !
 $aRb \iff w(a) = w(b)$, gdzie $w$ to liczba jedynek. Relacja jest (i) zwrotna, (ii) nie przeciwzwrotna, (iii) symetryczna, (iv) nie antysymetryczna ($101 \ne 011$ są w relacji w obie strony), (v) przechodnia, (vi) jest relacją równoważności. Klasy abstrakcji (według liczby jedynek):
 $$ \{000\}, \quad \{001, 010, 100\}, \quad \{011, 101, 110\}, \quad \{111\}. $$
 
 + Zadanie 4.3
-Dana jest relacja binarna określona na zbiorze $\{0, 1\}^4$, taka że $(a, b) \in R$, jeśli różnica liczby jedynek w $a$ i $b$ jest podzielna przez 3, np. $(0010, 1111) \in R$, $(0000, 1011) \in R$. Jakie własności ma $R$? Ustal (i uzasadnij prostym argumentem) (i) zwrotność, (ii) przeciwzwrotność, (iii) symetrię, (iv) antysymetrię, (v) przechodniość oraz (vi) czy $R$ jest relacją równoważności. Jeśli jest, opisz jej klasy abstrakcji.
+Dana jest relacja binarna określona na zbiorze $\{0, 1\}^4$, taka że $(a, b) \in R$, jeśli różnica liczby jedynek w $a$ i $b$ jest podzielna przez 3, np. $(0010, 1111) \in R$, $(0000, 1011) \in R$. Jakie własności ma $R$? To znaczy, ustal (i uzasadnij prostym argumentem), czy $R$ jest relacją (i) zwrotną, (ii) przeciwzwrotną, (iii) symetryczną, (iv) antysymetryczną, (v) przechodnią, oraz (vi) czy $R$ jest relacją równoważności. Jeśli jest relacją równoważności, to opisz jej klasy abstrakcji.
 ?
 $3 \mid w(a) - w(b)$ znaczy $w(a) \equiv w(b) \; (\text{mod } 3)$, czyli znowu „równe wartości” funkcji $f(a) = w(a) \mod 3$. Liczby jedynek to $0, \ldots, 4$; pogrupuj je według reszty z dzielenia przez 3 i policz słowa ($\binom{4}{k}$ słów ma $k$ jedynek).
 !
@@ -107,7 +111,7 @@ Relacja to $w(a) \mod 3 = w(b) \mod 3$, więc jest (i) zwrotna ($0$ dzieli się 
 - reszta 2 (2 jedynki): $\{0011, 0101, 0110, 1001, 1010, 1100\}$, 6 słów.
 
 + Zadanie 4.4
-Dana jest relacja binarna określona na zbiorze $\{0, 1\}^4$, taka że $(a, b) \in R$, jeśli różnica liczby jedynek w $a$ i $b$ jest podzielna przez 2, np. $(1010, 1111) \in R$, $(0001, 1011) \in R$. Jakie własności ma $R$? Ustal (i) zwrotność, (ii) przeciwzwrotność, (iii) symetrię, (iv) antysymetrię, (v) przechodniość oraz (vi) czy $R$ jest relacją równoważności. Jeśli jest, opisz jej klasy abstrakcji.
+Dana jest relacja binarna określona na zbiorze $\{0, 1\}^4$, taka że $(a, b) \in R$, jeśli różnica liczby jedynek w $a$ i $b$ jest podzielna przez 2, np. $(1010, 1111) \in R$, $(0001, 1011) \in R$. Jakie własności ma $R$? To znaczy, ustal (i uzasadnij prostym argumentem), czy $R$ jest relacją (i) zwrotną, (ii) przeciwzwrotną, (iii) symetryczną, (iv) antysymetryczną, (v) przechodnią, oraz (vi) czy $R$ jest relacją równoważności. Jeśli jest relacją równoważności, to opisz jej klasy abstrakcji.
 ?
 Tak jak w zadaniu 4.3, tylko modulo 2: liczy się parzystość liczby jedynek.
 !
@@ -116,7 +120,7 @@ Relacja to „ta sama parzystość liczby jedynek”: zwrotna, symetryczna, prze
 - nieparzysta liczba jedynek: cztery słowa z jedną jedynką i cztery z trzema, razem 8 słów.
 
 + Zadanie 5
-Relacja $R$ na zbiorze liczb całkowitych jest określona następująco: $(n, m) \in R$, jeśli $nm \ge 0$. Jakie własności ma $R$? To znaczy, ustal czy $R$ jest relacją (i) zwrotną, (ii) przeciwzwrotną, (iii) symetryczną, (iv) antysymetryczną, (v) przechodnią oraz (vi) czy $R$ jest relacją równoważności.
+Relacja $R$ na zbiorze liczb całkowitych jest określona następująco: $(n, m) \in R$, jeśli $nm \ge 0$. Jakie własności ma $R$? To znaczy, ustal, czy $R$ jest relacją (i) zwrotną, (ii) przeciwzwrotną, (iii) symetryczną, (iv) antysymetryczną, (v) przechodnią, oraz (vi) czy $R$ jest relacją równoważności.
 ?
 $nm \ge 0$ oznacza „liczby nie mają przeciwnych znaków”. Zwróć uwagę na zero: jest w relacji ze wszystkim. To psuje przechodniość.
 !
@@ -127,14 +131,14 @@ $nm \ge 0$ oznacza „liczby nie mają przeciwnych znaków”. Zwróć uwagę na
 - (v) Nie: $(1, 0), (0, -1) \in R$, bo $1 \cdot 0 = 0 \cdot (-1) = 0 \ge 0$, ale $1 \cdot (-1) = -1 < 0$.
 - (vi) Nie jest relacją równoważności (brak przechodniości przez zero). Gdyby usunąć zero, czyli rozważać $\Z \setminus \{0\}$, byłaby równoważnością z klasami „dodatnie” i „ujemne”.
 
-+ Zadanie 6 (wspólny rodzic)
++ Zadanie 6
 Czy następująca relacja jest relacją równoważności (czyli zwrotna, symetryczna i przechodnia)? Relacja $R(a, b)$ określona na zbiorze wszystkich ludzi oznacza, że $a$ i $b$ mają wspólnego rodzica. Uzasadnij swoją odpowiedź.
 ?
 Zwrotność i symetria są oczywiste. Dla przechodniości pomyśl o rodzeństwie przyrodnim: $a$ i $b$ mają wspólną matkę, $b$ i $c$ wspólnego ojca.
 !
 **Nie jest.** Relacja jest zwrotna (każdy ma z sobą wspólnych rodziców) i symetryczna. Nie jest przechodnia: niech $b$ ma matkę $M$ i ojca $O$, niech $a$ będzie dzieckiem $M$ i innego ojca, a $c$ dzieckiem $O$ i innej matki. Wtedy $R(a, b)$ (wspólna matka) i $R(b, c)$ (wspólny ojciec), ale $a$ i $c$ nie mają wspólnego rodzica.
 
-+ Zadanie 6.1 (wspólni rodzice)
++ Zadanie 6.1
 Czy następująca relacja jest relacją równoważności? Relacja $R(a, b)$ określona na zbiorze wszystkich ludzi oznacza, że $a$ i $b$ mają wspólnych rodziców (są rodzeństwem). Jeśli $R$ jest relacją równoważności, to opisz jej klasy abstrakcji.
 ?
 „Obaj rodzice wspólni” to „ta sama para rodziców”, czyli relacja postaci $f(a) = f(b)$, gdzie $f(a)$ = (matka $a$, ojciec $a$).
@@ -150,7 +154,7 @@ Są wszystkie pary $(x, x)$, więc $E$ jest zwrotna. Każda para ma lustrzaną, 
 $$ [a] = \{a, b\}, \qquad [c] = \{c, d, e\}. $$
 
 + Zadanie 8
-Niech $X$ będzie dowolnym $n$-elementowym zbiorem. Określona jest relacja $R$ na $\wp(X)$ w sposób następujący: dla dowolnych $A \subseteq X$ oraz $B \subseteq X$, $(A, B) \in R$, jeśli $|A| = |B|$ (jeśli mają tyle samo elementów). Ustal, czy $R$ jest relacją równoważności. Jeśli jest, opisz klasy abstrakcji $R$.
+Niech $X$ będzie dowolnym $n$-elementowym zbiorem. Określona jest relacja $R$ na $\wp(X)$ w sposób następujący: dla dowolnych $A \subseteq X$ oraz $B \subseteq X$, $(A, B) \in R$, jeśli $|A| = |B|$ (jeśli mają taką samą liczbę elementów). Ustal, czy $R$ jest relacją równoważności. Jeśli jest relacją równoważności, opisz klasy abstrakcji $R$.
 ?
 Znowu postać $f(A) = f(B)$ z $f(A) = |A|$. Jakie wartości może przyjmować moc podzbioru zbioru $n$-elementowego?
 !
@@ -159,7 +163,9 @@ $$ \{A \subseteq X : |A| = k\}, $$
 mająca $\binom{n}{k}$ elementów. Klas jest $n + 1$, a suma ich liczności to $\sum_{k=0}^{n} \binom{n}{k} = 2^n = |\wp(X)|$.
 
 + Zadanie 8.1
-Niech $X$ będzie zbiorem wszystkich niepustych podzbiorów zbioru $\{1, 2, 3\}$: $X = \{\{1\}, \{2\}, \{3\}, \{1, 2\}, \{1, 3\}, \{2, 3\}, \{1, 2, 3\}\}$. Wyznaczmy relację $R$ na zbiorze $X$ następująco: $(A, B) \in R$, jeśli dla wszystkich $A, B \in X$, $A$ i $B$ mają taki sam element najmniejszy. Sprawdź, czy $R$ jest relacją równoważności. Jeśli tak, to wymień klasy abstrakcji $R$.
+Niech $X$ będzie zbiorem wszystkich niepustych podzbiorów zbioru $\{1, 2, 3\}$:
+$$ X = \{\{1\}, \{2\}, \{3\}, \{1, 2\}, \{1, 3\}, \{2, 3\}, \{1, 2, 3\}\} $$
+Wyznaczmy relację $R$ na zbiorze $X$ następująco: $(A, B) \in R$, jeśli dla wszystkich $A, B \in X$, $A$ i $B$ mają taki sam element najmniejszy. Sprawdź, czy $R$ jest relacją równoważności. Jeśli tak, to wymień klasy abstrakcji $R$.
 ?
 Postać $\min A = \min B$. Pogrupuj podzbiory według najmniejszego elementu.
 !
@@ -169,7 +175,7 @@ Postać $\min A = \min B$. Pogrupuj podzbiory według najmniejszego elementu.
 - najmniejszy element 3: $\{\{3\}\}$.
 
 + Zadanie 12.3
-Dana jest relacja binarna $R$ określona na zbiorze liczb całkowitych $\Z$, zdefiniowana następująco: $(m, n) \in R$, jeśli $5 \mid (m^2 - n^2)$, czyli jeśli 5 dzieli (bez reszty) różnicę $m^2$ i $n^2$. Sprawdź, że $R$ jest relacją równoważności i opisz klasy abstrakcji.
+Dana jest relacja binarna $R$ określona na zbiorze liczb całkowitych $\Z$, zdefiniowana w następujący sposób: $(m, n) \in R$, jeśli $5 \mid (m^2 - n^2)$, czyli jeśli 5 dzieli (bez reszty) różnicę $m^2$ i $n^2$. Sprawdź, że $R$ jest relacją równoważności i opisz klasy abstrakcji.
 ?
 $5 \mid m^2 - n^2$ znaczy $m^2 \equiv n^2 \; (\text{mod } 5)$. Policz kwadraty reszt $0, 1, 2, 3, 4$ modulo 5 i pogrupuj reszty dające ten sam kwadrat.
 !
@@ -192,7 +198,7 @@ Każda relacja równoważności wyznacza podział na klasy abstrakcji, a każdy 
 | $2 + 2$ | $\frac{1}{2} \binom{4}{2} = 3$ |
 | $3 + 1$ | $\binom{4}{3} = 4$ |
 | $4$ | 1 |
-Razem $1 + 6 + 3 + 4 + 1 = 15$ relacji równoważności (liczba Bella $B_4$).
+Razem $1 + 6 + 3 + 4 + 1 = 15$ relacji równoważności (liczba Bella $B_4$). Zestaw podaje szarym drukiem „1111 = 1, 112 = 6, 22 = 3, 31 = 4, a więc 15 relacji”. Wynik jest ten sam; w wypisie zestawu brakuje tylko typu 4 (jeden blok, czyli relacja pełna), który daje brakującą do 15 jedną relację.
 
 + Zadanie 11
 Dana jest relacja $R \subseteq \N^2 \times \N^2$: $((k, l), (m, n)) \in R$, jeśli $k + n = l + m$. Sprawdź, że $R$ jest relacją równoważności i opisz klasy abstrakcji.
@@ -206,7 +212,7 @@ Przenieś wyrazy: $k + n = l + m \iff k - l = m - n$. To znowu postać $f(k, l) 
 Klasy abstrakcji to „przekątne” $\{(m, n) \in \N^2 : m - n = d\}$ dla $d \in \Z$, np. $[(0, 0)] = \{(0, 0), (1, 1), (2, 2), \ldots\}$, $[(3, 1)] = \{(2, 0), (3, 1), (4, 2), \ldots\}$, $[(0, 2)] = \{(0, 2), (1, 3), (2, 4), \ldots\}$. Klasa pary $(k, l)$ reprezentuje liczbę całkowitą $k - l$; tak konstruuje się liczby całkowite z naturalnych.
 
 + Zadanie 12
-Dana jest relacja binarna $R$ określona na zbiorze $A = \{-4, -3, -2, -1, 0, 1, 2, 3, 4\}$, zdefiniowana następująco: $(m, n) \in R$, jeśli $3 \mid (m - n)$, czyli jeśli 3 dzieli (bez reszty) różnicę $m$ i $n$. Sprawdź, że $R$ jest relacją równoważności i opisz klasy abstrakcji.
+Dana jest relacja binarna $R$ określona na zbiorze $A = \{-4, -3, -2, -1, 0, 1, 2, 3, 4\}$, zdefiniowana w następujący sposób: $(m, n) \in R$, jeśli $3 \mid (m - n)$, czyli jeśli 3 dzieli (bez reszty) różnicę $m$ i $n$. Sprawdź, że $R$ jest relacją równoważności i opisz klasy abstrakcji.
 ?
 Kongruencja modulo 3: $m R n \iff m \equiv n \; (\text{mod } 3)$. Reszty liczb ujemnych licz tak, by leżały w $\{0, 1, 2\}$, np. $-4 = 3 \cdot (-2) + 2$.
 !
@@ -214,11 +220,11 @@ Zwrotność: $3 \mid 0$. Symetria: $3 \mid d \Rightarrow 3 \mid -d$. Przechodnio
 $$ [0] = \{-3, 0, 3\}, \qquad [1] = \{-2, 1, 4\}, \qquad [2] = \{-4, -1, 2\}. $$
 
 + Zadanie 12.1
-Dana jest relacja binarna $R$ określona na zbiorze $A = \{-7, -6, -5, \ldots, 5, 6, 7\}$, zdefiniowana następująco: $(m, n) \in R$, jeśli $5 \mid (m - n)$. Sprawdź, że $R$ jest relacją równoważności i opisz klasy abstrakcji.
+Dana jest relacja binarna $R$ określona na zbiorze $A = \{-7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7\}$, zdefiniowana w następujący sposób: $(m, n) \in R$, jeśli $5 \mid (m - n)$, czyli jeśli 5 dzieli (bez reszty) różnicę $m$ i $n$. Sprawdź, że $R$ jest relacją równoważności i opisz klasy abstrakcji.
 ?
 Jak w zadaniu 12, tylko modulo 5. Dla każdej reszty $r \in \{0, \ldots, 4\}$ wypisz elementy $A$ postaci $5k + r$.
 !
-Dowód, że to równoważność, jest identyczny jak w zadaniu 12 (z 5 zamiast 3). Klasy abstrakcji:
+W zestawie zamiast „5, 6” wydrukowano „56”; to brak przecinka, zbiór to liczby całkowite od $-7$ do $7$. Dowód, że to równoważność, jest identyczny jak w zadaniu 12 (z 5 zamiast 3). Klasy abstrakcji:
 - $[0] = \{-5, 0, 5\}$,
 - $[1] = \{-4, 1, 6\}$,
 - $[2] = \{-3, 2, 7\}$,
@@ -226,7 +232,7 @@ Dowód, że to równoważność, jest identyczny jak w zadaniu 12 (z 5 zamiast 3
 - $[4] = \{-6, -1, 4\}$.
 
 + Zadanie 12.2
-Dana jest relacja binarna $R$ określona na zbiorze liczb całkowitych $\Z$, zdefiniowana następująco: $(m, n) \in R$, jeśli $5 \mid (m - n)$. Sprawdź, że $R$ jest relacją równoważności i opisz klasy abstrakcji.
+Dana jest relacja binarna $R$ określona na zbiorze liczb całkowitych $\Z$, zdefiniowana w następujący sposób: $(m, n) \in R$, jeśli $5 \mid (m - n)$, czyli jeśli 5 dzieli (bez reszty) różnicę $m$ i $n$. Sprawdź, że $R$ jest relacją równoważności i opisz klasy abstrakcji.
 ?
 Kongruencja modulo 5 na całym $\Z$: klasy to zbiory liczb o tej samej reszcie z dzielenia przez 5.
 !
@@ -234,19 +240,24 @@ Tak jak w zadaniu 12: $5 \mid 0$; $5 \mid d \Rightarrow 5 \mid -d$; $5 \mid m - 
 $$ [r] = \{5k + r : k \in \Z\}, \qquad r = 0, 1, 2, 3, 4, $$
 np. $[2] = \{\ldots, -8, -3, 2, 7, 12, \ldots\}$.
 
-== Relacje euklidesowe
++ Zadanie 13*
+Niech $A$ będzie niepustym zbiorem o mocy $n$. Ile jest możliwych relacji (i) zwrotnych (przeciwzwrotnych), (ii) symetrycznych, (iii) antysymetrycznych, które można określić na $A$? (Podpowiedź: do zliczania może się przydać uwzględnienie reprezentacji macierzy sąsiedztwa.)
+?
+To samo zadanie zestaw drukuje już wcześniej w tym rozdziale, po zadaniu 4. Podpowiedź jest tam: relacja to macierz $n \times n$ z zerami i jedynkami; policz pola wymuszone i wolne.
+!
+To powtórzenie zadania 13* z początku rozdziału, a pełne rozwiązanie jest przy pierwszym wystąpieniu. Wyniki: (i) $2^{n^2 - n}$ relacji zwrotnych i tyle samo przeciwzwrotnych, (ii) $2^{\frac{n^2 + n}{2}}$ relacji symetrycznych, (iii) $2^n \cdot 3^{\binom{n}{2}}$ relacji antysymetrycznych.
 
 + Zadanie 14.1
-Niech $R$ będzie euklidesową relacją binarną na zbiorze $X$, tzn. $(xRy \land xRz) \to yRz$. Pokaż, że dla dowolnego $x \in X$ relacja $R$ rozpatrywana na zbiorze $R^+[x]$, czyli na obrazie $x$ względem przechodniego domknięcia relacji $R$, jest seryjna (każdy element ma następnik: $\forall y \exists z \; yRz$).
+Niech $R$ będzie euklidesową relacją binarną na zbiorze $X$. Pokaż, że dla dowolnego $x \in X$ relacja $R$, rozpatrywana na zbiorze $R^+[x]$, czyli na obrazie $x$ względem przechodniego domknięcia relacji $R$, jest seryjna.
 ?
-Podstaw w definicji relacji euklidesowej $z = y$: z $xRy$ wynika $yRy$. Każdy element $R^+[x]$ ma poprzednika (ostatni krok ścieżki z $x$).
+Relacja euklidesowa spełnia $(xRy \land xRz) \to yRz$. Seryjna znaczy: każdy element ma następnik, $\forall y \exists z \; yRz$. Podstaw w definicji relacji euklidesowej $z = y$: z $xRy$ wynika $yRy$. Każdy element $R^+[x]$ ma poprzednika (ostatni krok ścieżki z $x$).
 !
 Niech $y \in R^+[x]$. Istnieje ścieżka $x = u_0 R u_1 R \cdots R u_k = y$ z $k \ge 1$, więc $u_{k-1} R y$. Z warunku euklidesowego dla $u_{k-1}$, $y$, $y$: z $u_{k-1} R y$ i $u_{k-1} R y$ wynika $y R y$. Zatem $y$ ma następnik $z = y$, który leży w $R^+[x]$. Relacja $R$ obcięta do $R^+[x]$ jest więc seryjna (nawet zwrotna).
 
 + Zadanie 14.2
-Niech $R$ będzie euklidesową relacją binarną na zbiorze $X$. Pokaż, że dla dowolnego $x \in X$ relacja $R$ rozpatrywana na zbiorze $R^+[x]$, czyli na obrazie $x$ względem przechodniego domknięcia relacji $R$, jest uniwersalna (każde dwa elementy są w relacji).
+Niech $R$ będzie euklidesową relacją binarną na zbiorze $X$. Pokaż, że dla dowolnego $x \in X$ relacja $R$, rozpatrywana na zbiorze $R^+[x]$, czyli na obrazie $x$ względem przechodniego domknięcia relacji $R$, jest uniwersalna.
 ?
-Najpierw pokaż, że bezpośrednie następniki $x$ są wszystkie ze sobą w relacji. Potem indukcją po długości ścieżki: jeśli $x R^k u$, to dla każdego $y$ z $xRy$ zachodzi $yRu$ i $uRy$. Na koniec dla $u, v \in R^+[x]$ weź dowolny następnik $y$ elementu $x$ i użyj warunku euklidesowego w punkcie $y$.
+Uniwersalna znaczy: każde dwa elementy są w relacji. Najpierw pokaż, że bezpośrednie następniki $x$ są wszystkie ze sobą w relacji. Potem indukcją po długości ścieżki: jeśli $x R^k u$, to dla każdego $y$ z $xRy$ zachodzi $yRu$ i $uRy$. Na koniec dla $u, v \in R^+[x]$ weź dowolny następnik $y$ elementu $x$ i użyj warunku euklidesowego w punkcie $y$.
 !
 Jeśli $x$ nie ma następników, $R^+[x] = \emptyset$ i teza jest oczywista. Ustalmy więc $y$ z $xRy$.
 
@@ -258,18 +269,18 @@ Dowód indukcyjny po $k$. Dla $k = 1$ mamy $xRu$ i $xRy$, więc z warunku euklid
 
 Przykład pokazujący, że $R^+[x]$ może być większe niż zbiór bezpośrednich następników: $X = \{x, y, w\}$, $R = \{(x, y), (y, y), (y, w), (w, y), (w, w)\}$. Relacja jest euklidesowa, $R^+[x] = \{y, w\}$, a na $\{y, w\}$ relacja jest pełna. Z zadania 14.2 natychmiast wynika też zadanie 14.1.
 
-== Relacja indukowana przez język
-
 + Zadanie 14
-Relacją indukowaną przez język $L \subseteq \Sigma^*$ nazywamy relację $R_L \subseteq \Sigma^* \times \Sigma^*$ (gdzie $\Sigma$ jest skończonym niepustym alfabetem symboli) taką, że $u R_L v \iff \forall z \in \Sigma^* \; (uz \in L \iff vz \in L)$. Relacja $R_L$ jest relacją równoważności. Podać klasy abstrakcji relacji $R_L$ indukowanej przez język $L$ i wyznaczyć indeks (liczbę klas abstrakcji) relacji $R_L$:
-- (a) $L = \{0^m 1 0^k \mid k \ge 1, m \ge 1\}$,
-- (b) $L = \{0 1^k 0^m \mid k \ge 1, m \ge 1\}$,
-- (c) $L = \{0^k 1^m 0 \mid k \ge 1, m \ge 1\}$,
-- (d) $L = \{0, 1, 10, 11, 100, 101, 110, 111, 1000, \ldots\}$ ($L$ jest zbiorem liczb binarnych bez nieznaczących zer),
-- (e) $L = \{w \in \{0, 1\}^* \mid$ liczba symboli 1 w słowie $w$ jest parzysta i liczba symboli 0 w słowie $w$ jest parzysta$\}$,
-- (f) $L = \{0, 1, 01, 10, 010, 101, 0101, 1010, 01010, 10101, \ldots\}$,
-- (g) $L = \{0^n 2 0 1^m 0 \mid n \ge 0, m \ge 0\} \cup \{0^n 2 1 0^m 1 \mid n \ge 0, m \ge 0\}$,
-- (h) $L = \{a^m b^n \mid 100 \ge m \ge n \ge 1\}$.
+Relacją indukowaną przez język $L \subseteq \Sigma^*$ nazywamy relację $R_L \subseteq \Sigma^* \times \Sigma^*$ (gdzie $\Sigma$ jest skończonym niepustym alfabetem symboli) taką, że
+$$ (\forall u, v \in \Sigma^*) \; (u R_L v \iff ((\forall z \in \Sigma^*) \; (uz \in L \iff vz \in L))) $$
+Relacja $R_L$ jest relacją równoważności. Podać klasy abstrakcji relacji $R_L$ indukowanej przez język $L$ i wyznaczyć indeks (liczbę klas abstrakcji) relacji $R_L$.
+- (a) $L = \{0^m 1 0^k \mid k \ge 1, m \ge 1\}$
+- (b) $L = \{0 1^k 0^m \mid k \ge 1, m \ge 1\}$
+- (c) $L = \{0^k 1^m 0 \mid k \ge 1, m \ge 1\}$
+- (d) $L = \{0, 1, 10, 11, 100, 101, 110, 111, 1000, \ldots\}$ ($L$ jest zbiorem liczb binarnych bez nieznaczących zer)
+- (e) $L = \{w \in \{0, 1\}^* \mid$ liczba symboli 1 w słowie $w$ jest parzysta i liczba symboli 0 w słowie $w$ jest parzysta$\}$
+- (f) $L = \{0, 1, 01, 10, 010, 101, 0101, 1010, 01010, 10101, \ldots\}$
+- (g) $L = \{0^n 2 0 1^m 0 \mid n \ge 0, m \ge 0\} \cup \{0^n 2 1 0^m 1 \mid n \ge 0, m \ge 0\}$
+- (h) $L = \{a^m b^n \mid 100 \ge m \ge n \ge 1\}$
 ?
 Dwa słowa są w relacji, gdy „przyszłość” jest dla nich taka sama: te same dopisane końcówki $z$ prowadzą do $L$. Klasy to stany minimalnego automatu skończonego. Strategia: śledź, co trzeba jeszcze przeczytać, aby trafić do $L$, i grupuj przedrostki o tym samym „zapotrzebowaniu”. Zawsze jest klasa „martwa”: słowa, których żadne przedłużenie nie należy do $L$. Aby pokazać, że dwie klasy są różne, podaj jedną końcówkę $z$, która je rozróżnia. Twierdzenie Myhilla-Nerode'a: indeks jest skończony wtedy i tylko wtedy, gdy $L$ jest regularny.
 !

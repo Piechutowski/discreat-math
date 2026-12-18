@@ -2,10 +2,10 @@
 
 Przyjmujemy $\N = \{0, 1, 2, \ldots\}$. Tam, gdzie odpowiedź zależy od tego, czy $0 \in \N$, zaznaczamy to osobno.
 
-== Syntaktyka KRP (tłumaczenia)
+== Syntaktyka KRP (składnia/gramatyka, tłumaczenia)
 
 + Zadanie 1
-Mając do dyspozycji stałe nazwowe $b$: Bolesław Chrobry, $m$: Mieszko I, funkcję $f(x)$: ojciec osoby $x$, oraz predykaty $Z(x)$: $x$ jest zielone, $D(x)$: $x$ jest z drewna, $M(x)$: $x$ jest z metalu, $P(x, y)$: $x$ jest przyczyną $y$, $L(x, y)$: $x$ lubi $y$, $LT(x, y, z)$: $x$ lubi $y$ w momencie $z$, $P(x)$: $x$ jest pączkiem, $x = y$: $x$ jest równe $y$ (lub $x$ jest $y$), wyrazić następujące zdania w języku KRP:
+Mając do dyspozycji stałe nazwowe $b$: Bolesław Chrobry, $m$: Mieszko I, funkcje $f(x)$: ojciec osoby $x$, oraz predykaty $Z(x)$: $x$ jest zielone, $D(x)$: $x$ jest z drewna, $M(x)$: $x$ jest z metalu, $P(x, y)$: $x$ jest przyczyną $y$, $L(x, y)$: $x$ lubi $y$, $LT(x, y, z)$: $x$ lubi $y$ w momencie $z$, $P(x)$: $x$ jest pączkiem, $x = y$: $x$ jest równe $y$ (lub $x$ jest $y$), wyrazić następujące zdania w języku KRP:
 - a) Wszystko jest zielone.
 - b) Niektóre rzeczy są z drewna.
 - c) Każda zielona rzecz jest z drewna.
@@ -56,11 +56,11 @@ W punktach e) do h) zapis $P(y, x)$ czytamy: „$y$ jest przyczyną $x$”.
 == Semantyka KRP (spełnialność, modele)
 
 + Zadanie 2
-Podaj wartości logiczne następujących wyrażeń, gdzie dziedziną jest zbiór $\N$:
+Podaj wartości logiczne następujących wyrażeń, gdzie dziedziną jest zbiór $\N$.
 - (a) $\forall m \exists n (2n = m)$, (b) $\exists n \forall m (2m = n)$, (c) $\forall m \exists n (2m = n)$, (d) $\exists n \forall m (2m = n)$,
-- (e) $\forall m \forall n \neg(2n = m)$, (e′) $\neg \exists m \exists n (2n = m)$, (f) $\forall n \exists m (n < m)$, (g) $\exists m \forall n (n < m)$.
+- (e′) $\neg \exists m \exists n (2n = m)$, (e) $\forall m \forall n \neg(2n = m)$, (f) $\forall n \exists m (n < m)$, (g) $\exists m \forall n (n < m)$.
 
-Podaj wartości logiczne następujących wyrażeń, gdzie dziedziną jest zbiór $\R$:
+Podaj wartości logiczne następujących wyrażeń, gdzie dziedziną jest zbiór $\R$.
 - (a) $\forall x \exists y (xy = 1)$, (b) $\exists y \forall x (xy = 1)$, (c) $\exists x \exists y (xy = 1)$, (d) $\forall x \forall y [(x + y)^2 = x^2 + y^2]$,
 - (e) $\forall x \exists y [(x + y)^2 = x^2 + y^2]$, (f) $\exists y \forall x [(x + y)^2 = x^2 + y^2]$,
 - (g) $\exists x \exists y [(x + 2y = 4) \land (2x - y = 2)]$, (h) $\exists x \exists y [x^2 + y^2 + 1 = 2xy]$.
@@ -71,9 +71,9 @@ Aby obalić $\forall$, wystarczy jeden kontrprzykład. Aby wykazać $\exists$, w
 - (a) Fałsz: dla $m = 1$ nie ma $n \in \N$ z $2n = 1$.
 - (b) Fałsz: dla $m = 0$ i $m = 1$ musiałoby być $n = 0$ i $n = 2$ jednocześnie.
 - (c) Prawda: dla każdego $m$ bierzemy $n = 2m$.
-- (d) Fałsz: to samo zdanie co (b) z przemianowanymi zmiennymi.
-- (e) Fałsz: dla $m = 2$, $n = 1$ mamy $2n = m$.
-- (e′) Fałsz: zdanie jest równoważne (e) na mocy prawa de Morgana dla kwantyfikatorów.
+- (d) Fałsz: zestaw drukuje tu dokładnie to samo zdanie co w (b).
+- (e′) Fałsz: dla $m = 2$, $n = 1$ mamy $2n = m$, więc $\exists m \exists n (2n = m)$ jest prawdą.
+- (e) Fałsz: zdanie jest równoważne (e′) na mocy prawa de Morgana dla kwantyfikatorów.
 - (f) Prawda: $m = n + 1$.
 - (g) Fałsz: dla $n = m$ nie zachodzi $n < m$; żadna liczba nie jest większa od wszystkich, w tym od siebie.
 
@@ -155,7 +155,7 @@ Mając do dyspozycji język arytmetyki z równością $\{0, s, +, \times, <, =\}
 - f) Jest nieskończenie wiele liczb pierwszych.
 - g) Każda liczba parzysta większa od 2 jest sumą dwóch liczb pierwszych (hipoteza Goldbacha).
 ?
-Liczby zapisujemy przez następnik: $1 = s(0)$, $2 = s(s(0))$. „Parzysta” to „równa $y + y$ dla pewnego $y$”, „dzieli” to „istnieje iloraz”. „Nieskończenie wiele” wyrażamy jako „nad każdą liczbą jest jeszcze jedna taka liczba”. Na zajęciach pokazano wzór na liczbę pierwszą: $P(x) \equiv x > s(0) \land \forall y \forall z (y \times z = x \to (y = s(0) \lor z = s(0)))$.
+Tu $s$ to funkcja następnika, $s(x) = x + 1$, więc liczby zapisujemy przez następnik: $1 = s(0)$, $2 = s(s(0))$. „Parzysta” to „równa $y + y$ dla pewnego $y$”, „dzieli” to „istnieje iloraz”. „Nieskończenie wiele” wyrażamy jako „nad każdą liczbą jest jeszcze jedna taka liczba”. Na zajęciach pokazano wzór na liczbę pierwszą: $P(x) \equiv x > s(0) \land \forall y \forall z (y \times z = x \to (y = s(0) \lor z = s(0)))$.
 !
 - a) $\forall x \, (x = x)$
 - b) $P(x) \equiv s(0) < x \land \forall y \forall z \, (y \times z = x \to (y = s(0) \lor z = s(0)))$. Równoważnie: $s(0) < x \land \neg \exists y \exists z \, (s(0) < y \land s(0) < z \land y \times z = x)$.

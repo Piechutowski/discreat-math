@@ -1,9 +1,7 @@
 = 1. Logic: propositional calculus
 
-== Classical propositional calculus
-
 + Exercise 0
-Let $s$ be a string of length 2 made of symbols from $\{0, 1, 2\}$, and define the propositions: $a$ = “the first symbol of $s$ is 0”, $b$ = “the first symbol of $s$ is 1”, $c$ = “the second symbol of $s$ is 1”, $d$ = “the second symbol of $s$ is 2”. Determine the sets $A_1, A_2, A_3$ which contain, respectively, the strings satisfying the conditions:
+Let $s$ be a string of length 2 made of symbols from $\{0, 1, 2\}$, and define the propositions $a, b, c, d$ as follows: $a$ = “the first symbol of $s$ is 0”, $b$ = “the first symbol of $s$ is 1”, $c$ = “the second symbol of $s$ is 1”, $d$ = “the second symbol of $s$ is 2”. Determine the sets $A_1$, $A_2$ and $A_3$ which contain, respectively, the strings satisfying conditions 1, 2 and 3.
 $$ (1)\;\; (a \lor b) \land (c \lor d), \qquad (2)\;\; \neg(a \lor b) \land (c \lor d), \qquad (3)\;\; (\neg a \lor b) \land (c \lor \neg d) $$
 ?
 There are $3^2 = 9$ strings in total. Each atomic proposition says something about one position only, so the conjunction splits into a condition on the first symbol and a condition on the second symbol. Translate each bracket into the set of allowed digits at that position, and a negation into the complement of that set in $\{0, 1, 2\}$.
@@ -152,17 +150,8 @@ A set is consistent when there is one valuation under which **all** formulas of 
 - $\{p, p \to q, q\}$: the valuation $v(p) = v(q) = 1$ satisfies all three formulas. The set **is consistent**.
 - $\{p \to r, q \to r, p \lor q, \neg r\}$: from $\neg r$ we get $v(r) = 0$. Then $p \to r$ forces $v(p) = 0$, and $q \to r$ forces $v(q) = 0$, so $v(p \lor q) = 0$. The set **is not consistent**.
 
-+ Exercise 5.1
-Determine whether the following set of sentences is consistent: {If the backup process completed successfully, then the database is in a safe state. If the maintenance checks completed successfully, then the database is in a safe state. The backup process or the maintenance checks completed successfully. The database is not in a safe state.}
-?
-First formalise: choose propositional variables for the simple sentences and write down four formulas. Compare the resulting set with the third set of exercise 5.
-!
-Let $k$ = “the backup completed successfully”, $s$ = “the maintenance checks completed successfully”, $b$ = “the database is in a safe state”. The set has the form
-$$ \{k \to b, \; s \to b, \; k \lor s, \; \neg b\}. $$
-From $\neg b$ we get $v(b) = 0$. Then $k \to b$ forces $v(k) = 0$, and $s \to b$ forces $v(s) = 0$, which gives $v(k \lor s) = 0$. No valuation satisfies all the sentences, so the set **is not consistent**. This is the same pattern as the last set of exercise 5.
-
 + Exercise 6
-Determine whether the following expressions are true (they say that the propositional calculus formula on the right of $\models$ logically follows from the set of formulas on the left of $\models$). If the relation of logical entailment does not hold, give a counterexample.
+Determine whether the following expressions are true. (Hint: they say that the propositional calculus formula on the right of $\models$ logically follows from the set of formulas on the left of $\models$.) If the relation of logical entailment does not hold, give a counterexample.
 $$ \{p \to q, \neg q\} \models \neg p, \qquad \{p \to r, q \to r, p \lor q\} \models r \land p $$
 $$ \{p \to q, q \to r\} \models p \to r, \qquad \{p \to q, \neg q, (\neg p \lor r) \to \neg r\} \models \neg r $$
 ?
@@ -172,6 +161,15 @@ $\Gamma \models \varphi$ means: every valuation that satisfies all the formulas 
 - $\{p \to r, q \to r, p \lor q\} \models r \land p$: **false**. Counterexample: $v(p) = 0$, $v(q) = 1$, $v(r) = 1$. Premises: $0 \to 1 = 1$, $1 \to 1 = 1$, $0 \lor 1 = 1$, while the conclusion has $v(r \land p) = 0$. (The formula $r$ alone does follow.)
 - $\{p \to q, q \to r\} \models p \to r$: **true** (hypothetical syllogism). If $v(p \to r) = 0$, then $v(p) = 1$, $v(r) = 0$. From $p \to q$ we get $v(q) = 1$, and then $v(q \to r) = 0$, a contradiction.
 - $\{p \to q, \neg q, (\neg p \lor r) \to \neg r\} \models \neg r$: **true**. From the first two premises $v(p) = 0$, so $v(\neg p \lor r) = 1$, and the third premise gives $v(\neg r) = 1$.
+
++ Exercise 5.1
+Determine whether the following set of sentences is consistent. {If the backup process completed successfully, then the database is in a safe state. If the maintenance checks completed successfully, then the database is in a safe state. The backup process or the maintenance checks completed successfully. The database is not in a safe state.}
+?
+First formalise: choose propositional variables for the simple sentences and write down four formulas. Compare the resulting set with the third set of exercise 5.
+!
+Let $k$ = “the backup completed successfully”, $s$ = “the maintenance checks completed successfully”, $b$ = “the database is in a safe state”. The set has the form
+$$ \{k \to b, \; s \to b, \; k \lor s, \; \neg b\}. $$
+From $\neg b$ we get $v(b) = 0$. Then $k \to b$ forces $v(k) = 0$, and $s \to b$ forces $v(s) = 0$, which gives $v(k \lor s) = 0$. No valuation satisfies all the sentences, so the set **is not consistent**. This is the same pattern as the last set of exercise 5.
 
 + Exercise 7
 Consider the following sequence of propositional calculus formulas for $n \in \N$: $\alpha_0 = p$, $\alpha_{n+1} = (\alpha_n) \to p$. For which $n \in \N$ is the sentence $\alpha_n$ a tautology?

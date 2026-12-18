@@ -2,7 +2,7 @@
 
 We take $\N = \{0, 1, 2, \ldots\}$. Where the answer depends on whether $0 \in \N$, we say so separately.
 
-== Syntax of predicate calculus (translations)
+== Syntax of predicate calculus (syntax/grammar, translations)
 
 + Exercise 1
 Using the name constants $b$: Bolesław Chrobry, $m$: Mieszko I, the function $f(x)$: the father of person $x$, and the predicates $Z(x)$: $x$ is green, $D(x)$: $x$ is made of wood, $M(x)$: $x$ is made of metal, $P(x, y)$: $x$ is the cause of $y$, $L(x, y)$: $x$ likes $y$, $LT(x, y, z)$: $x$ likes $y$ at the moment $z$, $P(x)$: $x$ is a doughnut, $x = y$: $x$ is equal to $y$ (or $x$ is $y$), express the following sentences in the language of predicate calculus:
@@ -56,11 +56,11 @@ In items e) to h) we read $P(y, x)$ as: “$y$ is the cause of $x$”.
 == Semantics of predicate calculus (satisfiability, models)
 
 + Exercise 2
-Give the truth values of the following expressions, where the domain is the set $\N$:
+Give the truth values of the following expressions, where the domain is the set $\N$.
 - (a) $\forall m \exists n (2n = m)$, (b) $\exists n \forall m (2m = n)$, (c) $\forall m \exists n (2m = n)$, (d) $\exists n \forall m (2m = n)$,
-- (e) $\forall m \forall n \neg(2n = m)$, (e′) $\neg \exists m \exists n (2n = m)$, (f) $\forall n \exists m (n < m)$, (g) $\exists m \forall n (n < m)$.
+- (e′) $\neg \exists m \exists n (2n = m)$, (e) $\forall m \forall n \neg(2n = m)$, (f) $\forall n \exists m (n < m)$, (g) $\exists m \forall n (n < m)$.
 
-Give the truth values of the following expressions, where the domain is the set $\R$:
+Give the truth values of the following expressions, where the domain is the set $\R$.
 - (a) $\forall x \exists y (xy = 1)$, (b) $\exists y \forall x (xy = 1)$, (c) $\exists x \exists y (xy = 1)$, (d) $\forall x \forall y [(x + y)^2 = x^2 + y^2]$,
 - (e) $\forall x \exists y [(x + y)^2 = x^2 + y^2]$, (f) $\exists y \forall x [(x + y)^2 = x^2 + y^2]$,
 - (g) $\exists x \exists y [(x + 2y = 4) \land (2x - y = 2)]$, (h) $\exists x \exists y [x^2 + y^2 + 1 = 2xy]$.
@@ -71,9 +71,9 @@ To refute $\forall$, one counterexample is enough. To show $\exists$, one exampl
 - (a) False: for $m = 1$ there is no $n \in \N$ with $2n = 1$.
 - (b) False: for $m = 0$ and $m = 1$ we would need $n = 0$ and $n = 2$ at the same time.
 - (c) True: for every $m$ we take $n = 2m$.
-- (d) False: this is the same sentence as (b) with the variables renamed.
-- (e) False: for $m = 2$, $n = 1$ we have $2n = m$.
-- (e′) False: the sentence is equivalent to (e) by De Morgan's law for quantifiers.
+- (d) False: the set prints exactly the same sentence here as in (b).
+- (e′) False: for $m = 2$, $n = 1$ we have $2n = m$, so $\exists m \exists n (2n = m)$ is true.
+- (e) False: the sentence is equivalent to (e′) by De Morgan's law for quantifiers.
 - (f) True: $m = n + 1$.
 - (g) False: for $n = m$ the inequality $n < m$ does not hold; no number is greater than all numbers, itself included.
 
@@ -146,7 +146,7 @@ Since $x^2 + 1 \ge 1 > 0$, the only solution is $y = \frac{1}{x^2 + 1}$.
 - (c) $\R$: **true**, for the same reason.
 
 + Exercise 5
-Using the language of arithmetic with equality $\{0, s, +, \times, <, =\}$ (here $s$ is the successor function, $s(x) = x + 1$), express the following properties and sentences:
+Using the language of arithmetic with equality $\{0, s, +, \times, <, =\}$, express the following properties and sentences:
 - a) Every number is equal to itself.
 - b) $P(x)$: $x$ is a prime number.
 - c) $Q(x)$: $x$ is an even number.
@@ -155,7 +155,7 @@ Using the language of arithmetic with equality $\{0, s, +, \times, <, =\}$ (here
 - f) There are infinitely many prime numbers.
 - g) Every even number greater than 2 is the sum of two prime numbers (Goldbach's conjecture).
 ?
-We write numbers with the successor: $1 = s(0)$, $2 = s(s(0))$. “Even” means “equal to $y + y$ for some $y$”, “divides” means “there is a quotient”. “Infinitely many” is expressed as “above every number there is another such number”. In class the following formula for a prime number was shown: $P(x) \equiv x > s(0) \land \forall y \forall z (y \times z = x \to (y = s(0) \lor z = s(0)))$.
+Here $s$ is the successor function, $s(x) = x + 1$, so we write numbers with it: $1 = s(0)$, $2 = s(s(0))$. “Even” means “equal to $y + y$ for some $y$”, “divides” means “there is a quotient”. “Infinitely many” is expressed as “above every number there is another such number”. In class the following formula for a prime number was shown: $P(x) \equiv x > s(0) \land \forall y \forall z (y \times z = x \to (y = s(0) \lor z = s(0)))$.
 !
 - a) $\forall x \, (x = x)$
 - b) $P(x) \equiv s(0) < x \land \forall y \forall z \, (y \times z = x \to (y = s(0) \lor z = s(0)))$. Equivalently: $s(0) < x \land \neg \exists y \exists z \, (s(0) < y \land s(0) < z \land y \times z = x)$.

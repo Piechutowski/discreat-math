@@ -1,6 +1,6 @@
-= 6. Relations
+= 5. Relations
 
-In the exercise set this chapter has number 5. A relation $R$ on a set $A$ is:
+A relation $R$ on a set $A$ is:
 - reflexive if $\forall x \; xRx$; irreflexive if $\forall x \; \neg xRx$,
 - symmetric if $xRy \to yRx$; antisymmetric if $(xRy \land yRx) \to x = y$,
 - transitive if $(xRy \land yRz) \to xRz$,
@@ -8,15 +8,13 @@ In the exercise set this chapter has number 5. A relation $R$ on a set $A$ is:
 
 The transitive closure $R^+$ is the smallest transitive relation containing $R$: $x R^+ y$ if and only if a sequence of at least one step of the relation $R$ leads from $x$ to $y$.
 
-== Properties of relations
-
 + Exercise 1
-For the following binary relations, defined on the set $A = \{0, 1, 2, 3\}$, write each relation as a set of ordered pairs and determine which of the properties (reflexivity, irreflexivity, symmetry, antisymmetry, transitivity) these relations satisfy:
+For the following binary relations, defined on the set $A = \{0, 1, 2, 3\}$, write each relation as a set of ordered pairs and determine which of the properties (**reflexivity, irreflexivity, symmetry, antisymmetry, transitivity**) these relations satisfy:
 - a) $(m, n) \in R$ if $m + n = 3$,
 - b) $(m, n) \in R$ if $m - n$ is an even number,
-- c) $(m, n) \in R$ if $m + n \in A$,
-- d) $(m, n) \in R$ if $mn = m$,
-- e) $(m, n) \in R$ if $m = \max\{n, 1\}$.
+- c) $(m, n) \in R$: $m + n \in A$,
+- d) $(m, n) \in R$: $mn = m$,
+- e) $(m, n) \in R$: $m = \max\{n, 1\}$.
 ?
 List the pairs, then check the properties on concrete pairs. Reflexivity: are all the pairs $(x, x)$ there. Symmetry: does every pair have its “mirror” pair. Antisymmetry: are there no two mirror pairs with different elements. Transitivity: for all $(x, y), (y, z)$ look for $(x, z)$; one missing pair is enough as a counterexample. The adjacency matrix also helps.
 !
@@ -34,10 +32,11 @@ In the table: R = reflexive, IR = irreflexive, S = symmetric, AS = antisymmetric
 - e) $n = 0 \Rightarrow m = 1$, $n = 1 \Rightarrow m = 1$, $n = 2 \Rightarrow m = 2$, $n = 3 \Rightarrow m = 3$: $R = \{(1, 0), (1, 1), (2, 2), (3, 3)\}$. Not reflexive ($(0, 0) \notin R$), not irreflexive, not symmetric ($(1, 0)$ without $(0, 1)$), antisymmetric, transitive (the only compositions are $(1, 1), (1, 0)$ giving $(1, 0) \in R$ and compositions with loops).
 
 + Exercise 2.1
-Give the transitive closures of all the relations in Exercise 2 (the set has no Exercise 2 about relations, so the relations of Exercise 1 are meant).
+Give the transitive closures of all the relations in Exercise 2.
 ?
-If a relation is already transitive, it is its own closure. Otherwise add the pairs $(x, z)$ for all $(x, y), (y, z)$ until nothing new appears. Look at the relation as a directed graph: $x R^+ y$ when $y$ can be reached from $x$.
+This chapter has no Exercise 2, so most likely the relations of Exercise 1 are meant. If a relation is already transitive, it is its own closure. Otherwise add the pairs $(x, z)$ for all $(x, y), (y, z)$ until nothing new appears. Look at the relation as a directed graph: $x R^+ y$ when $y$ can be reached from $x$.
 !
+The set has no Exercise 2 about relations, so we compute the closures of the relations of Exercise 1.
 - a) $R = \{(0, 3), (3, 0), (1, 2), (2, 1)\}$. From $0$ we reach $3$ and come back to $0$, and similarly for $1, 2$. The closure: $R^+ = \{0, 3\}^2 \cup \{1, 2\}^2 = \{(0, 0), (0, 3), (3, 0), (3, 3), (1, 1), (1, 2), (2, 1), (2, 2)\}$.
 - b) The relation is transitive, so $R^+ = R$.
 - c) Every element is related to $0$ and $0$ is related to every element, so from $(x, 0), (0, y)$ we get $(x, y)$ for all $x, y$: $R^+ = A \times A$ (16 pairs).
@@ -45,7 +44,9 @@ If a relation is already transitive, it is its own closure. Otherwise add the pa
 - e) The relation is transitive, $R^+ = R$.
 
 + Exercise 3
-Let $A$ be a nonempty set. Describe all the properties (reflexivity, irreflexivity, symmetry, antisymmetry, transitivity) satisfied by the following relations: a) the empty relation $R = \emptyset$ defined on the set $A$, b) the full relation, that is, $R = A \times A$.
+Let $A$ be a nonempty set. Describe all the properties (reflexivity, irreflexivity, …, etc.) satisfied by the following relations:
+- a) The empty relation $R = \emptyset$ defined on the set $A$
+- b) The full relation, i.e. $R = A \times A$
 ?
 Symmetry, antisymmetry and transitivity have the form of implications: when the antecedent never holds, the implication is true. Reflexivity and irreflexivity depend on whether $A$ has elements, and on the number of elements.
 !
@@ -53,7 +54,10 @@ Symmetry, antisymmetry and transitivity have the form of implications: when the 
 - b) $R = A \times A$: reflexive, not irreflexive, symmetric, transitive, so it is an equivalence relation with one class $A$. It is antisymmetric only when $|A| = 1$ (for two different $x, y$ we have $xRy$ and $yRx$).
 
 + Exercise 4
-(i) Is an antisymmetric relation irreflexive? (ii) Can a symmetric relation be antisymmetric? (iii) Is a symmetric and reflexive relation transitive? (iv) Is a symmetric relation transitive?
+- (i) Is an antisymmetric relation irreflexive?
+- (ii) Can a symmetric relation be antisymmetric?
+- (iii) Is a symmetric and reflexive relation transitive?
+- (iv) Is a symmetric relation transitive?
 ?
 For every question look for a small example or counterexample on a set with 2 or 3 elements. Good examples: $\le$, the identity relation, the “neighbour” relation on a line.
 !
@@ -63,7 +67,7 @@ For every question look for a small example or counterexample on a set with 2 or
 - (iv) **Not always.** The relation $\{(1, 2), (2, 1)\}$ is symmetric, but $(1, 2), (2, 1) \in R$, while $(1, 1) \notin R$.
 
 + Exercise 13*
-Let $A$ be a nonempty set of cardinality $n$. How many possible (i) reflexive (irreflexive), (ii) symmetric, (iii) antisymmetric relations can be defined on $A$? (Hint: for the counting it may help to consider the adjacency matrix representation.) This exercise appears twice in the set, and the answers also give it as Exercise 9*.
+Let $A$ be a nonempty set of cardinality $n$. How many possible (i) reflexive (irreflexive), (ii) symmetric, (iii) antisymmetric relations can be defined on $A$? (Hint: for the counting it may help to consider the adjacency matrix representation.)
 ?
 A relation is an $n \times n$ matrix of zeros and ones. Count which entries are forced and which are free. There are $n$ entries on the diagonal and $n^2 - n$ off it, that is, $\binom{n}{2}$ pairs of symmetric entries. For antisymmetry every pair of entries $\{(x, y), (y, x)\}$ has 3 allowed states.
 !
@@ -72,9 +76,9 @@ A relation is an $n \times n$ matrix of zeros and ones. Count which entries are 
 $$ 2^n \cdot 2^{\frac{n^2 - n}{2}} = 2^{\frac{n^2 + n}{2}}. $$
 - (iii) Antisymmetric: the diagonal is free ($2^n$), and the pair of entries $(x, y), (y, x)$ can be in the state: neither, only $(x, y)$, only $(y, x)$, that is, 3 states:
 $$ 2^n \cdot 3^{\binom{n}{2}}. $$
-This agrees with the answers in the set.
+The set gives the answer at the end of the chapter, in “Answers to selected exercises”, under the heading “Exercise 9*”. It means this exercise: its results $2^{n^2 - n}$, $2^n 2^{\frac{n^2 - n}{2}} = 2^{\frac{n^2 + n}{2}}$ and $2^n 3^{\binom{n}{2}}$ agree with the ones above. The set prints this exercise twice; the second occurrence comes after Exercise 12.2.
 
-== Equivalence relations
+== 5.1. Equivalence relations
 
 + Exercise 4.1
 A binary relation is defined on the set $\{0, 1\}^3$ such that $(a, b) \in R$ if $a$ and $b$ differ by a symbol in exactly one position, e.g. $(001, 011) \in R$. What properties does $R$ have? That is, determine whether $R$ is (i) reflexive, (ii) irreflexive, (iii) symmetric, (iv) antisymmetric, (v) transitive, and (vi) whether $R$ is an equivalence relation. If it is an equivalence relation, describe its equivalence classes.
@@ -89,7 +93,7 @@ A binary relation is defined on the set $\{0, 1\}^3$ such that $(a, b) \in R$ if
 - (vi) It is not an equivalence relation.
 
 + Exercise 4.2
-A binary relation is defined on the set $\{0, 1\}^3$ such that $(a, b) \in R$ if the number of ones in $a$ and in $b$ is equal, e.g. $(101, 011) \in R$. What properties does $R$ have? Determine (i) reflexivity, (ii) irreflexivity, (iii) symmetry, (iv) antisymmetry, (v) transitivity, and (vi) whether $R$ is an equivalence relation. If it is, describe its equivalence classes.
+A binary relation is defined on the set $\{0, 1\}^3$ such that $(a, b) \in R$ if the number of ones in $a$ and in $b$ is equal, e.g. $(101, 011) \in R$. What properties does $R$ have? That is, determine whether $R$ is (i) reflexive, (ii) irreflexive, (iii) symmetric, (iv) antisymmetric, (v) transitive, and (vi) whether $R$ is an equivalence relation. If it is an equivalence relation, describe its equivalence classes.
 ?
 A relation of the form “$f(a) = f(b)$” (here $f$ = the number of ones) is always an equivalence relation, and its classes are the sets of words with the same value of $f$.
 !
@@ -97,7 +101,7 @@ $aRb \iff w(a) = w(b)$, where $w$ is the number of ones. The relation is (i) ref
 $$ \{000\}, \quad \{001, 010, 100\}, \quad \{011, 101, 110\}, \quad \{111\}. $$
 
 + Exercise 4.3
-A binary relation is defined on the set $\{0, 1\}^4$ such that $(a, b) \in R$ if the difference between the numbers of ones in $a$ and in $b$ is divisible by 3, e.g. $(0010, 1111) \in R$, $(0000, 1011) \in R$. What properties does $R$ have? Determine (and justify with a simple argument) (i) reflexivity, (ii) irreflexivity, (iii) symmetry, (iv) antisymmetry, (v) transitivity, and (vi) whether $R$ is an equivalence relation. If it is, describe its equivalence classes.
+A binary relation is defined on the set $\{0, 1\}^4$ such that $(a, b) \in R$ if the difference between the numbers of ones in $a$ and in $b$ is divisible by 3, e.g. $(0010, 1111) \in R$, $(0000, 1011) \in R$. What properties does $R$ have? That is, determine (and justify with a simple argument) whether $R$ is (i) reflexive, (ii) irreflexive, (iii) symmetric, (iv) antisymmetric, (v) transitive, and (vi) whether $R$ is an equivalence relation. If it is an equivalence relation, describe its equivalence classes.
 ?
 $3 \mid w(a) - w(b)$ means $w(a) \equiv w(b) \; (\text{mod } 3)$, so again “equal values” of the function $f(a) = w(a) \mod 3$. The numbers of ones are $0, \ldots, 4$; group them by the remainder modulo 3 and count the words ($\binom{4}{k}$ words have $k$ ones).
 !
@@ -107,7 +111,7 @@ The relation is $w(a) \mod 3 = w(b) \mod 3$, so it is (i) reflexive ($0$ is divi
 - remainder 2 (2 ones): $\{0011, 0101, 0110, 1001, 1010, 1100\}$, 6 words.
 
 + Exercise 4.4
-A binary relation is defined on the set $\{0, 1\}^4$ such that $(a, b) \in R$ if the difference between the numbers of ones in $a$ and in $b$ is divisible by 2, e.g. $(1010, 1111) \in R$, $(0001, 1011) \in R$. What properties does $R$ have? Determine (i) reflexivity, (ii) irreflexivity, (iii) symmetry, (iv) antisymmetry, (v) transitivity, and (vi) whether $R$ is an equivalence relation. If it is, describe its equivalence classes.
+A binary relation is defined on the set $\{0, 1\}^4$ such that $(a, b) \in R$ if the difference between the numbers of ones in $a$ and in $b$ is divisible by 2, e.g. $(1010, 1111) \in R$, $(0001, 1011) \in R$. What properties does $R$ have? That is, determine (and justify with a simple argument) whether $R$ is (i) reflexive, (ii) irreflexive, (iii) symmetric, (iv) antisymmetric, (v) transitive, and (vi) whether $R$ is an equivalence relation. If it is an equivalence relation, describe its equivalence classes.
 ?
 As in Exercise 4.3, only modulo 2: what matters is the parity of the number of ones.
 !
@@ -127,14 +131,14 @@ $nm \ge 0$ means “the numbers do not have opposite signs”. Pay attention to 
 - (v) No: $(1, 0), (0, -1) \in R$, because $1 \cdot 0 = 0 \cdot (-1) = 0 \ge 0$, but $1 \cdot (-1) = -1 < 0$.
 - (vi) It is not an equivalence relation (transitivity fails through zero). If we removed zero, that is, considered $\Z \setminus \{0\}$, it would be an equivalence with the classes “positive” and “negative”.
 
-+ Exercise 6 (common parent)
-Is the following relation an equivalence relation (that is, reflexive, symmetric and transitive)? The relation $R(a, b)$, defined on the set of all people, means that $a$ and $b$ have a common parent. Justify your answer.
++ Exercise 6
+Is the following relation an equivalence relation (that is, reflexive, symmetric, and transitive)? The relation $R(a, b)$, defined on the set of all people, means that $a$ and $b$ have a common parent. Justify your answer.
 ?
 Reflexivity and symmetry are clear. For transitivity think of half siblings: $a$ and $b$ have a common mother, $b$ and $c$ a common father.
 !
 **No.** The relation is reflexive (everyone shares their parents with themselves) and symmetric. It is not transitive: let $b$ have the mother $M$ and the father $F$, let $a$ be a child of $M$ and another father, and $c$ a child of $F$ and another mother. Then $R(a, b)$ (common mother) and $R(b, c)$ (common father), but $a$ and $c$ have no common parent.
 
-+ Exercise 6.1 (same parents)
++ Exercise 6.1
 Is the following relation an equivalence relation? The relation $R(a, b)$, defined on the set of all people, means that $a$ and $b$ have the same parents (they are siblings). If $R$ is an equivalence relation, describe its equivalence classes.
 ?
 “Both parents in common” means “the same pair of parents”, so it is a relation of the form $f(a) = f(b)$, where $f(a)$ = (the mother of $a$, the father of $a$).
@@ -150,7 +154,7 @@ All the pairs $(x, x)$ are present, so $E$ is reflexive. Every pair has its mirr
 $$ [a] = \{a, b\}, \qquad [c] = \{c, d, e\}. $$
 
 + Exercise 8
-Let $X$ be an arbitrary $n$-element set. A relation $R$ on $\wp(X)$ is defined as follows: for any $A \subseteq X$ and $B \subseteq X$, $(A, B) \in R$ if $|A| = |B|$ (if they have the same number of elements). Determine whether $R$ is an equivalence relation. If it is, describe the equivalence classes of $R$.
+Let $X$ be an arbitrary $n$-element set. A relation $R$ on $\wp(X)$ is defined as follows: for any $A \subseteq X$ and $B \subseteq X$, $(A, B) \in R$ if $|A| = |B|$ (if they have the same number of elements). Determine whether $R$ is an equivalence relation. If it is an equivalence relation, describe the equivalence classes of $R$.
 ?
 Again the form $f(A) = f(B)$ with $f(A) = |A|$. What values can the cardinality of a subset of an $n$-element set take?
 !
@@ -159,7 +163,9 @@ $$ \{A \subseteq X : |A| = k\}, $$
 which has $\binom{n}{k}$ elements. There are $n + 1$ classes, and the sum of their sizes is $\sum_{k=0}^{n} \binom{n}{k} = 2^n = |\wp(X)|$.
 
 + Exercise 8.1
-Let $X$ be the set of all nonempty subsets of the set $\{1, 2, 3\}$: $X = \{\{1\}, \{2\}, \{3\}, \{1, 2\}, \{1, 3\}, \{2, 3\}, \{1, 2, 3\}\}$. Define a relation $R$ on the set $X$ as follows: $(A, B) \in R$ if, for all $A, B \in X$, $A$ and $B$ have the same smallest element. Check whether $R$ is an equivalence relation. If so, list the equivalence classes of $R$.
+Let $X$ be the set of all nonempty subsets of the set $\{1, 2, 3\}$:
+$$ X = \{\{1\}, \{2\}, \{3\}, \{1, 2\}, \{1, 3\}, \{2, 3\}, \{1, 2, 3\}\} $$
+Define a relation $R$ on the set $X$ as follows: $(A, B) \in R$ if, for all $A, B \in X$, $A$ and $B$ have the same smallest element. Check whether $R$ is an equivalence relation. If so, list the equivalence classes of $R$.
 ?
 The form $\min A = \min B$. Group the subsets by their smallest element.
 !
@@ -192,7 +198,7 @@ Every equivalence relation determines a partition into equivalence classes, and 
 | $2 + 2$ | $\frac{1}{2} \binom{4}{2} = 3$ |
 | $3 + 1$ | $\binom{4}{3} = 4$ |
 | $4$ | 1 |
-Together $1 + 6 + 3 + 4 + 1 = 15$ equivalence relations (the Bell number $B_4$).
+Together $1 + 6 + 3 + 4 + 1 = 15$ equivalence relations (the Bell number $B_4$). The set prints in grey “1111 = 1, 112 = 6, 22 = 3, 31 = 4, so 15 relations”. The result is the same; the set's list only leaves out the type 4 (one block, that is, the full relation), which gives the one relation missing up to 15.
 
 + Exercise 11
 Given the relation $R \subseteq \N^2 \times \N^2$: $((k, l), (m, n)) \in R$ if $k + n = l + m$. Check that $R$ is an equivalence relation and describe its equivalence classes.
@@ -214,11 +220,11 @@ Reflexivity: $3 \mid 0$. Symmetry: $3 \mid d \Rightarrow 3 \mid -d$. Transitivit
 $$ [0] = \{-3, 0, 3\}, \qquad [1] = \{-2, 1, 4\}, \qquad [2] = \{-4, -1, 2\}. $$
 
 + Exercise 12.1
-A binary relation $R$ is defined on the set $A = \{-7, -6, -5, \ldots, 5, 6, 7\}$ as follows: $(m, n) \in R$ if $5 \mid (m - n)$. Check that $R$ is an equivalence relation and describe its equivalence classes.
+A binary relation $R$ is defined on the set $A = \{-7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7\}$ as follows: $(m, n) \in R$ if $5 \mid (m - n)$, that is, if 5 divides (without remainder) the difference of $m$ and $n$. Check that $R$ is an equivalence relation and describe its equivalence classes.
 ?
 As in Exercise 12, only modulo 5. For every remainder $r \in \{0, \ldots, 4\}$ list the elements of $A$ of the form $5k + r$.
 !
-The proof that this is an equivalence is the same as in Exercise 12 (with 5 instead of 3). The equivalence classes:
+The original set prints “56” instead of “5, 6”; a comma is missing, and the set is the integers from $-7$ to $7$. The proof that this is an equivalence is the same as in Exercise 12 (with 5 instead of 3). The equivalence classes:
 - $[0] = \{-5, 0, 5\}$,
 - $[1] = \{-4, 1, 6\}$,
 - $[2] = \{-3, 2, 7\}$,
@@ -226,7 +232,7 @@ The proof that this is an equivalence is the same as in Exercise 12 (with 5 inst
 - $[4] = \{-6, -1, 4\}$.
 
 + Exercise 12.2
-A binary relation $R$ is defined on the set of integers $\Z$ as follows: $(m, n) \in R$ if $5 \mid (m - n)$. Check that $R$ is an equivalence relation and describe its equivalence classes.
+A binary relation $R$ is defined on the set of integers $\Z$ as follows: $(m, n) \in R$ if $5 \mid (m - n)$, that is, if 5 divides (without remainder) the difference of $m$ and $n$. Check that $R$ is an equivalence relation and describe its equivalence classes.
 ?
 Congruence modulo 5 on the whole of $\Z$: the classes are the sets of numbers with the same remainder modulo 5.
 !
@@ -234,19 +240,24 @@ As in Exercise 12: $5 \mid 0$; $5 \mid d \Rightarrow 5 \mid -d$; $5 \mid m - n$ 
 $$ [r] = \{5k + r : k \in \Z\}, \qquad r = 0, 1, 2, 3, 4, $$
 e.g. $[2] = \{\ldots, -8, -3, 2, 7, 12, \ldots\}$.
 
-== Euclidean relations
++ Exercise 13*
+Let $A$ be a nonempty set of cardinality $n$. How many possible (i) reflexive (irreflexive), (ii) symmetric, (iii) antisymmetric relations can be defined on $A$? (Hint: for the counting it may help to consider the adjacency matrix representation.)
+?
+The set already prints the same exercise earlier in this chapter, after Exercise 4. The hint is there: a relation is an $n \times n$ matrix of zeros and ones; count the forced and the free entries.
+!
+This repeats Exercise 13* from the beginning of the chapter, and the full solution is at its first occurrence. Results: (i) $2^{n^2 - n}$ reflexive relations and as many irreflexive ones, (ii) $2^{\frac{n^2 + n}{2}}$ symmetric relations, (iii) $2^n \cdot 3^{\binom{n}{2}}$ antisymmetric relations.
 
 + Exercise 14.1
-Let $R$ be a Euclidean binary relation on a set $X$, that is, $(xRy \land xRz) \to yRz$. Show that for any $x \in X$ the relation $R$, considered on the set $R^+[x]$, that is, on the image of $x$ under the transitive closure of $R$, is serial (every element has a successor: $\forall y \exists z \; yRz$).
+Let $R$ be a Euclidean binary relation on a set $X$. Show that for any $x \in X$ the relation $R$, considered on the set $R^+[x]$, that is, on the image of $x$ under the transitive closure of $R$, is serial.
 ?
-Put $z = y$ in the definition of a Euclidean relation: from $xRy$ it follows that $yRy$. Every element of $R^+[x]$ has a predecessor (the last step of a path from $x$).
+A Euclidean relation satisfies $(xRy \land xRz) \to yRz$. Serial means: every element has a successor, $\forall y \exists z \; yRz$. Put $z = y$ in the definition of a Euclidean relation: from $xRy$ it follows that $yRy$. Every element of $R^+[x]$ has a predecessor (the last step of a path from $x$).
 !
 Let $y \in R^+[x]$. There is a path $x = u_0 R u_1 R \cdots R u_k = y$ with $k \ge 1$, so $u_{k-1} R y$. By the Euclidean condition for $u_{k-1}$, $y$, $y$: from $u_{k-1} R y$ and $u_{k-1} R y$ it follows that $y R y$. Hence $y$ has the successor $z = y$, which lies in $R^+[x]$. So the relation $R$ restricted to $R^+[x]$ is serial (even reflexive).
 
 + Exercise 14.2
-Let $R$ be a Euclidean binary relation on a set $X$. Show that for any $x \in X$ the relation $R$, considered on the set $R^+[x]$, that is, on the image of $x$ under the transitive closure of $R$, is universal (any two elements are related).
+Let $R$ be a Euclidean binary relation on a set $X$. Show that for any $x \in X$ the relation $R$, considered on the set $R^+[x]$, that is, on the image of $x$ under the transitive closure of $R$, is universal.
 ?
-First show that the direct successors of $x$ are all related to each other. Then use induction on the length of a path: if $x R^k u$, then for every $y$ with $xRy$ we have $yRu$ and $uRy$. Finally, for $u, v \in R^+[x]$ take any successor $y$ of the element $x$ and use the Euclidean condition at the point $y$.
+Universal means: any two elements are related. First show that the direct successors of $x$ are all related to each other. Then use induction on the length of a path: if $x R^k u$, then for every $y$ with $xRy$ we have $yRu$ and $uRy$. Finally, for $u, v \in R^+[x]$ take any successor $y$ of the element $x$ and use the Euclidean condition at the point $y$.
 !
 If $x$ has no successors, then $R^+[x] = \emptyset$ and the claim is obvious. So fix $y$ with $xRy$.
 
@@ -258,18 +269,18 @@ Proof by induction on $k$. For $k = 1$ we have $xRu$ and $xRy$, so by the Euclid
 
 An example showing that $R^+[x]$ can be larger than the set of direct successors: $X = \{x, y, w\}$, $R = \{(x, y), (y, y), (y, w), (w, y), (w, w)\}$. The relation is Euclidean, $R^+[x] = \{y, w\}$, and on $\{y, w\}$ the relation is full. Exercise 14.1 also follows at once from Exercise 14.2.
 
-== Relation induced by a language
-
 + Exercise 14
-The relation induced by a language $L \subseteq \Sigma^*$ is the relation $R_L \subseteq \Sigma^* \times \Sigma^*$ (where $\Sigma$ is a finite nonempty alphabet of symbols) such that $u R_L v \iff \forall z \in \Sigma^* \; (uz \in L \iff vz \in L)$. The relation $R_L$ is an equivalence relation. Give the equivalence classes of the relation $R_L$ induced by the language $L$ and determine the index (the number of equivalence classes) of the relation $R_L$:
-- (a) $L = \{0^m 1 0^k \mid k \ge 1, m \ge 1\}$,
-- (b) $L = \{0 1^k 0^m \mid k \ge 1, m \ge 1\}$,
-- (c) $L = \{0^k 1^m 0 \mid k \ge 1, m \ge 1\}$,
-- (d) $L = \{0, 1, 10, 11, 100, 101, 110, 111, 1000, \ldots\}$ ($L$ is the set of binary numbers without leading zeros),
-- (e) $L = \{w \in \{0, 1\}^* \mid$ the number of symbols 1 in the word $w$ is even and the number of symbols 0 in the word $w$ is even$\}$,
-- (f) $L = \{0, 1, 01, 10, 010, 101, 0101, 1010, 01010, 10101, \ldots\}$,
-- (g) $L = \{0^n 2 0 1^m 0 \mid n \ge 0, m \ge 0\} \cup \{0^n 2 1 0^m 1 \mid n \ge 0, m \ge 0\}$,
-- (h) $L = \{a^m b^n \mid 100 \ge m \ge n \ge 1\}$.
+The relation induced by a language $L \subseteq \Sigma^*$ is the relation $R_L \subseteq \Sigma^* \times \Sigma^*$ (where $\Sigma$ is a finite nonempty alphabet of symbols) such that
+$$ (\forall u, v \in \Sigma^*) \; (u R_L v \iff ((\forall z \in \Sigma^*) \; (uz \in L \iff vz \in L))) $$
+The relation $R_L$ is an equivalence relation. Give the equivalence classes of the relation $R_L$ induced by the language $L$ and determine the index (the number of equivalence classes) of the relation $R_L$.
+- (a) $L = \{0^m 1 0^k \mid k \ge 1, m \ge 1\}$
+- (b) $L = \{0 1^k 0^m \mid k \ge 1, m \ge 1\}$
+- (c) $L = \{0^k 1^m 0 \mid k \ge 1, m \ge 1\}$
+- (d) $L = \{0, 1, 10, 11, 100, 101, 110, 111, 1000, \ldots\}$ ($L$ is the set of binary numbers without leading zeros)
+- (e) $L = \{w \in \{0, 1\}^* \mid$ the number of symbols 1 in the word $w$ is even and the number of symbols 0 in the word $w$ is even$\}$
+- (f) $L = \{0, 1, 01, 10, 010, 101, 0101, 1010, 01010, 10101, \ldots\}$
+- (g) $L = \{0^n 2 0 1^m 0 \mid n \ge 0, m \ge 0\} \cup \{0^n 2 1 0^m 1 \mid n \ge 0, m \ge 0\}$
+- (h) $L = \{a^m b^n \mid 100 \ge m \ge n \ge 1\}$
 ?
 Two words are related when their “future” is the same: the same appended suffixes $z$ lead into $L$. The classes are the states of the minimal finite automaton. Strategy: keep track of what still has to be read to get into $L$, and group the prefixes with the same “need”. There is always a “dead” class: the words none of whose extensions belongs to $L$. To show that two classes are different, give one suffix $z$ that distinguishes them. The Myhill-Nerode theorem: the index is finite if and only if $L$ is regular.
 !

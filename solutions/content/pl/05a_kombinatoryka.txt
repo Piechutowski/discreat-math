@@ -1,6 +1,6 @@
-= 5. Kombinatoryka i metody zliczania
+= 4. Kombinatoryka i metody zliczania
 
-W zestawie ćwiczeń ten dział ma numer 4, tak jak metody dowodzenia; tutaj rozdziały są numerowane kolejno. Najważniejsze narzędzia:
+Najważniejsze narzędzia:
 - reguła mnożenia (wybory następujące po sobie) i reguła dodawania (rozłączne przypadki),
 - wariacje z powtórzeniami $n^k$, wariacje bez powtórzeń $\frac{n!}{(n-k)!}$, permutacje $n!$,
 - permutacje z powtórzeniami $\frac{n!}{k_1! \, k_2! \cdots k_r!}$,
@@ -10,7 +10,8 @@ W zestawie ćwiczeń ten dział ma numer 4, tak jak metody dowodzenia; tutaj roz
 
 == Permutacje, wariacje, kombinacje
 
-+ Zadanie 1, punkty a do f (rozgrzewka)
++ Zadanie 1, punkty a do f
+Zadania na rozgrzewkę:
 - (a) Ile jest 5-cyfrowych liczb całkowitych?
 - (b) Ile jest haseł o długości 5 składających się z (16) symboli systemu heksadecymalnego?
 - (c) Na ile sposobów można wykonać następującą serię czynności: rzucić 10 razy monetą, po czym 10 razy kostką do gry, po czym wybrać kartę z talii kart do gry?
@@ -30,7 +31,8 @@ W zestawie ćwiczeń ten dział ma numer 4, tak jak metody dowodzenia; tutaj roz
 - (e) $10 \cdot 9 \cdot 8 \cdot 7 = \frac{10!}{6!} = 5040$.
 - (f) MISSISSIPPI ma 11 liter: M raz, I cztery razy, S cztery razy, P dwa razy. $\frac{11!}{1! \, 4! \, 4! \, 2!} = 34\,650$.
 
-+ Zadanie 1, punkty g do j (rozgrzewka)
++ Zadanie 1, punkty g do j
+Zadania na rozgrzewkę:
 - (g) Ile jest 16-bitowych ciągów binarnych zawierających dokładnie 7 jedynek?
 - (h) Ile jest 16-bitowych ciągów binarnych zawierających najwyżej 3 jedynki?
 - (i) Ile jest 16-bitowych ciągów binarnych zawierających co najmniej 1 jedynkę?
@@ -45,14 +47,14 @@ W zestawie ćwiczeń ten dział ma numer 4, tak jak metody dowodzenia; tutaj roz
 - (i) Wszystkich ciągów jest $2^{16}$, bez jedynek jest jeden: $2^{16} - 1 = 65\,535$.
 - (j) Podzielnych przez 3: $\lfloor 100/3 \rfloor = 33$, przez 7: $\lfloor 100/7 \rfloor = 14$, przez 21: $\lfloor 100/21 \rfloor = 4$. Zatem $33 + 14 - 4 = 43$.
 
-+ Zadanie 1k (skarpetki)
++ Zadanie 1k
 W szufladzie są białe, czerwone i zielone skarpetki. Nie zapalając światła, ile musisz wyciągnąć skarpet, aby mieć pewność, że masz parę do koloru?
 ?
 Zasada szufladkowa: szufladami są kolory. Ile skarpet można wyciągnąć, mając wciąż każdą w innym kolorze?
 !
 Można wyciągnąć 3 skarpety w trzech różnych kolorach i nie mieć pary. Czwarta skarpeta musi mieć kolor jednej z poprzednich (3 szuflady, 4 obiekty). Odpowiedź: **4**.
 
-+ Zadanie 1l (ciągi z cyfr 0, 1, 2)
++ Zadanie 1l
 Niech $S$ będzie zbiorem wszystkich ciągów o długości dziesięć, złożonych z cyfr 0, 1 i 2. Na przykład do $S$ należy ciąg 0211012201.
 - (i) Ile elementów ma zbiór $S$?
 - (ii) Ile ciągów należących do $S$ ma dokładnie 3 zera i 7 jedynek?
@@ -71,7 +73,7 @@ Niech $S$ będzie zbiorem wszystkich ciągów o długości dziesięć, złożony
 - (v*) Niech $A_c$ oznacza ciągi bez cyfry $c$. $|A_c| = 2^{10}$, $|A_c \cap A_d| = 1$ (ciąg stały), $|A_0 \cap A_1 \cap A_2| = 0$. Z zasady włączeń i wyłączeń:
 $$ 3^{10} - 3 \cdot 2^{10} + 3 \cdot 1 - 0 = 59\,049 - 3072 + 3 = 55\,980. $$
 
-+ Zadanie 2 (KOMPUTER)
++ Zadanie 2
 Ile jest sposobów uporządkowania liter słowa KOMPUTER w rzędzie,
 - a) jeśli litery K, O i M muszą pozostać obok siebie we właściwej kolejności?
 - b) jeśli litery K, O i M muszą pozostać obok siebie w dowolnej kolejności?
@@ -85,7 +87,7 @@ Słowo ma 8 różnych liter. Litery, które mają stać razem, sklej w jeden „
 - c) Wszystkich ustawień jest $8! = 40\,320$. Ustawień z K i O obok siebie: blok KO lub OK i 6 innych liter, $2 \cdot 7! = 10\,080$. Odpowiedź: $40\,320 - 10\,080 = 30\,240$.
 - d) Ustawiamy 5 liter P, U, T, E, R na $5! = 120$ sposobów. Tworzą one 6 luk (przed, między, za), z których wybieramy 3 różne dla K, O, M z uwzględnieniem kolejności: $6 \cdot 5 \cdot 4 = 120$. Razem $120 \cdot 120 = 14\,400$.
 
-+ Zadanie 2.1 (WIELKOPOLSKA)
++ Zadanie 2.1
 Ile jest różnych sposobów uporządkowania liter słowa WIELKOPOLSKA w rzędzie tak, aby litery O nie sąsiadowały ze sobą? (Podpowiedź: warto spróbować metodę zliczania dopełnienia wymaganego zbioru.)
 ?
 Policz krotności liter (12 liter, powtarzają się L, K, O). Wszystkie ustawienia to permutacje z powtórzeniami. Od nich odejmij ustawienia, w których dwie litery O stoją obok siebie: sklej je w jeden blok OO.
@@ -96,14 +98,14 @@ WIELKOPOLSKA: W, I, E, P, S, A po razie oraz L, K, O po dwa razy, razem 12 liter
 
 Odpowiedź: $59\,875\,200 - 9\,979\,200 = 49\,896\,000$.
 
-+ Zadanie 3 (Bolek i Lolek)
++ Zadanie 3
 Bolek i Lolek zajmują miejsca w tym samym, pustym rzędzie sali kinowej. Rząd składa się z 20 foteli. Na ile sposobów mogą to zrobić, jeśli usiądą w dowolnych miejscach?
 ?
 Osoby są rozróżnialne i nie mogą siedzieć na tym samym fotelu: wariacje bez powtórzeń.
 !
 Bolek wybiera fotel na 20 sposobów, Lolek na 19: $20 \cdot 19 = 380$.
 
-+ Zadanie 4 (liczby z cyfr 3 do 7)
++ Zadanie 4
 (a) Ile liczb czterocyfrowych można utworzyć, używając jedynie cyfr 3, 4, 5, 6 i 7? (b) Ile spośród liczb z części (a) ma jakieś powtarzające się cyfry? (c) Ile jest wśród liczb z części (a) liczb parzystych? (d) Ile jest wśród liczb z części (a) liczb większych niż 5000?
 ?
 Cyfry mogą się powtarzać (inaczej pytanie (b) nie miałoby sensu). „Jakieś powtórzenie” to dopełnienie „wszystkie cyfry różne”. Parzystość decyduje ostatnia cyfra, wielkość liczby czterocyfrowej decyduje pierwsza cyfra.
@@ -113,7 +115,7 @@ Cyfry mogą się powtarzać (inaczej pytanie (b) nie miałoby sensu). „Jakieś
 - (c) Ostatnia cyfra 4 lub 6: $5^3 \cdot 2 = 250$.
 - (d) Pierwsza cyfra 5, 6 lub 7 (każda taka liczba jest co najmniej równa 5333): $3 \cdot 5^3 = 375$.
 
-+ Zadanie 5 (funkcje)
++ Zadanie 5
 Dane są dwa zbiory $X = \{a, b, c\}$ i $Y = \{1, 2, 3, 4, 5, 6, 7, 8\}$. (a) Ile jest funkcji różnowartościowych określonych na zbiorze $Y$ i przybierających wartości w zbiorze $X$? (b) Ile jest funkcji różnowartościowych określonych na zbiorze $X$ i przybierających wartości w zbiorze $Y$? (c) Ile jest wszystkich funkcji określonych na zbiorze $X$ i przybierających wartości w zbiorze $Y$?
 ?
 Funkcja $f: A \to B$ to wybór wartości dla każdego elementu $A$: $|B|^{|A|}$ możliwości. Różnowartościowa: wartości muszą być różne, więc $|B|(|B|-1)\cdots$, a gdy $|A| > |B|$, takiej funkcji nie ma (zasada szufladkowa).
@@ -122,14 +124,14 @@ Funkcja $f: A \to B$ to wybór wartości dla każdego elementu $A$: $|B|^{|A|}$ 
 - (b) $8 \cdot 7 \cdot 6 = 336$.
 - (c) $8^3 = 512$.
 
-+ Zadanie 6 (bilety kolejowe)
++ Zadanie 6
 Jeśli na linii kolejowej znajduje się 25 stacji, ile pojedynczych biletów jednokierunkowych musi zostać wydrukowanych, aby umożliwić pasażerowi podróżowanie z każdej jednej stacji na każdą inną?
 ?
 Bilet to uporządkowana para różnych stacji (skąd, dokąd).
 !
 $25 \cdot 24 = 600$ biletów.
 
-+ Zadanie 7 (dziesięciocyfrowe z cyfr 1, 2, 3)
++ Zadanie 7
 Rozpatrujemy wszystkie liczby naturalne dziesięciocyfrowe, w zapisie których mogą występować wyłącznie cyfry 1, 2, 3, przy czym cyfra 1 występuje dokładnie trzy razy. Uzasadnij, że takich liczb jest 15 360.
 ?
 Wybierz pozycje trzech jedynek, a na pozostałych pozycjach wstaw dowolnie 2 lub 3. Zero nie występuje, więc nie ma problemu z pierwszą cyfrą.
@@ -150,7 +152,7 @@ Ciąg ściśle malejący jest wyznaczony przez zbiór swoich cyfr. Wybierz 8 ró
 !
 Każdy 8-elementowy podzbiór cyfr $\{0, \ldots, 9\}$ da się ustawić malejąco dokładnie na jeden sposób, a największa cyfra (pierwsza) jest co najmniej 7, więc nie jest zerem. Odpowiedź: $\binom{10}{8} = 45$.
 
-+ Zadanie 10* (jabłka i gruszki)
++ Zadanie 10*
 Cztery jabłka i siedem gruszek jest ułożonych w rzędzie. Ile jest możliwych układów tak, że żadne jabłko nie sąsiaduje z innym jabłkiem?
 ?
 Metoda przegródek: ułóż gruszki, a jabłka wstawiaj w luki między nimi (i na końcach), co najwyżej jedno jabłko w lukę.
@@ -165,14 +167,14 @@ Liczb nieparzystych jest 5, parzystych 3. Ustaw nieparzyste, a parzyste wstaw w 
 Nieparzyste 1, 3, 5, 7, 9 ustawiamy na $5!$ sposobów. Tworzą 6 luk, z których wybieramy 3 dla liczb 2, 4, 6: $\binom{6}{3}$ sposobów, a liczby parzyste ustawiamy w wybranych lukach na $3!$ sposobów. Razem
 $$ \binom{6}{3} \cdot 3! \cdot 5! = 20 \cdot 6 \cdot 120 = 14\,400. $$
 
-+ Zadanie 12* (okrągły stół)
-Mamy 10 osób i 10 krzeseł. Na ile różnych sposobów można posadzić wszystkie 10 osób, gdy krzesła są ustawione w okręgu? (Okrąg nie ma początku ani końca, tak jak rząd.)
++ Zadanie 12*
+Mamy 10 osób i 10 krzeseł. Na ile różnych sposobów można posadzić wszystkie 10 osób, gdy krzesła są ustawione w okręgu? (NB: okrąg nie ma początku/końca tak jak rząd/szereg)
 ?
 Ustawienia różniące się tylko obrotem uznajemy za takie same. Każde ustawienie przy okręgu odpowiada $n$ ustawieniom w rzędzie (wybór miejsca „rozcięcia”). Albo: posadź jedną osobę gdziekolwiek i ustawiaj resztę względem niej.
 !
 Ustawień w rzędzie jest $10!$, a każde ustawienie przy okrągłym stole odpowiada 10 obrotom: $\frac{10!}{10} = 9! = 362\,880$.
 
-+ Zadanie 13 (punkty na okręgu)
++ Zadanie 13
 Zostało wyznaczonych 7 punktów na okręgu. a) Ile jest trójkątów, których wierzchołki są wyznaczone przez trzy z tych punktów na okręgu? b) Ile jest wszystkich wielokątów, których wierzchołki są wyznaczone przez te punkty na okręgu?
 @rys 180 122
 o 90 60 50
@@ -193,7 +195,7 @@ kh p4 p0 0
 - a) $\binom{7}{3} = 35$.
 - b) $\sum_{k=3}^{7} \binom{7}{k} = 2^7 - \binom{7}{0} - \binom{7}{1} - \binom{7}{2} = 128 - 1 - 7 - 21 = 99$.
 
-+ Zadanie 14 (krzyż z kwadracików)
++ Zadanie 14
 W poniższej figurze, ile jest par kwadracików, które nie mają wspólnego boku?
 @rys 180 112
 l 40 45 140 45
@@ -214,14 +216,14 @@ Policz wszystkie pary kwadracików i odejmij pary sąsiednie (mające wspólny b
 !
 Kwadracików jest $5 + 5 - 1 = 9$. Wszystkich par: $\binom{9}{2} = 36$. Pary ze wspólnym bokiem: 4 w kolumnie i 4 w wierszu, razem 8. Odpowiedź: $36 - 8 = 28$.
 
-+ Zadanie 15* (kule w pięciu kolorach)
++ Zadanie 15*
 Worek zawiera 20 kulek, po 4 kulki z każdego z 5 kolorów. Każda z 20 kulek jest ponumerowana. Z worka są wyjęte 3 kulki (jednorazowo, 3 na raz). Na ile sposobów można wyjąć 3 kulki z worka tak, że każda jest innego koloru?
 ?
 Najpierw wybierz trzy kolory, potem z każdego wybranego koloru jedną z jego 4 (rozróżnialnych) kulek.
 !
 Kolory: $\binom{5}{3} = 10$. Kulki: $4^3 = 64$. Razem $10 \cdot 64 = 640$.
 
-+ Zadanie 16 (ścieżki w kratce)
++ Zadanie 16 (Praca domowa)
 Ile jest najkrótszych (czyli tylko kroki w prawo i do góry) ścieżek pomiędzy punktem $A$ a punktem $B$? Ile jest najkrótszych ścieżek pomiędzy punktem $A$ a punktem $B$, które przechodzą przez punkt $C$?
 @rys 190 128
 l 30 15 30 111
@@ -252,7 +254,7 @@ Każda najkrótsza ścieżka składa się z 9 kroków, w tym 4 do góry: $\binom
 
 Punkt $C$ leży 3 kroki w prawo i 2 do góry od $A$. Od $A$ do $C$: $\binom{5}{2} = 10$ ścieżek. Od $C$ do $B$ zostają 2 kroki w prawo i 2 do góry: $\binom{4}{2} = 6$. Przez $C$: $10 \cdot 6 = 60$ ścieżek.
 
-+ Zadanie 17 (MRĄGOWO)
++ Zadanie 17
 Ile jest sposobów uporządkowania liter słowa MRĄGOWO w rzędzie tak, aby litery O nie sąsiadowały ze sobą? (Podpowiedź: warto spróbować metodę zliczania dopełnienia wymaganego zbioru.)
 ?
 7 liter, O występuje dwa razy. Wszystkie ustawienia minus ustawienia z blokiem OO.
@@ -261,21 +263,21 @@ Wszystkich ustawień: $\frac{7!}{2!} = 2520$. Z OO obok siebie: blok OO i 5 inny
 
 Inaczej: ustawiamy M, R, Ą, G, W na $5! = 120$ sposobów, a dwie litery O wstawiamy w 2 z 6 luk: $\binom{6}{2} = 15$. Razem $120 \cdot 15 = 1800$.
 
-+ Zadanie 18 (turniej szachowy)
++ Zadanie 18
 W turnieju szachowym gracze rozegrali każdy z każdym jedną partię. Łącznie rozegrano 120 partii. Ilu graczy uczestniczyło w turnieju?
 ?
 Partia to nieuporządkowana para graczy: $\binom{n}{2} = 120$. Rozwiąż równanie kwadratowe w liczbach naturalnych.
 !
 $\binom{n}{2} = \frac{n(n-1)}{2} = 120$, czyli $n(n-1) = 240 = 16 \cdot 15$. W turnieju grało **16** graczy.
 
-+ Zadanie 19 (uściski dłoni)
++ Zadanie 19
 Na imprezie każdy uścisnął dłoń każdej innej osobie. W sumie było 66 uścisków dłoni. Ile było osób na imprezie?
 ?
 Tak samo jak w zadaniu 18: $\binom{n}{2} = 66$.
 !
 $n(n-1) = 132 = 12 \cdot 11$, więc na imprezie było **12** osób.
 
-+ Zadanie 20 (jabłka i gruszki w koszu)
++ Zadanie 20
 W koszu na owoce jest $n$ jabłek i 6 gruszek. Jeśli jest 150 sposobów dobrania dwóch jabłek z dwiema gruszkami, ile jest jabłek w koszu?
 ?
 Reguła mnożenia: $\binom{n}{2} \cdot \binom{6}{2} = 150$.
@@ -306,14 +308,14 @@ Wybieraj osobno kobiety i mężczyzn (reguła mnożenia). „Co najmniej jeden�
 - b) $\binom{12}{5} - \binom{7}{5} = 792 - 21 = 771$.
 - c) $\binom{7}{5} + \binom{7}{4} \binom{5}{1} = 21 + 35 \cdot 5 = 196$.
 
-+ Zadanie 25 (urna)
++ Zadanie 25
 W urnie znajduje się 27 kul w dwóch kolorach. Wiadomo, że wśród każdych 13 kul wybranych z urny jest co najmniej jedna czarna, a wśród każdych 16 kul jest co najmniej jedna biała. Ile białych kul znajduje się w urnie?
 ?
 Gdyby białych było 13 lub więcej, można by wybrać 13 samych białych. Zapisz ograniczenia na liczbę kul białych i czarnych i porównaj ich sumę z 27.
 !
 Niech $b$ oznacza liczbę białych, $c$ liczbę czarnych kul, $b + c = 27$. Gdyby $b \ge 13$, wybralibyśmy 13 białych bez czarnej, więc $b \le 12$. Gdyby $c \ge 16$, wybralibyśmy 16 czarnych bez białej, więc $c \le 15$. Zatem $27 = b + c \le 12 + 15 = 27$, co wymusza $b = 12$, $c = 15$. W urnie jest **12** białych kul.
 
-+ Zadanie 25 (trójkąty na obrazku)
++ Zadanie 25
 Ile jest trójkątów na obrazku?
 @rys 200 150
 l 100 140 20 10
@@ -339,38 +341,36 @@ Każdy trójkąt na tym rysunku ma wierzchołek w górnym punkcie: jego dwa boki
 !
 Z górnego wierzchołka wychodzi 9 promieni, a poziomych odcinków (razem z podstawą) jest 8. Trójkąt wyznacza wybór dwóch promieni i jednej linii poziomej, i każdy taki wybór daje trójkąt. Odpowiedź: $\binom{9}{2} \cdot 8 = 36 \cdot 8 = 288$.
 
-== Rozdawanie czekoladek
-
 + Czekoladki 1
-Na ile sposobów można rozdać 20 identycznych czekoladek trójce dzieci?
+Na ile sposobów można rozdać 20 __identycznych__ czekoladek trójce dzieci?
 ?
 Obiekty identyczne, odbiorcy rozróżnialni: liczba rozwiązań $x_1 + x_2 + x_3 = 20$ w liczbach całkowitych nieujemnych. Metoda gwiazdek i kresek: $\binom{n + k - 1}{k - 1}$ dla $n$ obiektów i $k$ odbiorców.
 !
 20 gwiazdek i 2 kreski: $\binom{22}{2} = 231$.
 
 + Czekoladki 2
-Na ile sposobów można rozdać 20 identycznych czekoladek czwórce dzieci tak, że każde dziecko otrzymuje dokładnie po 5 czekoladek?
+Na ile sposobów można rozdać 20 __identycznych__ czekoladek czwórce dzieci tak, że każde dziecko otrzymuje dokładnie po 5 czekoladek?
 ?
 Czekoladki są nierozróżnialne. Czy jest tu jakikolwiek wybór?
 !
 Jest dokładnie **1** sposób: każde dziecko dostaje 5 czekoladek, a czekoladek nie da się odróżnić.
 
 + Czekoladki 3
-Na ile sposobów można rozdać 20 różnych czekoladek czwórce dzieci tak, że każde dziecko otrzymuje dokładnie po 5 czekoladek?
+Na ile sposobów można rozdać 20 __różnych__ czekoladek czwórce dzieci tak, że każde dziecko otrzymuje dokładnie po 5 czekoladek?
 ?
 Wybieraj kolejno: 5 czekoladek dla pierwszego dziecka spośród 20, potem 5 spośród 15 dla drugiego, itd. To współczynnik wielomianowy $\frac{20!}{5! \, 5! \, 5! \, 5!}$.
 !
 $$ \binom{20}{5} \binom{15}{5} \binom{10}{5} \binom{5}{5} = \frac{20!}{(5!)^4} = 11\,732\,745\,024. $$
 
 + Czekoladki 4
-Na ile sposobów można rozdać 20 identycznych czekoladek czwórce dzieci?
+Na ile sposobów można rozdać 20 __identycznych__ czekoladek czwórce dzieci?
 ?
 Gwiazdki i kreski: $n = 20$ obiektów, $k = 4$ odbiorców, $\binom{n + k - 1}{k - 1}$.
 !
 $\binom{23}{3} = 1771$.
 
 + Czekoladki 5
-Na ile sposobów można rozdać 20 identycznych czekoladek czwórce dzieci tak, że każde dziecko otrzymuje co najmniej jedną czekoladkę?
+Na ile sposobów można rozdać 20 __identycznych__ czekoladek czwórce dzieci tak, że każde dziecko otrzymuje co najmniej jedną czekoladkę?
 ?
 Najpierw daj każdemu dziecku po jednej czekoladce, a resztę rozdziel dowolnie. Albo: wybierz 3 z 19 przerw między 20 czekoladkami ustawionymi w rzędzie.
 !

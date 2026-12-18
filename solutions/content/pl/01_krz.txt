@@ -1,9 +1,7 @@
 = 1. Elementy logiki (KRZ)
 
-== Klasyczny rachunek zdań
-
 + Zadanie 0
-Niech $s$ będzie ciągiem o długości 2 złożonym ze znaków $\{0, 1, 2\}$ i zdefiniujmy zdania: $a$ = „pierwszy znak $s$ jest 0”, $b$ = „pierwszy znak $s$ jest 1”, $c$ = „drugi znak $s$ jest 1”, $d$ = „drugi znak $s$ jest 2”. Ustal zbiory $A_1, A_2, A_3$, które kolejno zawierają ciągi spełniające warunki:
+Niech $s$ będzie ciągiem o długości 2 złożonym ze znaków $\{0, 1, 2\}$ i zdefiniujmy zdania $a, b, c, d$ w następujący sposób: $a$ = „pierwszy znak $s$ jest 0”, $b$ = „pierwszy znak $s$ jest 1”, $c$ = „drugi znak $s$ jest 1”, $d$ = „drugi znak $s$ jest 2”. Ustal zbiory $A_1$, $A_2$ oraz $A_3$, które kolejno zawierają ciągi spełniające warunki 1, 2 i 3.
 $$ (1)\;\; (a \lor b) \land (c \lor d), \qquad (2)\;\; \neg(a \lor b) \land (c \lor d), \qquad (3)\;\; (\neg a \lor b) \land (c \lor \neg d) $$
 ?
 Wszystkich ciągów jest $3^2 = 9$. Każde zdanie atomowe mówi coś tylko o jednej pozycji, więc koniunkcja rozpada się na warunek dla pierwszego znaku i warunek dla drugiego znaku. Przetłumacz każdy nawias na zbiór dopuszczalnych cyfr na danej pozycji, a negację na dopełnienie tego zbioru w $\{0, 1, 2\}$.
@@ -152,17 +150,8 @@ Zbiór jest spójny (niesprzeczny), gdy istnieje jedno wartościowanie, przy kt�
 - $\{p, p \to q, q\}$: wartościowanie $v(p) = v(q) = 1$ spełnia wszystkie trzy formuły. Zbiór **jest spójny**.
 - $\{p \to r, q \to r, p \lor q, \neg r\}$: z $\neg r$ mamy $v(r) = 0$. Wtedy $p \to r$ wymusza $v(p) = 0$, a $q \to r$ wymusza $v(q) = 0$, więc $v(p \lor q) = 0$. Zbiór **nie jest spójny**.
 
-+ Zadanie 5.1
-Ustal, czy następujący zbiór zdań jest spójny: {Jeśli proces tworzenia kopii zapasowej zakończył się pomyślnie, to baza danych znajduje się w bezpiecznym stanie. Jeśli kontrole konserwacyjne zakończyły się pomyślnie, to baza danych znajduje się w bezpiecznym stanie. Proces tworzenia kopii zapasowej lub kontrole konserwacyjne zakończyły się pomyślnie. Baza danych nie znajduje się w bezpiecznym stanie.}
-?
-Najpierw sformalizuj: wybierz zmienne zdaniowe dla zdań prostych i zapisz cztery formuły. Porównaj otrzymany zbiór z trzecim zbiorem z zadania 5.
-!
-Oznaczmy: $k$ = „kopia zapasowa zakończyła się pomyślnie”, $s$ = „kontrole konserwacyjne zakończyły się pomyślnie”, $b$ = „baza danych jest w bezpiecznym stanie”. Zbiór ma postać
-$$ \{k \to b, \; s \to b, \; k \lor s, \; \neg b\}. $$
-Z $\neg b$ mamy $v(b) = 0$. Wtedy $k \to b$ wymusza $v(k) = 0$, a $s \to b$ wymusza $v(s) = 0$, co daje $v(k \lor s) = 0$. Żadne wartościowanie nie spełnia wszystkich zdań, więc zbiór **nie jest spójny**. To ten sam schemat co ostatni zbiór z zadania 5.
-
 + Zadanie 6
-Ustal, czy następujące wyrażenia są prawdziwe (mówią one, że formuła KRZ po prawej stronie $\models$ logicznie wynika ze zbioru formuł po lewej stronie $\models$). Jeśli relacja wynikania logicznego nie zachodzi, wskaż kontrprzykład.
+Ustal, czy następujące wyrażenia są prawdziwe. (Podpowiedź: mówią one, że formuła KRZ po prawej stronie $\models$ logicznie wynika ze zbioru formuł po lewej stronie $\models$). Jeśli relacja wynikania logicznego nie zachodzi, wskaż kontrprzykład.
 $$ \{p \to q, \neg q\} \models \neg p, \qquad \{p \to r, q \to r, p \lor q\} \models r \land p $$
 $$ \{p \to q, q \to r\} \models p \to r, \qquad \{p \to q, \neg q, (\neg p \lor r) \to \neg r\} \models \neg r $$
 ?
@@ -172,6 +161,15 @@ $\Gamma \models \varphi$ znaczy: każde wartościowanie, które spełnia wszystk
 - $\{p \to r, q \to r, p \lor q\} \models r \land p$: **fałsz**. Kontrprzykład: $v(p) = 0$, $v(q) = 1$, $v(r) = 1$. Przesłanki: $0 \to 1 = 1$, $1 \to 1 = 1$, $0 \lor 1 = 1$, a wniosek $v(r \land p) = 0$. (Wynika natomiast samo $r$.)
 - $\{p \to q, q \to r\} \models p \to r$: **prawda** (sylogizm hipotetyczny). Gdyby $v(p \to r) = 0$, to $v(p) = 1$, $v(r) = 0$. Z $p \to q$ dostajemy $v(q) = 1$, a wtedy $v(q \to r) = 0$, sprzeczność.
 - $\{p \to q, \neg q, (\neg p \lor r) \to \neg r\} \models \neg r$: **prawda**. Z pierwszych dwóch przesłanek $v(p) = 0$, więc $v(\neg p \lor r) = 1$ i trzecia przesłanka daje $v(\neg r) = 1$.
+
++ Zadanie 5.1
+Ustal, czy następujący zbiór zdań jest spójny. {Jeśli proces tworzenia kopii zapasowej zakończył się pomyślnie, to baza danych znajduje się w bezpiecznym stanie. Jeśli kontrole konserwacyjne zakończyły się pomyślnie, to baza danych znajduje się w bezpiecznym stanie. Proces tworzenia kopii zapasowej lub kontrole konserwacyjne zakończyły się pomyślnie. Baza danych nie znajduje się w bezpiecznym stanie.}
+?
+Najpierw sformalizuj: wybierz zmienne zdaniowe dla zdań prostych i zapisz cztery formuły. Porównaj otrzymany zbiór z trzecim zbiorem z zadania 5.
+!
+Oznaczmy: $k$ = „kopia zapasowa zakończyła się pomyślnie”, $s$ = „kontrole konserwacyjne zakończyły się pomyślnie”, $b$ = „baza danych jest w bezpiecznym stanie”. Zbiór ma postać
+$$ \{k \to b, \; s \to b, \; k \lor s, \; \neg b\}. $$
+Z $\neg b$ mamy $v(b) = 0$. Wtedy $k \to b$ wymusza $v(k) = 0$, a $s \to b$ wymusza $v(s) = 0$, co daje $v(k \lor s) = 0$. Żadne wartościowanie nie spełnia wszystkich zdań, więc zbiór **nie jest spójny**. To ten sam schemat co ostatni zbiór z zadania 5.
 
 + Zadanie 7
 Rozważmy następujący ciąg formuł KRZ dla $n \in \N$: $\alpha_0 = p$, $\alpha_{n+1} = (\alpha_n) \to p$. Dla jakich $n \in \N$ zdanie $\alpha_n$ jest tautologią?

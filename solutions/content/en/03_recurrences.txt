@@ -1,12 +1,10 @@
 = 3. Recurrences
 
-Useful formulas: $1 + 2 + 3 + \cdots + n = \frac{n(n+1)}{2}$ for $n \in \N$ and $a r^0 + a r^1 + \cdots + a r^{n-1} = a \frac{1 - r^n}{1 - r}$ for $r \ne 1$.
+Useful formulas: $1 + 2 + 3 + \cdots + n = \frac{n(n+1)}{2}$, $n \in \N$ and $a r^0 + a r^1 + a r^2 + a r^3 + \cdots + a r^{n-1} = a \frac{1 - r^n}{1 - r}$ for $n \in \N$, $r \ne 1$.
 
 The iteration method substitutes the recurrence equation into itself again and again, until $a_n$ is expressed by the initial term and a sum that we know how to compute. For homogeneous linear recurrences of order two $a_n = c_1 a_{n-1} + c_2 a_{n-2}$ we use the characteristic equation $t^2 = c_1 t + c_2$: for distinct roots $r, s$ we have $a_n = C r^n + D s^n$, and for a double root $r$ we have $a_n = (C + D n) r^n$.
 
-== Recurrences from word problems
-
-+ Exercise 1 (number of operations of an algorithm)
++ Exercise 1 Number of operations of an algorithm
 A certain computer algorithm performs twice as many operations when it is run with input data of size $k$ as when it is run with input data of size $k - 1$ (where $k \ge 1$). When the algorithm is run with input data of size 1, it performs 7 operations.
 - (i) Find the recurrence equation for the number of operations $p_n$ for input data of size $n$.
 - (ii) Find the explicit form of this relation by the iteration method.
@@ -19,38 +17,383 @@ A certain computer algorithm performs twice as many operations when it is run wi
 $$ p_n = 7 \cdot 2^{n-1}. $$
 - (iii) For $n = 1$: $7 \cdot 2^0 = 7 = p_1$. If $p_n = 7 \cdot 2^{n-1}$, then $p_{n+1} = 2 p_n = 7 \cdot 2^n$, which completes the inductive step.
 
-+ Exercise 2.1 (edges of the Koch curve)
-Find a recursive formula for the number of edges $K_n$ in the $n$-th iteration of the Koch curve. The first iteration is an equilateral triangle; in every next one each segment is divided into three parts and an equilateral triangle (without its base) is built outwards on the middle part. The first two iterations are shown below.
-@rys 240 112
-l 10 30 100 30
-l 100 30 55 107.94
-l 55 107.94 10 30
-l 140 30 170 30
-l 170 30 185 4.02
-l 185 4.02 200 30
-l 200 30 230 30
-l 230 30 215 55.98
-l 215 55.98 230 81.96
-l 230 81.96 200 81.96
-l 200 81.96 185 107.94
-l 185 107.94 170 81.96
-l 170 81.96 140 81.96
-l 140 81.96 155 55.98
-l 155 55.98 140 30
++ Exercise 2.1 Number of edges in the Koch curve
+Find a recursive formula for the number of edges $K_n$ in the $n$-th iteration of the Koch curve. Its first four iterations are shown below.
+@rys 440 119
+l 4.00 17.93 100.00 17.93
+l 100.00 17.93 52.00 101.07
+l 52.00 101.07 4.00 17.93
+lh 148.00 31.79 180.00 31.79
+lh 196.00 59.50 180.00 87.21
+lh 148.00 87.21 132.00 59.50
+l 116.00 31.79 148.00 31.79
+l 148.00 31.79 164.00 4.07
+l 164.00 4.07 180.00 31.79
+l 180.00 31.79 212.00 31.79
+l 212.00 31.79 196.00 59.50
+l 196.00 59.50 212.00 87.21
+l 212.00 87.21 180.00 87.21
+l 180.00 87.21 164.00 114.93
+l 164.00 114.93 148.00 87.21
+l 148.00 87.21 116.00 87.21
+l 116.00 87.21 132.00 59.50
+l 132.00 59.50 116.00 31.79
+lh 238.67 31.79 249.33 31.79
+lh 265.33 22.55 270.67 13.31
+lh 281.33 13.31 286.67 22.55
+lh 302.67 31.79 313.33 31.79
+lh 318.67 41.02 313.33 50.26
+lh 313.33 68.74 318.67 77.98
+lh 313.33 87.21 302.67 87.21
+lh 286.67 96.45 281.33 105.69
+lh 270.67 105.69 265.33 96.45
+lh 249.33 87.21 238.67 87.21
+lh 233.33 77.98 238.67 68.74
+lh 238.67 50.26 233.33 41.02
+l 228.00 31.79 238.67 31.79
+l 238.67 31.79 244.00 22.55
+l 244.00 22.55 249.33 31.79
+l 249.33 31.79 260.00 31.79
+l 260.00 31.79 265.33 22.55
+l 265.33 22.55 260.00 13.31
+l 260.00 13.31 270.67 13.31
+l 270.67 13.31 276.00 4.07
+l 276.00 4.07 281.33 13.31
+l 281.33 13.31 292.00 13.31
+l 292.00 13.31 286.67 22.55
+l 286.67 22.55 292.00 31.79
+l 292.00 31.79 302.67 31.79
+l 302.67 31.79 308.00 22.55
+l 308.00 22.55 313.33 31.79
+l 313.33 31.79 324.00 31.79
+l 324.00 31.79 318.67 41.02
+l 318.67 41.02 324.00 50.26
+l 324.00 50.26 313.33 50.26
+l 313.33 50.26 308.00 59.50
+l 308.00 59.50 313.33 68.74
+l 313.33 68.74 324.00 68.74
+l 324.00 68.74 318.67 77.98
+l 318.67 77.98 324.00 87.21
+l 324.00 87.21 313.33 87.21
+l 313.33 87.21 308.00 96.45
+l 308.00 96.45 302.67 87.21
+l 302.67 87.21 292.00 87.21
+l 292.00 87.21 286.67 96.45
+l 286.67 96.45 292.00 105.69
+l 292.00 105.69 281.33 105.69
+l 281.33 105.69 276.00 114.93
+l 276.00 114.93 270.67 105.69
+l 270.67 105.69 260.00 105.69
+l 260.00 105.69 265.33 96.45
+l 265.33 96.45 260.00 87.21
+l 260.00 87.21 249.33 87.21
+l 249.33 87.21 244.00 96.45
+l 244.00 96.45 238.67 87.21
+l 238.67 87.21 228.00 87.21
+l 228.00 87.21 233.33 77.98
+l 233.33 77.98 228.00 68.74
+l 228.00 68.74 238.67 68.74
+l 238.67 68.74 244.00 59.50
+l 244.00 59.50 238.67 50.26
+l 238.67 50.26 228.00 50.26
+l 228.00 50.26 233.33 41.02
+l 233.33 41.02 228.00 31.79
+lh 343.56 31.79 347.11 31.79
+lh 352.44 28.71 354.22 25.63
+lh 357.78 25.63 359.56 28.71
+lh 364.89 31.79 368.44 31.79
+lh 373.78 28.71 375.56 25.63
+lh 375.56 19.47 373.78 16.39
+lh 375.56 13.31 379.11 13.31
+lh 384.44 10.23 386.22 7.15
+lh 389.78 7.15 391.56 10.23
+lh 396.89 13.31 400.44 13.31
+lh 402.22 16.39 400.44 19.47
+lh 400.44 25.63 402.22 28.71
+lh 407.56 31.79 411.11 31.79
+lh 416.44 28.71 418.22 25.63
+lh 421.78 25.63 423.56 28.71
+lh 428.89 31.79 432.44 31.79
+lh 434.22 34.87 432.44 37.95
+lh 432.44 44.10 434.22 47.18
+lh 432.44 50.26 428.89 50.26
+lh 423.56 53.34 421.78 56.42
+lh 421.78 62.58 423.56 65.66
+lh 428.89 68.74 432.44 68.74
+lh 434.22 71.82 432.44 74.90
+lh 432.44 81.05 434.22 84.13
+lh 432.44 87.21 428.89 87.21
+lh 423.56 90.29 421.78 93.37
+lh 418.22 93.37 416.44 90.29
+lh 411.11 87.21 407.56 87.21
+lh 402.22 90.29 400.44 93.37
+lh 400.44 99.53 402.22 102.61
+lh 400.44 105.69 396.89 105.69
+lh 391.56 108.77 389.78 111.85
+lh 386.22 111.85 384.44 108.77
+lh 379.11 105.69 375.56 105.69
+lh 373.78 102.61 375.56 99.53
+lh 375.56 93.37 373.78 90.29
+lh 368.44 87.21 364.89 87.21
+lh 359.56 90.29 357.78 93.37
+lh 354.22 93.37 352.44 90.29
+lh 347.11 87.21 343.56 87.21
+lh 341.78 84.13 343.56 81.05
+lh 343.56 74.90 341.78 71.82
+lh 343.56 68.74 347.11 68.74
+lh 352.44 65.66 354.22 62.58
+lh 354.22 56.42 352.44 53.34
+lh 347.11 50.26 343.56 50.26
+lh 341.78 47.18 343.56 44.10
+lh 343.56 37.95 341.78 34.87
+l 340.00 31.79 343.56 31.79
+l 343.56 31.79 345.33 28.71
+l 345.33 28.71 347.11 31.79
+l 347.11 31.79 350.67 31.79
+l 350.67 31.79 352.44 28.71
+l 352.44 28.71 350.67 25.63
+l 350.67 25.63 354.22 25.63
+l 354.22 25.63 356.00 22.55
+l 356.00 22.55 357.78 25.63
+l 357.78 25.63 361.33 25.63
+l 361.33 25.63 359.56 28.71
+l 359.56 28.71 361.33 31.79
+l 361.33 31.79 364.89 31.79
+l 364.89 31.79 366.67 28.71
+l 366.67 28.71 368.44 31.79
+l 368.44 31.79 372.00 31.79
+l 372.00 31.79 373.78 28.71
+l 373.78 28.71 372.00 25.63
+l 372.00 25.63 375.56 25.63
+l 375.56 25.63 377.33 22.55
+l 377.33 22.55 375.56 19.47
+l 375.56 19.47 372.00 19.47
+l 372.00 19.47 373.78 16.39
+l 373.78 16.39 372.00 13.31
+l 372.00 13.31 375.56 13.31
+l 375.56 13.31 377.33 10.23
+l 377.33 10.23 379.11 13.31
+l 379.11 13.31 382.67 13.31
+l 382.67 13.31 384.44 10.23
+l 384.44 10.23 382.67 7.15
+l 382.67 7.15 386.22 7.15
+l 386.22 7.15 388.00 4.07
+l 388.00 4.07 389.78 7.15
+l 389.78 7.15 393.33 7.15
+l 393.33 7.15 391.56 10.23
+l 391.56 10.23 393.33 13.31
+l 393.33 13.31 396.89 13.31
+l 396.89 13.31 398.67 10.23
+l 398.67 10.23 400.44 13.31
+l 400.44 13.31 404.00 13.31
+l 404.00 13.31 402.22 16.39
+l 402.22 16.39 404.00 19.47
+l 404.00 19.47 400.44 19.47
+l 400.44 19.47 398.67 22.55
+l 398.67 22.55 400.44 25.63
+l 400.44 25.63 404.00 25.63
+l 404.00 25.63 402.22 28.71
+l 402.22 28.71 404.00 31.79
+l 404.00 31.79 407.56 31.79
+l 407.56 31.79 409.33 28.71
+l 409.33 28.71 411.11 31.79
+l 411.11 31.79 414.67 31.79
+l 414.67 31.79 416.44 28.71
+l 416.44 28.71 414.67 25.63
+l 414.67 25.63 418.22 25.63
+l 418.22 25.63 420.00 22.55
+l 420.00 22.55 421.78 25.63
+l 421.78 25.63 425.33 25.63
+l 425.33 25.63 423.56 28.71
+l 423.56 28.71 425.33 31.79
+l 425.33 31.79 428.89 31.79
+l 428.89 31.79 430.67 28.71
+l 430.67 28.71 432.44 31.79
+l 432.44 31.79 436.00 31.79
+l 436.00 31.79 434.22 34.87
+l 434.22 34.87 436.00 37.95
+l 436.00 37.95 432.44 37.95
+l 432.44 37.95 430.67 41.02
+l 430.67 41.02 432.44 44.10
+l 432.44 44.10 436.00 44.10
+l 436.00 44.10 434.22 47.18
+l 434.22 47.18 436.00 50.26
+l 436.00 50.26 432.44 50.26
+l 432.44 50.26 430.67 53.34
+l 430.67 53.34 428.89 50.26
+l 428.89 50.26 425.33 50.26
+l 425.33 50.26 423.56 53.34
+l 423.56 53.34 425.33 56.42
+l 425.33 56.42 421.78 56.42
+l 421.78 56.42 420.00 59.50
+l 420.00 59.50 421.78 62.58
+l 421.78 62.58 425.33 62.58
+l 425.33 62.58 423.56 65.66
+l 423.56 65.66 425.33 68.74
+l 425.33 68.74 428.89 68.74
+l 428.89 68.74 430.67 65.66
+l 430.67 65.66 432.44 68.74
+l 432.44 68.74 436.00 68.74
+l 436.00 68.74 434.22 71.82
+l 434.22 71.82 436.00 74.90
+l 436.00 74.90 432.44 74.90
+l 432.44 74.90 430.67 77.98
+l 430.67 77.98 432.44 81.05
+l 432.44 81.05 436.00 81.05
+l 436.00 81.05 434.22 84.13
+l 434.22 84.13 436.00 87.21
+l 436.00 87.21 432.44 87.21
+l 432.44 87.21 430.67 90.29
+l 430.67 90.29 428.89 87.21
+l 428.89 87.21 425.33 87.21
+l 425.33 87.21 423.56 90.29
+l 423.56 90.29 425.33 93.37
+l 425.33 93.37 421.78 93.37
+l 421.78 93.37 420.00 96.45
+l 420.00 96.45 418.22 93.37
+l 418.22 93.37 414.67 93.37
+l 414.67 93.37 416.44 90.29
+l 416.44 90.29 414.67 87.21
+l 414.67 87.21 411.11 87.21
+l 411.11 87.21 409.33 90.29
+l 409.33 90.29 407.56 87.21
+l 407.56 87.21 404.00 87.21
+l 404.00 87.21 402.22 90.29
+l 402.22 90.29 404.00 93.37
+l 404.00 93.37 400.44 93.37
+l 400.44 93.37 398.67 96.45
+l 398.67 96.45 400.44 99.53
+l 400.44 99.53 404.00 99.53
+l 404.00 99.53 402.22 102.61
+l 402.22 102.61 404.00 105.69
+l 404.00 105.69 400.44 105.69
+l 400.44 105.69 398.67 108.77
+l 398.67 108.77 396.89 105.69
+l 396.89 105.69 393.33 105.69
+l 393.33 105.69 391.56 108.77
+l 391.56 108.77 393.33 111.85
+l 393.33 111.85 389.78 111.85
+l 389.78 111.85 388.00 114.93
+l 388.00 114.93 386.22 111.85
+l 386.22 111.85 382.67 111.85
+l 382.67 111.85 384.44 108.77
+l 384.44 108.77 382.67 105.69
+l 382.67 105.69 379.11 105.69
+l 379.11 105.69 377.33 108.77
+l 377.33 108.77 375.56 105.69
+l 375.56 105.69 372.00 105.69
+l 372.00 105.69 373.78 102.61
+l 373.78 102.61 372.00 99.53
+l 372.00 99.53 375.56 99.53
+l 375.56 99.53 377.33 96.45
+l 377.33 96.45 375.56 93.37
+l 375.56 93.37 372.00 93.37
+l 372.00 93.37 373.78 90.29
+l 373.78 90.29 372.00 87.21
+l 372.00 87.21 368.44 87.21
+l 368.44 87.21 366.67 90.29
+l 366.67 90.29 364.89 87.21
+l 364.89 87.21 361.33 87.21
+l 361.33 87.21 359.56 90.29
+l 359.56 90.29 361.33 93.37
+l 361.33 93.37 357.78 93.37
+l 357.78 93.37 356.00 96.45
+l 356.00 96.45 354.22 93.37
+l 354.22 93.37 350.67 93.37
+l 350.67 93.37 352.44 90.29
+l 352.44 90.29 350.67 87.21
+l 350.67 87.21 347.11 87.21
+l 347.11 87.21 345.33 90.29
+l 345.33 90.29 343.56 87.21
+l 343.56 87.21 340.00 87.21
+l 340.00 87.21 341.78 84.13
+l 341.78 84.13 340.00 81.05
+l 340.00 81.05 343.56 81.05
+l 343.56 81.05 345.33 77.98
+l 345.33 77.98 343.56 74.90
+l 343.56 74.90 340.00 74.90
+l 340.00 74.90 341.78 71.82
+l 341.78 71.82 340.00 68.74
+l 340.00 68.74 343.56 68.74
+l 343.56 68.74 345.33 65.66
+l 345.33 65.66 347.11 68.74
+l 347.11 68.74 350.67 68.74
+l 350.67 68.74 352.44 65.66
+l 352.44 65.66 350.67 62.58
+l 350.67 62.58 354.22 62.58
+l 354.22 62.58 356.00 59.50
+l 356.00 59.50 354.22 56.42
+l 354.22 56.42 350.67 56.42
+l 350.67 56.42 352.44 53.34
+l 352.44 53.34 350.67 50.26
+l 350.67 50.26 347.11 50.26
+l 347.11 50.26 345.33 53.34
+l 345.33 53.34 343.56 50.26
+l 343.56 50.26 340.00 50.26
+l 340.00 50.26 341.78 47.18
+l 341.78 47.18 340.00 44.10
+l 340.00 44.10 343.56 44.10
+l 343.56 44.10 345.33 41.02
+l 345.33 41.02 343.56 37.95
+l 343.56 37.95 340.00 37.95
+l 340.00 37.95 341.78 34.87
+l 341.78 34.87 340.00 31.79
 @
 - (i) Find the recurrence equation for this relation.
 - (ii) Find the explicit form of this relation by the iteration method.
 ?
-Count how many segments one segment turns into in one step of the construction (the middle part disappears, and two sides of the new triangle appear). The first iteration has 3 edges.
+The first iteration is an equilateral triangle. In every next step each segment is divided into three parts, and an equilateral triangle without its base is built outwards on the middle part. Count how many segments one segment turns into in one step (the middle part disappears, and two sides of the new triangle appear). The first iteration has 3 edges.
 !
-In one step every segment is replaced by 4 segments: the two outer thirds and the two sides of the new triangle.
+In one step every segment is replaced by 4 segments: the two outer thirds and the two sides of the new triangle. The figure also shows the middle parts that disappear in that step: they are the bases of the added triangles.
 - (i) $K_1 = 3$, $K_n = 4 K_{n-1}$ for $n \ge 2$.
 - (ii) $K_n = 4 K_{n-1} = 4^2 K_{n-2} = \cdots = 4^{n-1} K_1$, so $K_n = 3 \cdot 4^{n-1}$.
 
 The successive values are $3, 12, 48, 192, \ldots$, in agreement with the pictures.
 
-+ Exercise 2.2 (edges of a complete graph)
-Find a recursive formula for the number $\kappa_n$ of edges in the complete graph $K_n$, where $n$ denotes the number of vertices. A complete graph is a graph (without loops) in which every vertex is joined by one and only one edge to every other vertex.
++ Exercise 2.2 Number of edges in a complete graph
+Find a recursive formula for the number $\kappa_n$ of edges in the complete graph $K_n$, where $n$ denotes the number of vertices. A complete graph is a graph (without loops) in which every vertex is joined by one and only one edge to every other vertex. The first 5 complete graphs are shown below:
+@rys 445 110
+w a1 15 35 c
+t 15 12 $K_1$
+w b1 50 35 w $v_1$
+w b2 100 35 e $v_2$
+k b1 b2 0
+t 75 12 $K_2$
+w c1 152 35 w $v_1$
+w c2 182 87 n $v_2$
+w c3 212 35 e $v_3$
+k c1 c2 0
+k c1 c3 0
+k c2 c3 0
+t 182 12 $K_3$
+w d1 262 35 w $v_1$
+w d2 262 85 w $v_2$
+w d3 312 85 e $v_3$
+w d4 312 35 e $v_4$
+k d1 d2 0
+k d1 d3 0
+k d1 d4 0
+k d2 d3 0
+k d2 d4 0
+k d3 d4 0
+t 287 12 $K_4$
+w e1 379.19 34.11 sw $v_1$
+w e2 367.57 69.89 w $v_2$
+w e3 398.00 92.00 n $v_3$
+w e4 428.43 69.89 e $v_4$
+w e5 416.81 34.11 se $v_5$
+k e1 e2 0
+k e1 e3 0
+k e1 e4 0
+k e1 e5 0
+k e2 e3 0
+k e2 e4 0
+k e2 e5 0
+k e3 e4 0
+k e3 e5 0
+k e4 e5 0
+t 398 12 $K_5$
+@
 - (iii) Find the recurrence equation for this relation.
 - (iv) Find the explicit form of this relation by the iteration method.
 - (v) Prove the correctness of the explicit form by mathematical induction.
@@ -62,8 +405,10 @@ Build $K_n$ from $K_{n-1}$ by adding one vertex. How many new edges must leave i
 $$ \kappa_n = \frac{n(n-1)}{2} = \binom{n}{2}. $$
 - (v) For $n = 1$: $\frac{1 \cdot 0}{2} = 0$. Step: $\kappa_{n+1} = \frac{n(n-1)}{2} + n = \frac{n(n-1) + 2n}{2} = \frac{(n+1) n}{2}$.
 
+This agrees with the figure: $K_1, \ldots, K_5$ have $0, 1, 3, 6, 10$ edges.
+
 + Exercise 3.1
-In how many ways can a set be divided into **two** non-empty sets? Find the recurrence equation for the number $p_n$ of such partitions of an $n$-element set, then find the explicit form of this relation by the iteration method.
+In how many ways can a set be divided into **two** non-empty sets? Find the recurrence equation for the number $p_n$ of such partitions of an $n$-element set, then find the explicit form of this relation by the iteration method and prove its correctness by mathematical induction. $p_1 = 0$, $p_2 = 1$, $p_n = 2 p_{n-1} + 1$
 - (i) Find the recurrence equation for this relation.
 - (ii) Find the explicit form of this relation by the iteration method.
 - (iii) Prove the correctness of the explicit form by mathematical induction.
@@ -75,33 +420,67 @@ $$ p_1 = 0, \qquad p_n = 2 p_{n-1} + 1 \quad (n \ge 2). $$
 - (ii) $p_n = 2 p_{n-1} + 1 = 4 p_{n-2} + 2 + 1 = \cdots = 2^{n-1} p_1 + (2^{n-2} + \cdots + 2 + 1) = 2^{n-1} - 1$.
 - (iii) For $n = 1$: $2^0 - 1 = 0$. Step: $p_{n+1} = 2(2^{n-1} - 1) + 1 = 2^n - 1$.
 
+The formula given at the end of the statement, $p_1 = 0$, $p_2 = 1$, $p_n = 2 p_{n-1} + 1$, agrees with part (i).
+
 A check without the recurrence: a partition into two blocks is determined by the block containing the element 1, and this block is any set made of 1 and some of the remaining $n - 1$ elements, as long as not all of them: $2^{n-1} - 1$ possibilities.
 
 + Exercise 3.2
-In how many ways can a set be divided into **three** non-empty sets? (i) Find the recurrence equation for the number $p_n$ of such partitions of an $n$-element set (the explicit formula for the partition into two non-empty subsets may be useful). (ii) Find the explicit form of this relation by the iteration method.
+In how many ways can a set be divided into **three** non-empty sets? (i) Find the recurrence equation for the number $p_n$ of such partitions of an $n$-element set (N.B. the __explicit formula__ for the partition into two non-empty subsets may be useful). (ii) Find the explicit form of this relation by the iteration method.
 ?
 Reason as in exercise 3.1: the element $n$ is either a separate block (then the others form a partition into **two** blocks, and there are $2^{n-2} - 1$ of those), or it joins one of the three blocks of a partition of the remaining elements. When iterating, two geometric sums appear.
 !
-Let $q_n$ denote the number of partitions of an $n$-element set into three non-empty blocks.
+Here $p_n$ denotes the number of partitions of an $n$-element set into three non-empty blocks.
 - (i) If $\{n\}$ is a separate block, the remaining $n - 1$ elements are divided into two blocks in $2^{n-2} - 1$ ways (exercise 3.1). Otherwise $n$ is added to one of the 3 blocks of a partition of an $(n-1)$-element set. Hence
-$$ q_2 = 0, \qquad q_n = 3 q_{n-1} + 2^{n-2} - 1 \quad (n \ge 3). $$
-- (ii) Iterating, $q_n = \sum_{k=3}^{n} 3^{n-k} (2^{k-2} - 1)$. The first sum: $\sum_{k=3}^{n} 3^{n-k} 2^{k-2} = 2 \cdot 3^{n-2} - 2^{n-1}$ (a geometric sum with ratio $\frac{2}{3}$). The second sum: $\sum_{k=3}^{n} 3^{n-k} = \frac{3^{n-2} - 1}{2}$. Hence
-$$ q_n = 2 \cdot 3^{n-2} - 2^{n-1} - \frac{3^{n-2} - 1}{2} = \frac{3^{n-1} - 2^n + 1}{2}. $$
+$$ p_2 = 0, \qquad p_n = 3 p_{n-1} + 2^{n-2} - 1 \quad (n \ge 3). $$
+- (ii) Iterating, $p_n = \sum_{k=3}^{n} 3^{n-k} (2^{k-2} - 1)$. The first sum: $\sum_{k=3}^{n} 3^{n-k} 2^{k-2} = 2 \cdot 3^{n-2} - 2^{n-1}$ (a geometric sum with ratio $\frac{2}{3}$). The second sum: $\sum_{k=3}^{n} 3^{n-k} = \frac{3^{n-2} - 1}{2}$. Hence
+$$ p_n = 2 \cdot 3^{n-2} - 2^{n-1} - \frac{3^{n-2} - 1}{2} = \frac{3^{n-1} - 2^n + 1}{2}. $$
 
-Check: $q_3 = \frac{9 - 8 + 1}{2} = 1$, $q_4 = \frac{27 - 16 + 1}{2} = 6$, $q_5 = \frac{81 - 32 + 1}{2} = 25$. These are the Stirling numbers of the second kind $S(n, 3)$.
+Check: $p_3 = \frac{9 - 8 + 1}{2} = 1$, $p_4 = \frac{27 - 16 + 1}{2} = 6$, $p_5 = \frac{81 - 32 + 1}{2} = 25$. These are the Stirling numbers of the second kind $S(n, 3)$.
 
-+ Exercise 4 (dominoes in a $2 \times n$ box)
-We have a box of size $2 \times n$. We want to place $1 \times 2$ domino tiles in it so that there are no empty spaces and the box is exactly filled (covered) by the tiles (the tiles are blank, with no dots painted on them). In how many ways can we do this? Find a recursive formula for $k_n$: the number of ways in which we can place the domino tiles in a box of size $2 \times n$. (The set shows an example arrangement for $n = 12$.)
++ Exercise 4
+We have a box of size $2 \times n$. We want to place $1 \times 2$ domino tiles in it so that there are no empty spaces and the box is exactly filled (covered) by the tiles (the tiles are blank, with no dots painted on them). In how many ways can we do this? Find a recursive formula for $k_n$: the number of ways in which we can place the domino tiles in a box of size $2 \times n$. One of the possible arrangements for $n = 12$, i.e. $2 \times 12$, is shown below.
+@rys 380 70
+l 10.00 5.00 370.00 5.00
+l 370.00 5.00 370.00 65.00
+l 370.00 65.00 10.00 65.00
+l 10.00 65.00 10.00 5.00
+l 40.00 5.00 40.00 65.00
+l 70.00 5.00 70.00 65.00
+l 70.00 35.00 130.00 35.00
+l 130.00 5.00 130.00 65.00
+l 130.00 35.00 190.00 35.00
+l 190.00 5.00 190.00 65.00
+l 220.00 5.00 220.00 65.00
+l 250.00 5.00 250.00 65.00
+l 280.00 5.00 280.00 65.00
+l 280.00 35.00 340.00 35.00
+l 340.00 5.00 340.00 65.00
+@
 ?
 Look at the left edge of the box. Either one tile stands there vertically (a $2 \times (n-1)$ box remains), or two tiles lie there horizontally, one above the other (a $2 \times (n-2)$ box remains). There is no other possibility. The Fibonacci sequence comes out.
 !
 The top left square is covered either by a vertical tile or by a horizontal one. If by a horizontal one, then the square below it must also be covered by a horizontal tile. Hence
 $$ k_1 = 1, \qquad k_2 = 2, \qquad k_n = k_{n-1} + k_{n-2} \quad (n \ge 3). $$
-This is the Fibonacci sequence shifted by one: $k_n = F_{n+1}$, where $F_1 = F_2 = 1$. The successive values are $1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233$, so for $n = 12$ there are $k_{12} = 233$ arrangements. The explicit formula (from the equation $t^2 = t + 1$):
+This is the Fibonacci sequence shifted by one: $k_n = F_{n+1}$, where $F_1 = F_2 = 1$. The successive values are $1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233$, so for $n = 12$ there are $k_{12} = 233$ arrangements, and the one in the figure is one of them. The explicit formula (from the equation $t^2 = t + 1$):
 $$ k_n = \frac{\varphi^{n+1} - \psi^{n+1}}{\sqrt{5}}, \qquad \varphi = \frac{1 + \sqrt{5}}{2}, \quad \psi = \frac{1 - \sqrt{5}}{2}. $$
 
-+ Exercise 5 (dominoes and $2 \times 2$ squares)
-This is similar to the previous exercise, except that this time we have not only tiles of size $1 \times 2$ but also tiles of size $2 \times 2$. (The set shows an example arrangement for $n = 12$.)
++ Exercise 5
+This is similar to the previous exercise, except that this time we have not only tiles of size $1 \times 2$ but also tiles of size $2 \times 2$. An example arrangement for $n = 12$, i.e. $2 \times 12$, is shown below.
+@rys 380 70
+l 10.00 5.00 370.00 5.00
+l 370.00 5.00 370.00 65.00
+l 370.00 65.00 10.00 65.00
+l 10.00 65.00 10.00 5.00
+l 40.00 5.00 40.00 65.00
+l 70.00 5.00 70.00 65.00
+l 130.00 5.00 130.00 65.00
+l 130.00 35.00 190.00 35.00
+l 190.00 5.00 190.00 65.00
+l 220.00 5.00 220.00 65.00
+l 280.00 5.00 280.00 65.00
+l 280.00 35.00 340.00 35.00
+l 340.00 5.00 340.00 65.00
+@
 ?
 Again look at the left edge: a vertical tile (a $2 \times (n-1)$ box remains), two horizontal tiles or one $2 \times 2$ square (in both cases a $2 \times (n-2)$ box remains). Solve the recurrence with the characteristic equation.
 !
@@ -109,9 +488,7 @@ The left edge can start in three ways: a vertical tile, a pair of horizontal til
 $$ m_1 = 1, \qquad m_2 = 3, \qquad m_n = m_{n-1} + 2 m_{n-2} \quad (n \ge 3). $$
 The characteristic equation $t^2 = t + 2$ has the roots $2$ and $-1$, so $m_n = C 2^n + D (-1)^n$. The conditions $2C - D = 1$ and $4C + D = 3$ give $C = \frac{2}{3}$, $D = \frac{1}{3}$:
 $$ m_n = \frac{2^{n+1} + (-1)^n}{3}. $$
-The successive values are $1, 3, 5, 11, 21, 43, \ldots$, and for $n = 12$ we have $m_{12} = \frac{8192 + 1}{3} = 2731$.
-
-== Explicit formulas by the iteration method
+The successive values are $1, 3, 5, 11, 21, 43, \ldots$, and for $n = 12$ we have $m_{12} = \frac{8192 + 1}{3} = 2731$ arrangements, the one in the figure among them.
 
 + Question 6
 Find the explicit formula by the iteration method for $a_k = a_{k-1} + k$ for $k > 0$, where $a_0 = 4$.
@@ -122,12 +499,13 @@ $$ a_n = a_{n-1} + n = a_{n-2} + (n-1) + n = \cdots = a_0 + (1 + 2 + \cdots + n)
 Check: $a_1 = 5$, $a_2 = 7$, and the formula gives $4 + 1 = 5$ and $4 + 3 = 7$.
 
 + Exercise 7
-Find the explicit formula by the iteration method for $s_k = s_{k-1} + 2k$ for $k \ge 1$, where $s_0 = 3$.
+Find the explicit formula by the iteration method for $s_k = s_{k-1} + 2k$ for $k \ge 0$, where $s_0 = 3$.
 ?
-The iteration gives $s_0$ plus the sum $2 \cdot 1 + 2 \cdot 2 + \cdots + 2n$. Take the factor 2 out of the sum.
+The iteration gives $s_0$ plus the sum $2 \cdot 1 + 2 \cdot 2 + \cdots + 2n$. Take the factor 2 out of the sum. The recurrence is used from $k = 1$ on, because $s_0$ is given.
 !
+For $k = 0$ the formula would refer to $s_{-1}$, so the recurrence is used for $k \ge 1$, and $s_0 = 3$ is the initial value. Then
 $$ s_n = s_0 + 2(1 + 2 + \cdots + n) = 3 + n(n+1) = n^2 + n + 3. $$
-Check: $s_1 = 5$, $s_2 = 9$, and the formula gives $1 + 1 + 3 = 5$ and $4 + 2 + 3 = 9$.
+Check: $s_1 = 5$, $s_2 = 9$, and the formula gives $1 + 1 + 3 = 5$ and $4 + 2 + 3 = 9$. The formula also gives $s_0 = 3$.
 
 + Question 8
 Find the explicit formula by the iteration method for $a_k = 3 a_{k-1} + 2$ for $k > 0$, where $a_0 = 1$.
@@ -154,17 +532,17 @@ $$ t_n = t_0 + \sum_{i=0}^{n-1} 3^i = 1 + \frac{3^n - 1}{2} = \frac{3^n + 1}{2}.
 Check: $t_1 = 2$, $t_2 = 5$, and the formula gives $\frac{4}{2}$ and $\frac{10}{2}$.
 
 + Exercise 10
-Find the explicit formula by the iteration method for $c_k = 2 c_{k-1} - 1$ for $k \ge 1$, where $c_0 = 1$.
+Find the explicit formula by the iteration method for $c_k = 2 c_{k-1} - 1$ for $k \ge 0$, where $c_0 = 1$.
 ?
-Compute a few terms. In general $c_n = 2^n c_0 - (2^{n-1} + \cdots + 1)$. Notice that $c = 1$ satisfies $c = 2c - 1$ (a fixed point).
+Compute a few terms. In general $c_n = 2^n c_0 - (2^{n-1} + \cdots + 1)$. Notice that $c = 1$ satisfies $c = 2c - 1$ (a fixed point). The recurrence is used from $k = 1$ on, because $c_0$ is given.
 !
+For $k = 0$ the formula would refer to $c_{-1}$, so the recurrence is used for $k \ge 1$, and $c_0 = 1$ is the initial value. Then
 $$ c_n = 2^n c_0 - \sum_{i=0}^{n-1} 2^i = 2^n - (2^n - 1) = 1. $$
 The sequence is constant: $c_n = 1$ for all $n$, because $c_0 = 1$ is a fixed point of the function $f(c) = 2c - 1$, that is $f(1) = 1$.
 
-== Linear recurrences of order two
-
 + Question 11
-Find the explicit formula, by any method, for the recursive formula $b_k = 7 b_{k-1} - 10 b_{k-2}$ for $k \ge 2$, where $b_0 = 2$, $b_1 = 2$.
+Find the explicit formula, by any method, for the recursive formula
+$$ b_k = 7 b_{k-1} - 10 b_{k-2}, \quad \text{for } k \ge 2, \text{ where } b_0 = 2, \; b_1 = 2. $$
 ?
 The characteristic equation is $t^2 - 7t + 10 = 0$. For distinct roots $r, s$ we look for $b_n = C r^n + D s^n$, and we find the constants from $b_0$ and $b_1$.
 !
@@ -180,7 +558,7 @@ The characteristic equation has a double root. Then the solution has the form $b
 !
 $t^2 - 4t + 4 = (t - 2)^2$, so $b_n = (C + D n) 2^n$. From $b_0 = 1$ we get $C = 1$, and from $b_1 = 3$ we get $2(1 + D) = 3$, that is $D = \frac{1}{2}$:
 $$ b_n = 2^n + \frac{1}{2} n 2^n = 2^n (1 + n/2) = (n + 2) \, 2^{n-1}. $$
-Check: $b_2 = 12 - 4 = 8$, and the formula gives $4 \cdot 2 = 8$. The result agrees with the answer given in the set.
+Check: $b_2 = 12 - 4 = 8$, and the formula gives $4 \cdot 2 = 8$. The result agrees with the answer given in the set ($C = 1$, $D = \frac{1}{2}$).
 
 + Exercise 13
 Find the explicit formula for $a_k = 2 a_{k-1} + 3 a_{k-2}$ for $k \ge 2$, where $a_0 = 1$, $a_1 = 2$.
@@ -189,9 +567,7 @@ The characteristic equation is $t^2 - 2t - 3 = 0$, that is $(t - 3)(t + 1) = 0$ 
 !
 The roots are $3$ and $-1$, so $a_n = C \cdot 3^n + D \cdot (-1)^n$. The conditions $C + D = 1$ and $3C - D = 2$ give $C = \frac{3}{4}$, $D = \frac{1}{4}$:
 $$ a_n = \frac{3^{n+1} + (-1)^n}{4}. $$
-Check: $a_2 = 4 + 3 = 7$, and the formula gives $\frac{27 + 1}{4} = 7$.
-
-== Recurrences for words and sequences
+Check: $a_2 = 4 + 3 = 7$, and the formula gives $\frac{27 + 1}{4} = 7$. The answer in the set stops at the roots $t = 3$ and $t = -1$, which agree with this result.
 
 + Exercise 14
 In how many different ways $s_n$ can one climb a staircase made of $n$ steps, if at each stride one can climb 1 or 2 steps? Give a recursive formula for $s_n$.
@@ -203,9 +579,9 @@ $$ s_1 = 1, \qquad s_2 = 2, \qquad s_n = s_{n-1} + s_{n-2} \quad (n \ge 3), $$
 that is $s_n = F_{n+1}$ (the Fibonacci numbers): $1, 2, 3, 5, 8, 13, \ldots$ It is also convenient to set $s_0 = 1$ (the empty sequence of strides).
 
 + Exercise 15
-Let $p_n$ be the number of all subsequences of the sequence $a_1 a_2 a_3 a_4 \ldots a_{n-1} a_n$, where $a_i \ne a_j$ for all $i \ne j$. Assume that the empty sequence $\varepsilon$, of length zero, is a subsequence of every sequence. Find $p_n$.
+Let $p_n$ be the number of all subsequences of the sequence $a_1 a_2 a_3 a_4 \ldots a_{n-1} a_n$, where $a_i \ne a_j$ for all $i \ne j$. It should also be added that the empty sequence $\varepsilon$, of length zero, is a subsequence of every sequence.
 ?
-A subsequence arises by choosing some of the terms while keeping their order. Since the terms are distinct, different choices give different subsequences. Every subsequence of a sequence of length $n$ either contains $a_n$ or does not.
+The set asks no explicit question here; the task is to determine $p_n$, best by a recurrence and an explicit formula. A subsequence arises by choosing some of the terms while keeping their order. Since the terms are distinct, different choices give different subsequences. Every subsequence of a sequence of length $n$ either contains $a_n$ or does not.
 !
 The subsequences of $a_1 \ldots a_n$ that do not contain $a_n$ are exactly the subsequences of $a_1 \ldots a_{n-1}$. Those that contain $a_n$ arise from them by appending $a_n$ at the end. Hence
 $$ p_0 = 1, \qquad p_n = 2 p_{n-1}, \qquad p_n = 2^n. $$
@@ -241,7 +617,9 @@ Hence $s_2 = 9 - 1 = 8$, $s_3 = 24 - 3 = 21$. Check: there are $3 + 3 = 6$ words
 For $\{a, b, c, d\}$: $s_n = 4 s_{n-1} - s_{n-2}$, $s_1 = 4$, $s_2 = 15$, $s_3 = 60 - 4 = 56$ (check: $64 - 8 = 56$).
 
 + Exercise 18
-(i) Let $\Sigma = \{a, b\}$. We are interested in the number $s_n$ of words of length $n$ that contain an even number of the symbol $a$. First find $s_1, s_2, s_3$, and then find a recurrence equation for $s_n$. (ii) Repeat for $\Sigma = \{a, b, c\}$.
+Let (i) $\Sigma = \{a, b\}$. We are interested in the number $s_n$ of words of length $n$ that contain an even number of the symbol $a$. First find $s_1, s_2, s_3$, and then find a recurrence equation for $s_n$.
+
+(ii) Repeat for $\Sigma = \{a, b, c\}$.
 ?
 Look at the last letter. If it is not $a$, the parity of the number of $a$'s does not change; if it is $a$, then the prefix must have an **odd** number of $a$'s, and there are (all prefixes) minus (even ones) such prefixes. Zero is an even number too.
 !

@@ -1,12 +1,10 @@
 = 3. Rekurencje
 
-Przydatne wzory: $1 + 2 + 3 + \cdots + n = \frac{n(n+1)}{2}$ dla $n \in \N$ oraz $a r^0 + a r^1 + \cdots + a r^{n-1} = a \frac{1 - r^n}{1 - r}$ dla $r \ne 1$.
+Przydatne wzory: $1 + 2 + 3 + \cdots + n = \frac{n(n+1)}{2}$, $n \in \N$ oraz $a r^0 + a r^1 + a r^2 + a r^3 + \cdots + a r^{n-1} = a \frac{1 - r^n}{1 - r}$ dla $n \in \N$, $r \ne 1$.
 
 Metoda iteracji polega na wielokrotnym podstawianiu równania rekurencyjnego do samego siebie, aż wyrazi się $a_n$ przez wyraz początkowy i sumę, którą umiemy policzyć. Dla rekurencji liniowych jednorodnych drugiego rzędu $a_n = c_1 a_{n-1} + c_2 a_{n-2}$ stosujemy równanie charakterystyczne $t^2 = c_1 t + c_2$: dla różnych pierwiastków $r, s$ mamy $a_n = C r^n + D s^n$, a dla podwójnego pierwiastka $r$ mamy $a_n = (C + D n) r^n$.
 
-== Rekurencje z treścią
-
-+ Zadanie 1 (liczba operacji algorytmu)
++ Zadanie 1 Liczba operacji algorytmu
 Pewien algorytm komputerowy wykonuje dwa razy więcej operacji, gdy jest uruchomiony z wejściowymi danymi o rozmiarze $k$, niż gdy jest uruchomiony z wejściowymi danymi o rozmiarze $k - 1$ (gdzie $k \ge 1$). Gdy algorytm jest uruchamiany z wejściowymi danymi o rozmiarze 1, wykonuje 7 operacji.
 - (i) Znajdź równanie rekurencyjne podanej zależności na liczbę operacji $p_n$ przy ilości danych wejściowych $n$.
 - (ii) Znajdź formę jawną tej zależności metodą iteracji.
@@ -19,38 +17,383 @@ Pewien algorytm komputerowy wykonuje dwa razy więcej operacji, gdy jest uruchom
 $$ p_n = 7 \cdot 2^{n-1}. $$
 - (iii) Dla $n = 1$: $7 \cdot 2^0 = 7 = p_1$. Jeśli $p_n = 7 \cdot 2^{n-1}$, to $p_{n+1} = 2 p_n = 7 \cdot 2^n$, co kończy krok indukcyjny.
 
-+ Zadanie 2.1 (krawędzie krzywej Kocha)
-Znajdź wzór rekurencyjny dla liczby krawędzi $K_n$ w $n$-tej iteracji krzywej Kocha. Pierwsza iteracja to trójkąt równoboczny, w każdej kolejnej każdy odcinek dzielimy na trzy części i nad środkową dobudowujemy na zewnątrz trójkąt równoboczny (bez jego podstawy). Poniżej dwie pierwsze iteracje.
-@rys 240 112
-l 10 30 100 30
-l 100 30 55 107.94
-l 55 107.94 10 30
-l 140 30 170 30
-l 170 30 185 4.02
-l 185 4.02 200 30
-l 200 30 230 30
-l 230 30 215 55.98
-l 215 55.98 230 81.96
-l 230 81.96 200 81.96
-l 200 81.96 185 107.94
-l 185 107.94 170 81.96
-l 170 81.96 140 81.96
-l 140 81.96 155 55.98
-l 155 55.98 140 30
++ Zadanie 2.1 Liczba krawędzi w Krzywej Kocha
+Znajdź wzór rekurencyjny dla liczby krawędzi $K_n$ w $n$-tej iteracji krzywej Kocha. Poniżej są podane jego pierwsze cztery iteracje.
+@rys 440 119
+l 4.00 17.93 100.00 17.93
+l 100.00 17.93 52.00 101.07
+l 52.00 101.07 4.00 17.93
+lh 148.00 31.79 180.00 31.79
+lh 196.00 59.50 180.00 87.21
+lh 148.00 87.21 132.00 59.50
+l 116.00 31.79 148.00 31.79
+l 148.00 31.79 164.00 4.07
+l 164.00 4.07 180.00 31.79
+l 180.00 31.79 212.00 31.79
+l 212.00 31.79 196.00 59.50
+l 196.00 59.50 212.00 87.21
+l 212.00 87.21 180.00 87.21
+l 180.00 87.21 164.00 114.93
+l 164.00 114.93 148.00 87.21
+l 148.00 87.21 116.00 87.21
+l 116.00 87.21 132.00 59.50
+l 132.00 59.50 116.00 31.79
+lh 238.67 31.79 249.33 31.79
+lh 265.33 22.55 270.67 13.31
+lh 281.33 13.31 286.67 22.55
+lh 302.67 31.79 313.33 31.79
+lh 318.67 41.02 313.33 50.26
+lh 313.33 68.74 318.67 77.98
+lh 313.33 87.21 302.67 87.21
+lh 286.67 96.45 281.33 105.69
+lh 270.67 105.69 265.33 96.45
+lh 249.33 87.21 238.67 87.21
+lh 233.33 77.98 238.67 68.74
+lh 238.67 50.26 233.33 41.02
+l 228.00 31.79 238.67 31.79
+l 238.67 31.79 244.00 22.55
+l 244.00 22.55 249.33 31.79
+l 249.33 31.79 260.00 31.79
+l 260.00 31.79 265.33 22.55
+l 265.33 22.55 260.00 13.31
+l 260.00 13.31 270.67 13.31
+l 270.67 13.31 276.00 4.07
+l 276.00 4.07 281.33 13.31
+l 281.33 13.31 292.00 13.31
+l 292.00 13.31 286.67 22.55
+l 286.67 22.55 292.00 31.79
+l 292.00 31.79 302.67 31.79
+l 302.67 31.79 308.00 22.55
+l 308.00 22.55 313.33 31.79
+l 313.33 31.79 324.00 31.79
+l 324.00 31.79 318.67 41.02
+l 318.67 41.02 324.00 50.26
+l 324.00 50.26 313.33 50.26
+l 313.33 50.26 308.00 59.50
+l 308.00 59.50 313.33 68.74
+l 313.33 68.74 324.00 68.74
+l 324.00 68.74 318.67 77.98
+l 318.67 77.98 324.00 87.21
+l 324.00 87.21 313.33 87.21
+l 313.33 87.21 308.00 96.45
+l 308.00 96.45 302.67 87.21
+l 302.67 87.21 292.00 87.21
+l 292.00 87.21 286.67 96.45
+l 286.67 96.45 292.00 105.69
+l 292.00 105.69 281.33 105.69
+l 281.33 105.69 276.00 114.93
+l 276.00 114.93 270.67 105.69
+l 270.67 105.69 260.00 105.69
+l 260.00 105.69 265.33 96.45
+l 265.33 96.45 260.00 87.21
+l 260.00 87.21 249.33 87.21
+l 249.33 87.21 244.00 96.45
+l 244.00 96.45 238.67 87.21
+l 238.67 87.21 228.00 87.21
+l 228.00 87.21 233.33 77.98
+l 233.33 77.98 228.00 68.74
+l 228.00 68.74 238.67 68.74
+l 238.67 68.74 244.00 59.50
+l 244.00 59.50 238.67 50.26
+l 238.67 50.26 228.00 50.26
+l 228.00 50.26 233.33 41.02
+l 233.33 41.02 228.00 31.79
+lh 343.56 31.79 347.11 31.79
+lh 352.44 28.71 354.22 25.63
+lh 357.78 25.63 359.56 28.71
+lh 364.89 31.79 368.44 31.79
+lh 373.78 28.71 375.56 25.63
+lh 375.56 19.47 373.78 16.39
+lh 375.56 13.31 379.11 13.31
+lh 384.44 10.23 386.22 7.15
+lh 389.78 7.15 391.56 10.23
+lh 396.89 13.31 400.44 13.31
+lh 402.22 16.39 400.44 19.47
+lh 400.44 25.63 402.22 28.71
+lh 407.56 31.79 411.11 31.79
+lh 416.44 28.71 418.22 25.63
+lh 421.78 25.63 423.56 28.71
+lh 428.89 31.79 432.44 31.79
+lh 434.22 34.87 432.44 37.95
+lh 432.44 44.10 434.22 47.18
+lh 432.44 50.26 428.89 50.26
+lh 423.56 53.34 421.78 56.42
+lh 421.78 62.58 423.56 65.66
+lh 428.89 68.74 432.44 68.74
+lh 434.22 71.82 432.44 74.90
+lh 432.44 81.05 434.22 84.13
+lh 432.44 87.21 428.89 87.21
+lh 423.56 90.29 421.78 93.37
+lh 418.22 93.37 416.44 90.29
+lh 411.11 87.21 407.56 87.21
+lh 402.22 90.29 400.44 93.37
+lh 400.44 99.53 402.22 102.61
+lh 400.44 105.69 396.89 105.69
+lh 391.56 108.77 389.78 111.85
+lh 386.22 111.85 384.44 108.77
+lh 379.11 105.69 375.56 105.69
+lh 373.78 102.61 375.56 99.53
+lh 375.56 93.37 373.78 90.29
+lh 368.44 87.21 364.89 87.21
+lh 359.56 90.29 357.78 93.37
+lh 354.22 93.37 352.44 90.29
+lh 347.11 87.21 343.56 87.21
+lh 341.78 84.13 343.56 81.05
+lh 343.56 74.90 341.78 71.82
+lh 343.56 68.74 347.11 68.74
+lh 352.44 65.66 354.22 62.58
+lh 354.22 56.42 352.44 53.34
+lh 347.11 50.26 343.56 50.26
+lh 341.78 47.18 343.56 44.10
+lh 343.56 37.95 341.78 34.87
+l 340.00 31.79 343.56 31.79
+l 343.56 31.79 345.33 28.71
+l 345.33 28.71 347.11 31.79
+l 347.11 31.79 350.67 31.79
+l 350.67 31.79 352.44 28.71
+l 352.44 28.71 350.67 25.63
+l 350.67 25.63 354.22 25.63
+l 354.22 25.63 356.00 22.55
+l 356.00 22.55 357.78 25.63
+l 357.78 25.63 361.33 25.63
+l 361.33 25.63 359.56 28.71
+l 359.56 28.71 361.33 31.79
+l 361.33 31.79 364.89 31.79
+l 364.89 31.79 366.67 28.71
+l 366.67 28.71 368.44 31.79
+l 368.44 31.79 372.00 31.79
+l 372.00 31.79 373.78 28.71
+l 373.78 28.71 372.00 25.63
+l 372.00 25.63 375.56 25.63
+l 375.56 25.63 377.33 22.55
+l 377.33 22.55 375.56 19.47
+l 375.56 19.47 372.00 19.47
+l 372.00 19.47 373.78 16.39
+l 373.78 16.39 372.00 13.31
+l 372.00 13.31 375.56 13.31
+l 375.56 13.31 377.33 10.23
+l 377.33 10.23 379.11 13.31
+l 379.11 13.31 382.67 13.31
+l 382.67 13.31 384.44 10.23
+l 384.44 10.23 382.67 7.15
+l 382.67 7.15 386.22 7.15
+l 386.22 7.15 388.00 4.07
+l 388.00 4.07 389.78 7.15
+l 389.78 7.15 393.33 7.15
+l 393.33 7.15 391.56 10.23
+l 391.56 10.23 393.33 13.31
+l 393.33 13.31 396.89 13.31
+l 396.89 13.31 398.67 10.23
+l 398.67 10.23 400.44 13.31
+l 400.44 13.31 404.00 13.31
+l 404.00 13.31 402.22 16.39
+l 402.22 16.39 404.00 19.47
+l 404.00 19.47 400.44 19.47
+l 400.44 19.47 398.67 22.55
+l 398.67 22.55 400.44 25.63
+l 400.44 25.63 404.00 25.63
+l 404.00 25.63 402.22 28.71
+l 402.22 28.71 404.00 31.79
+l 404.00 31.79 407.56 31.79
+l 407.56 31.79 409.33 28.71
+l 409.33 28.71 411.11 31.79
+l 411.11 31.79 414.67 31.79
+l 414.67 31.79 416.44 28.71
+l 416.44 28.71 414.67 25.63
+l 414.67 25.63 418.22 25.63
+l 418.22 25.63 420.00 22.55
+l 420.00 22.55 421.78 25.63
+l 421.78 25.63 425.33 25.63
+l 425.33 25.63 423.56 28.71
+l 423.56 28.71 425.33 31.79
+l 425.33 31.79 428.89 31.79
+l 428.89 31.79 430.67 28.71
+l 430.67 28.71 432.44 31.79
+l 432.44 31.79 436.00 31.79
+l 436.00 31.79 434.22 34.87
+l 434.22 34.87 436.00 37.95
+l 436.00 37.95 432.44 37.95
+l 432.44 37.95 430.67 41.02
+l 430.67 41.02 432.44 44.10
+l 432.44 44.10 436.00 44.10
+l 436.00 44.10 434.22 47.18
+l 434.22 47.18 436.00 50.26
+l 436.00 50.26 432.44 50.26
+l 432.44 50.26 430.67 53.34
+l 430.67 53.34 428.89 50.26
+l 428.89 50.26 425.33 50.26
+l 425.33 50.26 423.56 53.34
+l 423.56 53.34 425.33 56.42
+l 425.33 56.42 421.78 56.42
+l 421.78 56.42 420.00 59.50
+l 420.00 59.50 421.78 62.58
+l 421.78 62.58 425.33 62.58
+l 425.33 62.58 423.56 65.66
+l 423.56 65.66 425.33 68.74
+l 425.33 68.74 428.89 68.74
+l 428.89 68.74 430.67 65.66
+l 430.67 65.66 432.44 68.74
+l 432.44 68.74 436.00 68.74
+l 436.00 68.74 434.22 71.82
+l 434.22 71.82 436.00 74.90
+l 436.00 74.90 432.44 74.90
+l 432.44 74.90 430.67 77.98
+l 430.67 77.98 432.44 81.05
+l 432.44 81.05 436.00 81.05
+l 436.00 81.05 434.22 84.13
+l 434.22 84.13 436.00 87.21
+l 436.00 87.21 432.44 87.21
+l 432.44 87.21 430.67 90.29
+l 430.67 90.29 428.89 87.21
+l 428.89 87.21 425.33 87.21
+l 425.33 87.21 423.56 90.29
+l 423.56 90.29 425.33 93.37
+l 425.33 93.37 421.78 93.37
+l 421.78 93.37 420.00 96.45
+l 420.00 96.45 418.22 93.37
+l 418.22 93.37 414.67 93.37
+l 414.67 93.37 416.44 90.29
+l 416.44 90.29 414.67 87.21
+l 414.67 87.21 411.11 87.21
+l 411.11 87.21 409.33 90.29
+l 409.33 90.29 407.56 87.21
+l 407.56 87.21 404.00 87.21
+l 404.00 87.21 402.22 90.29
+l 402.22 90.29 404.00 93.37
+l 404.00 93.37 400.44 93.37
+l 400.44 93.37 398.67 96.45
+l 398.67 96.45 400.44 99.53
+l 400.44 99.53 404.00 99.53
+l 404.00 99.53 402.22 102.61
+l 402.22 102.61 404.00 105.69
+l 404.00 105.69 400.44 105.69
+l 400.44 105.69 398.67 108.77
+l 398.67 108.77 396.89 105.69
+l 396.89 105.69 393.33 105.69
+l 393.33 105.69 391.56 108.77
+l 391.56 108.77 393.33 111.85
+l 393.33 111.85 389.78 111.85
+l 389.78 111.85 388.00 114.93
+l 388.00 114.93 386.22 111.85
+l 386.22 111.85 382.67 111.85
+l 382.67 111.85 384.44 108.77
+l 384.44 108.77 382.67 105.69
+l 382.67 105.69 379.11 105.69
+l 379.11 105.69 377.33 108.77
+l 377.33 108.77 375.56 105.69
+l 375.56 105.69 372.00 105.69
+l 372.00 105.69 373.78 102.61
+l 373.78 102.61 372.00 99.53
+l 372.00 99.53 375.56 99.53
+l 375.56 99.53 377.33 96.45
+l 377.33 96.45 375.56 93.37
+l 375.56 93.37 372.00 93.37
+l 372.00 93.37 373.78 90.29
+l 373.78 90.29 372.00 87.21
+l 372.00 87.21 368.44 87.21
+l 368.44 87.21 366.67 90.29
+l 366.67 90.29 364.89 87.21
+l 364.89 87.21 361.33 87.21
+l 361.33 87.21 359.56 90.29
+l 359.56 90.29 361.33 93.37
+l 361.33 93.37 357.78 93.37
+l 357.78 93.37 356.00 96.45
+l 356.00 96.45 354.22 93.37
+l 354.22 93.37 350.67 93.37
+l 350.67 93.37 352.44 90.29
+l 352.44 90.29 350.67 87.21
+l 350.67 87.21 347.11 87.21
+l 347.11 87.21 345.33 90.29
+l 345.33 90.29 343.56 87.21
+l 343.56 87.21 340.00 87.21
+l 340.00 87.21 341.78 84.13
+l 341.78 84.13 340.00 81.05
+l 340.00 81.05 343.56 81.05
+l 343.56 81.05 345.33 77.98
+l 345.33 77.98 343.56 74.90
+l 343.56 74.90 340.00 74.90
+l 340.00 74.90 341.78 71.82
+l 341.78 71.82 340.00 68.74
+l 340.00 68.74 343.56 68.74
+l 343.56 68.74 345.33 65.66
+l 345.33 65.66 347.11 68.74
+l 347.11 68.74 350.67 68.74
+l 350.67 68.74 352.44 65.66
+l 352.44 65.66 350.67 62.58
+l 350.67 62.58 354.22 62.58
+l 354.22 62.58 356.00 59.50
+l 356.00 59.50 354.22 56.42
+l 354.22 56.42 350.67 56.42
+l 350.67 56.42 352.44 53.34
+l 352.44 53.34 350.67 50.26
+l 350.67 50.26 347.11 50.26
+l 347.11 50.26 345.33 53.34
+l 345.33 53.34 343.56 50.26
+l 343.56 50.26 340.00 50.26
+l 340.00 50.26 341.78 47.18
+l 341.78 47.18 340.00 44.10
+l 340.00 44.10 343.56 44.10
+l 343.56 44.10 345.33 41.02
+l 345.33 41.02 343.56 37.95
+l 343.56 37.95 340.00 37.95
+l 340.00 37.95 341.78 34.87
+l 341.78 34.87 340.00 31.79
 @
 - (i) Znajdź równanie rekurencyjne podanej zależności.
 - (ii) Znajdź formę jawną tej zależności metodą iteracji.
 ?
-Policz, na ile odcinków zamienia się jeden odcinek w jednym kroku konstrukcji (środkowa część znika, pojawiają się dwa boki dobudowanego trójkąta). Pierwsza iteracja ma 3 krawędzie.
+Pierwsza iteracja to trójkąt równoboczny. W każdym kolejnym kroku każdy odcinek dzielimy na trzy części i nad środkową dobudowujemy na zewnątrz trójkąt równoboczny bez podstawy. Policz, na ile odcinków zamienia się jeden odcinek w jednym kroku (środkowa część znika, pojawiają się dwa boki dobudowanego trójkąta). Pierwsza iteracja ma 3 krawędzie.
 !
-W jednym kroku każdy odcinek zostaje zastąpiony przez 4 odcinki: dwie skrajne trzecie części oraz dwa boki nowego trójkąta.
+W jednym kroku każdy odcinek zostaje zastąpiony przez 4 odcinki: dwie skrajne trzecie części oraz dwa boki nowego trójkąta. Na rysunku widać też środkowe części, które w danym kroku znikają: to podstawy dobudowanych trójkątów.
 - (i) $K_1 = 3$, $K_n = 4 K_{n-1}$ dla $n \ge 2$.
 - (ii) $K_n = 4 K_{n-1} = 4^2 K_{n-2} = \cdots = 4^{n-1} K_1$, więc $K_n = 3 \cdot 4^{n-1}$.
 
 Kolejne wartości: $3, 12, 48, 192, \ldots$, zgodnie z rysunkami.
 
-+ Zadanie 2.2 (krawędzie grafu pełnego)
-Znajdź wzór rekurencyjny na liczbę $\kappa_n$ krawędzi w grafie pełnym $K_n$, gdzie $n$ oznacza ilość wierzchołków. Graf pełny jest grafem (bez pętli), w którym każdy wierzchołek jest połączony jedną i tylko jedną krawędzią z każdym innym wierzchołkiem.
++ Zadanie 2.2 Liczba krawędzi w Grafie Pełnym
+Znajdź wzór rekurencyjny na liczbę $\kappa_n$ krawędzi w grafie pełnym $K_n$, gdzie $n$ oznacza ilość wierzchołków. Graf pełny jest grafem (bez pętli), który jest połączony jedną i tylko jedną krawędzią z każdym innym wierzchołkiem. Poniżej podane są pierwsze 5 grafów pełnych:
+@rys 445 110
+w a1 15 35 c
+t 15 12 $K_1$
+w b1 50 35 w $v_1$
+w b2 100 35 e $v_2$
+k b1 b2 0
+t 75 12 $K_2$
+w c1 152 35 w $v_1$
+w c2 182 87 n $v_2$
+w c3 212 35 e $v_3$
+k c1 c2 0
+k c1 c3 0
+k c2 c3 0
+t 182 12 $K_3$
+w d1 262 35 w $v_1$
+w d2 262 85 w $v_2$
+w d3 312 85 e $v_3$
+w d4 312 35 e $v_4$
+k d1 d2 0
+k d1 d3 0
+k d1 d4 0
+k d2 d3 0
+k d2 d4 0
+k d3 d4 0
+t 287 12 $K_4$
+w e1 379.19 34.11 sw $v_1$
+w e2 367.57 69.89 w $v_2$
+w e3 398.00 92.00 n $v_3$
+w e4 428.43 69.89 e $v_4$
+w e5 416.81 34.11 se $v_5$
+k e1 e2 0
+k e1 e3 0
+k e1 e4 0
+k e1 e5 0
+k e2 e3 0
+k e2 e4 0
+k e2 e5 0
+k e3 e4 0
+k e3 e5 0
+k e4 e5 0
+t 398 12 $K_5$
+@
 - (iii) Znajdź równanie rekurencyjne podanej zależności.
 - (iv) Znajdź formę jawną tej zależności metodą iteracji.
 - (v) Udowodnij poprawność formy jawnej metodą indukcji matematycznej.
@@ -62,8 +405,10 @@ Zbuduj $K_n$ z $K_{n-1}$, dokładając jeden wierzchołek. Ile nowych krawędzi 
 $$ \kappa_n = \frac{n(n-1)}{2} = \binom{n}{2}. $$
 - (v) Dla $n = 1$: $\frac{1 \cdot 0}{2} = 0$. Krok: $\kappa_{n+1} = \frac{n(n-1)}{2} + n = \frac{n(n-1) + 2n}{2} = \frac{(n+1) n}{2}$.
 
+Zgadza się to z rysunkiem: $K_1, \ldots, K_5$ mają $0, 1, 3, 6, 10$ krawędzi.
+
 + Zadanie 3.1
-Na ile sposobów można podzielić zbiór na **dwa** niepuste zbiory? Znajdź równanie rekurencyjne dla liczby takich podziałów $p_n$ dla $n$-elementowego zbioru, po czym znajdź formę jawną tej zależności metodą iteracyjną.
+Na ile sposobów można podzielić zbiór na **dwa** niepuste zbiory? Znajdź równanie rekurencyjne dla liczby takich podziałów $p_n$ dla $n$-elementowego zbioru, po czym znajdź formę jawną tej zależności metodą iteracyjną i udowodnij jej poprawność metodą indukcji matematycznej. $p_1 = 0$, $p_2 = 1$, $p_n = 2 p_{n-1} + 1$
 - (i) Znajdź równanie rekurencyjne podanej zależności.
 - (ii) Znajdź formę jawną tej zależności metodą iteracji.
 - (iii) Udowodnij poprawność formy jawnej metodą indukcji matematycznej.
@@ -75,33 +420,67 @@ $$ p_1 = 0, \qquad p_n = 2 p_{n-1} + 1 \quad (n \ge 2). $$
 - (ii) $p_n = 2 p_{n-1} + 1 = 4 p_{n-2} + 2 + 1 = \cdots = 2^{n-1} p_1 + (2^{n-2} + \cdots + 2 + 1) = 2^{n-1} - 1$.
 - (iii) Dla $n = 1$: $2^0 - 1 = 0$. Krok: $p_{n+1} = 2(2^{n-1} - 1) + 1 = 2^n - 1$.
 
+Wzór podany na końcu treści, $p_1 = 0$, $p_2 = 1$, $p_n = 2 p_{n-1} + 1$, zgadza się z punktem (i).
+
 Sprawdzenie bez rekurencji: podział na dwa bloki wyznacza blok zawierający element 1, a ten jest dowolnym zbiorem złożonym z 1 i części pozostałych $n - 1$ elementów, byle nie wszystkich: $2^{n-1} - 1$ możliwości.
 
 + Zadanie 3.2
-Na ile sposobów można podzielić zbiór na **trzy** niepuste zbiory? (i) Znajdź równanie rekurencyjne dla liczby takich podziałów $p_n$ dla $n$-elementowego zbioru (może się przydać wzór jawny z podziału na dwa niepuste podzbiory). (ii) Znajdź formę jawną tej zależności metodą iteracji.
+Na ile sposobów można podzielić zbiór na **trzy** niepuste zbiory? (i) Znajdź równanie rekurencyjne dla liczby takich podziałów $p_n$ dla $n$-elementowego zbioru (Nb. Może się przydać __wzór jawny__ z podziału na dwa niepuste podzbiory). (ii) Znajdź formę jawną tej zależności metodą iteracji.
 ?
 Rozumuj jak w zadaniu 3.1: element $n$ jest albo osobnym blokiem (wtedy pozostałe tworzą podział na **dwa** bloki, a tych jest $2^{n-2} - 1$), albo dołącza do jednego z trzech bloków podziału pozostałych elementów. Przy iteracji pojawią się dwie sumy geometryczne.
 !
-Oznaczmy przez $q_n$ liczbę podziałów zbioru $n$-elementowego na trzy niepuste bloki.
+Tutaj $p_n$ oznacza liczbę podziałów zbioru $n$-elementowego na trzy niepuste bloki.
 - (i) Jeśli $\{n\}$ jest osobnym blokiem, pozostałe $n - 1$ elementów dzielimy na dwa bloki na $2^{n-2} - 1$ sposobów (zadanie 3.1). W przeciwnym razie $n$ dokładamy do jednego z 3 bloków podziału zbioru $(n-1)$-elementowego. Zatem
-$$ q_2 = 0, \qquad q_n = 3 q_{n-1} + 2^{n-2} - 1 \quad (n \ge 3). $$
-- (ii) Iterując, $q_n = \sum_{k=3}^{n} 3^{n-k} (2^{k-2} - 1)$. Pierwsza suma: $\sum_{k=3}^{n} 3^{n-k} 2^{k-2} = 2 \cdot 3^{n-2} - 2^{n-1}$ (suma geometryczna o ilorazie $\frac{2}{3}$). Druga suma: $\sum_{k=3}^{n} 3^{n-k} = \frac{3^{n-2} - 1}{2}$. Stąd
-$$ q_n = 2 \cdot 3^{n-2} - 2^{n-1} - \frac{3^{n-2} - 1}{2} = \frac{3^{n-1} - 2^n + 1}{2}. $$
+$$ p_2 = 0, \qquad p_n = 3 p_{n-1} + 2^{n-2} - 1 \quad (n \ge 3). $$
+- (ii) Iterując, $p_n = \sum_{k=3}^{n} 3^{n-k} (2^{k-2} - 1)$. Pierwsza suma: $\sum_{k=3}^{n} 3^{n-k} 2^{k-2} = 2 \cdot 3^{n-2} - 2^{n-1}$ (suma geometryczna o ilorazie $\frac{2}{3}$). Druga suma: $\sum_{k=3}^{n} 3^{n-k} = \frac{3^{n-2} - 1}{2}$. Stąd
+$$ p_n = 2 \cdot 3^{n-2} - 2^{n-1} - \frac{3^{n-2} - 1}{2} = \frac{3^{n-1} - 2^n + 1}{2}. $$
 
-Sprawdzenie: $q_3 = \frac{9 - 8 + 1}{2} = 1$, $q_4 = \frac{27 - 16 + 1}{2} = 6$, $q_5 = \frac{81 - 32 + 1}{2} = 25$. To liczby Stirlinga drugiego rodzaju $S(n, 3)$.
+Sprawdzenie: $p_3 = \frac{9 - 8 + 1}{2} = 1$, $p_4 = \frac{27 - 16 + 1}{2} = 6$, $p_5 = \frac{81 - 32 + 1}{2} = 25$. To liczby Stirlinga drugiego rodzaju $S(n, 3)$.
 
-+ Zadanie 4 (domino $2 \times n$)
-Mamy pudełko wymiaru $2 \times n$. W nim chcemy ułożyć kostki domina wymiaru $1 \times 2$ tak, aby nie było pustych miejsc i pudełko było dokładnie wypełnione (pokryte) kostkami (kostki są czyste, bez namalowanych oczek). Na ile sposobów możemy to zrobić? Znajdź wzór rekurencyjny dla $k_n$: liczby sposobów, na jakie możemy ułożyć kostki domina w pudełku o wymiarach $2 \times n$. (W zestawie jest przykład ułożenia dla $n = 12$.)
++ Zadanie 4
+Mamy pudełko wymiaru $2 \times n$. W nim chcemy ułożyć kostki domina wymiaru $1 \times 2$, tak aby nie było pustych miejsc i pudełko było dokładnie wypełnione (pokryte) kostkami (kostki są czyste, bez namalowanych oczek). Na ile sposobów możemy to zrobić? Znajdź wzór rekurencyjny dla $k_n$: liczby sposobów, na jakie możemy ułożyć kostki domina w pudełku o wymiarach $2 \times n$. Obok jest podany jeden z możliwych układów dla $n = 12$, i.e. $2 \times 12$.
+@rys 380 70
+l 10.00 5.00 370.00 5.00
+l 370.00 5.00 370.00 65.00
+l 370.00 65.00 10.00 65.00
+l 10.00 65.00 10.00 5.00
+l 40.00 5.00 40.00 65.00
+l 70.00 5.00 70.00 65.00
+l 70.00 35.00 130.00 35.00
+l 130.00 5.00 130.00 65.00
+l 130.00 35.00 190.00 35.00
+l 190.00 5.00 190.00 65.00
+l 220.00 5.00 220.00 65.00
+l 250.00 5.00 250.00 65.00
+l 280.00 5.00 280.00 65.00
+l 280.00 35.00 340.00 35.00
+l 340.00 5.00 340.00 65.00
+@
 ?
 Patrz na lewy brzeg pudełka. Albo stoi tam jedna kostka pionowo (zostaje pudełko $2 \times (n-1)$), albo leżą dwie kostki poziomo jedna nad drugą (zostaje $2 \times (n-2)$). Innej możliwości nie ma. Wyjdzie ciąg Fibonacciego.
 !
 Lewy górny kwadrat jest przykryty albo kostką pionową, albo poziomą. Jeśli poziomą, to kwadrat pod nią też musi być przykryty kostką poziomą. Stąd
 $$ k_1 = 1, \qquad k_2 = 2, \qquad k_n = k_{n-1} + k_{n-2} \quad (n \ge 3). $$
-To ciąg Fibonacciego przesunięty o jeden: $k_n = F_{n+1}$, gdzie $F_1 = F_2 = 1$. Kolejne wartości: $1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233$, więc dla $n = 12$ jest $k_{12} = 233$ ułożeń. Wzór jawny (z równania $t^2 = t + 1$):
+To ciąg Fibonacciego przesunięty o jeden: $k_n = F_{n+1}$, gdzie $F_1 = F_2 = 1$. Kolejne wartości: $1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233$, więc dla $n = 12$ jest $k_{12} = 233$ ułożeń, a układ z rysunku jest jednym z nich. Wzór jawny (z równania $t^2 = t + 1$):
 $$ k_n = \frac{\varphi^{n+1} - \psi^{n+1}}{\sqrt{5}}, \qquad \varphi = \frac{1 + \sqrt{5}}{2}, \quad \psi = \frac{1 - \sqrt{5}}{2}. $$
 
-+ Zadanie 5 (domino i kwadraty $2 \times 2$)
-Jest podobne do zadania poprzedniego, tylko tym razem dysponujemy nie tylko kostkami o wymiarach $1 \times 2$, ale też kostkami o wymiarach $2 \times 2$. (W zestawie jest przykładowy układ dla $n = 12$.)
++ Zadanie 5
+Jest podobne do zadania poprzedniego, tylko tym razem nie dysponujemy tylko kostkami o wymiarach $1 \times 2$ ale też kostkami o wymiarach $2 \times 2$. Obok jest podany przykładowy układ dla $n = 12$, i.e. $2 \times 12$.
+@rys 380 70
+l 10.00 5.00 370.00 5.00
+l 370.00 5.00 370.00 65.00
+l 370.00 65.00 10.00 65.00
+l 10.00 65.00 10.00 5.00
+l 40.00 5.00 40.00 65.00
+l 70.00 5.00 70.00 65.00
+l 130.00 5.00 130.00 65.00
+l 130.00 35.00 190.00 35.00
+l 190.00 5.00 190.00 65.00
+l 220.00 5.00 220.00 65.00
+l 280.00 5.00 280.00 65.00
+l 280.00 35.00 340.00 35.00
+l 340.00 5.00 340.00 65.00
+@
 ?
 Znowu patrz na lewy brzeg: pionowa kostka (zostaje $2 \times (n-1)$), dwie poziome albo jeden kwadrat $2 \times 2$ (w obu przypadkach zostaje $2 \times (n-2)$). Rozwiąż rekurencję równaniem charakterystycznym.
 !
@@ -109,9 +488,7 @@ Lewy brzeg można zacząć na trzy sposoby: kostka pionowa, para kostek poziomyc
 $$ m_1 = 1, \qquad m_2 = 3, \qquad m_n = m_{n-1} + 2 m_{n-2} \quad (n \ge 3). $$
 Równanie charakterystyczne $t^2 = t + 2$ ma pierwiastki $2$ i $-1$, więc $m_n = C 2^n + D (-1)^n$. Z warunków $2C - D = 1$ i $4C + D = 3$ dostajemy $C = \frac{2}{3}$, $D = \frac{1}{3}$:
 $$ m_n = \frac{2^{n+1} + (-1)^n}{3}. $$
-Kolejne wartości: $1, 3, 5, 11, 21, 43, \ldots$, a dla $n = 12$ mamy $m_{12} = \frac{8192 + 1}{3} = 2731$.
-
-== Wzory jawne metodą iteracji
+Kolejne wartości: $1, 3, 5, 11, 21, 43, \ldots$, a dla $n = 12$ mamy $m_{12} = \frac{8192 + 1}{3} = 2731$ układów, w tym ten z rysunku.
 
 + Pytanie 6
 Znajdź wzór jawny metodą iteracyjną dla $a_k = a_{k-1} + k$ dla $k > 0$, gdzie $a_0 = 4$.
@@ -122,12 +499,13 @@ $$ a_n = a_{n-1} + n = a_{n-2} + (n-1) + n = \cdots = a_0 + (1 + 2 + \cdots + n)
 Sprawdzenie: $a_1 = 5$, $a_2 = 7$, a wzór daje $4 + 1 = 5$ i $4 + 3 = 7$.
 
 + Zadanie 7
-Znaleźć wzór jawny metodą iteracyjną dla $s_k = s_{k-1} + 2k$ dla $k \ge 1$, gdzie $s_0 = 3$.
+Znaleźć wzór jawny metodą iteracyjną dla $s_k = s_{k-1} + 2k$ dla $k \ge 0$, gdzie $s_0 = 3$.
 ?
-Iteracja daje $s_0$ plus suma $2 \cdot 1 + 2 \cdot 2 + \cdots + 2n$. Wyłącz 2 przed nawias.
+Iteracja daje $s_0$ plus suma $2 \cdot 1 + 2 \cdot 2 + \cdots + 2n$. Wyłącz 2 przed nawias. Wzór rekurencyjny stosujemy od $k = 1$, bo $s_0$ jest dane.
 !
+Dla $k = 0$ wzór odwoływałby się do $s_{-1}$, więc rekurencję stosujemy dla $k \ge 1$, a $s_0 = 3$ jest wartością początkową. Wtedy
 $$ s_n = s_0 + 2(1 + 2 + \cdots + n) = 3 + n(n+1) = n^2 + n + 3. $$
-Sprawdzenie: $s_1 = 5$, $s_2 = 9$, a wzór daje $1 + 1 + 3 = 5$ i $4 + 2 + 3 = 9$.
+Sprawdzenie: $s_1 = 5$, $s_2 = 9$, a wzór daje $1 + 1 + 3 = 5$ i $4 + 2 + 3 = 9$. Wzór daje też $s_0 = 3$.
 
 + Pytanie 8
 Znajdź wzór jawny metodą iteracyjną dla $a_k = 3 a_{k-1} + 2$ dla $k > 0$, gdzie $a_0 = 1$.
@@ -154,17 +532,17 @@ $$ t_n = t_0 + \sum_{i=0}^{n-1} 3^i = 1 + \frac{3^n - 1}{2} = \frac{3^n + 1}{2}.
 Sprawdzenie: $t_1 = 2$, $t_2 = 5$, a wzór daje $\frac{4}{2}$ i $\frac{10}{2}$.
 
 + Zadanie 10
-Znaleźć wzór jawny metodą iteracyjną dla $c_k = 2 c_{k-1} - 1$ dla $k \ge 1$, gdzie $c_0 = 1$.
+Znaleźć wzór jawny metodą iteracyjną dla $c_k = 2 c_{k-1} - 1$ dla $k \ge 0$, gdzie $c_0 = 1$.
 ?
-Policz kilka wyrazów. Ogólnie $c_n = 2^n c_0 - (2^{n-1} + \cdots + 1)$. Zauważ, że $c = 1$ spełnia $c = 2c - 1$ (punkt stały).
+Policz kilka wyrazów. Ogólnie $c_n = 2^n c_0 - (2^{n-1} + \cdots + 1)$. Zauważ, że $c = 1$ spełnia $c = 2c - 1$ (punkt stały). Wzór rekurencyjny stosujemy od $k = 1$, bo $c_0$ jest dane.
 !
+Dla $k = 0$ wzór odwoływałby się do $c_{-1}$, więc rekurencję stosujemy dla $k \ge 1$, a $c_0 = 1$ jest wartością początkową. Wtedy
 $$ c_n = 2^n c_0 - \sum_{i=0}^{n-1} 2^i = 2^n - (2^n - 1) = 1. $$
 Ciąg jest stały: $c_n = 1$ dla wszystkich $n$, bo $c_0 = 1$ jest punktem stałym funkcji $f(c) = 2c - 1$, czyli $f(1) = 1$.
 
-== Rekurencje liniowe drugiego rzędu
-
 + Pytanie 11
-Znajdź wzór jawny dowolną metodą dla wzoru rekurencyjnego $b_k = 7 b_{k-1} - 10 b_{k-2}$ dla $k \ge 2$, gdzie $b_0 = 2$, $b_1 = 2$.
+Znajdź wzór jawny dowolną metodą dla wzoru rekurencyjnego
+$$ b_k = 7 b_{k-1} - 10 b_{k-2}, \quad \text{dla } k \ge 2, \text{ gdzie } b_0 = 2, \; b_1 = 2. $$
 ?
 Równanie charakterystyczne $t^2 - 7t + 10 = 0$. Dla różnych pierwiastków $r, s$ szukamy $b_n = C r^n + D s^n$, a stałe wyznaczamy z $b_0$ i $b_1$.
 !
@@ -180,7 +558,7 @@ Równanie charakterystyczne ma pierwiastek podwójny. Wtedy rozwiązanie ma post
 !
 $t^2 - 4t + 4 = (t - 2)^2$, więc $b_n = (C + D n) 2^n$. Z $b_0 = 1$ mamy $C = 1$, z $b_1 = 3$ mamy $2(1 + D) = 3$, czyli $D = \frac{1}{2}$:
 $$ b_n = 2^n + \frac{1}{2} n 2^n = 2^n (1 + n/2) = (n + 2) \, 2^{n-1}. $$
-Sprawdzenie: $b_2 = 12 - 4 = 8$, a wzór daje $4 \cdot 2 = 8$. Wynik zgadza się z odpowiedzią podaną w zestawie.
+Sprawdzenie: $b_2 = 12 - 4 = 8$, a wzór daje $4 \cdot 2 = 8$. Wynik zgadza się z odpowiedzią podaną w zestawie ($C = 1$, $D = \frac{1}{2}$).
 
 + Zadanie 13
 Znaleźć wzór jawny dla $a_k = 2 a_{k-1} + 3 a_{k-2}$ dla $k \ge 2$, gdzie $a_0 = 1$, $a_1 = 2$.
@@ -189,9 +567,7 @@ Równanie charakterystyczne $t^2 - 2t - 3 = 0$, czyli $(t - 3)(t + 1) = 0$ (tak 
 !
 Pierwiastki $3$ i $-1$, więc $a_n = C \cdot 3^n + D \cdot (-1)^n$. Warunki: $C + D = 1$ i $3C - D = 2$, stąd $C = \frac{3}{4}$, $D = \frac{1}{4}$:
 $$ a_n = \frac{3^{n+1} + (-1)^n}{4}. $$
-Sprawdzenie: $a_2 = 4 + 3 = 7$, a wzór daje $\frac{27 + 1}{4} = 7$.
-
-== Rekurencje dla słów i ciągów
+Sprawdzenie: $a_2 = 4 + 3 = 7$, a wzór daje $\frac{27 + 1}{4} = 7$. Odpowiedź w zestawie kończy się na pierwiastkach $t = 3$ i $t = -1$, z którymi wynik się zgadza.
 
 + Zadanie 14
 Na ile różnych sposobów $s_n$ można wejść na schody zbudowane z $n$ stopni, jeżeli w każdym kroku można pokonać 1 lub 2 stopnie? Podaj wzór rekurencyjny dla $s_n$.
@@ -203,9 +579,9 @@ $$ s_1 = 1, \qquad s_2 = 2, \qquad s_n = s_{n-1} + s_{n-2} \quad (n \ge 3), $$
 czyli $s_n = F_{n+1}$ (liczby Fibonacciego): $1, 2, 3, 5, 8, 13, \ldots$ Wygodnie też przyjąć $s_0 = 1$ (pusty ciąg kroków).
 
 + Zadanie 15
-Niech $p_n$ będzie liczbą wszystkich podciągów ciągu $a_1 a_2 a_3 a_4 \ldots a_{n-1} a_n$, gdzie dla wszystkich $i \ne j$: $a_i \ne a_j$. Należy przyjąć, że ciąg pusty $\varepsilon$ mający długość zero jest podciągiem każdego ciągu. Znajdź $p_n$.
+Niech $p_n$ będzie liczbą wszystkich podciągów ciągu $a_1 a_2 a_3 a_4 \ldots a_{n-1} a_n$, gdzie dla wszystkich $i \ne j$: $a_i \ne a_j$. Jeszcze należy dodać, że ciąg pusty $\varepsilon$ mający długość zero jest podciągiem każdego ciągu.
 ?
-Podciąg powstaje przez wybranie niektórych wyrazów z zachowaniem kolejności. Skoro wyrazy są różne, różne wybory dają różne podciągi. Każdy podciąg ciągu długości $n$ albo zawiera $a_n$, albo nie.
+Zestaw nie zadaje tu pytania wprost; chodzi o wyznaczenie $p_n$, najlepiej rekurencją i wzorem jawnym. Podciąg powstaje przez wybranie niektórych wyrazów z zachowaniem kolejności. Skoro wyrazy są różne, różne wybory dają różne podciągi. Każdy podciąg ciągu długości $n$ albo zawiera $a_n$, albo nie.
 !
 Podciągi ciągu $a_1 \ldots a_n$, które nie zawierają $a_n$, to dokładnie podciągi ciągu $a_1 \ldots a_{n-1}$. Te, które zawierają $a_n$, powstają z nich przez dopisanie $a_n$ na końcu. Zatem
 $$ p_0 = 1, \qquad p_n = 2 p_{n-1}, \qquad p_n = 2^n. $$
@@ -241,7 +617,9 @@ Stąd $s_2 = 9 - 1 = 8$, $s_3 = 24 - 3 = 21$. Sprawdzenie: słów długości 3 z
 Dla $\{a, b, c, d\}$: $s_n = 4 s_{n-1} - s_{n-2}$, $s_1 = 4$, $s_2 = 15$, $s_3 = 60 - 4 = 56$ (sprawdzenie: $64 - 8 = 56$).
 
 + Zadanie 18
-(i) Niech $\Sigma = \{a, b\}$. Interesuje nas liczba $s_n$ słów długości $n$, które zawierają parzystą liczbę symboli $a$. Najpierw znajdź $s_1, s_2, s_3$, a następnie znajdź rekurencyjne równanie dla $s_n$. (ii) Powtórz dla $\Sigma = \{a, b, c\}$.
+Niech (i) $\Sigma = \{a, b\}$. Interesuje nas liczba $s_n$ słów długości $n$, które zawierają parzystą liczbę symbolu $a$. Najpierw znajdź $s_1, s_2, s_3$, a następnie znajdź rekurencyjne równanie dla $s_n$.
+
+(ii) Powtórz dla $\Sigma = \{a, b, c\}$.
 ?
 Patrz na ostatnią literę. Jeśli nie jest $a$, parzystość liczby $a$ się nie zmienia; jeśli jest $a$, to przedrostek musi mieć **nieparzystą** liczbę $a$, a takich przedrostków jest (wszystkie) minus (parzyste). Zero też jest liczbą parzystą.
 !
