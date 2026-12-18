@@ -1,0 +1,154 @@
+= 5. Combinatorics and counting methods
+
+== Partitions of a set and combinations with repetition
+
++ Exercise 1 (cookies)
+Pola is to choose six cookies for her plate from a table that holds only chocolate, oatmeal and nut cookies. There are at least six cookies of each of these three kinds on the table. How many different sets of six cookies can Pola choose?
+?
+A set is determined by the numbers of cookies of each kind: $x_1 + x_2 + x_3 = 6$, $x_i \ge 0$. Combinations with repetition: $k$ elements of $n$ kinds give $\binom{n + k - 1}{k}$.
+!
+The number of solutions of $x_1 + x_2 + x_3 = 6$ in non-negative integers is (6 stars, 2 bars)
+$$ \binom{6 + 3 - 1}{2} = \binom{8}{2} = 28. $$
+
++ Exercise 2 (Diophantine equation)
+How many solutions (in non-negative integers) does the following Diophantine equation $x_1 + x_2 + x_3 + x_4 + x_5 = 13$ have:
+- a) if every $x_i \ge 0$?
+- b) if every $x_i \ge 1$? If one $x_i \ge 1$?
+- c) if one $x_i \ge 5$?
+- d) if three of them, $x_i, x_j, x_k \ge 2$?
+?
+Without restrictions: $\binom{n + k - 1}{k - 1}$ solutions for the sum $n$ and $k$ variables. A lower bound $x_i \ge c$ is removed by the substitution $y_i = x_i - c \ge 0$, which lowers the right-hand side by $c$. We read “one $x_i$” as one fixed variable (for example $x_1$).
+!
+- a) $\binom{13 + 4}{4} = \binom{17}{4} = 2380$.
+- b) The substitution $y_i = x_i - 1$ gives the sum 8: $\binom{12}{4} = 495$. For one fixed variable $x_1 \ge 1$ the sum drops to 12: $\binom{16}{4} = 1820$. (If the question meant “at least one variable is positive”, the answer would be all 2380 solutions, since the sum 13 rules out all zeros.)
+- c) A fixed $x_1 \ge 5$: the sum 8, $\binom{12}{4} = 495$.
+- d) Three fixed variables $\ge 2$: the sum $13 - 6 = 7$, $\binom{11}{4} = 330$.
+
++ Exercise 3 (letters)
+Twelve identical letters are to be dropped into four different post boxes. (a) In how many ways can this be done? (b) How many ways are possible if each of the boxes must receive at least two letters?
+?
+Identical objects, distinguishable containers: stars and bars. In (b) first put two letters into each box.
+!
+- (a) $x_1 + x_2 + x_3 + x_4 = 12$: $\binom{15}{3} = 455$.
+- (b) After dropping two letters into each box, 4 letters remain to be distributed freely: $\binom{7}{3} = 35$.
+
++ Exercise 4 (mixes of sweets)
+How many different mixes of 10 sweets can be obtained if we have 4 kinds of sweets available in unlimited quantities?
+?
+A mix is a multiset: only the number of sweets of each kind matters.
+!
+$x_1 + x_2 + x_3 + x_4 = 10$: $\binom{13}{3} = 286$ mixes.
+
++ Exercise 5 (objects in boxes)
+(a) In how many ways can 14 (identical) objects be placed in 3 boxes so that one of the boxes contains at least 8 objects? (b) In how many ways can 14 objects be placed in 3 boxes so that none of the boxes contains more than 7 objects? (Hint: the answer to part (a) may be useful.) (c) How many numbers between 0 and 999 have digit sum equal to 20? (Hint: each of the digits must be at least 2. The strategy from part (b) can be used.)
+?
+- (a) Two boxes cannot both hold at least 8 objects ($16 > 14$), so the cases “this box holds at least 8” are disjoint. Choose the box, put 8 objects into it, and distribute the rest freely.
+- (b) The complement of the set from part (a).
+- (c) A number is three digits $d_1 d_2 d_3$ (with leading zeros). Since $d_i \le 9$, every digit is at least $20 - 18 = 2$. Substitute $f_i = d_i - 2$.
+!
+- (a) Choice of the box: 3 ways. After putting 8 objects into it, 6 remain to be distributed among 3 boxes: $\binom{8}{2} = 28$. Together $3 \cdot 28 = 84$.
+- (b) There are $\binom{16}{2} = 120$ placements in total. We subtract those from part (a): $120 - 84 = 36$.
+- (c) $d_1 + d_2 + d_3 = 20$, $0 \le d_i \le 9$. The substitution $f_i = d_i - 2$ gives $f_1 + f_2 + f_3 = 14$ with the condition $f_i \le 7$, which is exactly the situation of part (b): **36** numbers. (A check with another substitution: $e_i = 9 - d_i$ gives $e_1 + e_2 + e_3 = 7$, and that is $\binom{9}{2} = 36$.)
+
++ Exercise 6 (balls in boxes)
+We have 6 identical balls and 6 (different) boxes numbered from 1 to 6. In how many ways can these 6 balls be distributed among these boxes? We assume that boxes may be empty.
+?
+Stars and bars: 6 stars, 5 bars.
+!
+$\binom{6 + 6 - 1}{5} = \binom{11}{5} = 462$.
+
++ Exercise 7 (parcels with toys)
+For his birthday, Grześ is preparing parcels with toys for his friends. If the toy shop sells only 4 kinds of toys and Grześ intends to give away 6 parcels, with one toy in each parcel, how many different combinations of packed toys can he prepare?
+?
+The parcels are alike, so only the number of toys of each kind that Grześ buys matters: a multiset of 6 elements of 4 kinds.
+!
+$x_1 + x_2 + x_3 + x_4 = 6$: $\binom{9}{3} = 84$ combinations. If the parcels were assigned to particular friends (distinguishable), there would be $4^6 = 4096$ of them.
+
++ Exercise 8 (four dice)
+We roll four dice at the same time. How many different sets of numbers can we obtain? (Note: in the previous exercise the sequences (2,5,5,5) and (5,5,2,5) are different; here we have the same set of numbers: one “two” and three “fives”.)
+?
+A set of numbers here is a multiset of 4 numbers from $\{1, \ldots, 6\}$. Count how many times each of the six numbers came up.
+!
+$x_1 + \cdots + x_6 = 4$: $\binom{4 + 5}{5} = \binom{9}{4} = 126$ sets of numbers.
+
++ Exercise 9* (runs of zeros)
+How many (i) binary and (ii) ternary sequences of length 200 contain exactly 100 zeros in 7 runs? A run of zeros is a block of zeros that is not preceded by a zero and not followed by a zero.
+?
+Split the exercise into two independent choices. The lengths of the 7 runs are a split of the number 100 into 7 positive parts. The other 100 nonzero symbols are divided into 8 groups: before the first run, between the runs (6 groups, each of them nonempty) and after the last run. In the ternary case every nonzero symbol is 1 or 2.
+!
+**Lengths of the runs of zeros:** $z_1 + \cdots + z_7 = 100$, $z_i \ge 1$: $\binom{99}{6}$ ways.
+
+**Placement of the nonzero symbols:** $g_0 + g_1 + \cdots + g_7 = 100$, where $g_1, \ldots, g_6 \ge 1$ (separators between the runs), $g_0, g_7 \ge 0$. After subtracting 6 ones: $\binom{94 + 7}{7} = \binom{101}{7}$ ways.
+
+- (i) Binary sequences: the nonzero symbols are ones, so the answer is $\binom{99}{6} \binom{101}{7}$.
+- (ii) Ternary sequences: in addition, each of the 100 nonzero symbols is chosen from $\{1, 2\}$: $\binom{99}{6} \binom{101}{7} \cdot 2^{100}$.
+
+== Partitions of sets
+
++ Exercise 1 (splitting into halves)
+How many (a) ordered partitions and (b) unordered partitions are there of a set with $2n$ elements into two sets of $n$ elements each?
+?
+An ordered partition is a pair (first set, second set): it is enough to choose the first set. In an unordered partition, swapping the two sets gives the same partition.
+!
+- (a) $\binom{2n}{n} = \frac{(2n)!}{n! \, n!}$.
+- (b) Every unordered partition corresponds to exactly two ordered ones (since $n \ge 1$ and the two sets are different): $\frac{1}{2} \binom{2n}{n} = \frac{(2n)!}{n! \, n! \, 2!}$.
+
++ Exercise 2 (committees for different matters)
+In how many ways can 4 disjoint committees (for different matters) be formed from people chosen from a group of 15, if two of them must have 3 members, one must have 5 members, and one must have 4 members?
+?
+The committees have different tasks, so they are distinguishable (the two three-person ones too). The sizes add up to 15, so every person ends up in exactly one committee. A multinomial coefficient.
+!
+$$ \binom{15}{3} \binom{12}{3} \binom{9}{5} \binom{4}{4} = \frac{15!}{3! \, 3! \, 5! \, 4!} = 12\,612\,600. $$
+The ordering comes from the fact that every committee is responsible for something different, so swapping the members of the two three-person committees gives a different result.
+
++ Exercise 3 (tournament of 16 teams)
+16 teams take part in a tournament. In how many ways can these teams be put together into 8 pairs?
+?
+The pairs are unordered, and the order of the pairs does not matter either. Count the ordered partitions into 8 two-element blocks, then divide by $8!$ (the order of the pairs).
+!
+There are $\frac{16!}{(2!)^8}$ partitions into 8 numbered pairs, and every pairing was counted $8!$ times:
+$$ \frac{16!}{8! \, (2!)^8} = 15 \cdot 13 \cdot 11 \cdot 9 \cdot 7 \cdot 5 \cdot 3 \cdot 1 = 2\,027\,025. $$
+Another way: team number 1 chooses its opponent in 15 ways, the smallest free team in 13 ways, and so on. (The exercise set shows $\frac{15!}{8! \, (2!)^8}$, which looks like a mistake: the numerator should be $16!$.)
+
++ Exercise 4 (flag signals)
+How many different signals can be formed by placing next to each other, in a vertical column, nine flags, of which 3 are white, 2 are red and 4 are blue?
+?
+Permutations with repetition: flags of the same colour are indistinguishable.
+!
+$\frac{9!}{3! \, 2! \, 4!} = 1260$ signals.
+
++ Exercise 22 (three committees)
+3 committees consisting of 3, 4 and 5 people respectively are to be chosen from a group of 15 people. (a) How many such sets of committees can be formed if no person may work on more than one committee? (b) How many such sets of committees can be formed if there are no restrictions?
+?
+The committees have different sizes, so they are distinguishable. (a) choose one after another from a shrinking pool of people. (b) choose each committee independently from all fifteen people.
+!
+- (a) $\binom{15}{3} \binom{12}{4} \binom{8}{5} = 455 \cdot 495 \cdot 56 = 12\,612\,600$. (Three people end up in no committee.)
+- (b) $\binom{15}{3} \binom{15}{4} \binom{15}{5} = 455 \cdot 1365 \cdot 3003 = 1\,865\,088\,225$.
+
++ Exercise 23 (committee with a subcommittee)
+How many 10-person committees with 3-person subcommittees can be formed from a group of 20 people?
+?
+First choose the committee, then the subcommittee from the members of the committee (the rule of product).
+!
+$\binom{20}{10} \binom{10}{3} = 184\,756 \cdot 120 = 22\,170\,720$.
+
++ Exercise 24\*\*
+How many binary sequences of length $n$ are there in which exactly $k$ ones appear, such that no two ones stand next to each other? (We assume there are more zeros than ones.) This is analogous to the previous exercise (with the apples and pears), a generalisation of it.
+?
+As with the apples and pears: arrange the $n - k$ zeros, which creates $n - k + 1$ gaps, and put the ones into the gaps, at most one per gap.
+!
+The zeros form $n - k + 1$ gaps (before the first one, between neighbouring ones and after the last one). We choose $k$ of them for the ones:
+$$ \binom{n - k + 1}{k}. $$
+For $n = 11$, $k = 4$ we get $\binom{8}{4} = 70$, as in the exercise with the apples and pears.
+
++ Exercise 25\*\*
+Compute how many seven-digit natural numbers there are whose decimal notation contains exactly three digits 1 and exactly two digits 2. (Hint: consider 3 main cases.)
+?
+Cases by the first digit: 1, 2 or another nonzero digit (from 3 to 9). In each case place the remaining ones and twos on 6 positions, and fill the free places with digits other than 1 and 2 (there are 8 of them, zero included).
+!
+The positions other than the ones and twos hold digits from the set $\{0, 3, 4, \ldots, 9\}$ (8 possibilities).
+- First digit 1: on 6 positions two ones, two twos and two other digits: $\binom{6}{2} \binom{4}{2} \cdot 8^2 = 15 \cdot 6 \cdot 64 = 5760$.
+- First digit 2: three ones, one two, two other digits: $\binom{6}{3} \binom{3}{1} \cdot 8^2 = 20 \cdot 3 \cdot 64 = 3840$.
+- First digit from 3 to 9 (7 possibilities): three ones, two twos, one other digit: $7 \cdot \binom{6}{3} \binom{3}{2} \cdot 8 = 7 \cdot 480 = 3360$.
+
+Together $5760 + 3840 + 3360 = 12\,960$. A check with the complement: there are $\binom{7}{3} \binom{4}{2} 8^2 = 13\,440$ strings of 7 digits (a leading zero allowed), $\binom{6}{3} \binom{3}{2} \cdot 8 = 480$ of them start with a zero, and $13\,440 - 480 = 12\,960$.

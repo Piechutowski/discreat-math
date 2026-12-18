@@ -185,31 +185,6 @@ func OpsTranslate(ops []Op, deltaX float64, deltaY float64) []Op {
 	return translated
 }
 
-func ThemeLight() Theme {
-	theme := Theme{Name: "jasny"}
-	theme.Colors = [RoleCount]Color{
-		RolePage:                {255, 255, 255},
-		RoleText:                {29, 36, 51},
-		RoleMuted:               {96, 104, 120},
-		RoleHeading:             {26, 86, 164},
-		RoleLink:                {26, 98, 186},
-		RoleRule:                {200, 206, 216},
-		RoleStatementBackground: {242, 244, 248},
-		RoleStatementBar:        {138, 148, 166},
-		RoleHintBackground:      {255, 246, 222},
-		RoleHintBar:             {224, 165, 38},
-		RoleHintLabel:           {150, 96, 0},
-		RoleSolutionBackground:  {238, 248, 241},
-		RoleSolutionBar:         {46, 139, 87},
-		RoleSolutionLabel:       {28, 116, 66},
-		RoleTableHeader:         {229, 234, 243},
-		RoleFigure:              {29, 36, 51},
-		RoleFigureHighlight:     {206, 60, 80},
-	}
-	themeCheck(theme)
-	return theme
-}
-
 func ThemeDark() Theme {
 	theme := Theme{Name: "ciemny"}
 	theme.Colors = [RoleCount]Color{
@@ -240,7 +215,7 @@ func themeCheck(theme Theme) {
 	page := theme.Colors[RolePage]
 	text := theme.Colors[RoleText]
 	assert.That(page != text, "text must differ from the page")
-	assert.That(colorLight(page) != colorLight(text), "text must contrast with the page")
+	assert.That(!colorLight(page) && colorLight(text), "light text must stand on a dark page")
 }
 
 func colorLight(color Color) bool {

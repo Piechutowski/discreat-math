@@ -1,0 +1,377 @@
+= 5. Combinatorics and counting methods
+
+In the exercise set this topic has number 4, the same as proof methods; here the chapters are numbered consecutively. The most important tools:
+- the rule of product (choices made one after another) and the rule of sum (disjoint cases),
+- k-permutations with repetition $n^k$, k-permutations without repetition $\frac{n!}{(n-k)!}$, permutations $n!$,
+- permutations with repetition $\frac{n!}{k_1! \, k_2! \cdots k_r!}$,
+- combinations $\binom{n}{k} = \frac{n!}{k! \, (n-k)!}$ and combinations with repetition $\binom{n + k - 1}{k}$ (the “stars and bars” method),
+- counting the complement and the inclusion-exclusion principle $|A \cup B| = |A| + |B| - |A \cap B|$,
+- the pigeonhole principle: if $n$ objects are put into $k$ boxes, then some box holds at least $\lceil n/k \rceil$ objects.
+
+== Permutations, variations, combinations
+
++ Exercise 1, parts a to f (warm-up)
+- (a) How many 5-digit integers are there?
+- (b) How many passwords of length 5 can be made from the (16) symbols of the hexadecimal system?
+- (c) In how many ways can the following series of actions be performed: toss a coin 10 times, then roll a die 10 times, then pick a card from a deck of playing cards?
+- (d) In how many different ways can 10 people be arranged on 10 chairs placed in a row?
+- (e) In how many different ways can 10 people be arranged on 4 chairs?
+- (f) How many different permutations of the letters of the word MISSISSIPPI are there?
+?
+- Rule of product: if consecutive choices have $n_1, n_2, \ldots$ possibilities, then together there are $n_1 n_2 \cdots$ possibilities.
+- A sequence of length $k$ of $n$ symbols with repetition: $n^k$. The first digit of a number cannot be zero.
+- Arranging $n$ people: $n!$; arranging $k$ out of $n$ people: $n(n-1)\cdots(n-k+1)$.
+- A word with repeated letters: $\frac{n!}{k_1! \cdots k_r!}$, where $k_i$ are the multiplicities of the letters.
+!
+- (a) The first digit from 1 to 9, the other four arbitrary: $9 \cdot 10^4 = 90\,000$ positive numbers. (Counting negative numbers too, $180\,000$.)
+- (b) $16^5 = 1\,048\,576$.
+- (c) $2^{10} \cdot 6^{10} \cdot 52 = 12^{10} \cdot 52 = 3\,219\,702\,939\,648$ (a deck of 52 cards).
+- (d) $10! = 3\,628\,800$.
+- (e) $10 \cdot 9 \cdot 8 \cdot 7 = \frac{10!}{6!} = 5040$.
+- (f) MISSISSIPPI has 11 letters: M once, I four times, S four times, P twice. $\frac{11!}{1! \, 4! \, 4! \, 2!} = 34\,650$.
+
++ Exercise 1, parts g to j (warm-up)
+- (g) How many 16-bit binary strings contain exactly 7 ones?
+- (h) How many 16-bit binary strings contain at most 3 ones?
+- (i) How many 16-bit binary strings contain at least 1 one?
+- (j) How many natural numbers in the set $\{1, 2, \ldots, 100\}$ are divisible by 3 or by 7?
+?
+- A binary string with $k$ ones is determined by a choice of $k$ positions out of $n$: $\binom{n}{k}$.
+- “At most” is a sum of cases, “at least one” is easiest through the complement.
+- There are $\lfloor n/d \rfloor$ numbers divisible by $d$ in $\{1, \ldots, n\}$. The inclusion-exclusion principle: $|A \cup B| = |A| + |B| - |A \cap B|$.
+!
+- (g) $\binom{16}{7} = 11\,440$.
+- (h) $\binom{16}{0} + \binom{16}{1} + \binom{16}{2} + \binom{16}{3} = 1 + 16 + 120 + 560 = 697$.
+- (i) There are $2^{16}$ strings in total, and exactly one has no ones: $2^{16} - 1 = 65\,535$.
+- (j) Divisible by 3: $\lfloor 100/3 \rfloor = 33$, by 7: $\lfloor 100/7 \rfloor = 14$, by 21: $\lfloor 100/21 \rfloor = 4$. Hence $33 + 14 - 4 = 43$.
+
++ Exercise 1k (socks)
+A drawer contains white, red and green socks. Without switching on the light, how many socks must you take out to be sure that you have a matching pair?
+?
+The pigeonhole principle: the boxes are the colours. How many socks can you take out while each one still has a different colour?
+!
+You can take out 3 socks in three different colours and still have no pair. The fourth sock must have the colour of one of the previous ones (3 boxes, 4 objects). Answer: **4**.
+
++ Exercise 1l (sequences of the digits 0, 1, 2)
+Let $S$ be the set of all sequences of length ten made of the digits 0, 1 and 2. For example, the sequence 0211012201 belongs to $S$.
+- (i) How many elements does the set $S$ have?
+- (ii) How many sequences in $S$ have exactly 3 zeros and 7 ones?
+- (iii) How many sequences in $S$ have exactly 3 zeros, 4 ones and 3 twos?
+- (iv) How many sequences in $S$ have exactly 3 zeros?
+- (v*) How many sequences in $S$ have at least 1 zero, at least 1 one and at least 1 two?
+?
+- First choose the positions of the zeros ($\binom{10}{3}$), then deal with the rest.
+- For fixed multiplicities of all digits: permutations with repetition.
+- (v) The inclusion-exclusion principle for the sets $A_c$ = “no digit $c$”: $|S| - |A_0 \cup A_1 \cup A_2|$.
+!
+- (i) $3^{10} = 59\,049$.
+- (ii) We choose the positions of the zeros, and ones fill the rest: $\binom{10}{3} = 120$.
+- (iii) $\frac{10!}{3! \, 4! \, 3!} = 4200$.
+- (iv) Positions of the zeros: $\binom{10}{3}$, and each of the other 7 positions holds a one or a two: $120 \cdot 2^7 = 15\,360$.
+- (v*) Let $A_c$ denote the sequences without the digit $c$. $|A_c| = 2^{10}$, $|A_c \cap A_d| = 1$ (a constant sequence), $|A_0 \cap A_1 \cap A_2| = 0$. By the inclusion-exclusion principle:
+$$ 3^{10} - 3 \cdot 2^{10} + 3 \cdot 1 - 0 = 59\,049 - 3072 + 3 = 55\,980. $$
+
++ Exercise 2 (KOMPUTER)
+In how many ways can the letters of the word KOMPUTER be arranged in a row
+- a) if the letters K, O and M must stay next to each other in this order?
+- b) if the letters K, O and M must stay next to each other in any order?
+- c) if the letters K and O are not next to each other?
+- d) if no two of the letters K, O and M are next to each other?
+?
+The word has 8 different letters. Glue the letters that must stand together into one “block”. Count “not next to each other” through the complement or with the gap method: arrange the other letters and insert the chosen ones into the gaps between them (there is one more gap than there are letters).
+!
+- a) The block KOM and the 5 other letters make 6 objects: $6! = 720$.
+- b) As above, but the block can be arranged in $3!$ ways: $6! \cdot 3! = 4320$.
+- c) There are $8! = 40\,320$ arrangements in total. Arrangements with K and O next to each other: the block KO or OK and 6 other letters, $2 \cdot 7! = 10\,080$. Answer: $40\,320 - 10\,080 = 30\,240$.
+- d) We arrange the 5 letters P, U, T, E, R in $5! = 120$ ways. They form 6 gaps (before, between, after), from which we choose 3 different ones for K, O, M, taking the order into account: $6 \cdot 5 \cdot 4 = 120$. Together $120 \cdot 120 = 14\,400$.
+
++ Exercise 2.1 (WIELKOPOLSKA)
+In how many different ways can the letters of the word WIELKOPOLSKA be arranged in a row so that the letters O are not next to each other? (Hint: it is worth trying the method of counting the complement of the required set.)
+?
+Count the multiplicities of the letters (12 letters, L, K and O repeat). All arrangements are permutations with repetition. Subtract from them the arrangements in which the two letters O stand next to each other: glue them into one block OO.
+!
+WIELKOPOLSKA: W, I, E, P, S, A once each and L, K, O twice each, 12 letters in total.
+- All arrangements: $\frac{12!}{2! \, 2! \, 2!} = 59\,875\,200$.
+- Arrangements with OO together: the block OO and 10 other letters (L and K still twice each), that is 11 objects: $\frac{11!}{2! \, 2!} = 9\,979\,200$.
+
+Answer: $59\,875\,200 - 9\,979\,200 = 49\,896\,000$.
+
++ Exercise 3 (Bolek and Lolek)
+Bolek and Lolek take seats in the same, empty row of a cinema. The row has 20 seats. In how many ways can they do this if they sit anywhere?
+?
+The two people are distinguishable and cannot sit on the same seat: k-permutations without repetition.
+!
+Bolek chooses a seat in 20 ways, Lolek in 19: $20 \cdot 19 = 380$.
+
++ Exercise 4 (numbers from the digits 3 to 7)
+(a) How many four-digit numbers can be formed using only the digits 3, 4, 5, 6 and 7? (b) How many of the numbers from part (a) have some repeated digits? (c) How many of the numbers from part (a) are even? (d) How many of the numbers from part (a) are greater than 5000?
+?
+Digits may repeat (otherwise question (b) would make no sense). “Some repetition” is the complement of “all digits different”. The last digit decides parity, and the first digit decides the size of a four-digit number.
+!
+- (a) $5^4 = 625$.
+- (b) There are $5 \cdot 4 \cdot 3 \cdot 2 = 120$ numbers with all digits different, so with a repetition: $625 - 120 = 505$.
+- (c) The last digit is 4 or 6: $5^3 \cdot 2 = 250$.
+- (d) The first digit is 5, 6 or 7 (every such number is at least 5333): $3 \cdot 5^3 = 375$.
+
++ Exercise 5 (functions)
+Two sets are given: $X = \{a, b, c\}$ and $Y = \{1, 2, 3, 4, 5, 6, 7, 8\}$. (a) How many injective functions are there that are defined on the set $Y$ and take values in the set $X$? (b) How many injective functions are there that are defined on the set $X$ and take values in the set $Y$? (c) How many functions in total are there that are defined on the set $X$ and take values in the set $Y$?
+?
+A function $f: A \to B$ is a choice of a value for every element of $A$: $|B|^{|A|}$ possibilities. Injective: the values must be different, so $|B|(|B|-1)\cdots$, and when $|A| > |B|$ there is no such function (the pigeonhole principle).
+!
+- (a) $0$: the eight elements of $Y$ would need different values from the three-element set $X$, which is impossible.
+- (b) $8 \cdot 7 \cdot 6 = 336$.
+- (c) $8^3 = 512$.
+
++ Exercise 6 (railway tickets)
+If there are 25 stations on a railway line, how many single one-way tickets must be printed so that a passenger can travel from every station to every other station?
+?
+A ticket is an ordered pair of different stations (from, to).
+!
+$25 \cdot 24 = 600$ tickets.
+
++ Exercise 7 (ten-digit numbers from the digits 1, 2, 3)
+We consider all ten-digit natural numbers whose decimal notation may contain only the digits 1, 2, 3, where the digit 1 appears exactly three times. Justify that there are 15 360 such numbers.
+?
+Choose the positions of the three ones, and put 2 or 3 freely on the other positions. Zero does not appear, so the first digit causes no trouble.
+!
+Positions of the ones: $\binom{10}{3} = 120$. Each of the 7 other positions holds 2 or 3: $2^7 = 128$. Together $120 \cdot 128 = 15\,360$.
+
++ Exercise 8
+How many 8-digit numbers are there in which the first digit is odd and exactly three zeros appear?
+?
+The first digit is not zero (and it is odd: 5 possibilities). So the zeros stand on three of the other 7 positions, and the rest are nonzero digits.
+!
+First digit: 5 possibilities. Positions of the zeros among the other 7: $\binom{7}{3} = 35$. The remaining 4 positions: digits from 1 to 9, $9^4 = 6561$. Together $5 \cdot 35 \cdot 6561 = 1\,148\,175$.
+
++ Exercise 9
+How many 8-digit numbers are there in which the consecutive digits form a decreasing sequence?
+?
+A strictly decreasing sequence is determined by the set of its digits. Choose 8 different digits out of 10 and check whether the first digit can be zero.
+!
+Every 8-element subset of the digits $\{0, \ldots, 9\}$ can be arranged in decreasing order in exactly one way, and its largest digit (the first one) is at least 7, so it is not zero. Answer: $\binom{10}{8} = 45$.
+
++ Exercise 10* (apples and pears)
+Four apples and seven pears are arranged in a row. How many arrangements are possible in which no apple is next to another apple?
+?
+The gap method: arrange the pears and put the apples into the gaps between them (and at the ends), at most one apple per gap.
+!
+Seven pears form 8 gaps. We choose 4 of them for the apples: $\binom{8}{4} = 70$ arrangements (fruits of the same kind are indistinguishable). If the fruits were distinguishable, the result would have to be multiplied by $4! \cdot 7!$.
+
++ Exercise 11*
+From the numbers of the set $\{1, 2, 3, 4, 5, 6, 7, 9\}$, which has 8 elements, we form eight-element sequences in which the numbers do not repeat. How many sequences can be formed in which no two even numbers are next to each other?
+?
+There are 5 odd numbers and 3 even ones. Arrange the odd ones and put the even ones into different gaps between them.
+!
+We arrange the odd numbers 1, 3, 5, 7, 9 in $5!$ ways. They form 6 gaps, from which we choose 3 for the numbers 2, 4, 6 in $\binom{6}{3}$ ways, and we arrange the even numbers in the chosen gaps in $3!$ ways. Together
+$$ \binom{6}{3} \cdot 3! \cdot 5! = 20 \cdot 6 \cdot 120 = 14\,400. $$
+
++ Exercise 12* (round table)
+We have 10 people and 10 chairs. In how many different ways can all 10 people be seated when the chairs are placed in a circle? (A circle has no beginning or end, unlike a row.)
+?
+Arrangements that differ only by a rotation count as the same. Every arrangement around the circle corresponds to $n$ arrangements in a row (the choice of the place where we “cut” the circle). Or: seat one person anywhere and arrange the rest relative to that person.
+!
+There are $10!$ arrangements in a row, and every arrangement at a round table corresponds to 10 rotations: $\frac{10!}{10} = 9! = 362\,880$.
+
++ Exercise 13 (points on a circle)
+7 points have been marked on a circle. a) How many triangles are there whose vertices are three of these points on the circle? b) How many polygons in total are there whose vertices are chosen from these points on the circle?
+@rys 180 122
+o 90 60 50
+w p0 90 110 c
+w p1 50.91 91.17 c
+w p2 41.26 48.87 c
+w p3 68.31 14.95 c
+w p4 111.69 14.95 c
+w p5 138.74 48.87 c
+w p6 129.09 91.17 c
+kh p0 p2 0
+kh p2 p4 0
+kh p4 p0 0
+@
+?
+No three points of a circle are collinear, and points on a circle joined in order form a convex polygon. So a polygon is determined by a choice of at least 3 points. The identity $\sum_{k=0}^{n} \binom{n}{k} = 2^n$ is useful.
+!
+- a) $\binom{7}{3} = 35$.
+- b) $\sum_{k=3}^{7} \binom{7}{k} = 2^7 - \binom{7}{0} - \binom{7}{1} - \binom{7}{2} = 128 - 1 - 7 - 21 = 99$.
+
++ Exercise 14 (a cross of small squares)
+In the figure below, how many pairs of small squares are there that do not share a side?
+@rys 180 112
+l 40 45 140 45
+l 40 65 140 65
+l 40 45 40 65
+l 60 45 60 65
+l 120 45 120 65
+l 140 45 140 65
+l 80 5 80 105
+l 100 5 100 105
+l 80 5 100 5
+l 80 25 100 25
+l 80 85 100 85
+l 80 105 100 105
+@
+?
+Count all pairs of small squares and subtract the neighbouring pairs (those sharing a side). The figure consists of a column of 5 small squares and a row of 5 small squares with a common centre.
+!
+There are $5 + 5 - 1 = 9$ small squares. All pairs: $\binom{9}{2} = 36$. Pairs sharing a side: 4 in the column and 4 in the row, 8 in total. Answer: $36 - 8 = 28$.
+
++ Exercise 15* (balls in five colours)
+A bag contains 20 balls, 4 balls of each of 5 colours. Each of the 20 balls is numbered. 3 balls are taken out of the bag (at once, 3 at a time). In how many ways can 3 balls be taken out of the bag so that each is of a different colour?
+?
+First choose three colours, then one of the 4 (distinguishable) balls of each chosen colour.
+!
+Colours: $\binom{5}{3} = 10$. Balls: $4^3 = 64$. Together $10 \cdot 64 = 640$.
+
++ Exercise 16 (paths in a grid)
+How many shortest paths (that is, only steps to the right and upwards) are there between point $A$ and point $B$? How many shortest paths between point $A$ and point $B$ pass through point $C$?
+@rys 190 128
+l 30 15 30 111
+l 54 15 54 111
+l 78 15 78 111
+l 102 15 102 111
+l 126 15 126 111
+l 150 15 150 111
+l 30 15 150 15
+l 30 39 150 39
+l 30 63 150 63
+l 30 87 150 87
+l 30 111 150 111
+lh 30 15 30 63
+lh 30 63 78 63
+lh 78 63 78 87
+lh 78 87 102 87
+lh 102 87 102 111
+lh 102 111 150 111
+w a 30 15 sw $A$
+w b 150 111 ne $B$
+w c 102 63 se $C$
+@
+?
+The grid has 5 steps to the right and 4 upwards. A shortest path is a word made of 5 letters $R$ and 4 letters $U$; it is enough to choose the positions of the letters $U$. Paths through $C$: the rule of product (from $A$ to $C$, then from $C$ to $B$).
+!
+Every shortest path consists of 9 steps, 4 of them upwards: $\binom{9}{4} = 126$ paths.
+
+Point $C$ lies 3 steps to the right of $A$ and 2 steps above it. From $A$ to $C$: $\binom{5}{2} = 10$ paths. From $C$ to $B$ there remain 2 steps to the right and 2 upwards: $\binom{4}{2} = 6$. Through $C$: $10 \cdot 6 = 60$ paths.
+
++ Exercise 17 (MRĄGOWO)
+In how many ways can the letters of the word MRĄGOWO be arranged in a row so that the letters O are not next to each other? (Hint: it is worth trying the method of counting the complement of the required set.)
+?
+7 letters, O appears twice. All arrangements minus the arrangements with the block OO.
+!
+All arrangements: $\frac{7!}{2!} = 2520$. With OO next to each other: the block OO and 5 other letters, $6! = 720$. Answer: $2520 - 720 = 1800$.
+
+Another way: we arrange M, R, Ą, G, W in $5! = 120$ ways and put the two letters O into 2 of the 6 gaps: $\binom{6}{2} = 15$. Together $120 \cdot 15 = 1800$.
+
++ Exercise 18 (chess tournament)
+In a chess tournament every player played exactly one game against every other player. In total 120 games were played. How many players took part in the tournament?
+?
+A game is an unordered pair of players: $\binom{n}{2} = 120$. Solve the quadratic equation in natural numbers.
+!
+$\binom{n}{2} = \frac{n(n-1)}{2} = 120$, that is $n(n-1) = 240 = 16 \cdot 15$. **16** players took part in the tournament.
+
++ Exercise 19 (handshakes)
+At a party everyone shook hands with every other person. In total there were 66 handshakes. How many people were at the party?
+?
+The same as in exercise 18: $\binom{n}{2} = 66$.
+!
+$n(n-1) = 132 = 12 \cdot 11$, so there were **12** people at the party.
+
++ Exercise 20 (apples and pears in a basket)
+A fruit basket contains $n$ apples and 6 pears. If there are 150 ways of choosing two apples together with two pears, how many apples are in the basket?
+?
+The rule of product: $\binom{n}{2} \cdot \binom{6}{2} = 150$.
+!
+$\binom{6}{2} = 15$, so $\binom{n}{2} = 10$, that is $n(n-1) = 20$ and $n = 5$. There are **5** apples in the basket.
+
++ Exercise 21
+How many teams of 7 people chosen from a group of 12 people can be formed?
+?
+The order within a team does not matter: combinations.
+!
+$\binom{12}{7} = \binom{12}{5} = 792$.
+
++ Exercise 22
+How many teams of 5 people chosen from a group of 12 people can be formed, assuming that a) two of them, Alicja and Beata, do not want to be in the same team? b) Ania and Beata from the group of 12 insist on working as a pair (so each team must contain both of them or neither)?
+?
+a) The complement: from all teams subtract those that contain both of them. b) Two disjoint cases: both are in the team or neither is.
+!
+- a) All teams: $\binom{12}{5} = 792$. Teams with Alicja and Beata: we add 3 people out of 10, $\binom{10}{3} = 120$. Answer: $792 - 120 = 672$.
+- b) Both in the team: $\binom{10}{3} = 120$. Neither: $\binom{10}{5} = 252$. Together $372$.
+
++ Exercise 23
+In a group of 12 people there are 7 women and 5 men. a) How many 5-person teams can be formed that contain 2 women and 3 men? b) How many 5-person teams can be formed that contain at least 1 man? c) How many 5-person teams can be formed that contain at most 1 man?
+?
+Choose the women and the men separately (the rule of product). “At least one” through the complement, “at most one” as the sum of the cases 0 and 1.
+!
+- a) $\binom{7}{2} \binom{5}{3} = 21 \cdot 10 = 210$.
+- b) $\binom{12}{5} - \binom{7}{5} = 792 - 21 = 771$.
+- c) $\binom{7}{5} + \binom{7}{4} \binom{5}{1} = 21 + 35 \cdot 5 = 196$.
+
++ Exercise 25 (urn)
+An urn contains 27 balls of two colours. It is known that among any 13 balls taken from the urn there is at least one black ball, and among any 16 balls there is at least one white ball. How many white balls are in the urn?
+?
+If there were 13 or more white balls, we could take 13 white balls only. Write down the bounds on the numbers of white and black balls and compare their sum with 27.
+!
+Let $b$ denote the number of white balls and $c$ the number of black balls, $b + c = 27$. If $b \ge 13$, we could take 13 white balls without a black one, so $b \le 12$. If $c \ge 16$, we could take 16 black balls without a white one, so $c \le 15$. Hence $27 = b + c \le 12 + 15 = 27$, which forces $b = 12$, $c = 15$. There are **12** white balls in the urn.
+
++ Exercise 25 (triangles in the picture)
+How many triangles are there in the picture?
+@rys 200 150
+l 100 140 20 10
+l 100 140 40 10
+l 100 140 60 10
+l 100 140 80 10
+l 100 140 100 10
+l 100 140 120 10
+l 100 140 140 10
+l 100 140 160 10
+l 100 140 180 10
+l 20 10 180 10
+l 29.23 25 170.77 25
+l 38.46 40 161.54 40
+l 47.69 55 152.31 55
+l 56.92 70 143.08 70
+l 66.15 85 133.85 85
+l 75.38 100 124.62 100
+l 84.62 115 115.38 115
+@
+?
+Every triangle in this picture has a vertex at the top point: two of its sides lie on two different rays coming out of the top, and the third side lies on one of the horizontal lines. Count the rays and the horizontal lines, then use the rule of product.
+!
+9 rays come out of the top vertex, and there are 8 horizontal segments (the base included). A triangle is determined by a choice of two rays and one horizontal line, and every such choice gives a triangle. Answer: $\binom{9}{2} \cdot 8 = 36 \cdot 8 = 288$.
+
+== Distributing chocolates
+
++ Chocolates 1
+In how many ways can 20 identical chocolates be distributed among three children?
+?
+Identical objects, distinguishable recipients: the number of solutions of $x_1 + x_2 + x_3 = 20$ in non-negative integers. The stars and bars method: $\binom{n + k - 1}{k - 1}$ for $n$ objects and $k$ recipients.
+!
+20 stars and 2 bars: $\binom{22}{2} = 231$.
+
++ Chocolates 2
+In how many ways can 20 identical chocolates be distributed among four children so that each child receives exactly 5 chocolates?
+?
+The chocolates are indistinguishable. Is there any choice here at all?
+!
+There is exactly **1** way: each child gets 5 chocolates, and the chocolates cannot be told apart.
+
++ Chocolates 3
+In how many ways can 20 different chocolates be distributed among four children so that each child receives exactly 5 chocolates?
+?
+Choose step by step: 5 chocolates out of 20 for the first child, then 5 out of 15 for the second, and so on. This is the multinomial coefficient $\frac{20!}{5! \, 5! \, 5! \, 5!}$.
+!
+$$ \binom{20}{5} \binom{15}{5} \binom{10}{5} \binom{5}{5} = \frac{20!}{(5!)^4} = 11\,732\,745\,024. $$
+
++ Chocolates 4
+In how many ways can 20 identical chocolates be distributed among four children?
+?
+Stars and bars: $n = 20$ objects, $k = 4$ recipients, $\binom{n + k - 1}{k - 1}$.
+!
+$\binom{23}{3} = 1771$.
+
++ Chocolates 5
+In how many ways can 20 identical chocolates be distributed among four children so that each child receives at least one chocolate?
+?
+First give each child one chocolate, then distribute the rest freely. Or: choose 3 of the 19 spaces between 20 chocolates placed in a row.
+!
+After giving out one chocolate each, 16 chocolates remain to be distributed freely: $\binom{16 + 3}{3} = \binom{19}{3} = 969$.

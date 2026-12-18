@@ -11,17 +11,6 @@ import (
 	"github.com/Piechutowski/volt/assert"
 )
 
-const (
-	bookTitle      = "Matematyka dyskretna: rozwiązania zadań z podpowiedziami"
-	partTasks      = "Zadania i podpowiedzi"
-	partSolutions  = "Rozwiązania"
-	labelHint      = "Podpowiedź"
-	labelSolution  = "Rozwiązanie"
-	labelStatement = "Treść"
-	linkToSolution = "rozwiązanie →"
-	linkToTask     = "← treść i podpowiedź"
-)
-
 type outlineItem struct {
 	title  string
 	level  int
@@ -43,10 +32,11 @@ type chapterAnchors struct {
 	exercises [][2]int
 }
 
-func Build(document markup.Document) (draw.Book, error) {
+func Build(document markup.Document, language Language) (draw.Book, error) {
 	assert.That(len(document.Chapters) > 0, "a book has chapters")
+	languageCheck(language)
 	planned, counter := anchorsPlan(document, anchors{})
-	rows, outline, err := documentRows(document, planned, counter.next)
+	rows, outline, err := documentRows(document, planned, counter.next, language)
 	if err != nil {
 		return draw.Book{}, err
 	}
@@ -54,11 +44,11 @@ func Build(document markup.Document) (draw.Book, error) {
 	if err != nil {
 		return draw.Book{}, err
 	}
-	cover, err := coverPage(document, planned, content.anchors)
+	cover, err := coverPage(document, planned, content.anchors, language)
 	if err != nil {
 		return draw.Book{}, err
 	}
-	book := draw.Book{Title: bookTitle, Width: pageWidth, Height: pageHeight}
+	book := draw.Book{Title: language.bookTitle, Width: pageWidth, Height: pageHeight}
 	book.Pages = append(book.Pages, cover)
 	for index, ops := range content.pages {
 		decorated := append(ops[:len(ops):len(ops)], pageDecoration(content.headers[index], index+2)...)
@@ -113,7 +103,9 @@ func documentRows(
 	document markup.Document,
 	planned []chapterAnchors,
 	containerFirst int,
+	language Language,
 ) ([]row, []outlineItem, error) {
+	assert.That(containerFirst >= 0, "container ids are not negative")
 	rows := []row{}
 	outline := []outlineItem{}
 	containerID := containerFirst + 1
@@ -121,9 +113,9 @@ func documentRows(
 		chapterPlan := planned[chapterIndex]
 		outline = append(outline,
 			outlineItem{title: chapter.Title, level: 0, anchor: chapterPlan.tasks},
-			outlineItem{title: partTasks, level: 1, anchor: chapterPlan.tasks},
+			outlineItem{title: language.partTasks, level: 1, anchor: chapterPlan.tasks},
 		)
-		taskRows, err := partTasksRows(chapter, chapterPlan, containerID)
+		taskRows, err := partTasksRows(chapter, chapterPlan, containerID, language)
 		if err != nil {
 			return nil, nil, fmt.Errorf("rozdział %q: %w", chapter.Title, err)
 		}
@@ -135,8 +127,8 @@ func documentRows(
 				outlineItem{title: exercise.Label, level: 2, anchor: chapterPlan.exercises[index][0]},
 			)
 		}
-		outline = append(outline, outlineItem{title: partSolutions, level: 1, anchor: chapterPlan.solutions})
-		solutionRows, err := partSolutionsRows(chapter, chapterPlan, containerID)
+		outline = append(outline, outlineItem{title: language.partSolutions, level: 1, anchor: chapterPlan.solutions})
+		solutionRows, err := partSolutionsRows(chapter, chapterPlan, containerID, language)
 		if err != nil {
 			return nil, nil, fmt.Errorf("rozdział %q: %w", chapter.Title, err)
 		}
@@ -153,11 +145,12 @@ func documentRows(
 	return rows, outline, nil
 }
 
-func partTasksRows(chapter markup.Chapter, plan chapterAnchors, containerID int) ([]row, error) {
+func partTasksRows(chapter markup.Chapter, plan chapterAnchors, containerID int, language Language) ([]row, error) {
 	assert.That(len(plan.exercises) == len(chapter.Exercises), "every exercise has anchors")
-	page := header{left: chapter.Title, right: partTasks}
+	assert.That(language.partTasks != "", "the tasks part has a name")
+	page := header{left: chapter.Title, right: language.partTasks}
 	body := flowBody(page)
-	rows, err := chapterTitleRows(chapter.Title, partTasks, plan.tasks, page)
+	rows, err := chapterTitleRows(chapter.Title, language.partTasks, plan.tasks, page)
 	if err != nil {
 		return nil, err
 	}
@@ -168,7 +161,7 @@ func partTasksRows(chapter markup.Chapter, plan chapterAnchors, containerID int)
 	rows = append(rows, intro...)
 	for index, exercise := range chapter.Exercises {
 		pair := plan.exercises[index]
-		heading, err := exerciseHeadingRows(exercise, pair[0], pair[1], linkToSolution, body)
+		heading, err := exerciseHeadingRows(exercise, pair[0], pair[1], language.linkToSolution, body)
 		if err != nil {
 			return nil, fmt.Errorf("wiersz %d: %w", exercise.Line, err)
 		}
@@ -176,7 +169,7 @@ func partTasksRows(chapter markup.Chapter, plan chapterAnchors, containerID int)
 		if err != nil {
 			return nil, fmt.Errorf("wiersz %d: %w", exercise.Line, err)
 		}
-		hint, err := containerRows(containerHint, containerID+index, labelHint, exercise.Hint, body)
+		hint, err := containerRows(containerHint, containerID+index, language.labelHint, exercise.Hint, body)
 		if err != nil {
 			return nil, fmt.Errorf("wiersz %d: %w", exercise.Line, err)
 		}
@@ -187,33 +180,40 @@ func partTasksRows(chapter markup.Chapter, plan chapterAnchors, containerID int)
 	return rows, nil
 }
 
-func partSolutionsRows(chapter markup.Chapter, plan chapterAnchors, containerID int) ([]row, error) {
+func partSolutionsRows(chapter markup.Chapter, plan chapterAnchors, containerID int, language Language) ([]row, error) {
 	assert.That(len(plan.exercises) == len(chapter.Exercises), "every exercise has anchors")
-	page := header{left: chapter.Title, right: partSolutions}
+	assert.That(language.partSolutions != "", "the solutions part has a name")
+	page := header{left: chapter.Title, right: language.partSolutions}
 	body := flowBody(page)
 	compact := body
 	compact.size = statementSize
-	rows, err := chapterTitleRows(chapter.Title, partSolutions, plan.solutions, page)
+	rows, err := chapterTitleRows(chapter.Title, language.partSolutions, plan.solutions, page)
 	if err != nil {
 		return nil, err
 	}
 	for index, exercise := range chapter.Exercises {
 		pair := plan.exercises[index]
-		heading, err := exerciseHeadingRows(exercise, pair[1], pair[0], linkToTask, body)
+		heading, err := exerciseHeadingRows(exercise, pair[1], pair[0], language.linkToTask, body)
 		if err != nil {
 			return nil, fmt.Errorf("wiersz %d: %w", exercise.Line, err)
 		}
 		statement, err := containerRows(
 			containerStatement,
 			containerID+2*index,
-			labelStatement,
+			language.labelStatement,
 			exercise.Statement,
 			compact,
 		)
 		if err != nil {
 			return nil, fmt.Errorf("wiersz %d: %w", exercise.Line, err)
 		}
-		solution, err := containerRows(containerSolution, containerID+2*index+1, labelSolution, exercise.Solution, body)
+		solution, err := containerRows(
+			containerSolution,
+			containerID+2*index+1,
+			language.labelSolution,
+			exercise.Solution,
+			body,
+		)
 		if err != nil {
 			return nil, fmt.Errorf("wiersz %d: %w", exercise.Line, err)
 		}

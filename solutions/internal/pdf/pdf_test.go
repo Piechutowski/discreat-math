@@ -34,13 +34,13 @@ Indukcja.
 $$ \binom{n}{2} = \frac{n(n-1)}{2} $$
 `
 
-func bookBuild(t *testing.T, source string) draw.Book {
+func bookBuild(t *testing.T, source string, language layout.Language) draw.Book {
 	t.Helper()
 	document, err := markup.Parse(source)
 	if err != nil {
 		t.Fatalf("the sample does not parse: %v", err)
 	}
-	book, err := layout.Build(document)
+	book, err := layout.Build(document, language)
 	if err != nil {
 		t.Fatalf("the sample does not lay out: %v", err)
 	}
@@ -48,9 +48,9 @@ func bookBuild(t *testing.T, source string) draw.Book {
 }
 
 func TestRenderWritesACrossReferenceTableThatPointsAtEveryObject(t *testing.T) {
-	book := bookBuild(t, sourceSample)
-	for _, theme := range []draw.Theme{draw.ThemeLight(), draw.ThemeDark()} {
-		content, err := pdf.Render(book, theme)
+	for _, language := range []layout.Language{layout.Polish(), layout.English()} {
+		book := bookBuild(t, sourceSample, language)
+		content, err := pdf.Render(book, draw.ThemeDark())
 		if err != nil {
 			t.Fatalf("render fails: %v", err)
 		}
@@ -92,19 +92,18 @@ func xrefCheck(t *testing.T, content []byte) {
 	}
 }
 
-func TestRenderIsDeterministicAndThemesDiffer(t *testing.T) {
-	book := bookBuild(t, sourceSample)
-	first, errFirst := pdf.Render(book, draw.ThemeLight())
-	second, errSecond := pdf.Render(book, draw.ThemeLight())
-	dark, errDark := pdf.Render(book, draw.ThemeDark())
-	if errFirst != nil || errSecond != nil || errDark != nil {
-		t.Fatalf("render fails: %v %v %v", errFirst, errSecond, errDark)
+func TestRenderIsDeterministicAndLanguagesDiffer(t *testing.T) {
+	first, errFirst := pdf.Render(bookBuild(t, sourceSample, layout.Polish()), draw.ThemeDark())
+	second, errSecond := pdf.Render(bookBuild(t, sourceSample, layout.Polish()), draw.ThemeDark())
+	english, errEnglish := pdf.Render(bookBuild(t, sourceSample, layout.English()), draw.ThemeDark())
+	if errFirst != nil || errSecond != nil || errEnglish != nil {
+		t.Fatalf("render fails: %v %v %v", errFirst, errSecond, errEnglish)
 	}
 	if !bytes.Equal(first, second) {
 		t.Fatalf("two renders of one book differ")
 	}
-	if bytes.Equal(first, dark) {
-		t.Fatalf("the light and the dark theme give the same file")
+	if bytes.Equal(first, english) {
+		t.Fatalf("the Polish and the English book give the same file")
 	}
 }
 
@@ -128,7 +127,7 @@ func TestBuildRejectsWhatDoesNotFitOrHasNoGlyph(t *testing.T) {
 			if err != nil {
 				t.Fatalf("the source does not parse: %v", err)
 			}
-			_, err = layout.Build(document)
+			_, err = layout.Build(document, layout.English())
 			if err == nil || !strings.Contains(err.Error(), testCase.want) {
 				t.Fatalf("error %v does not name %q", err, testCase.want)
 			}

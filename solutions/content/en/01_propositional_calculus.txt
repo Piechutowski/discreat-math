@@ -1,0 +1,229 @@
+= 1. Logic: propositional calculus
+
+== Classical propositional calculus
+
++ Exercise 0
+Let $s$ be a string of length 2 made of symbols from $\{0, 1, 2\}$, and define the propositions: $a$ = “the first symbol of $s$ is 0”, $b$ = “the first symbol of $s$ is 1”, $c$ = “the second symbol of $s$ is 1”, $d$ = “the second symbol of $s$ is 2”. Determine the sets $A_1, A_2, A_3$ which contain, respectively, the strings satisfying the conditions:
+$$ (1)\;\; (a \lor b) \land (c \lor d), \qquad (2)\;\; \neg(a \lor b) \land (c \lor d), \qquad (3)\;\; (\neg a \lor b) \land (c \lor \neg d) $$
+?
+There are $3^2 = 9$ strings in total. Each atomic proposition says something about one position only, so the conjunction splits into a condition on the first symbol and a condition on the second symbol. Translate each bracket into the set of allowed digits at that position, and a negation into the complement of that set in $\{0, 1, 2\}$.
+!
+We write out the condition separately for each position.
+- (1) $a \lor b$: the first symbol belongs to $\{0, 1\}$. $c \lor d$: the second symbol belongs to $\{1, 2\}$. Hence $A_1 = \{01, 02, 11, 12\}$.
+- (2) $\neg(a \lor b)$: the first symbol is neither 0 nor 1, so it equals 2. The second symbol, as above, belongs to $\{1, 2\}$. Hence $A_2 = \{21, 22\}$.
+- (3) $\neg a \lor b$: the first symbol is different from 0 or equal to 1, so it belongs to $\{1, 2\}$. $c \lor \neg d$: the second symbol equals 1 or is different from 2, so it belongs to $\{0, 1\}$. Hence $A_3 = \{10, 11, 20, 21\}$.
+
++ Exercise 1
+Evaluate the following formulas for the given valuations.
+- $(p \lor q) \to (p \land q)$ for $v(p) = 1$, $v(q) = 0$,
+- $((p \lor q) \land \neg p) \to \neg q$ for $v(p) = v(q) = 1$,
+- $(p \lor q) \to \neg(p \land q)$ for $v(p) = v(q) = 0$,
+- $(p \to q) \equiv (\neg q \to \neg p)$ for $v(p) = 0$, $v(q) = 1$.
+?
+Work from the innermost brackets outwards. Remember: $v(\alpha \to \beta) = 0$ only when $v(\alpha) = 1$ and $v(\beta) = 0$. An equivalence has the value 1 exactly when both sides have the same value.
+!
+- $v(p \lor q) = 1$, $v(p \land q) = 0$, so $v((p \lor q) \to (p \land q)) = v(1 \to 0) = 0$.
+- $v(p \lor q) = 1$, $v(\neg p) = 0$, so the antecedent has the value $1 \land 0 = 0$ and the whole implication has the value $1$.
+- $v(p \lor q) = 0$, so the implication with a false antecedent has the value $1$.
+- $v(p \to q) = v(0 \to 1) = 1$ and $v(\neg q \to \neg p) = v(0 \to 1) = 1$, so the equivalence has the value $1$.
+
+The results in order: $0, 1, 1, 1$.
+
++ Exercise 2
+Evaluate the following formulas for all valuations. That is, determine and show by the truth table method which of the following propositional calculus formulas are tautologies, contradictions, satisfiable.
+$$ (p \lor q) \to p, \qquad p \to (p \land q), \qquad (p \to (p \land q)) \to (\neg p \lor (p \land q)) $$
+$$ ((p \to p) \to p) \equiv \neg p, \qquad (((p \to r) \land (q \to r)) \land (p \lor q)) \to r $$
+?
+A tautology has the value 1 in every row of the table, a contradiction has the value 0 in every row, a satisfiable formula has the value 1 in at least one row. With two variables the table has 4 rows, with three it has 8. The law $(\alpha \to \beta) \equiv (\neg\alpha \lor \beta)$ is useful, and so is the fact that an implication is false only in the case $1 \to 0$.
+!
+**The first two formulas.**
+| $p$ | $q$ | $(p \lor q) \to p$ | $p \land q$ | $p \to (p \land q)$ |
+| 1 | 1 | 1 | 1 | 1 |
+| 1 | 0 | 1 | 0 | 0 |
+| 0 | 1 | 0 | 0 | 1 |
+| 0 | 0 | 1 | 0 | 1 |
+Both formulas are satisfiable, but they are not tautologies: $(p \lor q) \to p$ is false for $v(p) = 0, v(q) = 1$, and $p \to (p \land q)$ for $v(p) = 1, v(q) = 0$.
+
+**The third formula.** Let $\alpha = p \to (p \land q)$ and $\beta = \neg p \lor (p \land q)$.
+| $p$ | $q$ | $p \land q$ | $\alpha$ | $\beta$ | $\alpha \to \beta$ |
+| 1 | 1 | 1 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 0 | 0 | 1 |
+| 0 | 1 | 0 | 1 | 1 | 1 |
+| 0 | 0 | 0 | 1 | 1 | 1 |
+The formula is a tautology. This also follows at once from the law $(\gamma \to \delta) \equiv (\neg \gamma \lor \delta)$, because $\beta$ is exactly the implication $\alpha$ written out.
+
+**The fourth formula.**
+| $p$ | $p \to p$ | $(p \to p) \to p$ | $\neg p$ | $((p \to p) \to p) \equiv \neg p$ |
+| 1 | 1 | 1 | 0 | 0 |
+| 0 | 1 | 0 | 1 | 0 |
+The formula is a contradiction: $(p \to p) \to p$ always has the value of $p$, and $p \equiv \neg p$ is always false.
+
+**The fifth formula** (constructive dilemma). Let $\gamma = ((p \to r) \land (q \to r)) \land (p \lor q)$.
+| $p$ | $q$ | $r$ | $p \to r$ | $q \to r$ | $p \lor q$ | $\gamma$ | $\gamma \to r$ |
+| 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| 1 | 1 | 0 | 0 | 0 | 1 | 0 | 1 |
+| 1 | 0 | 1 | 1 | 1 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 0 | 1 | 1 | 0 | 1 |
+| 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| 0 | 1 | 0 | 1 | 0 | 1 | 0 | 1 |
+| 0 | 0 | 1 | 1 | 1 | 0 | 0 | 1 |
+| 0 | 0 | 0 | 1 | 1 | 0 | 0 | 1 |
+The formula is a tautology.
+
+Summary: formulas 1 and 2 are satisfiable (neither tautologies nor contradictions), formulas 3 and 5 are tautologies, formula 4 is a contradiction.
+
++ Exercise 3
+Determine and show by the truth table method the logical relation between the following pairs of formulas $\alpha, \beta$: are they contradictory, contraries, equivalent, does the first logically imply the second or the other way round, or does none of these relations hold?
+- $\alpha: p \to q$, $\beta: \neg q \to \neg p$,
+- $\alpha: \neg(p \to (p \land q))$, $\beta: p \land (\neg p \lor \neg q)$,
+- $\alpha: p \land q$, $\beta: \neg p \lor \neg q$,
+- $\alpha: p \land q$, $\beta: p \lor q$,
+- $\alpha: p \land (p \to q)$, $\beta: p \land \neg q$.
+?
+Make one common table for $\alpha$ and $\beta$ and compare the columns.
+- Equivalent: the same value in every row.
+- Contradictory: different values in every row, that is $\alpha \equiv \neg\beta$.
+- Contraries: never true at the same time, but sometimes false at the same time.
+- $\alpha$ implies $\beta$: in every row in which $\alpha$ has the value 1, $\beta$ also has the value 1.
+!
+**Pair 1.**
+| $p$ | $q$ | $\alpha = p \to q$ | $\neg q$ | $\neg p$ | $\beta = \neg q \to \neg p$ |
+| 1 | 1 | 1 | 0 | 0 | 1 |
+| 1 | 0 | 0 | 1 | 0 | 0 |
+| 0 | 1 | 1 | 0 | 1 | 1 |
+| 0 | 0 | 1 | 1 | 1 | 1 |
+The columns are identical: the formulas are **equivalent** (the law of contraposition).
+
+**Pair 2.**
+| $p$ | $q$ | $p \to (p \land q)$ | $\alpha$ | $\neg p \lor \neg q$ | $\beta$ |
+| 1 | 1 | 1 | 0 | 0 | 0 |
+| 1 | 0 | 0 | 1 | 1 | 1 |
+| 0 | 1 | 1 | 0 | 1 | 0 |
+| 0 | 0 | 1 | 0 | 1 | 0 |
+The columns are identical: the formulas are **equivalent** (both say $p \land \neg q$).
+
+**Pair 3.**
+| $p$ | $q$ | $\alpha = p \land q$ | $\beta = \neg p \lor \neg q$ |
+| 1 | 1 | 1 | 0 |
+| 1 | 0 | 0 | 1 |
+| 0 | 1 | 0 | 1 |
+| 0 | 0 | 0 | 1 |
+The values differ in every row: the formulas are **contradictory** (De Morgan's law: $\beta \equiv \neg\alpha$).
+
+**Pair 4.**
+| $p$ | $q$ | $\alpha = p \land q$ | $\beta = p \lor q$ |
+| 1 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 1 |
+| 0 | 1 | 0 | 1 |
+| 0 | 0 | 0 | 0 |
+The only row with $\alpha = 1$ also has $\beta = 1$, so **$\alpha$ logically implies $\beta$**. The converse does not hold (row 2).
+
+**Pair 5.**
+| $p$ | $q$ | $p \to q$ | $\alpha = p \land (p \to q)$ | $\beta = p \land \neg q$ |
+| 1 | 1 | 1 | 1 | 0 |
+| 1 | 0 | 0 | 0 | 1 |
+| 0 | 1 | 1 | 0 | 0 |
+| 0 | 0 | 1 | 0 | 0 |
+The formulas are never true at the same time, and in the last two rows they are false at the same time: they are **contraries**, but not contradictory.
+
++ Exercise 4
+Let the symbols $\alpha$ and $\beta$ denote propositional formulas of propositional calculus. Which of the following statements are true? Justify your answer.
+- (i) If $\alpha \to \beta$ is a tautology and $\alpha$ is a tautology, then $\beta$ is a tautology.
+- (ii) If $\alpha \to \beta$ is satisfiable and $\alpha$ is satisfiable, then $\beta$ is satisfiable.
+- (iii) If $\alpha \to \beta$ is a tautology and $\alpha$ is satisfiable, then $\beta$ is satisfiable.
+- (iv) If $\alpha \to \beta$ is satisfiable and $\alpha$ is a tautology, then $\beta$ is satisfiable.
+- (v) If $\alpha \to \beta$ is a tautology and $\beta$ is satisfiable, then $\alpha$ is satisfiable.
+?
+Work with a single valuation $v$. If $v(\alpha) = 1$ and $v(\alpha \to \beta) = 1$, then $v(\beta) = 1$ (modus ponens in one row of the table). When a property only has to hold “in some row”, check whether it is the same row. Build counterexamples from the formulas $p$, $q$, $p \land \neg p$.
+!
+- (i) **True.** Take any $v$. Then $v(\alpha) = 1$ and $v(\alpha \to \beta) = 1$, so $v(\beta) = 1$. Since $v$ was arbitrary, $\beta$ is a tautology.
+- (ii) **False.** Let $\alpha = p$, $\beta = q \land \neg q$. Then $\alpha$ is satisfiable, $\alpha \to \beta \equiv \neg p$ is satisfiable (for $v(p) = 0$), and $\beta$ is a contradiction. The problem is that $\alpha$ and $\alpha \to \beta$ are true in different rows.
+- (iii) **True.** There is a $v$ with $v(\alpha) = 1$. Since $\alpha \to \beta$ is a tautology, $v(\alpha \to \beta) = 1$, so $v(\beta) = 1$.
+- (iv) **True.** There is a $v$ with $v(\alpha \to \beta) = 1$. Since $\alpha$ is a tautology, $v(\alpha) = 1$, so $v(\beta) = 1$.
+- (v) **False.** Let $\alpha = p \land \neg p$, $\beta = q$. An implication with an always false antecedent is a tautology, $\beta$ is satisfiable, and $\alpha$ is not.
+
++ Exercise 5
+Determine whether the following sets of propositional calculus formulas are consistent.
+$$ \{p, p \to \neg p\}, \qquad \{p, p \to q, q\}, \qquad \{p \to r, q \to r, p \lor q, \neg r\} $$
+?
+A set is consistent when there is one valuation under which **all** formulas of the set are true. Start with the formulas that force the value of a variable (a single variable or its negation), and check whether the rest can then be satisfied.
+!
+- $\{p, p \to \neg p\}$: we must have $v(p) = 1$, and then $v(p \to \neg p) = v(1 \to 0) = 0$. The set **is not consistent**.
+- $\{p, p \to q, q\}$: the valuation $v(p) = v(q) = 1$ satisfies all three formulas. The set **is consistent**.
+- $\{p \to r, q \to r, p \lor q, \neg r\}$: from $\neg r$ we get $v(r) = 0$. Then $p \to r$ forces $v(p) = 0$, and $q \to r$ forces $v(q) = 0$, so $v(p \lor q) = 0$. The set **is not consistent**.
+
++ Exercise 5.1
+Determine whether the following set of sentences is consistent: {If the backup process completed successfully, then the database is in a safe state. If the maintenance checks completed successfully, then the database is in a safe state. The backup process or the maintenance checks completed successfully. The database is not in a safe state.}
+?
+First formalise: choose propositional variables for the simple sentences and write down four formulas. Compare the resulting set with the third set of exercise 5.
+!
+Let $k$ = “the backup completed successfully”, $s$ = “the maintenance checks completed successfully”, $b$ = “the database is in a safe state”. The set has the form
+$$ \{k \to b, \; s \to b, \; k \lor s, \; \neg b\}. $$
+From $\neg b$ we get $v(b) = 0$. Then $k \to b$ forces $v(k) = 0$, and $s \to b$ forces $v(s) = 0$, which gives $v(k \lor s) = 0$. No valuation satisfies all the sentences, so the set **is not consistent**. This is the same pattern as the last set of exercise 5.
+
++ Exercise 6
+Determine whether the following expressions are true (they say that the propositional calculus formula on the right of $\models$ logically follows from the set of formulas on the left of $\models$). If the relation of logical entailment does not hold, give a counterexample.
+$$ \{p \to q, \neg q\} \models \neg p, \qquad \{p \to r, q \to r, p \lor q\} \models r \land p $$
+$$ \{p \to q, q \to r\} \models p \to r, \qquad \{p \to q, \neg q, (\neg p \lor r) \to \neg r\} \models \neg r $$
+?
+$\Gamma \models \varphi$ means: every valuation that satisfies all the formulas of $\Gamma$ also satisfies $\varphi$. The quickest way is to look for a counterexample: assume that the conclusion is false and the premises are true, and check whether this is possible. Known patterns: modus tollens, hypothetical syllogism.
+!
+- $\{p \to q, \neg q\} \models \neg p$: **true** (modus tollens). If $v(\neg p) = 0$, then $v(p) = 1$, and from $v(\neg q) = 1$ we get $v(q) = 0$, so $v(p \to q) = 0$, a contradiction.
+- $\{p \to r, q \to r, p \lor q\} \models r \land p$: **false**. Counterexample: $v(p) = 0$, $v(q) = 1$, $v(r) = 1$. Premises: $0 \to 1 = 1$, $1 \to 1 = 1$, $0 \lor 1 = 1$, while the conclusion has $v(r \land p) = 0$. (The formula $r$ alone does follow.)
+- $\{p \to q, q \to r\} \models p \to r$: **true** (hypothetical syllogism). If $v(p \to r) = 0$, then $v(p) = 1$, $v(r) = 0$. From $p \to q$ we get $v(q) = 1$, and then $v(q \to r) = 0$, a contradiction.
+- $\{p \to q, \neg q, (\neg p \lor r) \to \neg r\} \models \neg r$: **true**. From the first two premises $v(p) = 0$, so $v(\neg p \lor r) = 1$, and the third premise gives $v(\neg r) = 1$.
+
++ Exercise 7
+Consider the following sequence of propositional calculus formulas for $n \in \N$: $\alpha_0 = p$, $\alpha_{n+1} = (\alpha_n) \to p$. For which $n \in \N$ is the sentence $\alpha_n$ a tautology?
+?
+Compute the first few terms and simplify them. Useful facts: $\alpha \to \alpha$ is a tautology, and an implication with an always true antecedent has the value of its consequent, that is $v(1 \to p) = v(p)$. Then prove the pattern you noticed by induction.
+!
+We have $\alpha_0 = p$, $\alpha_1 = p \to p$, which is a tautology. Next $\alpha_2 = (p \to p) \to p$; since $v(p \to p) = 1$, we get $v(\alpha_2) = v(1 \to p) = v(p)$, that is $\alpha_2 \equiv p$. Then $\alpha_3 = \alpha_2 \to p \equiv p \to p$, a tautology again.
+
+**Theorem.** For even $n$ we have $\alpha_n \equiv p$, and for odd $n$ the formula $\alpha_n$ is a tautology.
+
+Proof by induction. For $n = 0$ we have $\alpha_0 = p$. If $n$ is even and $\alpha_n \equiv p$, then $\alpha_{n+1} \equiv p \to p$, a tautology. If $n$ is odd and $\alpha_n$ is a tautology, then $v(\alpha_{n+1}) = v(1 \to p) = v(p)$, so $\alpha_{n+1} \equiv p$.
+
+**Answer:** $\alpha_n$ is a tautology exactly for odd $n$.
+
++ Exercise 8
+If $\{\alpha_1, \alpha_2, \ldots, \alpha_n\}$ is a consistent set of propositional calculus formulas and $\{\alpha_1, \alpha_2, \ldots, \alpha_n, \neg\beta\}$ is an inconsistent set, what can we say about the formula $(\alpha_1 \land \alpha_2 \land \ldots \land \alpha_n) \to \beta$?
+?
+The inconsistency of the set $\Gamma \cup \{\neg\beta\}$ is equivalent to $\Gamma \models \beta$ (proof by contradiction). In turn, $\{\alpha_1, \ldots, \alpha_n\} \models \beta$ if and only if $(\alpha_1 \land \ldots \land \alpha_n) \to \beta$ is a tautology (the deduction theorem).
+!
+Take any valuation $v$. If $v(\alpha_1 \land \ldots \land \alpha_n) = 0$, the implication is true. If $v(\alpha_1 \land \ldots \land \alpha_n) = 1$, then $v$ satisfies all the $\alpha_i$. If $v(\beta) = 0$, then $v(\neg\beta) = 1$ and $v$ would satisfy the whole set $\{\alpha_1, \ldots, \alpha_n, \neg\beta\}$, against its inconsistency. Hence $v(\beta) = 1$ and the implication is true again.
+
+**Answer:** $(\alpha_1 \land \ldots \land \alpha_n) \to \beta$ is a **tautology**, that is $\{\alpha_1, \ldots, \alpha_n\} \models \beta$. The consistency of the set $\{\alpha_1, \ldots, \alpha_n\}$ also guarantees that this is not an “empty” tautology: there is a valuation in which the antecedent is true, so $\beta$ is satisfiable.
+
++ Exercise 9
+Is there an infinite sequence of propositional calculus formulas $\alpha_1, \alpha_2, \alpha_3, \ldots$ such that all the formulas $\alpha_i \to \alpha_{i+1}$ are tautologies, while none of the formulas $\alpha_{i+1} \to \alpha_i$ is a tautology?
+?
+You need a sequence of ever weaker formulas: each one follows from the previous one, but not the other way round. Think of a disjunction to which we add one more new variable each time. Note also that with finitely many variables there are only finitely many pairwise non-equivalent formulas.
+!
+**Yes.** Let $p_1, p_2, p_3, \ldots$ be distinct propositional variables and let
+$$ \alpha_i = p_1 \lor p_2 \lor \ldots \lor p_i . $$
+- $\alpha_i \to \alpha_{i+1}$ is a tautology, because $\alpha_{i+1} = \alpha_i \lor p_{i+1}$, and $\gamma \to (\gamma \lor \delta)$ is a tautology.
+- $\alpha_{i+1} \to \alpha_i$ is not a tautology: the valuation $v(p_{i+1}) = 1$, $v(p_1) = \ldots = v(p_i) = 0$ gives $v(\alpha_{i+1}) = 1$ and $v(\alpha_i) = 0$.
+
+Remark: new variables are necessary. Up to equivalence there are only $2^{2^k}$ formulas in $k$ variables, so a strictly weakening sequence in finitely many variables would have to end at some point.
+
++ Exercise 10*
+Let $p^0$ denote $\neg p$ and let $p^1$ denote $p$. For which sequences $(i_1, \ldots, i_n) \in \{0, 1\}^n$ is the propositional calculus formula
+$$ (\ldots((p^{i_1} \to p^{i_2}) \to p^{i_3}) \to \ldots) \to p^{i_n} $$
+a tautology?
+?
+There is only one variable, so it is enough to check two valuations: $v(p) = 1$ and $v(p) = 0$. Let $F_k$ denote the value of the formula built from the first $k$ literals. Note that $F_k = 1$ when the $k$-th literal is true, and when it is false, $F_k = \neg F_{k-1}$ (because $(x \to 0) \equiv \neg x$). So look at the final block of false literals.
+!
+Fix a valuation and let $l_k$ be the value of the literal $p^{i_k}$, and $F_k$ the value of the formula for the first $k$ literals: $F_1 = l_1$, $F_k = (F_{k-1} \to l_k)$.
+- If $l_k = 1$, then $F_k = 1$.
+- If $l_k = 0$, then $F_k = \neg F_{k-1}$.
+
+Let $t$ be the number of final false literals (the length of the maximal block of zeros at the end of the sequence $l_1, \ldots, l_n$). If there is a true literal before this block, then $F = 1$ there, and afterwards the value is negated $t$ times. If all literals are false, then $F_1 = 0$ and we negate $n - 1 = t - 1$ times. In both cases
+$$ F_n = 1 \iff t \text{ is even}. $$
+Now the two valuations:
+- $v(p) = 1$: the literal $p^{i}$ is true exactly for $i = 1$, so $t$ is the number of final zeros in the sequence $(i_1, \ldots, i_n)$.
+- $v(p) = 0$: the literal $p^{i}$ is true exactly for $i = 0$, so $t$ is the number of final ones in this sequence.
+
+One of these numbers is always 0 (the sequence ends with a zero or a one), and the other is the length of the last block of equal symbols.
+
+**Answer:** the formula is a tautology if and only if the last maximal block of equal symbols in the sequence $(i_1, \ldots, i_n)$ has **even length**. For example, for $n = 2$ the tautologies are $p \to p$ and $\neg p \to \neg p$ (the sequences $11$ and $00$), while $p \to \neg p$ and $\neg p \to p$ are not. For $n = 1$ no sequence gives a tautology.

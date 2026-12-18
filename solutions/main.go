@@ -19,21 +19,25 @@ import (
 const sourceFilesMax = 64
 
 func main() {
-	source := flag.String("source", "content", "katalog z plikami .txt w znacznikach rozwiązań")
-	light := flag.String("light", "", "ścieżka wynikowego PDF w trybie jasnym")
-	dark := flag.String("dark", "", "ścieżka wynikowego PDF w trybie ciemnym")
+	source := flag.String("source", "", "katalog z plikami .txt w znacznikach rozwiązań")
+	code := flag.String("lang", "", "język napisów w PDF: pl albo en")
+	output := flag.String("output", "", "ścieżka wynikowego PDF")
 	flag.Parse()
-	if *light == "" || *dark == "" {
-		fmt.Fprintln(os.Stderr, "użycie: solutions --source katalog --light jasny.pdf --dark ciemny.pdf")
+	if *source == "" || *code == "" || *output == "" {
+		fmt.Fprintln(os.Stderr, "użycie: solutions --source katalog --lang pl|en --output plik.pdf")
 		os.Exit(2)
 	}
-	if err := run(*source, *light, *dark); err != nil {
+	if err := run(*source, *code, *output); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
 }
 
-func run(source string, light string, dark string) error {
+func run(source string, code string, output string) error {
+	language, err := layout.LanguageFind(code)
+	if err != nil {
+		return err
+	}
 	texts, err := sourcesRead(source)
 	if err != nil {
 		return err
@@ -47,23 +51,18 @@ func run(source string, light string, dark string) error {
 		exercises += len(chapter.Exercises)
 	}
 	fmt.Printf("rozdziałów: %d, zadań: %d\n", len(document.Chapters), exercises)
-	book, err := layout.Build(document)
+	book, err := layout.Build(document, language)
 	if err != nil {
 		return err
 	}
-	for _, target := range []struct {
-		path  string
-		theme draw.Theme
-	}{{light, draw.ThemeLight()}, {dark, draw.ThemeDark()}} {
-		content, err := pdf.Render(book, target.theme)
-		if err != nil {
-			return err
-		}
-		if err := os.WriteFile(target.path, content, 0o644); err != nil {
-			return err
-		}
-		fmt.Printf("%s: %d stron, %d bajtów\n", target.path, len(book.Pages), len(content))
+	content, err := pdf.Render(book, draw.ThemeDark())
+	if err != nil {
+		return err
 	}
+	if err := os.WriteFile(output, content, 0o644); err != nil {
+		return err
+	}
+	fmt.Printf("%s: %d stron, %d bajtów\n", output, len(book.Pages), len(content))
 	return nil
 }
 

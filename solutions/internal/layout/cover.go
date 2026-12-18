@@ -10,31 +10,16 @@ import (
 	"github.com/Piechutowski/volt/assert"
 )
 
-const (
-	coverTitle    = "Matematyka dyskretna"
-	coverSubtitle = "Rozwiązania zadań z podpowiedziami"
-	coverContents = "Spis treści"
-	contentsSize  = 10.0
-)
-
-var coverParagraphs = []string{
-	"Opracowanie obejmuje zadania z polskiej wersji zestawu ćwiczeń z matematyki dyskretnej, od logiki do " +
-		"relacji. Każdy rozdział ma dwie części.",
-	"Część „Zadania i podpowiedzi” podaje treść każdego zadania oraz ramkę z podpowiedzią: jakie definicje, " +
-		"twierdzenia i wzory warto przywołać. Warto spróbować rozwiązać zadanie samodzielnie, zanim zajrzy się dalej.",
-	"Część „Rozwiązania” przypomina treść i podaje pełne rozwiązanie. Napis „rozwiązanie →” przy zadaniu " +
-		"prowadzi do rozwiązania, a „← treść i podpowiedź” z powrotem. Zakładki pliku PDF prowadzą do każdego " +
-		"rozdziału i każdego zadania.",
-	"Oznaczenia jak na zajęciach: ∼ to negacja, ∧ koniunkcja, ∨ alternatywa, → implikacja, ≡ równoważność, a " +
-		"v(p) to wartość logiczna zdania p.",
-}
+const contentsSize = 10.0
 
 func coverPage(
 	document markup.Document,
 	planned []chapterAnchors,
 	positions map[int]anchorPosition,
+	language Language,
 ) (draw.Page, error) {
 	assert.That(len(planned) == len(document.Chapters), "every chapter has anchors")
+	assert.That(language.code != "", "a cover is written in a language")
 	body := flowBody(header{})
 	rows := []row{body.rowNew(40, 0, 0, nil)}
 	for _, line := range []struct {
@@ -43,8 +28,8 @@ func coverPage(
 		size float64
 		role draw.Role
 	}{
-		{coverTitle, fonts.FaceBold, titleSizeMain, draw.RoleHeading},
-		{coverSubtitle, fonts.FaceRegular, titleSizeSecond, draw.RoleMuted},
+		{language.coverTitle, fonts.FaceBold, titleSizeMain, draw.RoleHeading},
+		{language.coverSubtitle, fonts.FaceRegular, titleSizeSecond, draw.RoleMuted},
 	} {
 		lineBox, err := textBox(line.text, line.face, line.size, line.role)
 		if err != nil {
@@ -53,14 +38,14 @@ func coverPage(
 		rows = append(rows, body.rowNew(line.size, line.size*0.4, 8, draw.OpsTranslate(lineBox.ops, marginLeft, 0)))
 	}
 	rows = append(rows, body.rowNew(12, 0, 0, nil))
-	for _, paragraph := range coverParagraphs {
+	for _, paragraph := range language.coverParagraphs {
 		paragraphRowsList, err := paragraphRows([]markup.Inline{markup.Text{Content: paragraph}}, body, 0, 6)
 		if err != nil {
 			return draw.Page{}, err
 		}
 		rows = append(rows, paragraphRowsList...)
 	}
-	contentsRows, err := tableOfContentsRows(document, planned, positions, body)
+	contentsRows, err := tableOfContentsRows(document, planned, positions, body, language)
 	if err != nil {
 		return draw.Page{}, err
 	}
@@ -89,9 +74,11 @@ func tableOfContentsRows(
 	planned []chapterAnchors,
 	positions map[int]anchorPosition,
 	body flow,
+	language Language,
 ) ([]row, error) {
 	assert.That(len(planned) == len(document.Chapters), "every chapter has anchors")
-	headingBox, err := textBox(coverContents, fonts.FaceBold, partSize, draw.RoleHeading)
+	assert.That(language.code != "", "contents are written in a language")
+	headingBox, err := textBox(language.contents, fonts.FaceBold, partSize, draw.RoleHeading)
 	if err != nil {
 		return nil, err
 	}
@@ -104,13 +91,13 @@ func tableOfContentsRows(
 		tasks := positions[planned[index].tasks].page + 2
 		solutions := positions[planned[index].solutions].page + 2
 		tasksBox, errTasks := textBox(
-			"zadania, s. "+strconv.Itoa(tasks),
+			language.contentsTasks+strconv.Itoa(tasks),
 			fonts.FaceRegular,
 			contentsSize,
 			draw.RoleLink,
 		)
 		solutionsBox, errSolutions := textBox(
-			"rozwiązania, s. "+strconv.Itoa(solutions),
+			language.contentsSolutions+strconv.Itoa(solutions),
 			fonts.FaceRegular,
 			contentsSize,
 			draw.RoleLink,

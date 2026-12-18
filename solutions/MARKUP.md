@@ -1,11 +1,17 @@
 # Znaczniki plików z rozwiązaniami
 
-Program `solutions` czyta wszystkie pliki `*.txt` z katalogu podanego w `--source`, w kolejności nazw, i składa z nich jeden dokument. Rozdział o tym samym tytule co poprzedni jest jego dalszym ciągiem: jego zadania dołączają do poprzedniego rozdziału, a sam nie może mieć wstępu. Każde zadanie ma trzy części: treść, podpowiedź i rozwiązanie. Z dokumentu powstają dwa pliki PDF, jasny i ciemny, w których każdy rozdział ma część „Zadania i podpowiedzi” oraz część „Rozwiązania”.
+Program `solutions` czyta wszystkie pliki `*.txt` z katalogu podanego w `--source`, w kolejności nazw, i składa z nich jeden dokument. Rozdział o tym samym tytule co poprzedni jest jego dalszym ciągiem: jego zadania dołączają do poprzedniego rozdziału, a sam nie może mieć wstępu. Każde zadanie ma trzy części: treść, podpowiedź i rozwiązanie. Z dokumentu powstaje jeden plik PDF w trybie ciemnym, w którym każdy rozdział ma część z zadaniami i podpowiedziami oraz część z rozwiązaniami. Opcja `--lang` wybiera język napisów, które dodaje sam program (strona tytułowa, spis treści, nazwy części i ramek, odsyłacze): `pl` albo `en`. Treść po polsku leży w `content/pl`, a po angielsku w `content/en`.
 
-Uruchomienie z katalogu `solutions`:
+Uruchomienie z katalogu `solutions`, wersja polska:
 
 ```bash
-go run . --source content --light ../pdf_pl/00__exercises_solutions_light.pdf --dark ../pdf_pl/00__exercises_solutions_dark.pdf
+go run . --source content/pl --lang pl --output ../pdf_pl/00__exercises_solutions_dark.pdf
+```
+
+Wersja angielska:
+
+```bash
+go run . --source content/en --lang en --output ../00__exercises_solutions_dark.pdf
 ```
 
 ## Wiersze
