@@ -1,33 +1,34 @@
-# Discrete Mathematics (dr Popieluch): Elements of Combinatorics
+# Discrete Mathematics (dr Popieluch): Elements of Combinatorics (*Elementy kombinatoryki*)
 
 > Translated from `pdf/KOMBINATORYKA.docx`.
+> Polish terms are given in italics in parentheses, e.g. **permutation** (*permutacja*), so you can match them with the original.
 > Every page carries the header *"(WSB) DISCRETE MATHEMATICS: Elements of Combinatorics. Mariusz Popieluch"*.
 > The last page of the original already contains a passage in English (the "LHS / RHS" argument at the end); it is kept as written.
 
-**Discrete Mathematics**
-**Elements of Combinatorics**
+**Discrete Mathematics**\
+**Elements of Combinatorics**\
 Lecture: dr Mariusz Popieluch
 
 ## Table of contents
 
 **Part I**
 
-- The product rule
-- Permutations with and without repetition (the factorial function)
-- Counting non-equivalent permutations
-- Combinations (the Newton symbol, i.e. the binomial coefficient)
-- The inclusion-exclusion principle
-- Counting a set by counting its complement
+- The product rule (*zasada iloczynu*)
+- Permutations with and without repetition (*permutacje z powtórzeniami i bez powtórzeń*), the factorial function (*funkcja silni*)
+- Counting non-equivalent permutations (*nierównoważne permutacje*)
+- Combinations (*kombinacje*), the Newton symbol (*symbol Newtona*), i.e. the binomial coefficient
+- The inclusion-exclusion principle (*zasada włączeń i wyłączeń*)
+- Counting a set by counting its complement (*dopełnienie*)
 
 **Part II**
 
-- Combinations with repetition
-- Partitions of a set
-- The Dirichlet pigeonhole principle
+- Combinations with repetition (*kombinacje z powtórzeniami*)
+- Partitions of a set (*podziały zbioru*)
+- The Dirichlet pigeonhole principle (*zasada szufladkowa Dirichleta*)
 
-## The product rule
+## The product rule (*prawo iloczynu*)
 
-> **The product rule.** If a given operation consists of $k$ steps such that:
+> **The product rule** (*prawo iloczynu*). If a given operation consists of $k$ steps such that:
 >
 > - the 1st step can be performed in $n_1$ ways,
 > - the 2nd step can be performed in $n_2$ ways [regardless of how the 1st step was performed],
@@ -58,9 +59,9 @@ $$
 
 **Example.** In how many ways can one toss a coin 5 times, then roll a die 10 times, and then draw a random card from a deck of 52 cards? $2^5 \cdot 6^{10} \cdot 52$
 
-## Permutations of $n$ elements
+## Permutations of $n$ elements (*permutacje n elementów*)
 
-**Definition.** An **ordinary permutation** (briefly a **permutation**) of $n$ elements is any ordering of them.
+**Definition.** An **ordinary permutation** (*permutacja zwykła*), briefly a **permutation** (*permutacja*), of $n$ elements is any ordering (*uporządkowanie*) of them.
 
 **Example 2.1**
 
@@ -98,9 +99,9 @@ For $n = 1$ we have $P(1) = 1! = 1$. We assume that $P(k) = k!$ and compute $P(k
 
 So every $k$-element permutation gives rise to $k + 1$ new $(k+1)$-element permutations. And since there are $k!$ such $k$-element permutations, we get $P(k+1) = (k+1)\,k! = (k+1)!$, which proves the formula for every $n$. $\square$
 
-### The functional view of permutations
+### The functional view of permutations (*funkcyjna koncepcja permutacji*)
 
-We can also think of a permutation of the elements of a set $S$ as a function (a bijection) $\sigma : S \longrightarrow S$.
+We can also think of a permutation of the elements of a set $S$ as a function, a **bijection** (*bijekcja*), $\sigma : S \longrightarrow S$.
 
 **Example 2.2**
 
@@ -124,11 +125,11 @@ $$
 \frac{7!}{8!} = \frac{7!}{8 \cdot 7!} = \frac{1}{8}
 $$
 
-## $k$-element variations of $n$ elements (without repetition)
+## $k$-element variations of $n$ elements, without repetition (*wariacje bez powtórzeń*)
 
 In §2 we gave a first discussion of permutations. Now we generalise this notion. It is fundamental for understanding the key notion of combinatorics, the combination, which we discuss in the next part of the lecture.
 
-**Definition.** Every permutation of $k \le n$ distinct elements chosen from a set of $n$ distinct elements is called a **variation without repetition** (briefly a **variation**) of $n$ elements taken $k$ at a time, and we write $V(n, k)$.
+**Definition.** Every permutation of $k \le n$ distinct elements chosen from a set of $n$ distinct elements is called a **variation without repetition** (*wariacja bez powtórzeń*), briefly a **variation** (*wariacja*), of $n$ elements taken $k$ at a time, and we write $V(n, k)$.
 
 (\*) Some textbooks use the notation $P(n, k)$.
 
@@ -171,7 +172,7 @@ $$
 V(10, 4) = \frac{10!}{(10-4)!} = \frac{10 \cdot 9 \cdot 8 \cdot 7 \cdot 6!}{6!} = 5040
 $$
 
-### $k$-element variations of $n$ elements with repetition
+### $k$-element variations of $n$ elements with repetition (*wariacje z powtórzeniami*)
 
 (i.e. the pool of elements does not shrink):
 
@@ -183,11 +184,11 @@ $$
 
 How many 4-element variations (**with repetition**) can be formed from a 10-element set? $10^4$
 
-## Permutations of non-equivalent elements
+## Permutations of non-equivalent elements (*permutacje nierównoważnych elementów*)
 
 Sometimes we do not want to count all permutations, because we regard certain kinds of them as equivalent.
 
-**Definition:** two permutations are called **equivalent** if they differ only in the arrangement of elements belonging to the same subset.
+**Definition:** two permutations are called **equivalent** (*równoważne*) if they differ only in the arrangement of elements belonging to the same subset.
 
 **Example.** Consider the set of four natural numbers $\{1, 2, 3, 4\}$. We split this set into two subsets: the subset of odd numbers $\{1, 3\}$ and the subset of even numbers $\{2, 4\}$.
 
@@ -233,13 +234,13 @@ We do not want to count "identical" permutations several times. More generally, 
 
 We formalise this idea as follows.
 
-Suppose that a set consisting of $n$ distinct elements is split into $m$ disjoint subsets. Denote by $n_i \ge 0$, for $i = 1, 2, \ldots, m$, the number of elements in each subset (the cardinality of the $i$-th subset). Of course $n_1 + n_2 + \ldots + n_m = n$.
+Suppose that a set consisting of $n$ distinct elements is split into $m$ disjoint subsets (*rozłączne podzbiory*). Denote by $n_i \ge 0$, for $i = 1, 2, \ldots, m$, the number of elements in each subset (the cardinality of the $i$-th subset). Of course $n_1 + n_2 + \ldots + n_m = n$.
 
 **Example 3.3**
 
 In Examples 3.1 and 3.2 each column is a set of equivalent permutations.
 
-**Definition.** The set of all mutually equivalent permutations is called a **permutation with repetition**.
+**Definition.** The set of all mutually equivalent permutations is called a **permutation with repetition** (*permutacja z powtórzeniami*).
 
 **Example 3.6**
 
@@ -249,7 +250,7 @@ In Examples 3.1 and 3.2 we counted the permutations with repetition of the words
 >
 > $$P(n, m) = \frac{n!}{n_1!\,n_2!\ldots n_m!}$$
 
-**Comment:** in an algebraic context this formula is also known for giving the multinomial coefficients. We will return to this application when we discuss the Newton symbol $\binom{n}{k}$, which gives the values of the binomial coefficients.
+**Comment:** in an algebraic context this formula is also known for giving the multinomial coefficients (*współczynniki wielomianowe*). We will return to this application when we discuss the Newton symbol $\binom{n}{k}$, which gives the values of the binomial coefficients.
 
 **Proof:** From every permutation of $n$ elements one can obtain $n_1!$ equivalent permutations by rearranging the elements of the first subset. From the same permutation one can obtain $n_2!$ equivalent permutations by rearranging the elements of the second subset, and so on. So, by the product rule, from every permutation of $n$ elements one can obtain $n_1! \cdot n_2! \cdot \ldots \cdot n_m!$ permutations equivalent to it. Therefore:
 
@@ -277,9 +278,9 @@ How many distinct permutations of a binary string of length $n$ containing $k$ o
 
 Analogously, this is the formula for a multinomial coefficient. We will look at this connection in the next lecture. We will also explore other applications of this formula, among others for counting partitions of sets.
 
-## Counting a set by counting its complement
+## Counting a set by counting its complement (*dopełnienie*)
 
-If $U$ is any non-empty set (the universal set), $A \subseteq U$, and $|X|$ denotes the cardinality of a set $X$, then the following relation holds:
+If $U$ is any non-empty set, the **universal set** (*zbiór uniwersalny*), $A \subseteq U$, and $|X|$ denotes the **cardinality** (*moc*) of a set $X$, then the following relation holds:
 
 $$
 |A| = |U| - |A^c|
@@ -319,14 +320,14 @@ $$
 
 > *Translator's note:* in the last equality the teacher writes $|\wp(A)|$; what is meant is $|U| = 2^{16}$, the number of all 16-bit strings.
 
-## The inclusion-exclusion principle
+## The inclusion-exclusion principle (*zasada włączeń i wyłączeń*)
 
-The inclusion-exclusion principle in combinatorics is a technique used to count the elements of a set that satisfy certain conditions.
+The **inclusion-exclusion principle** (*zasada włączeń i wyłączeń*) in combinatorics is a technique used to count the elements of a set that satisfy certain conditions.
 
 It consists of two steps:
 
-1. Inclusion: adding up the numbers of elements satisfying at least one of the conditions.
-2. Exclusion: subtracting the numbers of elements satisfying more than one condition, to avoid counting them twice.
+1. Inclusion (*włączenie*): adding up the numbers of elements satisfying at least one of the conditions.
+2. Exclusion (*wyłączenie*): subtracting the numbers of elements satisfying more than one condition, to avoid counting them twice.
 
 The inclusion-exclusion principle allows precise counting of the elements satisfying given conditions, avoiding over-counting or omitting elements in combinatorial counting problems.
 
@@ -369,15 +370,15 @@ How many times each region is counted at each stage of the formula:
 
 ![[v2lec04b_p07_venn-inclusion-exclusion.svg]]
 
-## $k$-element combinations of $n$ elements
+## $k$-element combinations of $n$ elements (*kombinacje*)
 
-**The Newton symbol, Newton's binomial coefficient**, is a function of two non-negative integer arguments, defined as:
+**The Newton symbol** (*symbol Newtona*), **Newton's binomial coefficient** (*współczynnik dwumianowy Newtona*), is a function of two non-negative integer arguments, defined as:
 
 $$
 \binom{n}{k} := \frac{n!}{k!\,(n-k)!}
 $$
 
-**Combinations.** The notion of a combination of $k$ elements from an $n$-element set does not take order into account, only the content of the set. We already know that any set $S$ containing $n$ elements has $2^n$ subsets.
+**Combinations** (*kombinacje*). The notion of a combination of $k$ elements from an $n$-element set does not take order into account, only the content of the set. We already know that any set $S$ containing $n$ elements has $2^n$ subsets.
 
 **Definition.** For $0 \le k \le n$ let $\binom{n}{k}$ be the number of all $k$-element subsets of an $n$-element set.
 
@@ -404,11 +405,11 @@ $$
 
 But order does not matter in combinations, so we divide the number of $k$-variations by the number of sisters with the same elements, i.e. by $k!$.
 
-We will soon present another proof of this formula, but first we define the notion of the *characteristic function of a set*.
+We will soon present another proof of this formula, but first we define the notion of the *characteristic function of a set* (*funkcja charakterystyczna zbioru*).
 
-### Binary characterisation of the subsets of an arbitrary set
+### Binary characterisation of the subsets of an arbitrary set (*binarna charakteryzacja podzbiorów*)
 
-**Definition (characteristic function)**
+**Definition (characteristic function, *funkcja charakterystyczna*)**
 
 Given any set $A$, to each of its subsets $X \subseteq A$ there corresponds a characteristic function $f_A : \wp(A) \longrightarrow \{0, 1\}$ defined as follows:
 
@@ -452,9 +453,9 @@ The teacher's picture shows one triangle (dashed) and one quadrilateral (solid) 
 
 **Example.** We have a group of 20 people, consisting of 12 women and 8 men. How many 5-person teams can be formed from this group if every team is to have 3 women and 2 men?
 
-## Elementary properties of the Newton symbol
+## Elementary properties of the Newton symbol (*elementarne własności symbolu Newtona*)
 
-### Symmetry
+### Symmetry (*symetria*)
 
 $$
 \binom{n}{k} = \binom{n}{n-k}
@@ -464,9 +465,9 @@ $$
 
 *Combinatorial proof:* note that the number of $k$-element subsets of an $n$-element set is equal to the number of complements of these $k$-element subsets. In other words, the number of $n$-bit binary strings containing $k$ ones is equal to the number of $n$-bit binary strings containing $n - k$ zeros.
 
-### Pascal's rule (Pascal's formula)
+### Pascal's rule, Pascal's formula (*zasada Pascala, formuła Pascala*)
 
-The Newton symbol satisfies the following recurrence relation (see: Pascal's triangle).
+The Newton symbol satisfies the following **recurrence relation** (*zależność rekurencyjna*); see Pascal's triangle (*trójkąt Pascala*).
 
 $$
 \binom{n}{k} = \binom{n-1}{k} + \binom{n-1}{k-1}
@@ -482,7 +483,7 @@ In turn, to count **all $k$-element subsets not containing $x$**, we count all $
 
 ## Advanced combinatorial techniques
 
-1. **Counting permutations with non-adjacent elements**
+1. **Counting permutations with non-adjacent elements** (*permutacje z elementami nie sąsiadującymi*)
 2. **Combinations with repetition (the stars & bars technique)**
 3. **Counting partitions of a set**
 4. **The Dirichlet pigeonhole principle**
@@ -499,7 +500,7 @@ $$
 \_\ g\ \_\ g\ \_\ g\ \_\ g\ \_\ g\ \_\ g\ \_\ g\ \_
 $$
 
-### 2. Combinations with repetition (the stars & bars technique)
+### 2. Combinations with repetition (*kombinacje z powtórzeniami*), the stars & bars technique
 
 There are many situations in which we would like to compute the number of combinations where elements repeat. **Imagine that from a pastry shop that sells five kinds of cakes we want to buy twelve. How many different dozens can we buy?** Ordinary combinations will not help us here because combinations, being sets, do not distinguish between collections with repeated elements, e.g.
 
@@ -511,7 +512,7 @@ $$
 \{1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 5, 5\} = \{1, 2, 3, 4, 5\}
 $$
 
-The appropriate mathematical objects for modelling such problems are **multisets**: sets in which multiple occurrences of an element are allowed. We write them as follows:
+The appropriate mathematical objects for modelling such problems are **multisets** (*wielozbiory*): sets in which multiple occurrences of an element are allowed. We write them as follows:
 
 $$
 \langle a, a, a, a, b, b, c \rangle
@@ -525,11 +526,11 @@ $$
 
 because a multiset is characterised not only by its elements but also by how many times they occur.
 
-**Model: representing multisets (*stars & bars*)**
+**Model: representing multisets (*reprezentacja wielozbiorów*) with *stars & bars***
 
 In combinations with repetition, unlike in combinations, we do not merely choose sets of cardinality $k$ from a set of cardinality $n$; we choose multisets of cardinality $k$ from a set of cardinality $n$. It turns out that there is a characterisation of multisets: just as we showed earlier that binary strings can represent sets, **the *stars & bars* representation method characterises multisets**.
 
-Let us return to our problem. We represent the cakes by stars, and to show the kinds of cakes we use bars:
+Let us return to our problem. We represent the cakes by stars (*gwiazdki*), and to show the kinds of cakes we use bars (*sztachety*):
 
 $$
 {*}{*}{*}\,|\,{*}\,|\,{*}{*}{*}{*}{*}\,|\,|\,{*}{*}{*}
@@ -555,7 +556,7 @@ This problem (like all of them) has its symmetric version, e.g. where we ask in 
 
 **Example**
 
-How many solutions (in non-negative integers) does the following Diophantine equation have, if every $x_i \ge 0$?
+How many solutions (in non-negative integers) does the following **Diophantine equation** (*równanie diofantyczne*) have, if every $x_i \ge 0$?
 
 $$
 x_1 + x_2 + x_3 + x_4 = 10
@@ -575,7 +576,7 @@ $$
 \binom{10 + 4 - 1}{10} = \binom{13}{10} = 286
 $$
 
-### 3. Counting partitions of a set
+### 3. Counting partitions of a set (*zliczanie podziałów zbioru*)
 
 Let us recall our discussion of the **binary characterisation of the subsets of an arbitrary set**, because the discussion below is a generalisation of its idea. Counting binary strings of length $n$ containing $k \le n$ ones is equivalent to counting all subsets of cardinality $k$ of an $n$-element set, i.e. $\binom{n}{k}$. For example, $\binom{10}{4}$:
 
@@ -643,7 +644,7 @@ $$
 \frac{n!}{a!\,(n_1!)^a\; b!\,(n_2!)^b\; c!\,(n_3!)^c\; d!\,(n_4!)^d\; e!\,(n_5!)^e}
 $$
 
-If we were interested in **ordered partitions** in question (iii), the result would not include the division by the number of permutations of the sets of the same size occurring in the partition. That is:
+If we were interested in **ordered partitions** (*podziały uporządkowane*) in question (iii), the result would not include the division by the number of permutations of the sets of the same size occurring in the partition. That is:
 
 $$
 \frac{n!}{(n_1!)^a\,(n_2!)^b\,(n_3!)^c\,(n_4!)^d\,(n_5!)^e}
@@ -663,7 +664,7 @@ $$
 
 where $a_n$, $b_m$ are some teams, with $n$ and $m$ elements respectively.
 
-**(b) Unordered partition.** And now, in how many ways can the students from part (a) be divided if each of the five teams is to study the same topic?
+**(b) Unordered partition** (*podział nieuporządkowany*). And now, in how many ways can the students from part (a) be divided if each of the five teams is to study the same topic?
 
 $$
 \frac{19!}{(5!)^2\,(3!)^3\,2!\,3!}
@@ -671,9 +672,9 @@ $$
 
 Because now the order is not important: there is one topic, i.e. $\{a_3, b_5, c_3, d_3, e_5\}$.
 
-### 4. The Dirichlet pigeonhole principle
+### 4. The Dirichlet pigeonhole principle (*zasada szufladkowa Dirichleta*)
 
-The Dirichlet pigeonhole principle (*zasada szufladkowa*, literally "the drawer principle"), also known as the "pigeonhole" principle, is an important (logical) tool in combinatorics, named after the German mathematician Peter Gustav Lejeune Dirichlet. This principle lets us understand certain properties of the distribution of elements into categories or drawers when the number of elements is greater than the number of categories.
+The Dirichlet pigeonhole principle (*zasada szufladkowa Dirichleta*, literally "the drawer principle"), also known as the "pigeonhole" principle, is an important (logical) tool in combinatorics, named after the German mathematician Peter Gustav Lejeune Dirichlet. This principle lets us understand certain properties of the distribution of elements into categories or drawers when the number of elements is greater than the number of categories.
 
 > The ordinary **Dirichlet pigeonhole principle** states that if we put $m$ objects into $n$ boxes or drawers and $m > n$, then some box will receive more than one object.
 
@@ -681,9 +682,9 @@ In other words, if we have more elements to place than there are categories, the
 
 In the context of functions, the Dirichlet principle can be formulated as follows.
 
-**Definition:** For any sets $A$ and $B$ such that $|A| > |B|$, and for any (total, not partial) function $f : A \longrightarrow B$, the function $f$ cannot be one-to-one.
+**Definition:** For any sets $A$ and $B$ such that $|A| > |B|$, and for any (total, not partial) function $f : A \longrightarrow B$, the function $f$ cannot be one-to-one (*różnowartościowa*).
 
-**Definition:** Let a function $f : A \longrightarrow B$ be given, where $A$ and $B$ are finite sets satisfying the inequality $|A| > n|B|$. Then for at least one $b \in B$, its preimage $f^{-1}[b]$ has more than $n$ elements.
+**Definition:** Let a function $f : A \longrightarrow B$ be given, where $A$ and $B$ are finite sets satisfying the inequality $|A| > n|B|$. Then for at least one $b \in B$, its preimage (*przeciwobraz*) $f^{-1}[b]$ has more than $n$ elements.
 
 **Example:** In a drawer we have white and black socks. Without looking, what is the smallest number of socks we must take out of the drawer to be sure that we have at least one matching pair?
 
@@ -711,9 +712,9 @@ $$
 
 **Proof:**
 
-Base step: $\binom{0}{0} = \frac{0!}{0!\,0!} = 2^0$.
+Base step (*krok podstawowy*): $\binom{0}{0} = \frac{0!}{0!\,0!} = 2^0$.
 
-Inductive step:
+Inductive step (*krok indukcyjny*):
 
 Assume that the above holds for $n = k$, and for all $i \in \mathbb{Z}$, $0 < i < k$, i.e.
 
