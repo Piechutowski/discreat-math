@@ -1,29 +1,16 @@
 # Matematyka dyskretna (dr Popieluch): zagadnienia na egzamin, od najprostszego do najtrudniejszego
 
-## 0. Skąd to zestawienie
+Zakres: KRZ, KRP, metody dowodzenia i indukcja, rekurencje, kombinatoryka, relacje (wykłady 01a do 04). Definicje, twierdzenia i wzory są w `wzory_i_twierdzenia.pdf`. Tutaj są umiejętności, pułapki i zadania do ćwiczenia.
 
-Przeczytane materiały:
-
-* `00__mock_test.pdf` i `00__mock_test_answers.pdf`: kolokwium próbne w dwóch wersjach razem z odręcznymi odpowiedziami prowadzącego.
-* `00__exercises_complete_set.pdf`: cały zbiór zadań (39 stron, siedem rozdziałów: KRZ, KRP, rekurencje, metody dowodzenia, kombinatoryka, relacje, asymptotyka, grafy).
-* Wykłady: `01a__propositional_calculus.pdf` (KRZ), `01b__predicate_calculus.pdf` (KRP), `01c__proof_methods_and_induction.pdf`, `02__recursion.pdf`, `03__combinatorics.pdf`, `04__relations.pdf`.
-* Zbiór zadań ma rozdziały o asymptotyce i grafach, a w obecnym zestawie wykładów nie ma dla nich wykładu. Teorię do tych dwóch działów wziąłem z notatek z poprzedniego roku w folderze `2025/` (wykłady 06, 07a, 07b, 12, 13a, 13b, 14a, 15) i uzupełniłem standardowymi twierdzeniami tam, gdzie notatki milczą.
-
-Oznaczenia priorytetu przy każdym zagadnieniu:
-
-* **A**: takie zadanie było na kolokwium próbnym. Pewny typ pytania.
-* **B**: jest na wykładzie i w zbiorze zadań, ale nie było na kolokwium próbnym.
-* **C**: jest tylko w zbiorze zadań, bez wykładu w obecnym kursie (grafy, asymptotyka, część kombinatoryki).
-
-Poziom trudności (od 1 do 5) mówi, ile kroków i ile własnego pomysłu wymaga typowe zadanie.
+* **A**: takie zadanie było na kolokwium próbnym.
+* **B**: jest na wykładzie i w zbiorze zadań.
+* **C**: jest tylko w zbiorze zadań.
 
 ## 1. Najważniejsze wnioski
 
-1. Kolokwium próbne ma 5 pytań na wersję. Każde pytanie odpowiada dokładnie jednemu wykładowi: KRZ, KRP, relacje, kombinatoryka, rekurencje. Zakres egzaminu najpewniej pokrywa się z wykładami 01a do 04.
-2. Zadania rachunkowe (tabela prawdy, wartości zdań z kwantyfikatorami, tłumaczenie na KRP, kolejne wyrazy ciągu, permutacje) są warte 3 lub 4 punkty. Dowody i rozumowania ogólne (relacja euklidesowa, zbiór spójny i tautologia) są warte 2 punkty. Najpierw opanuj rzeczy mechaniczne, bo dają większość punktów.
-3. Wykłady zawierają sporo materiału, którego zadania nie wymagają (filozofia logiki, procedura Ajdukiewicza, indukcja strukturalna, dziel i zwyciężaj, porządki). Z drugiej strony zadania wymagają kilku rzeczy, których na wykładach nie ma (prawa rozdzielności kwantyfikatorów, liczebniki w KRP, gwiazdki i kreski z ograniczeniami, liczby relacji o danej własności). Te braki są wypisane w rozdziale 3 i trzeba je dopisać na kartę wzorów.
-4. Grafy i asymptotyka nie mają wykładu, ale w zbiorze zadań jest zadanie o liczbie krawędzi grafu pełnego K_n opisane jako "przykład do kolokwium próbnego". Traktuj je jako możliwe, ale mniej pewne.
-5. Karta wzorów i definicji załatwia pamięć, ale nie umiejętności. Na egzaminie trzeba umieć: liczyć tabelę prawdy, tłumaczyć zdania na formuły, wybierać model kombinatoryczny, rozwiązywać rekurencję i zapisać krótki dowód z definicji. Propozycja zawartości karty jest w rozdziale 5.
+1. Kolokwium próbne ma 5 pytań na wersję, po jednym z KRZ, KRP, relacji, kombinatoryki i rekurencji.
+2. Zadania rachunkowe (tabela prawdy, wartości zdań z kwantyfikatorami, tłumaczenie na KRP, kolejne wyrazy ciągu, permutacje) są warte 3 lub 4 punkty. Dowody i rozumowania ogólne są warte 2 punkty. Najpierw opanuj rzeczy mechaniczne.
+3. Zadania wymagają kilku rzeczy, których nie ma na wykładach (rozdzielność kwantyfikatorów, liczebniki w KRP, działania na zbiorach, gwiazdki i kreski z ograniczeniami, liczby relacji o danej własności). W PDF są oznaczone †.
 
 ## 2. Mapa kolokwium próbnego
 
@@ -40,15 +27,15 @@ Wersja 2:
 * Pytanie 1 (3 pkt): liczba permutacji liter słowa KOMPUTER. Zagadnienie Z3.
 * Pytanie 2 (4 pkt): a₃ do a₇ dla a₁ = 0, a₂ = 1, aₙ = 2aₙ₋₁ + aₙ₋₂. Zagadnienie Z1.
 * Pytanie 3 (4 pkt): "Każdy student lubi pączki", "Niektórzy studenci nie lubią pączków" w języku KRP. Zagadnienie Z7.
-* Pytanie 4 (2 pkt): ograniczenie relacji euklidesowej do R[x] jest relacją uniwersalną. Zagadnienie Z27.
-* Pytanie 5 (2 pkt): {α₁, ..., αₙ} spójny, {α₁, ..., αₙ, ∼β} niespójny, co wiemy o (α₁ ∧ ... ∧ αₙ) → β. Zagadnienie Z28.
+* Pytanie 4 (2 pkt): ograniczenie relacji euklidesowej do R[x] jest relacją uniwersalną. Zagadnienie Z24.
+* Pytanie 5 (2 pkt): {α₁, ..., αₙ} spójny, {α₁, ..., αₙ, ∼β} niespójny, co wiemy o (α₁ ∧ ... ∧ αₙ) → β. Zagadnienie Z25.
 
-## 3. Porównanie: teoria z wykładów a wymagania zadań
+## 3. Teoria z wykładów a wymagania zadań
 
 ### 3.1. Klasyczny rachunek zdań (wykład 01a, zbiór rozdział 1)
 
 * Potrzebne i jest na wykładzie: tabelki spójników, moc wiązania, wartościowanie i interpretacja, metoda zero-jedynkowa, definicje: spełniona, spełnialna, tautologia, sprzeczna; relacje między formułami: równoważne, sprzeczne, przeciwieństwa, logiczna implikacja; zbiór spójny; wynikanie logiczne ⊨ i kontrprzykład; De Morgan, modus ponens, modus tollens, α → β ≡ ∼α ∨ β; dowód niewprost, że formuła jest tautologią.
-* Potrzebne, a nie ma na wykładzie (dopisz na kartę): definicja zbioru niespójnego (brak wartościowania, przy którym wszystkie formuły są prawdziwe); fakty: α tautologia wtedy i tylko wtedy, gdy ∼α sprzeczna; Γ ⊨ β wtedy i tylko wtedy, gdy Γ ∪ {∼β} jest niespójny; prawo kontrapozycji (jest dopiero w wykładzie 01c).
+* Potrzebne, a nie ma na wykładzie: definicja zbioru niespójnego (brak wartościowania, przy którym wszystkie formuły są prawdziwe); fakty: α tautologia wtedy i tylko wtedy, gdy ∼α sprzeczna; Γ ⊨ β wtedy i tylko wtedy, gdy Γ ∪ {∼β} jest niespójny; prawo kontrapozycji (jest dopiero w wykładzie 01c).
 * Jest na wykładzie, ale zadania tego nie wymagają: zdania w sensie logicznym i filozofia prawdy, zdania kategoryczne Arystotelesa w KRZ, procedura Ajdukiewicza i budowa formuły krok po kroku, spójniki intensjonalne, pełność funkcyjna, zadanie z kartami Wasona, diagramy Venna.
 
 ### 3.2. Klasyczny rachunek predykatów (wykład 01b, zbiór rozdział 2)
@@ -81,13 +68,7 @@ Wersja 2:
 * Potrzebne, a nie ma na wykładzie: R[x] (obraz elementu), ograniczenie relacji, relacja uniwersalna (pełna) i pusta, jak własności widać w macierzy (na wykładzie tylko jako pytania otwarte), liczby relacji zwrotnych, symetrycznych, antysymetrycznych, liczba relacji równoważności (liczby Bella), obliczanie domknięcia na konkretnej relacji, relacja indukowana przez język.
 * Jest na wykładzie, ale zadania tego nie wymagają: relacje n-argumentowe, dziedzina lewostronna i prawostronna, twierdzenie Zermelo, porządek częściowy i liniowy (szary fragment; przydaje się tylko do pytania o ≤).
 
-### 3.7. Asymptotyka i grafy (brak wykładu, zbiór rozdziały 6 i 7)
-
-* Asymptotyka: notatki 2025 mają O, Θ, o (przez granicę), hierarchię wzrostu i metodę wielomianów. Brakuje Ω, ω i kryterium granicy równej ∞. Trzeba je dopisać na kartę.
-* Grafy: notatki 2025 mają graf jako (V, E, γ), stopień, lemat o uściskach dłoni, K_n, izomorfizm, spójność, twierdzenia Eulera, Diraca i Orego, drzewa. Brakuje macierzy sąsiedztwa i liczenia dróg, dopełnienia grafu, grafów dwudzielnych i K_{n,m}, kostki Q_k, obwodu (girth), kodów Graya.
-* Uwaga terminologiczna: w tym kursie "droga" to dowolny ciąg kolejnych krawędzi (wierzchołki i krawędzie mogą się powtarzać), a "droga prosta" to droga o różnych krawędziach.
-
-### 3.8. Błędy w materiałach, na które trzeba uważać
+### 3.7. Błędy w materiałach, na które trzeba uważać
 
 * Wykład 01a: prowadzący upraszcza ∼((s) ∧ (t)) do ∼s ∧ t, a przy przyjętej mocy wiązania to znaczy (∼s) ∧ t. Poprawnie ∼(s ∧ t).
 * Wykład 02 (oryginał polski): suma geometryczna ma górną granicę n − 1, nie n; we wzorze na pierwiastki jest −b, nie b; we wzorze Bineta jest minus między potęgami.
@@ -97,22 +78,21 @@ Wersja 2:
 
 ## 4. Zagadnienia od najprostszego do najtrudniejszego
 
-Przy każdym zagadnieniu: teoria, którą trzeba znać (to idzie na kartę), umiejętność, którą trzeba mieć (tego karta nie zastąpi), pułapki oraz zadania do ćwiczenia ze zbioru.
+Przy każdym zagadnieniu: gdzie są wzory w PDF, umiejętność, pułapki i zadania do ćwiczenia ze zbioru. Poziom trudności rośnie od 1 do 5.
 
 ### Poziom 1: rachunek mechaniczny
 
 #### Z1. Kolejne wyrazy ciągu rekurencyjnego (A)
 
 * Kolokwium: wersja 2, pytanie 2, 4 punkty. Dla a₁ = 0, a₂ = 1, aₙ = 2aₙ₋₁ + aₙ₋₂ wychodzi a₃ = 2, a₄ = 5, a₅ = 12, a₆ = 29, a₇ = 70.
-* Teoria: definicja rekurencyjna to warunki początkowe plus reguła wyznaczania kolejnego wyrazu z poprzednich. Rekurencja rzędu k potrzebuje k warunków początkowych.
+* Wzory: PDF 4, Pojęcia.
 * Umiejętność: podstawiać po kolei i zapisywać każdy krok (prowadzący zapisuje a₃ = 2·1 + 0 = 2 i tak dalej).
 * Pułapki: indeksy mogą zaczynać się od a₁, a nie od a₀; pilnuj, który współczynnik stoi przy aₙ₋₁, a który przy aₙ₋₂.
 * Ćwicz: pierwsze wyrazy każdej rekurencji z rozdziału 3 zbioru; przykład z wykładu 02: aₙ = 2aₙ₋₁ + 3n, a₀ = 1 daje a₁ = 5, a₂ = 16.
 
 #### Z2. Wartość formuły KRZ dla danego wartościowania (B)
 
-* Teoria: tabelki spójników. ∼α prawdziwa wtedy i tylko wtedy, gdy α fałszywa. α ∧ β prawdziwa tylko dla 1 i 1. α ∨ β fałszywa tylko dla 0 i 0. α → β fałszywa tylko dla 1 → 0. α ≡ β prawdziwa, gdy obie mają tę samą wartość. Wartościowanie v: P → {0,1} rozszerza się jednoznacznie na wszystkie formuły (interpretacja).
-* Moc wiązania według prowadzącego: ∼ najsilniej, potem ∧ i ∨ z równą mocą (decyduje kolejność od lewej), potem →, najsłabiej ≡.
+* Wzory: PDF 1, Składnia i Semantyka.
 * Umiejętność: znaleźć spójnik główny, liczyć od najmniejszych podformuł do całości.
 * Pułapka: ∧ i ∨ mają tu równą moc i czyta się je od lewej, więc p ∨ q ∧ r znaczy (p ∨ q) ∧ r. W wielu książkach jest inaczej. Gdy masz wątpliwość, dopisz nawiasy.
 * Ćwicz: rozdział 1, zadanie 1; lista formuł z wykładu 01a, strona 20.
@@ -120,13 +100,7 @@ Przy każdym zagadnieniu: teoria, którą trzeba znać (to idzie na kartę), umi
 #### Z3. Reguła mnożenia, permutacje, wariacje (A)
 
 * Kolokwium: wersja 2, pytanie 1, 3 punkty. KOMPUTER ma 8 różnych liter, więc 8!. Prowadzący prosi o wyrażenie, nie o liczbę.
-* Teoria:
-  * reguła mnożenia: n₁·n₂·...·nₖ, gdy liczba sposobów w każdym kroku nie zależy od wcześniejszych wyborów;
-  * reguła dodawania: przypadki rozłączne dodajemy (nie ma jej na wykładzie);
-  * permutacje n elementów: n!;
-  * wariacje bez powtórzeń (k z n, kolejność ważna): n!/(n − k)!;
-  * wariacje z powtórzeniami: nᵏ;
-  * funkcje ze zbioru k-elementowego w n-elementowy: nᵏ, w tym różnowartościowe: n!/(n − k)!.
+* Wzory: PDF 5, Podstawowe zasady (tabela wyboru k z n).
 * Umiejętność: zadać sobie dwa pytania: czy kolejność jest ważna, czy elementy mogą się powtarzać.
 * Pułapki: pierwsza cyfra liczby nie może być zerem (liczb 5-cyfrowych jest 9·10⁴); "funkcja z X w Y" znaczy, że każdy element X dostaje wartość z Y (zbiór zadań, zadanie 5: z 3-elementowego w 8-elementowy jest 8³ funkcji i 8·7·6 różnowartościowych).
 * Ćwicz: kombinatoryka 1(a) do 1(e), 3, 4, 5, 6.
@@ -134,7 +108,7 @@ Przy każdym zagadnieniu: teoria, którą trzeba znać (to idzie na kartę), umi
 #### Z4. Relacja jako zbiór par, macierz binarna, graf relacji (A)
 
 * Kolokwium: wersja 1, pytanie 3(ii). Macierz relacji ≤ na {0,1,2,3,4} ma jedynki na przekątnej i nad nią, zera pod nią.
-* Teoria: iloczyn kartezjański A × B; relacja binarna to dowolny podzbiór R ⊆ A × B; xRy znaczy (x,y) ∈ R. Macierz: wiersz i, kolumna j, wpis 1 wtedy i tylko wtedy, gdy (i,j) ∈ R. Graf: strzałka od a do b dla (a,b) ∈ R, pętla dla (a,a).
+* Wzory: PDF 6, Pojęcia.
 * Umiejętność: wypisać wszystkie pary spełniające warunek, np. m + n = 3 na {0,1,2,3} daje {(0,3), (1,2), (2,1), (3,0)}.
 * Pułapka: ustal kolejność elementów i pamiętaj, że wiersz to pierwszy element pary.
 * Ćwicz: relacje, zadanie 1.
@@ -152,7 +126,7 @@ p q   p→(p∧q)   (∼p∨∼q)→∼q   całość ≡
 ```
 
   Kolumna spójnika głównego ma 1, 0, 0, 1, więc formuła jest spełnialna, ale nie jest tautologią.
-* Teoria: formuła jest spełniona w wierszu, gdy ma tam wartość 1; spełnialna, gdy jest spełniona w co najmniej jednym wierszu; tautologią (⊨ α), gdy we wszystkich; sprzeczna, gdy w żadnym. Przy n zmiennych tabela ma 2ⁿ wierszy.
+* Wzory: PDF 1, Semantyka i Własności formuł.
 * Umiejętność: kolumny dla podformuł od najprostszych do całej formuły, zaznaczenie kolumny spójnika głównego, odpowiedź słowna ("nie jest tautologią, bo w wierszu p = 1, q = 0 ma wartość 0").
 * Metoda skrócona (dowód niewprost): załóż v(α) = 0 i pokaż, że to prowadzi do sprzeczności. Szczególnie wygodna dla implikacji: v(α → β) = 0 wymusza v(α) = 1 i v(β) = 0.
 * Pułapka: nie myl "spełnialna" z "tautologia"; każda tautologia jest spełnialna, ale nie odwrotnie.
@@ -163,15 +137,7 @@ p q   p→(p∧q)   (∼p∨∼q)→∼q   całość ≡
 #### Z6. Własności relacji na konkretnych przykładach (A)
 
 * Kolokwium: wersja 1, pytanie 3(i). Relacja ≤ na ℤ: zwrotna tak, przeciwzwrotna nie, symetryczna nie, przechodnia tak, antysymetryczna tak (prowadzący dopisał, że zapomniał jej w treści).
-* Teoria (definicje do przepisania na kartę):
-  * zwrotna: ∀x (x,x) ∈ R;
-  * przeciwzwrotna: ∀x (x,x) ∉ R;
-  * symetryczna: ∀x,y ((x,y) ∈ R → (y,x) ∈ R);
-  * antysymetryczna: ∀x,y ((x,y) ∈ R ∧ (y,x) ∈ R → x = y);
-  * przechodnia: ∀x,y,z ((x,y) ∈ R ∧ (y,z) ∈ R → (x,z) ∈ R);
-  * seryjna: ∀x ∃y (x,y) ∈ R;
-  * euklidesowa: ∀x,y,z ((x,y) ∈ R ∧ (x,z) ∈ R → (y,z) ∈ R).
-* Jak to widać w macierzy i grafie: zwrotna, same jedynki na przekątnej (pętla przy każdym wierzchołku); przeciwzwrotna, same zera na przekątnej; symetryczna, macierz symetryczna względem przekątnej (każda strzałka ma strzałkę powrotną); antysymetryczna, poza przekątną nigdy jedynka jednocześnie w (i,j) i (j,i); przechodnia, każda droga x → y → z ma skrót x → z.
+* Wzory: PDF 6, Własności relacji (definicje i jak każdą widać w macierzy).
 * Umiejętność: dla każdej własności albo krótki argument ogólny, albo jeden konkretny kontrprzykład z liczbami.
 * Pułapki:
   * "nie jest symetryczna" to co innego niż "antysymetryczna"; relacja może nie być ani zwrotna, ani przeciwzwrotna, i może nie być ani symetryczna, ani antysymetryczna;
@@ -183,19 +149,7 @@ p q   p→(p∧q)   (∼p∨∼q)→∼q   całość ≡
 #### Z7. Tłumaczenie zdań na język KRP (A)
 
 * Kolokwium: wersja 2, pytanie 3, 4 punkty. "Każdy student lubi pączki": ∀x (S(x) → P(x)). "Niektórzy studenci nie lubią pączków": ∃x (S(x) ∧ ∼P(x)).
-* Teoria: cztery zdania kategoryczne.
-  * Każde S jest P: ∀x (S(x) → P(x)).
-  * Niektóre S są P: ∃x (S(x) ∧ P(x)).
-  * Żadne S nie jest P: ∀x (S(x) → ∼P(x)).
-  * Niektóre S nie są P: ∃x (S(x) ∧ ∼P(x)).
-  * Zasada: pod ∀ stoi implikacja, pod ∃ stoi koniunkcja.
-* Przykłady z wykładu: "Każdy kogoś lubi": ∀x∃y L(x,y). "Nikt nikogo nie lubi": ∀x∀y ∼L(x,y). "Nie ma największej liczby": ∼∃x∀y (y < x). "Mieszko I jest ojcem Bolesława": m = f(b).
-* Liczebniki z równością (nie ma ich na wykładzie, są w zbiorze):
-  * co najmniej jeden pączek: ∃x P(x);
-  * co najmniej dwa: ∃x∃y (P(x) ∧ P(y) ∧ ∼(x = y));
-  * dokładnie jeden: ∃x (P(x) ∧ ∀y (P(y) → y = x));
-  * dokładnie dwa: ∃x∃y (P(x) ∧ P(y) ∧ ∼(x = y) ∧ ∀z (P(z) → (z = x ∨ z = y)));
-  * co najwyżej dwa: ∀x∀y∀z (P(x) ∧ P(y) ∧ P(z) → (x = y ∨ x = z ∨ y = z)).
+* Wzory: PDF 2, Tłumaczenie zdań (zdania kategoryczne, kwantyfikatory liczbowe).
 * Pułapki:
   * nawiasy: ∀x S(x) → P(x) znaczy (∀x S(x)) → P(x), bo kwantyfikator wiąże silniej niż spójnik; prowadzący pisze w zadaniu "Pamiętaj o nawiasach!";
   * ∀x (S(x) ∧ P(x)) znaczy "wszystko jest studentem lubiącym pączki", a ∃x (S(x) → P(x)) jest prawdziwe nawet wtedy, gdy nie ma żadnego studenta.
@@ -204,7 +158,7 @@ p q   p→(p∧q)   (∼p∨∼q)→∼q   całość ≡
 #### Z8. Wartość logiczna zdań z kwantyfikatorami w danej dziedzinie (A)
 
 * Kolokwium: wersja 1, pytanie 2, 4 punkty. ∃n∀m (n = m ∨ n < m) mówi "istnieje element najmniejszy". W ℕ prawda (świadek n = 0), w ℤ fałsz.
-* Teoria: tylko formuła zamknięta (bez zmiennych wolnych) ma wartość logiczną. ∀x φ jest prawdziwe, gdy φ zachodzi dla każdego elementu dziedziny; ∃x φ, gdy istnieje świadek. De Morgan: ∼∀x φ ≡ ∃x ∼φ, ∼∃x φ ≡ ∀x ∼φ. Kolejność kwantyfikatorów ma znaczenie: ∃x∀y φ → ∀y∃x φ jest prawem, odwrotna implikacja nie.
+* Wzory: PDF 2, Semantyka i Prawa KRP.
 * Umiejętność:
   1. przeczytaj zdanie po polsku ("dla każdego m istnieje n takie, że...");
   2. dla ∃ podaj świadka, dla ∀ podaj argument ogólny;
@@ -215,7 +169,7 @@ p q   p→(p∧q)   (∼p∨∼q)→∼q   całość ≡
 #### Z9. Kombinacje i symbol Newtona, liczby o zadanych cyfrach (A)
 
 * Kolokwium: wersja 1, pytanie 4, 2 punkty. Pierwsza cyfra nie jest zerem, więc cztery zera stawiamy na 4 z 9 ostatnich miejsc, a pozostałe 6 miejsc dostaje cyfry od 1 do 9: C(9,4)·9⁶.
-* Teoria: C(n,k) = n!/(k!(n − k)!) to liczba k-elementowych podzbiorów zbioru n-elementowego, a także liczba ciągów binarnych długości n z dokładnie k jedynkami. C(n,k) = C(n, n − k). Wzór Pascala C(n,k) = C(n − 1, k) + C(n − 1, k − 1). ΣC(n,k) = 2ⁿ. Dwumian Newtona (a + b)ⁿ = Σ C(n,k)·aᵏ·bⁿ⁻ᵏ (nie ma go na wykładzie).
+* Wzory: PDF 5, Symbol Newtona.
 * Umiejętność: schemat "najpierw wybierz miejsca dla wyróżnionych elementów, potem wypełnij resztę".
 * Przykłady: 16-bitowe ciągi z dokładnie 7 jedynkami C(16,7); z co najwyżej 3 jedynkami C(16,0) + C(16,1) + C(16,2) + C(16,3); z co najmniej jedną jedynką 2¹⁶ − 1; 66 uścisków dłoni to C(n,2) = 66, czyli n = 12; 120 partii szachowych daje n = 16; trójkąty na 7 punktach okręgu C(7,3) = 35; wszystkie wielokąty 2⁷ − 1 − 7 − 21 = 99.
 * Pułapka: jeśli warunek dotyczy też pierwszej cyfry, rozpatrz ją osobno. Zadanie 8: pierwsza cyfra nieparzysta (5 sposobów), trzy zera na 3 z 7 pozostałych miejsc, reszta niezerowa: 5·C(7,3)·9⁴.
@@ -224,10 +178,7 @@ p q   p→(p∧q)   (∼p∨∼q)→∼q   całość ≡
 #### Z10. Rekurencja liniowa jednorodna rzędu 2: równanie charakterystyczne (A)
 
 * Kolokwium: wersja 1, pytanie 5, 2 punkty. x² = 7x − 12, czyli x² − 7x + 12 = (x − 3)(x − 4) = 0. aₙ = α·3ⁿ + β·4ⁿ. Z a₀ = 3 mamy α + β = 3, z a₁ = 13 mamy 3α + 4β = 13. Stąd β = 4, α = −1 i aₙ = 4ⁿ⁺¹ − 3ⁿ.
-* Teoria: aₙ = A·aₙ₋₁ + B·aₙ₋₂ z B ≠ 0. Równanie charakterystyczne x² − Ax − B = 0.
-  * Dwa różne pierwiastki r₁, r₂: aₙ = c₁·r₁ⁿ + c₂·r₂ⁿ.
-  * Jeden (podwójny) pierwiastek r: aₙ = c₁·rⁿ + c₂·n·rⁿ.
-  * Pierwiastki równania kwadratowego: x = (−b ± √(b² − 4ac))/(2a).
+* Wzory: PDF 4, Równanie liniowe jednorodne rzędu 2.
 * Umiejętność:
   1. odczytaj A i B;
   2. napisz równanie i znajdź pierwiastki;
@@ -243,10 +194,7 @@ p q   p→(p∧q)   (∼p∨∼q)→∼q   całość ≡
 
 #### Z11. Metoda iteracji dla rekurencji rzędu 1 (B)
 
-* Teoria: rozpisz kilka wyrazów bez upraszczania potęg, zgadnij ogólną postać, zsumuj ją, a na końcu sprawdź wzór indukcją. Potrzebne sumy:
-  * 1 + 2 + ... + n = n(n+1)/2;
-  * a + ar + ... + arⁿ⁻¹ = a(1 − rⁿ)/(1 − r) dla r ≠ 1.
-* Gotowy wzór dla aₖ = c·aₖ₋₁ + d przy c ≠ 1: aₖ = cᵏ·a₀ + d·(cᵏ − 1)/(c − 1).
+* Wzory: PDF 4, Wzory pomocnicze (metoda iteracyjna, sumy, gotowe rozwiązania rzędu 1).
 * Przykład z wykładu: wieża Hanoi R₁ = 1, Rₙ = 2Rₙ₋₁ + 1, rozpisanie daje 2ⁿ⁻¹ + ... + 2 + 1 = 2ⁿ − 1.
 * Wyniki do sprawdzenia (zbiór, rozdział 3):
   * aₖ = aₖ₋₁ + k, a₀ = 4: aₙ = 4 + n(n+1)/2;
@@ -263,50 +211,24 @@ p q   p→(p∧q)   (∼p∨∼q)→∼q   całość ≡
 
 #### Z12. Relacje logiczne między dwiema formułami (B)
 
-* Teoria (wykład 01a, strona 22):
-  * równoważne: w każdym wierszu ta sama wartość, czyli α ≡ β jest tautologią;
-  * sprzeczne: w każdym wierszu przeciwne wartości;
-  * przeciwieństwa (przeciwne): nigdy obie prawdziwe, ale mogą być obie fałszywe;
-  * α logicznie implikuje β: nie ma wiersza z α = 1 i β = 0, czyli α → β jest tautologią.
+* Wzory: PDF 1, Relacje między formułami i wynikanie.
 * Umiejętność: jedna tabela z kolumnami obu formuł, porównanie wiersz po wierszu, odpowiedź najmocniejszą relacją, jaka zachodzi.
 * Przykłady: p → q i ∼q → ∼p są równoważne (kontrapozycja); p ∧ q i ∼p ∨ ∼q są sprzeczne (De Morgan); p ∧ q logicznie implikuje p ∨ q; p ∧ (p → q) i p ∧ ∼q są przeciwieństwami (nigdy obie 1, obie 0 dla p = 0).
 * Ćwicz: rozdział 1, zadanie 3; pary formuł z wykładu 01a, strona 26.
 
 #### Z13. Spójność zbioru formuł, wynikanie logiczne, kontrprzykład (B)
 
-* Teoria:
-  * zbiór formuł jest spójny, gdy istnieje wartościowanie, przy którym wszystkie jego formuły są prawdziwe; niespójny, gdy takiego wartościowania nie ma;
-  * {α₁, ..., αₙ} ⊨ β wtedy i tylko wtedy, gdy ⊨ (α₁ ∧ ... ∧ αₙ) → β;
-  * {α₁, ..., αₙ} ⊨ β wtedy i tylko wtedy, gdy {α₁, ..., αₙ, ∼β} jest niespójny (tego nie ma na wykładzie, wynika z definicji);
-  * kontrprzykład dla wynikania: wartościowanie, przy którym przesłanki są prawdziwe, a wniosek fałszywy.
+* Wzory: PDF 1, Relacje między formułami i wynikanie.
 * Umiejętność: dla spójności znajdź jeden wiersz z samymi jedynkami albo pokaż, że go nie ma; dla wynikania szukaj wiersza "przesłanki 1, wniosek 0".
 * Wyniki do sprawdzenia (rozdział 1, zadanie 6): {p → q, ∼q} ⊨ ∼p zachodzi (modus tollens); {p → r, q → r, p ∨ q} ⊨ r ∧ p nie zachodzi (kontrprzykład p = 0, q = 1, r = 1); {p → q, q → r} ⊨ p → r zachodzi; {p → q, ∼q, (∼p ∨ r) → ∼r} ⊨ ∼r zachodzi.
 * Zadanie 5.1 (baza danych): oznacz b, m, s; zbiór {b → s, m → s, b ∨ m, ∼s} jest niespójny.
 * Ćwicz: rozdział 1, zadania 4, 5, 5.1, 6.
 
-#### Z14. Grafy: podstawy, stopnie, lemat o uściskach dłoni (C)
-
-* Teoria:
-  * graf to wierzchołki V, krawędzie E i funkcja przypisująca krawędzi jej końce; pętla; krawędzie wielokrotne; graf skierowany;
-  * macierz sąsiedztwa: wpis (i,j) to liczba krawędzi między vᵢ i vⱼ (na przekątnej liczba pętli); liczba dróg długości k od vᵢ do vⱼ to wpis (i,j) macierzy Aᵏ;
-  * stopień wierzchołka: pętla liczy się dwa razy;
-  * lemat o uściskach dłoni: Σ deg(v) = 2|E|; wniosek: liczba wierzchołków stopnia nieparzystego jest parzysta;
-  * graf regularny stopnia k: k·|V| = 2|E|;
-  * K_n ma n(n − 1)/2 krawędzi; K_{n,m} ma n·m krawędzi; kostka Q_k ma 2ᵏ wierzchołków, jest k-regularna i ma k·2ᵏ⁻¹ krawędzi;
-  * w grafie prostym stopień nie przekracza n − 1.
-* Przykłady: graf 6-regularny z 27 krawędziami ma 54/6 = 9 wierzchołków; stopnie 0, 2, 2, 3, 9 dają 16/2 = 8 krawędzi; 15 osób po 5 znajomych daje sumę 75, nieparzystą, więc niemożliwe; zadanie 9(a): 7·1 + 3·2 + 7·3 + 4x = 42, więc x = 2 i graf ma 19 wierzchołków (w 9(b) 25); stopnie 1, 1, 2, 3 mają sumę nieparzystą, więc taki graf nie istnieje.
-* Liczba krawędzi K_n jest w zbiorze opisana jako "przykład do kolokwium próbnego". Trzy dowody: z rekurencji κₙ = κₙ₋₁ + n − 1, jako C(n,2), oraz indukcją (zagadnienie Z22).
-* Ćwicz: grafy 1 do 10, 8.1, 8.2, 9.1, 19.
-
 ### Poziom 3: metody wieloetapowe
 
-#### Z15. Permutacje z powtórzeniami, sąsiedztwo liter, dopełnienie, metoda luk (B)
+#### Z14. Permutacje z powtórzeniami, sąsiedztwo liter, dopełnienie, metoda luk (B)
 
-* Teoria:
-  * permutacje z powtórzeniami: n!/(n₁!·n₂!·...·nₘ!);
-  * sklejanie: litery, które mają stać razem, traktuj jak jeden symbol; jeśli kolejność w bloku dowolna, pomnóż przez k!;
-  * dopełnienie: |A| = |U| − |U \ A|, przydatne przy "nie stoją obok siebie" i "co najmniej jeden";
-  * metoda luk: m ustawionych elementów tworzy m + 1 luk; k elementów, które nie mogą sąsiadować, wstawiasz w różne luki na C(m + 1, k) sposobów (razy uporządkowania, jeśli elementy są rozróżnialne).
+* Wzory: PDF 5, Podstawowe zasady i Zliczanie z warunkami (sklejanie, dopełnienie, model luk).
 * Przykłady:
   * MISSISSIPPI: 11!/(4!·4!·2!);
   * KOMPUTER: a) KOM razem w tej kolejności 6!; b) KOM razem w dowolnej kolejności 3!·6!; c) K i O nie obok siebie 8! − 2·7!; d) żadne dwie z K, O, M obok siebie 5!·C(6,3)·3!;
@@ -316,19 +238,15 @@ p q   p→(p∧q)   (∼p∨∼q)→∼q   całość ≡
   * zadanie 24**: ciągi binarne długości n z k jedynkami, żadne dwie obok siebie: C(n − k + 1, k).
 * Ćwicz: kombinatoryka 1(f), 2, 2.1, 10*, 11*, 17, 24**.
 
-#### Z16. Zasada włączeń i wyłączeń (B)
+#### Z15. Zasada włączeń i wyłączeń (B)
 
-* Teoria: |A ∪ B| = |A| + |B| − |A ∩ B|; |A ∪ B ∪ C| = |A| + |B| + |C| − |A ∩ B| − |A ∩ C| − |B ∩ C| + |A ∩ B ∩ C|. Liczba wielokrotności d w {1, ..., N} to ⌊N/d⌋. Dla n zbiorów: sumujesz przekroje po k zbiorów ze znakiem (−1)ᵏ⁺¹.
+* Wzory: PDF 5, Zliczanie z warunkami.
 * Przykłady: liczby z {1, ..., 100} podzielne przez 3 lub 7: 33 + 14 − 4 = 43; ciągi długości 10 z cyfr 0, 1, 2 zawierające każdą cyfrę: 3¹⁰ − 3·2¹⁰ + 3·1¹⁰ = 55 980.
 * Ćwicz: kombinatoryka 1(j), 1(l)(v*), dodatkowe trudniejsze 12.
 
-#### Z17. Kombinacje z powtórzeniami: gwiazdki i kreski (B)
+#### Z16. Kombinacje z powtórzeniami: gwiazdki i kreski (B)
 
-* Teoria:
-  * liczba sposobów wybrania k obiektów z n rodzajów (kolejność nieważna, powtórzenia dozwolone) to C(k + n − 1, n − 1) = C(k + n − 1, k);
-  * to samo liczy rozwiązania x₁ + ... + xₙ = k w liczbach całkowitych nieujemnych oraz rozdawanie k identycznych przedmiotów n osobom;
-  * dolne ograniczenie xᵢ ≥ aᵢ: podstaw yᵢ = xᵢ − aᵢ (najpierw "rozdaj obowiązkowe");
-  * górne ograniczenie: policz przez dopełnienie lub włączenia i wyłączenia.
+* Wzory: PDF 5, Kombinacje z powtórzeniami.
 * Pułapki:
   * na wykładzie litery n i k są zamienione względem wielu książek; zapamiętaj: C(obiekty + rodzaje − 1, rodzaje − 1);
   * rozróżnialne przedmioty do rozróżnialnych pudełek to nie gwiazdki i kreski, tylko nᵏ;
@@ -342,21 +260,17 @@ p q   p→(p∧q)   (∼p∨∼q)→∼q   całość ≡
   * zadanie 5 (praca domowa): a) C(8,2)·3 = 84, b) C(16,2) − 84 = 36.
 * Ćwicz: rozdawanie czekoladek; "Podziały zbioru i kombinacje z powtórzeniami" 1 do 8.
 
-#### Z18. Prawa rachunku kwantyfikatorów i kontrprzykłady (B)
+#### Z17. Prawa rachunku kwantyfikatorów i kontrprzykłady (B)
 
-* Teoria:
-  * De Morgan: ∼∀x φ ≡ ∃x ∼φ, ∼∃x φ ≡ ∀x ∼φ;
-  * przestawianie: ∀x∀y ≡ ∀y∀x, ∃x∃y ≡ ∃y∃x, ∃x∀y φ → ∀y∃x φ (tylko w tę stronę);
-  * rozdzielność (nie ma na wykładzie): ∀x (φ ∧ ψ) ≡ ∀x φ ∧ ∀x ψ, ∃x (φ ∨ ψ) ≡ ∃x φ ∨ ∃x ψ;
-  * tylko w jedną stronę: (∀x φ ∨ ∀x ψ) → ∀x (φ ∨ ψ) oraz ∃x (φ ∧ ψ) → (∃x φ ∧ ∃x ψ).
+* Wzory: PDF 2, Prawa KRP.
 * Umiejętność: aby pokazać, że implikacja odwrotna nie jest prawem, podaj dziedzinę i znaczenie predykatów, przy których poprzednik jest prawdziwy, a następnik fałszywy.
 * Gotowe kontrprzykłady: dziedzina ℕ, P(x) "x parzysta", Q(x) "x nieparzysta": ∀x (P ∨ Q) prawda, a ∀x P ∨ ∀x Q fałsz; ∃x P ∧ ∃x Q prawda, a ∃x (P ∧ Q) fałsz. Dla przestawiania: φ(x,y) to x > y w ℤ.
 * Ćwicz: KRP 4.
 
-#### Z19. Relacje równoważności i klasy abstrakcji (B)
+#### Z18. Relacje równoważności i klasy abstrakcji (B)
 
-* Teoria: relacja równoważności jest zwrotna, symetryczna i przechodnia. Klasa [a] = {b : b R a}. Zbiór ilorazowy to zbiór wszystkich klas. Klasy tworzą podział zbioru, a każdy podział wyznacza relację równoważności. Kongruencja modulo n: a ≡ b (mod n), gdy n | a − b; ma n klas [0], ..., [n − 1].
-* Bardzo przydatny trik: relacja postaci "a R b wtedy i tylko wtedy, gdy f(a) = f(b)" jest zawsze równoważnością, a klasy to zbiory elementów o tej samej wartości f.
+* Wzory: PDF 6, Relacja równoważności i podziały.
+* Trik: relacja postaci "a R b wtedy i tylko wtedy, gdy f(a) = f(b)" jest zawsze równoważnością, a klasy to zbiory elementów o tej samej wartości f.
 * Wyniki do sprawdzenia:
   * 4.1 (różnią się na dokładnie jednej pozycji): nie jest zwrotna (słowo różni się od siebie na zera pozycjach), więc nie jest równoważnością; jest przeciwzwrotna i symetryczna, nie jest przechodnia;
   * 4.2 (ta sama liczba jedynek w {0,1}³): 4 klasy według liczby jedynek 0, 1, 2, 3;
@@ -370,39 +284,19 @@ p q   p→(p∧q)   (∼p∨∼q)→∼q   całość ≡
   * 12.3 (5 | m² − n²): kwadraty modulo 5 to 0, 1, 4, więc klasy: liczby ≡ 0, liczby ≡ ±1, liczby ≡ ±2 (mod 5).
 * Ćwicz: relacje 4.1 do 12.3, 6, 6.1, 7.
 
-#### Z20. Domknięcie przechodnie (B)
+#### Z19. Domknięcie przechodnie (B)
 
-* Teoria: R⁺ to najmniejsza relacja przechodnia zawierająca R. Dodajesz parę (a,c) zawsze, gdy z a do c prowadzi droga po strzałkach R. Równoważnie R⁺ = R ∪ R² ∪ R³ ∪ ... Dla zbioru skończonego powtarzaj dopisywanie, aż nie pojawi się nic nowego.
+* Wzory: PDF 6, Domknięcie przechodnie.
+* Umiejętność: dopisuj parę (a,c), gdy z a do c prowadzi droga po strzałkach R; powtarzaj, aż nie pojawi się nic nowego.
 * Przykład: m + n = 3 na {0,1,2,3} daje R = {(0,3), (3,0), (1,2), (2,1)}; domknięcie dopisuje (0,0), (3,3), (1,1), (2,2).
 * Pułapka: domknięcie może dodać pętle, nawet jeśli R ich nie ma.
 * Ćwicz: relacje 2.1 (dla relacji z zadania 1).
 
-#### Z21. Asymptotyka: O, o, Θ, Ω, ω (C)
-
-* Teoria:
-  * f ∈ O(g): istnieją c > 0 i n₀, że |f(n)| ≤ c·g(n) dla n ≥ n₀;
-  * f ∈ Ω(g): istnieją c > 0 i n₀, że f(n) ≥ c·g(n) dla n ≥ n₀;
-  * f ∈ Θ(g): f ∈ O(g) i f ∈ Ω(g);
-  * f ∈ o(g): lim f/g = 0; f ∈ ω(g): lim f/g = ∞;
-  * kryterium granicy: lim f/g = 0 daje o i O; granica skończona dodatnia daje Θ (więc też O i Ω); granica ∞ daje ω i Ω;
-  * hierarchia: 1, log n, log² n, √n, n, n log n, n√n, n², n² log³ n, n³, 2ⁿ, 3ⁿ, n!, nⁿ (każda funkcja jest o od każdej dalszej).
-* Metoda wielomianów (z definicji): oszacuj każdy składnik najwyższą potęgą. Przykłady: 3n − 2 ≤ 3n dla n ≥ 1, więc O(n) z c = 3; 3n − 2 ≥ n dla n ≥ 1, więc Ω(n); 5n² − 10n + 3 ≥ n² dla n ≥ 3, więc Ω(n²); 1 + ... + n = n(n+1)/2 leży między n²/2 a n² dla n ≥ 1, więc Θ(n²).
-* Metoda granic: dziel przez najwyższą potęgę; logᵏ n / n → 0; n!/2ⁿ = (1/2)·(2/2)·(3/2)·...·(n/2) ≥ n/4 → ∞, więc n! ∈ ω(2ⁿ).
-* Odpowiedzi prowadzącego do zadania klasyfikacyjnego:
-  * O(n): 2 log² n, 3n − 2, 2024;
-  * o(n): 2 log² n, 2024;
-  * Θ(n): 3n − 2;
-  * Ω(n²): 5n² − 10n + 3, 2n³ + n + 1, 3ⁿ + n⁸ − 17, n² + n log n, 2ⁿ + 1, n!, n² log³ n;
-  * ω(n²): 2n³ + n + 1, 3ⁿ + n⁸ − 17, 2ⁿ + 1, n!, n² log³ n;
-  * n√n nie należy do żadnej z tych klas.
-* Pułapka: o(n) zawiera się w O(n), ale wyklucza Θ(n); stała 2024 jest w O(n) i w o(n), ale nie w Θ(n).
-* Ćwicz: asymptotyka 1 do 11.
-
 ### Poziom 4: dowody i modelowanie
 
-#### Z22. Indukcja matematyczna (B)
+#### Z20. Indukcja matematyczna (B)
 
-* Teoria: zasada indukcji matematycznej (ZIM): jeśli P(n₀) jest prawdziwe i dla każdego k ≥ n₀ z P(k) wynika P(k + 1), to P(n) zachodzi dla każdego n ≥ n₀. Silna indukcja: w kroku zakładasz P(i) dla wszystkich i od n₀ do k.
+* Wzory: PDF 3, Indukcja matematyczna.
 * Zapis, jakiego oczekuje prowadzący:
   1. nazwij własność P(n);
   2. baza: sprawdź P(n₀), licząc obie strony;
@@ -414,26 +308,18 @@ p q   p→(p∧q)   (∼p∨∼q)→∼q   całość ≡
   * podzielność: wyraź potęgę z założenia (2²ᵏ = 3m + 1, więc 2²⁽ᵏ⁺¹⁾ − 1 = 4(3m + 1) − 1 = 3(4m + 1)) albo dodaj i odejmij (7ᵏ⁺¹ − 1 = 7ᵏ(7 − 1) + (7ᵏ − 1));
   * nierówności: pomnóż założenie przez czynnik i oszacuj go ((k + 1)·k! > (k + 1)·2ᵏ > 2·2ᵏ);
   * iloczyny: pomnóż obie strony przez kolejny czynnik.
-* Dowód liczby krawędzi K_n indukcją: K_n powstaje z K_{n−1} przez dodanie wierzchołka połączonego z n − 1 starymi, więc (n − 1)(n − 2)/2 + (n − 1) = n(n − 1)/2.
 * Pułapki: baza i zakres k muszą się zgadzać (baza P(1) wymaga k ≥ 1); w 2ⁿ > 2n trzeba uzasadnić 4k ≥ 2(k + 1), a nie tylko napisać; sam krok bez bazy niczego nie dowodzi.
 * Ćwicz: metody dowodzenia 1(a) do 1(r); wieża Hanoi 2ⁿ − 1; ΣC(n,k) = 2ⁿ (dowód indukcyjny jest w wykładzie 03).
 
-#### Z23. Dowód wprost, kontrapozycja, sprowadzenie do sprzeczności, tożsamości zbiorów (B)
+#### Z21. Dowód wprost, kontrapozycja, sprowadzenie do sprzeczności, tożsamości zbiorów (B)
 
-* Teoria:
-  * dowód wprost: zakładasz założenia, wyprowadzasz tezę;
-  * kontrapozycja: (p → q) ≡ (∼q → ∼p), więc zamiast "jeśli H, to K" dowodzisz "jeśli nie K, to nie H";
-  * sprowadzenie do sprzeczności: zakładasz ∼A i dochodzisz do zdania zawsze fałszywego;
-  * definicje do użycia: n parzysta, gdy n = 2k; nieparzysta, gdy n = 2k + 1; p | a, gdy a = p·k dla pewnego całkowitego k;
-  * zbiory: A \ B = {x : x ∈ A ∧ x ∉ B}, dopełnienie Aᶜ = {x : x ∉ A}, prawa De Morgana (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ, (A ∩ B)ᶜ = Aᶜ ∪ Bᶜ.
-* Metoda dla tożsamości zbiorów: x ∈ lewa strona wtedy i tylko wtedy, gdy ... (prawa KRZ) ... wtedy i tylko wtedy, gdy x ∈ prawa strona; albo dwie inkluzje.
+* Wzory: PDF 3, Metody (z działaniami na zbiorach).
 * Przykłady: 3n + 2 parzysta, więc n parzysta: kontrapozycja, n = 2k + 1 daje 3n + 2 = 6k + 5 = 2(3k + 2) + 1; n² + 3n + 2 = (n + 1)(n + 2), dla n ≥ 1 oba czynniki są co najmniej 2; C(n,2) = n(n − 1)/2 i wzór Pascala (dowody kombinatoryczne z wykładu 03).
 * Ćwicz: metody dowodzenia 2(a) do 2(h); ćwiczenia z wykładu 01c ("nie ma największej liczby całkowitej", "nie ma liczby jednocześnie parzystej i nieparzystej").
 
-#### Z24. Zasada szufladkowa Dirichleta (B)
+#### Z22. Zasada szufladkowa Dirichleta (B)
 
-* Teoria: jeśli m > n obiektów trafia do n szuflad, któraś szuflada ma co najmniej 2 obiekty. Postać uogólniona: jeśli m > k·n, któraś ma co najmniej k + 1. Postać funkcyjna: f: A → B przy |A| > |B| nie jest różnowartościowa.
-* Typowe szuflady: reszty modulo n, cyfry jedności, kolory, możliwe sumy, możliwe stopnie wierzchołków.
+* Wzory: PDF 5, Zasada szufladkowa Dirichleta.
 * Umiejętność: nazwać obiekty i szuflady, porównać liczby, sformułować wniosek. Przy "ile trzeba wyjąć, żeby mieć pewność": najgorszy przypadek plus 1.
 * Wyniki do sprawdzenia:
   * skarpetki trzech kolorów, para: 4;
@@ -442,12 +328,12 @@ p q   p→(p∧q)   (∼p∨∼q)→∼q   całość ≡
   * 35 skrzynek, 4 odmiany: 35 > 4·8, więc jest 9 skrzynek jednej odmiany;
   * 40 studentów w wieku od 17 do 34 (18 roczników): 40 > 2·18, więc co najmniej 3 w tym samym wieku, n = 3;
   * 6 liczb z {3, ..., 12}: pary o sumie 15 to (3,12), (4,11), (5,10), (6,9), (7,8), czyli 5 szuflad, więc tak;
-  * 2024 osoby i liczba znajomych: stopnie od 0 do n − 1, ale 0 i n − 1 nie mogą wystąpić jednocześnie, więc tylko n − 1 wartości.
-* Ćwicz: cały podrozdział o zasadzie szufladkowej, 8.1 i 18* z grafów.
+  * 2024 osoby i liczba znajomych: od 0 do n − 1, ale 0 i n − 1 nie mogą wystąpić jednocześnie, więc tylko n − 1 wartości.
+* Ćwicz: cały podrozdział o zasadzie szufladkowej.
 
-#### Z25. Układanie rekurencji z zadań tekstowych (B)
+#### Z23. Układanie rekurencji z zadań tekstowych (B)
 
-* Teoria: myślenie rekurencyjne. Załóż, że znasz aₙ₋₁ (i aₙ₋₂), rozważ przypadki ze względu na ostatni (albo pierwszy) element, a pierwsze wyrazy policz ręcznie, żeby mieć warunki początkowe i móc sprawdzić wzór.
+* Metoda: myślenie rekurencyjne. Załóż, że znasz aₙ₋₁ (i aₙ₋₂), rozważ przypadki ze względu na ostatni (albo pierwszy) element, a pierwsze wyrazy policz ręcznie, żeby mieć warunki początkowe i móc sprawdzić wzór.
 * Wyniki do sprawdzenia:
   * schody po 1 lub 2 stopnie: sₙ = sₙ₋₁ + sₙ₋₂, s₁ = 1, s₂ = 2;
   * domino 1×2 w pudełku 2×n: kₙ = kₙ₋₁ + kₙ₋₂, k₁ = 1, k₂ = 2;
@@ -461,63 +347,36 @@ p q   p→(p∧q)   (∼p∨∼q)→∼q   całość ≡
 * Pułapka: zgodność pierwszych kilku wyrazów nie dowodzi, że dwie rekurencje są równe (uwaga z wykładu).
 * Ćwicz: rekurencje 1, 2.1, 2.2, 3.1, 3.2, 4, 5, 14 do 19.
 
-#### Z26. Grafy eulerowskie i hamiltonowskie, dwudzielne, dopełnienie, izomorfizm (C)
-
-* Teoria:
-  * cykl Eulera przechodzi każdą krawędzią dokładnie raz i wraca; graf spójny ma cykl Eulera wtedy i tylko wtedy, gdy wszystkie stopnie są parzyste; ma ścieżkę Eulera (graf pół-eulerowski) wtedy i tylko wtedy, gdy ma dokładnie dwa wierzchołki nieparzystego stopnia, które są końcami ścieżki;
-  * cykl Hamiltona przechodzi każdym wierzchołkiem dokładnie raz; nie ma prostego kryterium, są warunki dostateczne: Dirac (n ≥ 3, deg(v) ≥ n/2 dla każdego v) i Ore (n ≥ 3, deg(v) + deg(w) ≥ n dla każdej pary niesąsiednich v, w);
-  * graf dwudzielny to graf bez cykli nieparzystej długości; graf dwudzielny o nieparzystej liczbie wierzchołków nie jest hamiltonowski;
-  * K_n: eulerowski dla n nieparzystych, hamiltonowski dla n ≥ 3, cykl Hamiltona ma długość n; K_{2k+1} rozkłada się na k krawędziowo rozłącznych cykli Hamiltona;
-  * K_{n,m}: eulerowski, gdy n i m są parzyste; hamiltonowski, gdy n = m ≥ 2; K_{n,n} ma (n!)²·2 cykli Hamiltona liczonych z punktem startu i kierunkiem (odpowiedź prowadzącego);
-  * Q_k: eulerowski dla k parzystych, hamiltonowski dla k ≥ 2 (kod Graya to cykl Hamiltona w Q_k);
-  * dopełnienie grafu: |E(Ḡ)| = C(n,2) − |E(G)|; jeśli G jest niespójny, to Ḡ jest spójny; graf samodopełniający ma n(n − 1)/4 krawędzi, więc n = 4k lub n = 4k + 1;
-  * izomorfizm zachowuje liczbę wierzchołków, krawędzi, ciąg stopni, spójność i trójkąty; ten sam ciąg stopni nie gwarantuje izomorfizmu;
-  * oznakowanych grafów prostych na n wierzchołkach jest 2^C(n,2), w tym C(C(n,2), m) z dokładnie m krawędziami.
-* Przykład: owad na krawędziach sześcianu: Q₃ ma 8 wierzchołków stopnia 3, więc nie ma nawet ścieżki Eulera.
-* Ćwicz: grafy 11 do 31, zadania o K_{n,m}, kody Graya 20 i 21.
-
-#### Z27. Dowody ogólne z definicji własności relacji (A)
+#### Z24. Dowody ogólne z definicji własności relacji (A)
 
 * Kolokwium: wersja 2, pytanie 4, 2 punkty. Dowód:
   * Ustalmy dowolne x ∈ A i dowolne y, z ∈ R[x]. Z definicji R[x] mamy (x,y) ∈ R i (x,z) ∈ R. Z euklidesowości (y,z) ∈ R. Ponieważ y i z były dowolne (także y = z), każda para z R[x] × R[x] należy do R, czyli ograniczenie R do R[x] jest relacją uniwersalną.
   * Prowadzący zapisał to samo niewprost: zakłada (y,z) ∉ R i dostaje sprzeczność z euklidesowością.
-* Teoria: R[x] = {y : (x,y) ∈ R} (obraz elementu x); ograniczenie R do zbioru B to R ∩ (B × B); relacja uniwersalna na B to B × B; definicje własności z Z6.
+* Wzory: PDF 6, Pojęcia (R[x], ograniczenie, relacja uniwersalna) i Własności relacji.
 * Umiejętność: rozpisz definicje kwantyfikatorami, weź dowolne elementy, zastosuj założenie, sformułuj wniosek.
 * Podobne zadania: relacje 4 (czy antysymetryczna musi być przeciwzwrotna: nie, ≤; czy symetryczna może być antysymetryczna: tak, relacja identycznościowa; czy symetryczna i zwrotna musi być przechodnia: nie, {(1,1),(2,2),(3,3),(1,2),(2,1),(2,3),(3,2)}), 14.1, 14.2.
 * Dodatkowe ćwiczenie spoza zbioru, dobre na egzamin: relacja zwrotna i euklidesowa jest równoważnością. Symetria: z (x,y) i (x,x) dostajesz (y,x). Przechodniość: z (x,y) i (y,z) masz (y,x) z symetrii, a z (y,x) i (y,z) dostajesz (x,z).
 
-#### Z28. Rozumowania ogólne w KRZ (A)
+#### Z25. Rozumowania ogólne w KRZ (A)
 
 * Kolokwium: wersja 2, pytanie 5, 2 punkty (to samo co zadanie 8 z rozdziału 1). Odpowiedź prowadzącego: zbiór {α₁, ..., αₙ, ∼β} jest niespójny, więc nie ma wartościowania, przy którym wszystkie αᵢ mają wartość 1 i jednocześnie v(∼β) = 1. Zatem przy każdym wartościowaniu, przy którym wszystkie αᵢ są prawdziwe, β też jest prawdziwa. Formuła (α₁ ∧ ... ∧ αₙ) → β jest tautologią.
 * Uwaga: do samego wniosku założenie o spójności {α₁, ..., αₙ} nie jest potrzebne; gwarantuje tylko, że implikacja nie jest prawdziwa wyłącznie dlatego, że poprzednik jest zawsze fałszywy.
-* Teoria: definicje z Z5 i Z13; fakty: α tautologia wtedy i tylko wtedy, gdy ∼α sprzeczna; zbiór niespójny wynika logicznie dowolną formułę.
+* Wzory: PDF 1, Własności formuł i Relacje między formułami i wynikanie.
 * Podobne zadania z rozdziału 1:
   * 4: stwierdzenia o tautologiach i formułach spełnialnych; prawdziwe są (i), (iii) i (iv), fałszywe (ii) (α = p, β = q ∧ ∼q) i (v) (α = p ∧ ∼p, β = q);
   * 7: α₀ = p, αₙ₊₁ = αₙ → p; α₁ = p → p jest tautologią, α₂ ≡ p nie jest; tautologiami są αₙ dla n nieparzystych;
   * 9: tak, np. αᵢ = p₁ ∨ p₂ ∨ ... ∨ pᵢ;
   * 10*: najtrudniejsze, zostaw na koniec.
 
-#### Z29. Wyrażanie własności w języku arytmetyki i teorii mnogości (B)
+#### Z26. Wyrażanie własności w języku arytmetyki i teorii mnogości (B)
 
-* Język arytmetyki {0, s, +, ×, <, =}, gdzie s(x) = x + 1:
-  * x parzysta: ∃y (x = y + y);
-  * x nieparzysta: ∃y (x = s(y + y));
-  * x dzieli y: ∃z (y = x × z);
-  * x pierwsza: s(0) < x ∧ ∀y∀z (y × z = x → (y = s(0) ∨ z = s(0)));
-  * nieskończenie wiele liczb pierwszych: ∀x∃y (x < y ∧ P(y));
-  * hipoteza Goldbacha: ∀x ((Q(x) ∧ s(s(0)) < x) → ∃y∃z (P(y) ∧ P(z) ∧ x = y + z)).
-* Język teorii mnogości {∈, =}:
-  * x jest zbiorem pustym: ∀y ∼(y ∈ x);
-  * jest tylko jeden zbiór pusty: ∃x (∀y ∼(y ∈ x) ∧ ∀z (∀y ∼(y ∈ z) → z = x));
-  * x ⊆ y: ∀z (z ∈ x → z ∈ y);
-  * z = x ∪ y: ∀w (w ∈ z ≡ (w ∈ x ∨ w ∈ y)); z = x ∩ y: to samo z ∧;
-  * każdy zbiór ma zbiór potęgowy: ∀x∃p∀z (z ∈ p ≡ ∀w (w ∈ z → w ∈ x)).
-* Liczebniki: zobacz Z7.
+* Wzory: PDF 2, Tłumaczenie zdań (język arytmetyki, język teorii mnogości, kwantyfikatory liczbowe).
+* Wynik do sprawdzenia: jest tylko jeden zbiór pusty: ∃x (∀y ∼(y ∈ x) ∧ ∀z (∀y ∼(y ∈ z) → z = x)).
 * Ćwicz: KRP 1(l) do 1(s), 5, 6; przykład z zajęć o liczbie pierwszej.
 
-#### Z30. Podziały zbioru: uporządkowane i nieuporządkowane (B)
+#### Z27. Podziały zbioru: uporządkowane i nieuporządkowane (B)
 
-* Teoria: podział uporządkowany (bloki rozróżnialne, np. komisje o różnych zadaniach) na bloki rozmiarów n₁, ..., nₘ: n!/(n₁!·...·nₘ!) = C(n,n₁)·C(n − n₁, n₂)·... Podział nieuporządkowany: dodatkowo dziel przez k! dla każdej grupy k bloków tego samego rozmiaru. Podział 2n elementów na pary: (2n)!/(n!·2ⁿ).
+* Wzory: PDF 5, Podziały zbioru.
 * Wyniki do sprawdzenia:
   * 2n elementów na dwa zbiory po n: uporządkowane C(2n,n), nieuporządkowane C(2n,n)/2;
   * 4 komisje 3, 3, 5, 4 osoby z 15: 15!/(3!·3!·5!·4!);
@@ -530,103 +389,33 @@ p q   p→(p∧q)   (∼p∨∼q)→∼q   całość ≡
 
 ### Poziom 5: najtrudniejsze (zadania z gwiazdką)
 
-#### Z31. Zliczanie relacji o danych własnościach, liczba relacji równoważności (B)
+#### Z28. Zliczanie relacji o danych własnościach, liczba relacji równoważności (B)
 
-* Teoria: na zbiorze n-elementowym jest 2^(n²) relacji. Zwrotnych: 2^(n² − n). Przeciwzwrotnych: 2^(n² − n). Symetrycznych: 2^(n(n+1)/2). Antysymetrycznych: 2ⁿ·3^C(n,2). Relacji równoważności jest tyle, ile podziałów zbioru (liczby Bella: 1, 2, 5, 15, 52 dla n = 1, ..., 5).
+* Wzory: PDF 6, Liczba relacji na zbiorze n-elementowym.
 * Metoda: patrz na macierz n × n; każde wolne pole to 2 możliwości; dla antysymetrii każda para pól (i,j), (j,i) poza przekątną ma 3 możliwości (brak, jedna strona, druga strona).
 * Przykład: relacje równoważności na {0,1,2,3}: typy podziałów 1+1+1+1 (1 sposób), 2+1+1 (6), 2+2 (3), 3+1 (4), 4 (1), razem 15 (odpowiedź prowadzącego).
 * Ćwicz: relacje 13*, 10.
 
-#### Z32. Trudniejsze zadania kombinatoryczne (C)
+#### Z29. Trudniejsze zadania kombinatoryczne (C)
 
-* Funkcje "na" ze zbioru k-elementowego na n-elementowy (włączenia i wyłączenia): Σ (−1)ⁱ·C(n,i)·(n − i)ᵏ dla i od 0 do n. Przykład: 6 kul do 5 szuflad, żadna pusta: 5⁶ − 5·4⁶ + 10·3⁶ − 10·2⁶ + 5 = 1800 = C(6,2)·5!.
-* Ustawienia na okręgu: (n − 1)!, np. 10 osób przy okrągłym stole: 9!.
-* Najkrótsze ścieżki w kratce a × b: C(a + b, a); przez punkt C: iloczyn liczby ścieżek A → C i C → B.
+* Wzory: PDF 5, Zliczanie z warunkami (funkcje, okrągły stół, kratka) i Kombinacje z powtórzeniami.
+* Funkcje "na": 6 kul do 5 szuflad, żadna pusta: 5⁶ − 5·4⁶ + 10·3⁶ − 10·2⁶ + 5 = 1800 = C(6,2)·5!.
+* Okrągły stół: 10 osób, 9!. Kratka: ścieżki przez punkt C to iloczyn liczby ścieżek A → C i C → B.
 * Serie: ciągi binarne długości 200 ze 100 zerami w 7 seriach: zera dzielisz na 7 niepustych serii, C(99,6), a 100 jedynek rozkładasz na 8 miejsc, z których 6 wewnętrznych musi być niepustych, C(101,7); razem C(99,6)·C(101,7). Dla ciągów trójkowych jeszcze razy 2¹⁰⁰.
 * Suma cyfr: liczby 10-cyfrowe o sumie cyfr 6: pierwsza cyfra co najmniej 1, więc po podstawieniu C(14,9) = 2002. Gdy suma jest duża, odejmij przypadki z cyfrą większą niż 9.
 * Problem znajomych na przyjęciu: 6 osób wystarcza, żeby 3 znały się nawzajem albo 3 się nie znały (R(3,3) = 6).
 * Ciąg n liczb ma spójny fragment o sumie podzielnej przez n: sumy częściowe a₁, a₁ + a₂, ..., i reszty modulo n (rozwiązanie prowadzącego w zbiorze, zadanie 12*).
 * Ćwicz: "Dodatkowe trudniejsze zadania z kombinatoryki" 1 do 12, 9* (serie), 9* (przyjęcie), 12*.
 
-#### Z33. Relacja indukowana przez język i jej indeks (C)
+#### Z30. Relacja indukowana przez język i jej indeks (C)
 
 * To materiał z teorii automatów (twierdzenie Myhilla i Nerode'a). Nie ma go w żadnym wykładzie. Najniższy priorytet; zajmij się nim dopiero, gdy wszystko inne jest opanowane.
 * Ćwicz: relacje 14(a) do 14(h).
 
-## 5. Karta wzorów i definicji: propozycja zawartości
+## 5. Kolejność nauki
 
-Na kartę wpisz rzeczy, które trzeba pamiętać dosłownie. Metod nie da się z niej wyczytać, więc te trzeba przećwiczyć.
-
-### KRZ
-
-* Tabelki ∼, ∧, ∨, →, ≡ (po cztery wiersze dla spójników dwuargumentowych).
-* Moc wiązania: ∼, potem ∧ i ∨ (od lewej), potem →, potem ≡.
-* Spełniona w wierszu, spełnialna, tautologia (⊨ α), sprzeczna.
-* Równoważne, sprzeczne, przeciwieństwa, logiczna implikacja (definicje z Z12).
-* Zbiór spójny i niespójny; Γ ⊨ β wtedy i tylko wtedy, gdy ⊨ (∧Γ) → β, wtedy i tylko wtedy, gdy Γ ∪ {∼β} niespójny; kontrprzykład.
-* Prawa: ∼(p ∨ q) ≡ ∼p ∧ ∼q, ∼(p ∧ q) ≡ ∼p ∨ ∼q, p → q ≡ ∼p ∨ q ≡ ∼(p ∧ ∼q), (p → q) ≡ (∼q → ∼p), modus ponens, modus tollens.
-
-### KRP
-
-* Cztery zdania kategoryczne (Z7) i zasada "∀ z →, ∃ z ∧".
-* Liczebniki: co najmniej dwa, dokładnie jeden, dokładnie dwa, co najwyżej dwa (Z7).
-* De Morgan dla kwantyfikatorów, przestawianie, rozdzielność i dwie implikacje jednostronne z kontrprzykładami (Z18).
-* Zmienna wolna i związana, formuła zamknięta, interpretacja, model, prawo logiki.
-* Wzorce w języku arytmetyki i teorii mnogości (Z29).
-
-### Dowody
-
-* Schemat indukcji (pięć kroków z Z22) i silna indukcja.
-* Kontrapozycja, sprowadzenie do sprzeczności, definicje: parzysta, nieparzysta, podzielność.
-* Prawa De Morgana dla zbiorów, A \ B = A ∩ Bᶜ.
-
-### Rekurencje
-
-* Równanie charakterystyczne i dwie postacie rozwiązania (Z10), wzór na pierwiastki.
-* 1 + ... + n = n(n+1)/2; suma geometryczna a(1 − rⁿ)/(1 − r); aₖ = c·aₖ₋₁ + d daje cᵏ·a₀ + d(cᵏ − 1)/(c − 1).
-* Hanoi 2ⁿ − 1, Fibonacci, schody i domino (sₙ = sₙ₋₁ + sₙ₋₂).
-
-### Kombinatoryka
-
-* Wybór modelu:
-  * kolejność ważna, bez powtórzeń: n!/(n − k)! (k = n: n!);
-  * kolejność ważna, z powtórzeniami: nᵏ;
-  * kolejność nieważna, bez powtórzeń: C(n,k);
-  * kolejność nieważna, z powtórzeniami: C(k + n − 1, n − 1);
-  * ustawienie wszystkich, część identyczna: n!/(n₁!·...·nₘ!).
-* Symetria, wzór Pascala, ΣC(n,k) = 2ⁿ, dwumian Newtona.
-* Dopełnienie, włączenia i wyłączenia dla 2 i 3 zbiorów, ⌊N/d⌋.
-* Metoda luk C(m + 1, k), sklejanie w blok.
-* Podziały uporządkowane i nieuporządkowane, pary (2n)!/(n!·2ⁿ).
-* Funkcje: wszystkie nᵏ, różnowartościowe n!/(n − k)!, "na" przez włączenia i wyłączenia.
-* Okrąg (n − 1)!, kratka C(a + b, a).
-* Zasada szufladkowa: zwykła, uogólniona (m > k·n), funkcyjna.
-
-### Relacje
-
-* Formuły siedmiu własności (Z6) i jak każdą widać w macierzy.
-* R[x], ograniczenie R ∩ (B × B), relacja uniwersalna, pusta i pełna.
-* Równoważność, klasa abstrakcji, zbiór ilorazowy, kongruencja mod n, podział zbioru.
-* Domknięcie przechodnie R⁺ = R ∪ R² ∪ ...
-* Liczby relacji (Z31) i liczby Bella 1, 2, 5, 15, 52.
-
-### Asymptotyka
-
-* Definicje O, Ω, Θ z c i n₀; o i ω przez granice; kryterium granicy (Z21).
-* Hierarchia wzrostu.
-
-### Grafy
-
-* Σ deg(v) = 2|E| i wniosek o wierzchołkach nieparzystych.
-* K_n: n(n − 1)/2 krawędzi; K_{n,m}: nm; Q_k: 2ᵏ wierzchołków, k·2ᵏ⁻¹ krawędzi.
-* Euler (spójny, 0 lub 2 wierzchołki nieparzyste), Dirac, Ore.
-* Dwudzielny wtedy i tylko wtedy, gdy nie ma cykli nieparzystych; dopełnienie C(n,2) − |E|; samodopełniający n = 4k lub 4k + 1.
-* Liczba dróg długości k: wpis macierzy Aᵏ.
-
-## 6. Kolejność nauki
-
-1. Najpierw wszystkie zagadnienia **A** w kolejności z rozdziału 4: Z1, Z3, Z4, Z5, Z6, Z7, Z8, Z9, Z10, potem Z27 i Z28. Rozwiąż obie wersje kolokwium próbnego bez patrzenia w odpowiedzi i porównaj.
-2. Potem zagadnienia **B** z poziomów 2 i 3 (Z2, Z11 do Z13, Z15 do Z20), bo to rozszerzenia tematów z kolokwium.
-3. Potem dowody i modelowanie: Z22 do Z25, Z29, Z30.
-4. Na końcu zagadnienia **C** (grafy, asymptotyka) i poziom 5.
-5. Kartę wzorów pisz równolegle: po każdym przerobionym zagadnieniu dopisz jego część z rozdziału 5 i od razu ćwicz z kartą, tak jak na egzaminie.
+1. Najpierw zagadnienia **A**: Z1, Z3 do Z10, potem Z24 i Z25. Rozwiąż obie wersje kolokwium próbnego bez patrzenia w odpowiedzi i porównaj.
+2. Potem zagadnienia **B** z poziomów 2 i 3: Z2, Z11 do Z19.
+3. Potem dowody i modelowanie: Z20 do Z23, Z26, Z27.
+4. Na końcu poziom 5: Z28 do Z30.
+5. Rozwiązuj zadania z `wzory_i_twierdzenia.pdf` pod ręką, tak jak na egzaminie z kartą.

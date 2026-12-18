@@ -1,0 +1,296 @@
+# Matematyka dyskretna: definicje, twierdzenia i wzory
+Na podstawie polskich wykładów i zbioru zadań dr. M. Popielucha (2026). † oznacza uzupełnienie potrzebne w zadaniach, którego nie ma w wykładzie. ‼ oznacza poprawkę błędu w materiałach.
+
+## 1. Klasyczny rachunek zdań (KRZ)
+
+### Zdania i spójniki
+* **Zdanie w sensie logicznym**: zdanie oznajmujące, któremu przypisujemy dokładnie jedną wartość logiczną: 1 (prawda) albo 0 (fałsz). Nie są nimi pytania, rozkazy, normy i oceny.
+* **Spójniki** (funktory zdaniotwórcze o argumentach zdaniowych): ∼α „nieprawda, że α”; α ∧ β „α i β”; α ∨ β „α lub β”; α → β „jeżeli α, to β” (α poprzednik, β następnik); α ≡ β „α wtedy i tylko wtedy, gdy β”.
+* **Zdanie proste**: bez spójnika w roli funktora głównego. **Zdanie złożone**: ze spójnikiem w roli funktora głównego. Zmiennymi zdaniowymi p, q, r, … oznaczamy tylko zdania proste (schemat główny).
+* Odczyt z języka naturalnego: „ale”, „a”, „oraz” to ∧; „α tylko wtedy, gdy β” to α → β; „β, o ile nie γ” to ∼γ → β; „α, jeżeli β” to β → α.
+* **Spójnik prawdziwościowy (ekstensjonalny)**: wartość zdania złożonego zależy tylko od wartości składników. **Intensjonalny**: zależy też od treści („wiem, że”, „konieczne, że”).
+
+### Składnia
+* **Zbiór formuł For**: (i) zmienne zdaniowe p_1, p_2, … są formułami; (ii) jeśli α ∈ For, to (∼α) ∈ For; (iii) jeśli α, β ∈ For, to (α → β), (α ∨ β), (α ∧ β), (α ≡ β) ∈ For; (iv) nic innego nie jest formułą.
+* **Moc wiązania** od najsilniejszej: ∼, potem ∧ i ∨ (równa moc, czytamy od lewej do prawej), potem →, na końcu ≡. Zewnętrzne nawiasy pomijamy.
+> p ∧ q ∨ r = (p ∧ q) ∨ r; p ∧ q → r = (p ∧ q) → r; p ≡ q ∧ r = p ≡ (q ∧ r); p ≡ q → r = p ≡ (q → r)
+* **Spójnik główny**: wykonywany jako ostatni. **Procedura Ajdukiewicza**: znajdź spójnik główny, rozbij formułę na jego argumenty i powtarzaj aż do zmiennych (drzewo formuły).
+* ‼ Wykład 01a, s. 10: ∼((s) ∧ (t)) upraszcza się do ∼(s ∧ t), a nie do ∼s ∧ t.
+
+### Semantyka
+| α | β | ∼α | α ∧ β | α ∨ β | α → β | α ≡ β |
+| 1 | 1 | 0 | 1 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 0 | 1 | 0 | 0 |
+| 0 | 1 | 1 | 0 | 1 | 1 | 0 |
+| 0 | 0 | 1 | 0 | 0 | 1 | 1 |
+* Implikacja jest fałszywa tylko dla 1 → 0. Alternatywa jest fałszywa tylko dla 0 ∨ 0. Koniunkcja jest prawdziwa tylko dla 1 ∧ 1. Równoważność jest prawdziwa, gdy obie wartości są równe.
+* **Wartościowanie**: funkcja v: P → {0, 1} określona na zmiennych zdaniowych. **Interpretacja**: jedyne rozszerzenie wartościowania do v: For → {0, 1}:
+> v(∼α) = 1 ⇔ v(α) = 0; v(α ∧ β) = 1 ⇔ v(α) = 1 i v(β) = 1; v(α ∨ β) = 0 ⇔ v(α) = 0 i v(β) = 0
+> v(α → β) = 0 ⇔ v(α) = 1 i v(β) = 0; v(α ≡ β) = 1 ⇔ v(α) = v(β)
+* Formuła z n różnymi zmiennymi ma 2^n wartościowań, czyli 2^n wierszy tabelki (2 zmienne: 4, 3 zmienne: 8).
+* **Metoda zero-jedynkowa**: wypisz zmienne i wszystkie 2^n wierszy, wypisz podformuły w kolejności budowy, licz kolumny według matryc; ostatnia kolumna to spójnik główny.
+* Spójniki jednoargumentowe są 4: negacja, asercja Aα = α, verum Vα = 1, falsum Fα = 0. † Dwuargumentowych jest 2^4 = 16. Każda formuła z n zmiennymi definiuje spójnik n-argumentowy.
+
+### Własności formuł
+* **Spełniona** przy danym wartościowaniu: ma w tym wierszu wartość 1.
+* **Spełnialna**: istnieje wartościowanie, przy którym ma wartość 1.
+* **Tautologia**, zapis ⊨ α: ma wartość 1 przy każdym wartościowaniu.
+* **Sprzeczna**: ma wartość 0 przy każdym wartościowaniu.
+* Spełnialna, ale nie tautologia: w kolumnie wyniku są i jedynki, i zera.
+* † α jest tautologią ⇔ ∼α jest sprzeczna. α jest spełnialna ⇔ ∼α nie jest tautologią.
+* **Metoda nie wprost**: załóż v(α) = 0 (dla implikacji: poprzednik 1, następnik 0) i wyprowadzaj warunki z definicji interpretacji. Sprzeczność daje ⊨ α. Brak sprzeczności daje wartościowanie, które jest kontrprzykładem.
+
+### Relacje między formułami i wynikanie
+* α, β **równoważne**: ta sama wartość przy każdym wartościowaniu, czyli ⊨ α ≡ β.
+* α, β **sprzeczne**: przeciwne wartości przy każdym wartościowaniu, czyli ⊨ α ≡ ∼β. Np. p ∧ q oraz ∼p ∨ ∼q.
+* β jest **przeciwieństwem** α: nie mogą być razem prawdziwe, ale mogą być razem fałszywe.
+* α **logicznie implikuje** β: każde wartościowanie spełniające α spełnia β, czyli ⊨ α → β. Np. p ∧ q implikuje p ∨ q.
+* Porównanie pary formuł: obie w jednej tabelce, porównaj kolumny wiersz po wierszu.
+* **Zbiór spójny**: istnieje wartościowanie spełniające wszystkie formuły zbioru. **Niespójny**: takie wartościowanie nie istnieje.
+* **Wynikanie logiczne**: {α_1, …, α_n} ⊨ β ⇔ ⊨ (α_1 ∧ … ∧ α_n) → β. Wnioskowanie jest wtedy poprawne.
+* **Kontrprzykład** dla wynikania: wartościowanie, przy którym wszystkie przesłanki mają wartość 1, a wniosek 0.
+* † Γ ⊨ β ⇔ Γ ∪ {∼β} jest niespójny. Gdy {α_1, …, α_n} jest spójny, a {α_1, …, α_n, ∼β} niespójny, to (α_1 ∧ … ∧ α_n) → β jest tautologią.
+
+### Prawa KRZ (tautologie)
+* Wyłączony środek p ∨ ∼p; niesprzeczność ∼(p ∧ ∼p); podwójna negacja ∼∼p ≡ p.
+* **De Morgan**: ∼(p ∧ q) ≡ ∼p ∨ ∼q; ∼(p ∨ q) ≡ ∼p ∧ ∼q.
+* **Implikacja**: (p → q) ≡ (∼p ∨ q) ≡ ∼(p ∧ ∼q). Negacja implikacji: ∼(p → q) ≡ p ∧ ∼q.
+* **Kontrapozycja**: (p → q) ≡ (∼q → ∼p).
+* † Równoważność: (p ≡ q) ≡ (p → q) ∧ (q → p).
+* **Modus ponens**: (p → q) ∧ p → q. **Modus tollens**: (p → q) ∧ ∼q → ∼p. Nie jest tautologią: (p → q) ∧ q → p.
+* † Sylogizm: (p → q) ∧ (q → r) → (p → r). † Dylemat: (p → r) ∧ (q → r) ∧ (p ∨ q) → r.
+* † Rozdzielność: p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r); p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r). Przemienność i łączność ∧ oraz ∨.
+* † Pochłanianie: p ∨ (p ∧ q) ≡ p; p ∧ (p ∨ q) ≡ p. Osłabienia: p → p ∨ q; p ∧ q → p.
+* † Reductio: (∼p → q ∧ ∼q) → p.
+
+## 2. Klasyczny rachunek predykatów (KRP)
+
+### Język
+* Alfabet KRZ oraz: zmienne indywiduowe x, y, z, …; stałe a, b, c, …; predykaty (symbole relacyjne) P, Q, R, …; symbole funkcyjne f, g, h, …; kwantyfikatory ∀ („dla każdego”) i ∃ („istnieje co najmniej jeden”).
+* **Formuła atomowa**: predykat z argumentami, np. P(a), R(x, f(y)), x < y. **For\***: jak For, z formułami atomowymi w roli zmiennych, oraz: jeśli φ ∈ For\* i x jest zmienną, to ∀x(φ), ∃x(φ) ∈ For\*.
+* Kwantyfikatory wiążą silniej niż spójniki: ∀xP(x) ∧ p = (∀xP(x)) ∧ p.
+* **Zasięg kwantyfikatora**: formuła w nawiasie po nim. Wystąpienie x w zasięgu ∀x lub ∃x jest **związane**, poza nim **wolne**. Zmienna jest **wolna** w φ, gdy ma w φ choć jedno wolne wystąpienie.
+* **Formuła otwarta**: ma zmienne wolne i nie ma wartości logicznej. **Formuła zamknięta (zdanie)**: wszystkie zmienne są związane, więc w każdej interpretacji jest prawdziwa albo fałszywa.
+
+### Tłumaczenie zdań
+| Zdanie kategoryczne | Schemat |
+| Każde P jest S (ogólno-twierdzące) | ∀x(P(x) → S(x)) |
+| Niektóre P są S (szczegółowo-twierdzące) | ∃x(P(x) ∧ S(x)) |
+| Żadne P nie jest S (ogólno-przeczące) | ∀x(P(x) → ∼S(x)) |
+| Niektóre P nie są S (szczegółowo-przeczące) | ∃x(P(x) ∧ ∼S(x)) |
+* Pod ∀ stoi implikacja, pod ∃ koniunkcja. ∀x(P(x) ∧ S(x)) znaczy „wszystko jest P i S”.
+* Każdy kogoś kocha: ∀x∃yK(x, y). Ktoś kocha wszystkich: ∃x∀yK(x, y). Nikt nikogo nie kocha: ∀x∀y∼K(x, y) ≡ ∼∃x∃yK(x, y).
+* Nie istnieje największa liczba: ∼∃x∀y(y ≤ x) ≡ ∀x∃y(x < y). ‼ Wykład ma y < x, a wtedy formuła jest prawdziwa w każdej dziedzinie.
+* Dziedzina niejednorodna: predykaty sortu, np. C(x) „x jest człowiekiem”, T(x) „x jest chwilą”. Każdy kogoś kiedyś kochał:
+> ∀x(C(x) → ∃y∃z(C(y) ∧ T(z) ∧ K(x, y, z)))
+* † Kwantyfikatory liczbowe (z równością):
+  * co najmniej dwa: ∃x∃y(P(x) ∧ P(y) ∧ x ≠ y)
+  * dokładnie jeden: ∃x(P(x) ∧ ∀y(P(y) → y = x)); co najwyżej jeden: ∀x∀y(P(x) ∧ P(y) → x = y)
+  * dokładnie dwa: ∃x∃y(P(x) ∧ P(y) ∧ x ≠ y ∧ ∀z(P(z) → z = x ∨ z = y))
+  * co najwyżej dwa: ∀x∀y∀z(P(x) ∧ P(y) ∧ P(z) → x = y ∨ x = z ∨ y = z)
+* † Język arytmetyki {0, s, +, ×, <, =}, gdzie s(x) = x + 1, a yz oznacza y × z:
+  * x parzysta: ∃y(x = y + y); x nieparzysta: ∃y(x = s(y + y)); x dzieli y: ∃z(y = xz)
+  * x pierwsza: s(0) < x ∧ ∀y∀z(yz = x → y = s(0) ∨ z = s(0))
+  * nieskończenie wiele liczb pierwszych: ∀x∃y(x < y ∧ P(y)); Goldbach: ∀x(Q(x) ∧ s(s(0)) < x → ∃y∃z(P(y) ∧ P(z) ∧ x = y + z))
+  * ‼ Podpowiedź w zbiorze nie wyklucza x = 0, więc uznaje 0 za liczbę pierwszą. Warunek s(0) < x to naprawia.
+* † Język teorii mnogości {∈, =}:
+  * x pusty: ∀y∼(y ∈ x); x ⊆ y: ∀z(z ∈ x → z ∈ y)
+  * z = x ∪ y: ∀u(u ∈ z ≡ u ∈ x ∨ u ∈ y); z = x ∩ y: ∀u(u ∈ z ≡ u ∈ x ∧ u ∈ y)
+  * każdy zbiór ma zbiór potęgowy: ∀x∃p∀z(z ∈ p ≡ ∀u(u ∈ z → u ∈ x))
+
+### Semantyka
+* **Interpretacja**: niepusta dziedzina D oraz znaczenia symboli: stałym obiekty z D, symbolom funkcyjnym funkcje na D, predykatom relacje (zbiory krotek). Zapis I = (D, R, P).
+* ∀xφ(x) jest prawdziwe ⇔ φ(d) jest prawdziwe dla każdego d ∈ D. ∃xφ(x) jest prawdziwe ⇔ φ(d) jest prawdziwe dla co najmniej jednego d ∈ D.
+* **Model** zdania: interpretacja, w której jest prawdziwe. Zdanie **spełnialne**: ma model.
+* **Prawo logiki** (⊨ φ): formuła prawdziwa w każdej interpretacji, dla wszystkich wartości zmiennych wolnych.
+* **Kontrprzykład** dla φ → ψ: interpretacja, w której φ jest prawdziwe, a ψ fałszywe. Dla ∀ wystarczy jeden element, dla którego formuła jest fałszywa; dla ∃ trzeba wskazać świadka.
+* Wartość zdania zależy od dziedziny:
+  * ∃n∀m(n ≤ m): prawda w ℕ (n = 0), fałsz w ℤ
+  * ∀x∃y(x + y = 0): fałsz w ℕ, prawda w ℤ (y = −x)
+  * ∀x∃y(x = y^2): fałsz w ℕ, ℤ, ℚ; prawda wśród nieujemnych liczb rzeczywistych
+
+### Prawa KRP
+* **De Morgan dla kwantyfikatorów**: ∼∀xφ(x) ≡ ∃x∼φ(x); ∼∃xφ(x) ≡ ∀x∼φ(x).
+* Jeden kwantyfikator przez drugi: ∀xφ(x) ≡ ∼∃x∼φ(x); ∃xφ(x) ≡ ∼∀x∼φ(x).
+* **Przestawianie**: ∀x∀yφ ≡ ∀y∀xφ; ∃x∃yφ ≡ ∃y∃xφ; ∃x∀yφ(x, y) → ∀y∃xφ(x, y). Odwrotna implikacja nie jest prawem: w ℤ zdanie ∀y∃x(x > y) jest prawdziwe, a ∃x∀y(x > y) fałszywe.
+* † Rozdzielność: ∀x(φ ∧ ψ) ≡ ∀xφ ∧ ∀xψ; ∃x(φ ∨ ψ) ≡ ∃xφ ∨ ∃xψ.
+* Tylko w jedną stronę: (∀xP(x) ∨ ∀xQ(x)) → ∀x(P(x) ∨ Q(x)); ∃x(P(x) ∧ Q(x)) → (∃xP(x) ∧ ∃xQ(x)). † Kontrprzykład odwrotnych: dziedzina ℕ, P parzyste, Q nieparzyste.
+* **Sylogizm**: ∀x(P(x) → Q(x)) ∧ P(a) → Q(a).
+* **UI** (konkretyzacja): ∀xφ(x) → φ(a). **EI** (generalizacja egzystencjalna): φ(a) → ∃xφ(x). † ∀xφ(x) → ∃xφ(x).
+* **Zasięg**: ∀x(φ → P(x)) → (φ → ∀xP(x)), gdy x nie jest wolna w φ.
+
+## 3. Metody dowodzenia i indukcja
+
+### Metody
+* Oznaczenia: ⊢ A: A jest twierdzeniem; A ⊢ B: istnieje dowód B z założenia A.
+* **Modus ponens**: {p, p → q} ⊨ q.
+* **Twierdzenie o dedukcji**: z A ⊢ B wynika ⊢ A → B. Aby dowieść A → B, zakładamy A i wyprowadzamy B.
+* **Generalizacja (Gen)**: jeśli dowolny a ma własność P, to ∀xP(x). Dowód ∀x(P(x) → Q(x)): weź dowolne a z P(a) i wykaż Q(a).
+* **Dowód wprost**: ⊨ H_1 ∧ … ∧ H_n → K.
+* **Kontrapozycja**: dowodzimy ⊨ ∼K → ∼(H_1 ∧ … ∧ H_n), bo ⊨ (p → q) ≡ (∼q → ∼p). Np. n^2 parzyste ⇒ n parzyste: dla n = 2k + 1 jest n^2 = 2(2k^2 + 2k) + 1.
+* **Sprowadzenie do sprzeczności** (reductio ad absurdum): wykazujemy ⊨ ∼A → F, gdzie F jest sprzecznością; stąd A, bo ⊨ (∼A → F) → A. Np. Euklides: liczb pierwszych jest nieskończenie wiele, bo p_1·p_2·…·p_n + 1 nie dzieli się przez żadne p_i.
+* Pojęcia: a parzysta ⇔ a = 2k; a nieparzysta ⇔ a = 2k + 1; p \| a ⇔ a = pk dla pewnego k ∈ ℤ. Jeśli p \| a i p \| b, to p \| a − b.
+* † **Zbiory**: A \\ B = {x : x ∈ A ∧ x ∉ B}; dopełnienie A′ = {x ∈ U : x ∉ A}; A \\ B = A ∩ B′; (A ∪ B)′ = A′ ∩ B′; (A ∩ B)′ = A′ ∪ B′. Równość zbiorów: x ∈ L ⇔ … ⇔ x ∈ P (prawa KRZ) albo dwie inkluzje L ⊆ P i P ⊆ L.
+
+### Indukcja matematyczna
+* **Zasada indukcji (ZIM)**: jeśli (1) P(n_0) jest prawdziwe oraz (2) dla każdego k ≥ n_0 z P(k) wynika P(k + 1), to P(n) jest prawdziwe dla każdego n ≥ n_0.
+> ∀P[(P(0) ∧ ∀k(P(k) → P(k + 1))) → ∀nP(n)]
+* Wynika z **zasady dobrego uporządkowania**: każdy niepusty podzbiór ℕ ma element najmniejszy. ZIM działa jak wielokrotny modus ponens: P(1), P(1) → P(2), więc P(2), i dalej.
+* **Schemat dowodu**: nazwij własność P(n); baza: sprawdź P(n_0); założenie indukcyjne P(k); teza P(k + 1); przekształć lewą stronę P(k + 1) z użyciem założenia do prawej strony; wniosek z ZIM.
+* **Indukcja silna**: w kroku zakładamy P(i) dla wszystkich n_0 ≤ i < n i dowodzimy P(n). Np. każda liczba większa od 1 ma dzielnik pierwszy; tabliczkę z n kostek dzieli się n − 1 cięciami.
+* **Indukcja strukturalna** (po budowie formuły): baza dla zmiennych zdaniowych, krok dla ¬A i A ∘ B (∘ to dowolny spójnik dwuargumentowy) przy założeniu dla A i B.
+  * długość: ℓ(p) = 1; ℓ(¬A) = ℓ(A) + 1; ℓ(A ∘ B) = ℓ(A) + ℓ(B) + 1
+  * podformuły: Sub(p) = {p}; Sub(¬A) = {¬A} ∪ Sub(A); Sub(A ∘ B) = {A ∘ B} ∪ Sub(A) ∪ Sub(B); twierdzenie: \|Sub(A)\| ≤ ℓ(A)
+  * formuła bez negacji ma wartość 1 przy wartościowaniu samych jedynek, więc jest spełnialna; każda formuła ma tyle samo nawiasów otwierających co zamykających
+* Typowe kroki:
+  * podzielność: 2^{2k} = 3m + 1 ⇒ 2^{2(k+1)} − 1 = 4(3m + 1) − 1 = 3(4m + 1); 7^{k+1} − 1 = 7(7^k − 1) + 6
+  * nierówności: 2^{k+1} = 2·2^k > 2·2k ≥ 2(k + 1); (k + 1)! = (k + 1)·k! > (k + 1)·2^k > 2^{k+1}
+  * sumy: S(k + 1) = S(k) + (wyraz numer k + 1)
+* Wzory dowodzone indukcją:
+  * 1 + 2 + … + n = n(n + 1)/2; 1 + 3 + … + (2n − 1) = n^2; 2 + 6 + … + (4n − 2) = 2n^2; Σ_{k=1}^{n}(8k − 5) = 4n^2 − n
+  * Σ_{k=1}^{n} k·k! = (n + 1)! − 1; ∏_{k=2}^{n}(1 − 1/k) = 1/n; ∏_{k=2}^{n}(1 − 1/k^2) = (n + 1)/(2n)
+  * 2^n > 2n dla n > 2; n! > 2^n dla n ≥ 4; 3^n > 2n + 1 dla n > 1
+  * 3 \| n^3 − n; 6 \| 7^n − 1; 3 \| 2^{2n} − 1; 10 \| 3^n + 7^n dla nieparzystych n
+* ‼ Wykład 01c: w założeniu ma być 2^{2k} = 3m + 1, nie 3m − 1. ‼ Zbiór zadań: n^2 + 3n + 2 = (n + 1)(n + 2) dla n = 0 daje liczbę pierwszą 2, więc teza zachodzi dla n ≥ 1.
+
+## 4. Rekurencje
+
+### Pojęcia
+* **Relacja rekurencyjna rzędu k**: a_n = φ(n, a_{n−1}, …, a_{n−k}) dla n ≥ k; potrzeba k warunków początkowych. Rząd 1: a_n = φ(n, a_{n−1}), ciąg wyznacza a_0.
+* **Definicja rekurencyjna**: (P) krok początkowy, czyli pierwsze wyrazy; (R) reguła wyznaczająca kolejne wyrazy z poprzednich. Dla zbiorów dochodzi warunek końcowy (T): nic innego nie należy do zbioru.
+* **Forma jawna**: wzór, w którym a_n zależy tylko od n.
+* **Myślenie rekurencyjne**: załóż, że a_{n−1} (i wcześniejsze) są znane, i wyraź a_n, np. według ostatniego kroku lub ostatniej litery.
+
+### Wzory pomocnicze
+* Ciąg arytmetyczny: a_{n+1} = a_n + r, a_n = a_1 + (n − 1)r. Geometryczny: a_{n+1} = q·a_n, a_n = a_1·q^{n−1}.
+* 1 + 2 + … + n = n(n + 1)/2. a + ar + ar^2 + … + ar^{n−1} = a(1 − r^n)/(1 − r) dla r ≠ 1. ‼ Wykład 02 ma górną granicę sumy n zamiast n − 1.
+* † Gotowe rozwiązania rzędu 1:
+  * a_n = a_{n−1} + d ⇒ a_n = a_0 + nd; a_n = a_{n−1} + f(n) ⇒ a_n = a_0 + f(1) + f(2) + … + f(n)
+  * a_n = c·a_{n−1} ⇒ a_n = c^n·a_0; a_n = c·a_{n−1} + d, c ≠ 1 ⇒ a_n = c^n·a_0 + d(c^n − 1)/(c − 1)
+* **Metoda iteracyjna**: rozpisz kilka wyrazów bez upraszczania, odgadnij wzorzec, zsumuj (suma arytmetyczna lub geometryczna), sprawdź wynik indukcją.
+* Równanie kwadratowe ax^2 + bx + c = 0: Δ = b^2 − 4ac, x = (−b ± √Δ)/(2a). ‼ Wykład 02 pomija minus przy b. † Wzory Viète'a dla x^2 − Ax − B = 0: r_1 + r_2 = A, r_1·r_2 = −B.
+
+### Równanie liniowe jednorodne rzędu 2
+* a_n = A·a_{n−1} + B·a_{n−2}, gdzie A, B ∈ ℝ i B ≠ 0. **Równanie charakterystyczne**: x^2 − Ax − B = 0 (z podstawienia a_n = t^n i podzielenia przez t^{n−2}).
+* **Dwa różne pierwiastki** r_1 ≠ r_2: a_n = c_1·r_1^n + c_2·r_2^n.
+* **Jeden podwójny pierwiastek** r: a_n = c_1·r^n + c_2·n·r^n.
+* Stałe c_1, c_2 wyznacz z układu dla n = 0 i n = 1 (warunki a_0, a_1).
+* Np. s_n = s_{n−1} + 2s_{n−2}, s_0 = s_1 = 3: pierwiastki 2 i −1, s_n = 2^{n+1} + (−1)^n. s_n = 6s_{n−1} − 9s_{n−2}, s_0 = 1, s_1 = −3: pierwiastek 3, s_n = 3^n − 2n·3^n.
+* **Fibonacci**: F_0 = F_1 = 1, F_n = F_{n−1} + F_{n−2}; x^2 − x − 1 = 0, r_{1,2} = (1 ± √5)/2;
+> F_n = (1/√5)·(((1 + √5)/2)^{n+1} − ((1 − √5)/2)^{n+1}) ‼ wykład ma tu plus zamiast minusa
+* Ogólnie rząd p: x_n = c_1x_{n−1} + … + c_px_{n−p} wymaga p warunków x_0, …, x_{p−1}.
+
+### Rekurencje z wykładu i zadań
+* Wieże Hanoi: R_1 = 1, R_n = 2R_{n−1} + 1, R_n = 2^n − 1. Silnia: S_0 = 1, S_n = n·S_{n−1}.
+* **Dziel i zwyciężaj**: P_n = a·P_{n/b} + f(n). Wyszukiwanie binarne: P_n = P_{n/2} + 1, P_1 = 0, P_n = log_2 n. Sortowanie przez scalanie: P_n = 2P_{n/2} + n − 1 (n = 2^k), † P_n = n·log_2 n − n + 1.
+* Słowa nad {a, b, c} bez dwóch kolejnych a: s_n = 2s_{n−1} + 2s_{n−2}, s_0 = 1, s_1 = 3. † Nad alfabetem m liter: s_n = (m − 1)s_{n−1} + (m − 1)s_{n−2}.
+* Słowa nad {a, b, c} z parzystą liczbą a: t_n = t_{n−1} + 3^{n−1}, t_0 = 1, † t_n = (3^n + 1)/2. † Nad alfabetem m liter: t_n = (m − 2)t_{n−1} + m^{n−1}.
+* † Słowa nad {a, b, c} bez ab: s_n = 3s_{n−1} − s_{n−2}, s_0 = 1, s_1 = 3.
+* Schody krokami 1 lub 2: s_n = s_{n−1} + s_{n−2}, s_1 = 1, s_2 = 2. † Domino 1 × 2 w pudełku 2 × n: tak samo; z kostkami 2 × 2: k_n = k_{n−1} + 2k_{n−2}, k_1 = 1, k_2 = 3.
+* Podziały zbioru n-elementowego na 2 niepuste zbiory: p_n = 2p_{n−1} + 1, p_1 = 0, p_n = 2^{n−1} − 1. † Na 3 zbiory: q_n = 3q_{n−1} + p_{n−1}, q_n = (3^{n−1} − 2^n + 1)/2.
+* † Podciągi ciągu n różnych elementów: p_n = 2p_{n−1}, p_0 = 1, p_n = 2^n. Krawędzie grafu pełnego: κ_n = κ_{n−1} + n − 1, κ_1 = 0, κ_n = n(n − 1)/2.
+
+## 5. Kombinatoryka
+
+### Podstawowe zasady
+* **Prawo iloczynu**: jeśli operacja ma k kroków i krok i można wykonać na n_i sposobów niezależnie od poprzednich, to całą na n_1·n_2·…·n_k sposobów.
+* † **Prawo sumy**: dla rozłącznych przypadków liczby dodajemy; |A ∪ B| = |A| + |B|, gdy A ∩ B = ∅.
+| Wybór k z n | bez powtórzeń | z powtórzeniami |
+| kolejność ważna | V(n, k) = n!/(n − k)! | n^k |
+| kolejność nieważna | C(n, k) = n!/(k!(n − k)!) | C(n + k − 1, k) |
+* **Permutacja**: uporządkowanie n elementów (bijekcja S → S). P(n) = n!, 0! = 1.
+* **Wariacja bez powtórzeń**: uporządkowany wybór k różnych spośród n: V(n, k) = n(n − 1)…(n − k + 1) = n!/(n − k)!; V(n, n) = n!.
+* **Wariacja z powtórzeniami**: ciągi długości k z n symboli: n^k.
+* **Permutacje z powtórzeniami** (nierównoważne): n elementów w m grupach identycznych po n_1, …, n_m (n_1 + … + n_m = n):
+> n!/(n_1!·n_2!·…·n_m!) np. ABRAKADABRA: 11!/(5!·2!·2!)
+* **Kombinacja**: k-elementowy podzbiór zbioru n-elementowego: C(n, k) = (n nad k) = n!/(k!(n − k)!) = V(n, k)/k!.
+
+### Symbol Newtona
+* C(n, 0) = C(n, n) = 1; C(n, 1) = n; C(n, 2) = n(n − 1)/2.
+* **Symetria**: C(n, k) = C(n, n − k). **Wzór Pascala**: C(n, k) = C(n − 1, k − 1) + C(n − 1, k).
+* Σ_{k=0}^{n} C(n, k) = 2^n; Σ_{k=1}^{n} k·C(n, k) = n·2^{n−1}.
+* † Dwumian Newtona: (a + b)^n = Σ_{k=0}^{n} C(n, k)·a^k·b^{n−k}. Współczynnik wielomianowy: n!/(n_1!·…·n_m!).
+* Zbiór n-elementowy ma 2^n podzbiorów. Funkcja charakterystyczna χ_A: S → {0, 1}, χ_A(s) = 1 ⇔ s ∈ A, koduje podzbiór jako ciąg n bitów; podzbiory k-elementowe to ciągi z k jedynkami, jest ich C(n, k).
+
+### Zliczanie z warunkami
+* **Dopełnienie**: |A| = |U| − |A′|. Stosuj przy „co najmniej jeden”, „co najwyżej”, „nie sąsiadują”.
+* **Zasada włączeń i wyłączeń**:
+> |A ∪ B| = |A| + |B| − |A ∩ B|
+> |A ∪ B ∪ C| = |A| + |B| + |C| − |A ∩ B| − |A ∩ C| − |B ∩ C| + |A ∩ B ∩ C|
+* † Dla n zbiorów: sumujemy moce przecięć po j zbiorów ze znakiem (−1)^{j+1}, j = 1, …, n.
+* Liczb w {1, …, N} podzielnych przez d jest ⌊N/d⌋; podzielnych przez a i przez b (względnie pierwsze) jest ⌊N/(ab)⌋.
+* **Sklejanie**: elementy, które muszą stać obok siebie, traktuj jako jeden symbol; pomnóż przez liczbę ich ustawień wewnątrz bloku.
+* **Model luk** (elementy niesąsiadujące): m ustawionych elementów tworzy m + 1 luk; wybór luk dla k elementów: C(m + 1, k); dla rozróżnialnych pomnóż przez k! i m!.
+* † Okrągły stół (obroty nie zmieniają ustawienia): (n − 1)!. Drogi w kratce przy a ruchach w prawo i b w górę: C(a + b, a).
+* † Funkcje f: X → Y, |X| = k, |Y| = n: wszystkich n^k; różnowartościowych n!/(n − k)! (k ≤ n); bijekcji n! (k = n); surjekcji Σ_{j=0}^{n}(−1)^j·C(n, j)·(n − j)^k.
+
+### Kombinacje z powtórzeniami (gwiazdki i sztachety)
+* **Wielozbiór**: zbiór, w którym element może wystąpić wiele razy; {a, a, b} ≠ {a, b}.
+* Wybór k elementów z n rodzajów, z powtórzeniami (wielozbiór mocy k) = rozdanie k identycznych przedmiotów n osobom = liczba rozwiązań x_1 + … + x_n = k w liczbach całkowitych x_i ≥ 0:
+> C(n + k − 1, k) = C(n + k − 1, n − 1) (k gwiazdek, n − 1 sztachet, np. \*\*\*\|\*\|\*\*\*\*\*\|\|\*\*\* to 3, 1, 5, 0, 3)
+* † Dolne ograniczenia x_i ≥ a_i: podstaw y_i = x_i − a_i, czyli zmniejsz k o a_1 + … + a_n. Każde x_i ≥ 1: C(k − 1, n − 1).
+* † Górne ograniczenia x_i ≤ b: odejmij rozwiązania, w których któreś x_i ≥ b + 1 (dopełnienie, przy kilku zmiennych włączenia i wyłączenia).
+
+### Podziały zbioru
+* **Podział uporządkowany** zbioru n-elementowego na bloki o rozmiarach n_1, …, n_k (n_1 + … + n_k = n, bloki mają różne role):
+> n!/(n_1!·n_2!·…·n_k!) = C(n, n_1)·C(n − n_1, n_2)·…
+* **Podział nieuporządkowany**: dodatkowo podziel przez r! dla każdej grupy r bloków tej samej wielkości. Np. 10 elementów na bloki 4, 2, 2, 2: 10!/(4!·2!·2!·2!·3!).
+* 2n osób w n par: (2n)!/(2^n·n!). ‼ Zbiór zadań: 16 drużyn w 8 par to 16!/(8!·2^8), nie 15!/(8!·2^8).
+* † Wszystkie podziały zbioru n-elementowego na niepuste bloki (liczby Bella): 1, 2, 5, 15, 52 dla n = 1, …, 5. Na k niepustych bloków (Stirling): S(n, k) = S(n − 1, k − 1) + k·S(n − 1, k); S(n, 2) = 2^{n−1} − 1.
+
+### Zasada szufladkowa Dirichleta
+* n przedmiotów w k szufladach, n > k ⇒ w pewnej szufladzie jest więcej niż jeden przedmiot.
+* Funkcyjnie: |X| > |Y| ⇒ żadna funkcja f: X → Y nie jest różnowartościowa.
+* Uogólniona: |X| > k·|Y| ⇒ dla pewnego y ∈ Y przeciwobraz f^{−1}(y) ma więcej niż k elementów. † W pewnej szufladzie jest co najmniej ⌈n/k⌉ przedmiotów.
+* Szuflady w zadaniach: kolory, parzystość, reszty z dzielenia przez n (n klas), możliwe sumy, liczby znajomych (n − 1 możliwych wartości, bo 0 i n − 1 nie występują razem).
+* Pewność wylosowania: najgorszy przypadek + 1, np. para skarpet tego samego koloru przy k kolorach wymaga k + 1 skarpet.
+
+## 6. Relacje
+
+### Pojęcia
+* **Iloczyn kartezjański**: A × B = {(a, b) : a ∈ A ∧ b ∈ B}; (a, b) ≠ (b, a) dla a ≠ b; A × A = A^2. † |A × B| = |A|·|B|.
+* **Relacja binarna**: R ⊆ A × B; aRb oznacza (a, b) ∈ R. Relacja na zbiorze A: R ⊆ A^2. Relacja n-argumentowa: R ⊆ A_1 × … × A_n.
+* **Dziedzina**: {a ∈ A : ∃b (a, b) ∈ R}. **Obraz** (przeciwdziedzina): {b ∈ B : ∃a (a, b) ∈ R}.
+* Relacja pusta ∅, pełna A × A. † Identyczność I_A = {(a, a) : a ∈ A}; odwrotna R^{−1} = {(b, a) : (a, b) ∈ R}.
+* **Graf relacji**: strzałka a → b, gdy aRb; pętla, gdy aRa. **Macierz**: m_{ij} = 1 ⇔ (a_i, a_j) ∈ R, w przeciwnym razie 0.
+* Obraz elementu R[x] = {y : xRy}. † Relacja R ograniczona do B ⊆ A: R ∩ (B × B). Relacja **uniwersalna** na B: każde dwa elementy B są w relacji.
+
+### Własności relacji R ⊆ A^2
+| Własność | Definicja | Macierz |
+| zwrotna | ∀x xRx | same 1 na przekątnej |
+| przeciwzwrotna | ∀x ∼(xRx) | same 0 na przekątnej |
+| symetryczna | ∀x∀y(xRy → yRx) | M = M^T |
+| antysymetryczna | ∀x∀y(xRy ∧ yRx → x = y) | dla i ≠ j nie m_{ij} = m_{ji} = 1 |
+| przechodnia | ∀x∀y∀z(xRy ∧ yRz → xRz) | † M·M ≤ M (boolowsko) |
+| seryjna | ∀x∃y xRy | w każdym wierszu jest 1 |
+| euklidesowa | ∀x∀y∀z(xRy ∧ xRz → yRz) | |
+* Graf: zwrotna to pętla przy każdym wierzchołku; przeciwzwrotna to brak pętli; symetryczna to strzałka powrotna przy każdej strzałce; antysymetryczna to brak pary przeciwnych strzałek między różnymi wierzchołkami; przechodnia to strzałka x → z przy każdej drodze x → y → z.
+* Antysymetria równoważnie: ∀x∀y(x ≠ y ∧ xRy → ∼(yRx)).
+* Zwrotność i przeciwzwrotność wykluczają się na zbiorze niepustym (na ∅ zachodzą obie). Relacja może nie mieć żadnej z nich: A = {a, b}, R = {(a, a)}. Symetria i antysymetria nie wykluczają się (np. relacja identyczności). ‼ Zdanie z wykładu „każda relacja na niepustym zbiorze jest zwrotna albo przeciwzwrotna” jest fałszywe.
+* Euklidesowa: z xRy i xRz wynika yRz oraz zRy. **Twierdzenie**: jeśli R jest euklidesowa, to dla każdego x relacja R ograniczona do R[x] jest uniwersalna. Dowód: y, z ∈ R[x] ⇒ xRy ∧ xRz ⇒ yRz.
+* † Relacja zwrotna i euklidesowa jest relacją równoważności.
+
+### Domknięcie przechodnie
+* **R^+**: najmniejsza relacja przechodnia zawierająca R; (a, b) ∈ R^+ ⇔ istnieje droga a R x_1 R x_2 … R x_m R b (m ≥ 0).
+* † R^+ = R ∪ R^2 ∪ R^3 ∪ …, gdzie R^2 = {(a, c) : ∃b (aRb ∧ bRc)}; na zbiorze n-elementowym wystarczy do R^n. Np. (bycie rodzicem)^+ = bycie przodkiem.
+* Analogicznie domknięcie zwrotne R ∪ I_A i symetryczne R ∪ R^{−1}.
+
+### Relacja równoważności i podziały
+* **Relacja równoważności**: zwrotna, symetryczna i przechodnia. Np. =, równoległość prostych, urodziny tego samego dnia, przystawanie modulo n.
+* **Przystawanie modulo n**: x ≡ y (mod n) ⇔ n \| x − y ⇔ ∃k ∈ ℤ x − y = kn. Jest równoważnością: x − x = 0·n; y − x = (−k)n; x − y = kn i y − z = ln ⇒ x − z = (k + l)n.
+* **Klasa abstrakcji**: [a]_R = {x ∈ A : aRx}. **Przestrzeń ilorazowa**: A/R = {[a]_R : a ∈ A}.
+* † Własności klas: aRb ⇔ [a]_R = [b]_R; dwie klasy są równe albo rozłączne; suma wszystkich klas to A.
+* Mod 5: ℤ/R = {[0], [1], [2], [3], [4]}, [r] = {5k + r : k ∈ ℤ}. Mod 2: [0] liczby parzyste, [1] nieparzyste.
+* **Podział zbioru** (rozbicie, partycja) A: rodzina {A_i}_{i∈I} niepustych, parami rozłącznych zbiorów, których suma to A.
+* **Twierdzenie**: podział {A_i}_{i∈I} wyznacza relację równoważności xRy ⇔ ∃i ∈ I (x ∈ A_i ∧ y ∈ A_i), której klasami są bloki A_i; klasy abstrakcji każdej równoważności tworzą podział. Relacji równoważności na zbiorze n-elementowym jest tyle, ile podziałów: 1, 2, 5, 15, 52 dla n = 1, …, 5.
+* **Porządek częściowy**: zwrotny, antysymetryczny i przechodni (≤ na ℕ, ⊆). **Liniowy**: częściowy oraz ∀a∀b(aRb ∨ bRa). ‼ Wykład podaje < jako porządek liniowy; < nie jest zwrotna, poprawny przykład to ≤.
+* Relacja indukowana przez język L ⊆ Σ\* (zbiór zadań): u R_L v ⇔ ∀z ∈ Σ\* (uz ∈ L ⇔ vz ∈ L); jest równoważnością, indeks to liczba jej klas abstrakcji.
+
+### Liczba relacji na zbiorze n-elementowym
+| Relacje | Liczba | Uzasadnienie z macierzy |
+| wszystkie | 2^{n²} | n^2 dowolnych pól |
+| zwrotne | 2^{n² − n} | przekątna ustalona |
+| przeciwzwrotne | 2^{n² − n} | przekątna ustalona |
+| symetryczne | 2^{n(n+1)/2} | przekątna i pola nad nią |
+| antysymetryczne | 2^n·3^{n(n−1)/2} | przekątna dowolna, dla pary {i, j} trzy możliwości |
+| równoważności | 1, 2, 5, 15, 52 | liczba podziałów zbioru |
