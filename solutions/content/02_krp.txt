@@ -1,0 +1,186 @@
+= 2. Elementy logiki (KRP)
+
+Przyjmujemy $\N = \{0, 1, 2, \ldots\}$. Tam, gdzie odpowiedź zależy od tego, czy $0 \in \N$, zaznaczamy to osobno.
+
+== Syntaktyka KRP (tłumaczenia)
+
++ Zadanie 1
+Mając do dyspozycji stałe nazwowe $b$: Bolesław Chrobry, $m$: Mieszko I, funkcję $f(x)$: ojciec osoby $x$, oraz predykaty $Z(x)$: $x$ jest zielone, $D(x)$: $x$ jest z drewna, $M(x)$: $x$ jest z metalu, $P(x, y)$: $x$ jest przyczyną $y$, $L(x, y)$: $x$ lubi $y$, $LT(x, y, z)$: $x$ lubi $y$ w momencie $z$, $P(x)$: $x$ jest pączkiem, $x = y$: $x$ jest równe $y$ (lub $x$ jest $y$), wyrazić następujące zdania w języku KRP:
+- a) Wszystko jest zielone.
+- b) Niektóre rzeczy są z drewna.
+- c) Każda zielona rzecz jest z drewna.
+- d) Niektóre drewniane rzeczy nie są zielone.
+- e) Wszystko ma jakąś przyczynę.
+- f) Niektóre zielone rzeczy nie mają przyczyny.
+- g) Jeśli istnieje przyczyna wszystkiego, to wszystko ma jakąś przyczynę.
+- h) Jeśli wszystko ma jakąś przyczynę, to istnieje przyczyna wszystkiego.
+- i) Każda lubiana osoba odwzajemnia to uczucie.
+- j) Każda lubiana osoba też kogoś lubi.
+- k) (*) Każda lubiana osoba też kogoś lubi, ale bez odwzajemnienia.
+- l) Mieszko I jest ojcem Bolesława Chrobrego.
+- m) Każdy kogoś kiedyś lubił.
+- n) Nikt nikogo nigdy nie lubił.
+- o) Istnieje co najmniej jeden pączek.
+- p) Istnieje tylko jeden pączek.
+- q) Istnieją co najmniej dwa pączki.
+- r) Istnieją dokładnie dwa pączki.
+- s) Istnieją najwyżej dwa pączki.
+?
+Schematy tłumaczenia:
+- „Każde $A$ jest $B$”: $\forall x (A(x) \to B(x))$. Pod kwantyfikatorem ogólnym zwykle stoi implikacja.
+- „Niektóre $A$ są $B$”: $\exists x (A(x) \land B(x))$. Pod kwantyfikatorem szczegółowym zwykle stoi koniunkcja.
+- Kolejność kwantyfikatorów ma znaczenie: $\forall x \exists y$ („każdy ma swój”) to co innego niż $\exists y \forall x$ („jeden wspólny dla wszystkich”).
+- „Co najmniej dwa”: dwa różne obiekty. „Dokładnie jeden”: istnieje $x$ i każdy inny obiekt z tą własnością jest równy $x$. „Najwyżej dwa”: z każdych trzech obiektów pewne dwa są równe.
+!
+W punktach e) do h) zapis $P(y, x)$ czytamy: „$y$ jest przyczyną $x$”.
+- a) $\forall x \, Z(x)$
+- b) $\exists x \, D(x)$
+- c) $\forall x \, (Z(x) \to D(x))$
+- d) $\exists x \, (D(x) \land \neg Z(x))$
+- e) $\forall x \exists y \, P(y, x)$
+- f) $\exists x \, (Z(x) \land \neg \exists y \, P(y, x))$
+- g) $\exists y \forall x \, P(y, x) \to \forall x \exists y \, P(y, x)$ (to jest prawo logiki, zob. zadanie 4c)
+- h) $\forall x \exists y \, P(y, x) \to \exists y \forall x \, P(y, x)$ (to nie jest prawo logiki)
+- i) $\forall x \forall y \, (L(x, y) \to L(y, x))$
+- j) $\forall y \, (\exists x \, L(x, y) \to \exists z \, L(y, z))$
+- k) $\forall y \, (\exists x \, L(x, y) \to \exists z \, (L(y, z) \land \neg L(z, y)))$, czyli każdy lubiany lubi kogoś, kto jego nie lubi.
+- l) $m = f(b)$
+- m) $\forall x \exists y \exists z \, LT(x, y, z)$
+- n) $\neg \exists x \exists y \exists z \, LT(x, y, z)$, równoważnie $\forall x \forall y \forall z \, \neg LT(x, y, z)$
+- o) $\exists x \, P(x)$
+- p) $\exists x \, (P(x) \land \forall y \, (P(y) \to y = x))$
+- q) $\exists x \exists y \, (P(x) \land P(y) \land \neg(x = y))$
+- r) $\exists x \exists y \, (P(x) \land P(y) \land \neg(x = y) \land \forall z \, (P(z) \to (z = x \lor z = y)))$
+- s) $\forall x \forall y \forall z \, ((P(x) \land P(y) \land P(z)) \to (x = y \lor x = z \lor y = z))$
+
+== Semantyka KRP (spełnialność, modele)
+
++ Zadanie 2
+Podaj wartości logiczne następujących wyrażeń, gdzie dziedziną jest zbiór $\N$:
+- (a) $\forall m \exists n (2n = m)$, (b) $\exists n \forall m (2m = n)$, (c) $\forall m \exists n (2m = n)$, (d) $\exists n \forall m (2m = n)$,
+- (e) $\forall m \forall n \neg(2n = m)$, (e′) $\neg \exists m \exists n (2n = m)$, (f) $\forall n \exists m (n < m)$, (g) $\exists m \forall n (n < m)$.
+
+Podaj wartości logiczne następujących wyrażeń, gdzie dziedziną jest zbiór $\R$:
+- (a) $\forall x \exists y (xy = 1)$, (b) $\exists y \forall x (xy = 1)$, (c) $\exists x \exists y (xy = 1)$, (d) $\forall x \forall y [(x + y)^2 = x^2 + y^2]$,
+- (e) $\forall x \exists y [(x + y)^2 = x^2 + y^2]$, (f) $\exists y \forall x [(x + y)^2 = x^2 + y^2]$,
+- (g) $\exists x \exists y [(x + 2y = 4) \land (2x - y = 2)]$, (h) $\exists x \exists y [x^2 + y^2 + 1 = 2xy]$.
+?
+Aby obalić $\forall$, wystarczy jeden kontrprzykład. Aby wykazać $\exists$, wystarczy jeden przykład. Przy $\forall x \exists y$ wolno dobrać $y$ zależnie od $x$, przy $\exists y \forall x$ jedno $y$ musi działać dla wszystkich $x$. Przydatne: $(x + y)^2 = x^2 + 2xy + y^2$ oraz $x^2 - 2xy + y^2 = (x - y)^2 \ge 0$.
+!
+**Dziedzina $\N$.**
+- (a) Fałsz: dla $m = 1$ nie ma $n \in \N$ z $2n = 1$.
+- (b) Fałsz: dla $m = 0$ i $m = 1$ musiałoby być $n = 0$ i $n = 2$ jednocześnie.
+- (c) Prawda: dla każdego $m$ bierzemy $n = 2m$.
+- (d) Fałsz: to samo zdanie co (b) z przemianowanymi zmiennymi.
+- (e) Fałsz: dla $m = 2$, $n = 1$ mamy $2n = m$.
+- (e′) Fałsz: zdanie jest równoważne (e) na mocy prawa de Morgana dla kwantyfikatorów.
+- (f) Prawda: $m = n + 1$.
+- (g) Fałsz: dla $n = m$ nie zachodzi $n < m$; żadna liczba nie jest większa od wszystkich, w tym od siebie.
+
+**Dziedzina $\R$.**
+- (a) Fałsz: dla $x = 0$ mamy $xy = 0 \ne 1$.
+- (b) Fałsz: jak wyżej, $x = 0$ psuje każde $y$.
+- (c) Prawda: $x = y = 1$.
+- (d) Fałsz: $x = y = 1$ daje $4 \ne 2$. Równość zachodzi tylko, gdy $2xy = 0$.
+- (e) Prawda: $y = 0$.
+- (f) Prawda: $y = 0$ działa dla każdego $x$.
+- (g) Prawda: z pierwszego równania $x = 4 - 2y$, po podstawieniu $8 - 5y = 2$, więc $y = \frac{6}{5}$, $x = \frac{8}{5}$.
+- (h) Fałsz: równanie to $(x - y)^2 = -1$, a kwadrat liczby rzeczywistej jest nieujemny. (W liczbach zespolonych rozwiązanie by istniało.)
+
++ Zadanie 3
+Określ prawdziwość poniższych zdań.
+- (a) $\exists_{x < 0} (x^2 > 1000)$,
+- (b) $\forall_{x \in \Z \setminus \{0\}} \exists_{y \in \Z \setminus \{0\}} (xy = 1)$,
+- (c) $\exists_{b \in \N} \forall_{a \in \N} (a + b = a)$,
+- (d) $\forall_{x \in \Q} [x \ne 0 \to \exists_{y \in \Q} (xy = 1)]$,
+- (e) $\exists_{x \in \R} \forall_{y \in \R} \exists_{z \in \R} (z = y^2 \land xyz = 1)$.
+?
+Kwantyfikator ograniczony: $\exists_{x \in A} \varphi$ znaczy $\exists x (x \in A \land \varphi)$, a $\forall_{x \in A} \varphi$ znaczy $\forall x (x \in A \to \varphi)$. Zastanów się, które liczby mają odwrotność w danym zbiorze i czy istnieje element neutralny dodawania. W (e) sprawdź „złośliwą” wartość $y$.
+!
+- (a) **Prawda:** $x = -100$ daje $x^2 = 10000 > 1000$.
+- (b) **Fałsz:** dla $x = 2$ jedyną liczbą z $2y = 1$ jest $y = \frac{1}{2} \notin \Z$. Odwrotność w $\Z$ mają tylko $\pm 1$.
+- (c) **Prawda** przy $0 \in \N$: $b = 0$ jest elementem neutralnym dodawania. Gdyby $\N = \{1, 2, \ldots\}$, zdanie byłoby fałszywe, bo $a + b > a$ dla $b \ge 1$.
+- (d) **Prawda:** dla $x \ne 0$ bierzemy $y = \frac{1}{x} \in \Q$.
+- (e) **Fałsz:** dla dowolnego $x$ weźmy $y = 0$. Wtedy $z = 0$ i $xyz = 0 \ne 1$.
+
++ Zadanie 4
+Poniższe wyrażenia są prawami rachunku kwantyfikatorów. Podaj przykłady na to, że implikacji nie można zastąpić równoważnościami. Czyli podaj kontrprzykłady implikacji przeciwnych.
+- (a) $\models [(\forall x P(x)) \lor (\forall x Q(x))] \to [\forall x (P(x) \lor Q(x))]$,
+- (b) $\models [\exists x (P(x) \land Q(x))] \to [(\exists x P(x)) \land (\exists x Q(x))]$,
+- (c) $\models [\exists x \forall y \varphi(x, y)] \to [\forall y \exists x \varphi(x, y)]$ (prawo przestawiania kwantyfikatorów).
+?
+Kontrprzykład to interpretacja: dziedzina oraz znaczenie predykatów, w której implikacja odwrotna ma prawdziwy poprzednik i fałszywy następnik. Dobra dziedzina to $\N$ z predykatami „parzysta” i „nieparzysta”, a dla (c) relacja porządku $<$ lub $>$.
+!
+Najpierw krótko, dlaczego implikacje są prawami. W (a), jeśli wszystkie $x$ mają $P$ (lub wszystkie mają $Q$), to każdy $x$ ma $P$ lub $Q$. W (b) świadek $x$ z $P(x) \land Q(x)$ jest świadkiem dla obu członów. W (c) jeden $x_0$ działający dla wszystkich $y$ jest dobrym wyborem dla każdego $y$.
+
+Kontrprzykłady dla implikacji odwrotnych (dziedzina $\N$, $P(x)$: „$x$ jest parzysta”, $Q(x)$: „$x$ jest nieparzysta”):
+- (a) $\forall x (P(x) \lor Q(x))$ jest prawdą, bo każda liczba jest parzysta lub nieparzysta. Natomiast $\forall x P(x)$ i $\forall x Q(x)$ są fałszywe, więc fałszywa jest ich alternatywa.
+- (b) $(\exists x P(x)) \land (\exists x Q(x))$ jest prawdą (np. 2 i 3), ale $\exists x (P(x) \land Q(x))$ jest fałszem, bo żadna liczba nie jest jednocześnie parzysta i nieparzysta.
+- (c) Niech $\varphi(x, y)$: „$x > y$” w $\N$. Wtedy $\forall y \exists x (x > y)$ jest prawdą (np. $x = y + 1$), a $\exists x \forall y (x > y)$ jest fałszem, bo dla $y = x$ nie zachodzi $x > x$.
+
++ Zadanie 10
+Weźmy zdanie $\forall m \exists n [m + n = 7]$. (a) Czy to zdanie jest prawdziwe, jeśli każdą z dziedzin jest zbiór $\N$? (b) Czy to zdanie jest prawdziwe, jeśli każdą z dziedzin jest zbiór $\Z$?
+?
+Dla danego $m$ jedynym kandydatem jest $n = 7 - m$. Sprawdź, czy ten kandydat zawsze należy do dziedziny.
+!
+Dla danego $m$ jedynym rozwiązaniem jest $n = 7 - m$.
+- (a) **Fałsz:** dla $m = 8$ potrzebne byłoby $n = -1 \notin \N$.
+- (b) **Prawda:** $7 - m \in \Z$ dla każdego $m \in \Z$.
+
++ Zadanie 11
+Powtórz ćwiczenie 10 dla zdania $\forall n \exists m [m + 1 = n]$.
+?
+Kandydatem jest $m = n - 1$. Czy istnieje element dziedziny, który nie ma poprzednika?
+!
+- (a) $\N$: **fałsz.** Dla $n = 0$ potrzebne byłoby $m = -1 \notin \N$ (przy $\N = \{1, 2, \ldots\}$ problemem jest $n = 1$, bo $m = 0 \notin \N$). Najmniejszy element $\N$ nie ma poprzednika.
+- (b) $\Z$: **prawda**, $m = n - 1 \in \Z$.
+
++ Zadanie 12
+Weźmy zdanie $\forall x \exists y [(x^2 + 1) y = 1]$. (a) Czy to zdanie jest prawdziwe, jeśli każdą z dziedzin jest zbiór $\N$? (b) Czy to zdanie jest prawdziwe, jeśli każdą z dziedzin jest zbiór $\Q$? (c) Czy to zdanie jest prawdziwe, jeśli każdą z dziedzin jest zbiór $\R$?
+?
+Jedynym kandydatem jest $y = \frac{1}{x^2 + 1}$, a mianownik nigdy nie jest zerem. Sprawdź, w którym zbiorze ten ułamek zawsze leży.
+!
+Ponieważ $x^2 + 1 \ge 1 > 0$, jedynym rozwiązaniem jest $y = \frac{1}{x^2 + 1}$.
+- (a) $\N$: **fałsz.** Dla $x = 1$ mamy $2y = 1$, a $\frac{1}{2} \notin \N$.
+- (b) $\Q$: **prawda.** Dla $x \in \Q$ także $x^2 + 1 \in \Q$ i jest niezerowe, więc jego odwrotność należy do $\Q$.
+- (c) $\R$: **prawda**, z tego samego powodu.
+
++ Zadanie 5
+Mając do dyspozycji język arytmetyki z równością $\{0, s, +, \times, <, =\}$, wyrazić następujące własności oraz zdania:
+- a) Każda liczba jest sobie równa.
+- b) $P(x)$: $x$ jest liczbą pierwszą.
+- c) $Q(x)$: $x$ jest liczbą parzystą.
+- d) $D(x, y)$: $x$ dzieli $y$ (bez reszty).
+- e) $R(x)$: $x$ jest liczbą nieparzystą.
+- f) Jest nieskończenie wiele liczb pierwszych.
+- g) Każda liczba parzysta większa od 2 jest sumą dwóch liczb pierwszych (hipoteza Goldbacha).
+?
+Liczby zapisujemy przez następnik: $1 = s(0)$, $2 = s(s(0))$. „Parzysta” to „równa $y + y$ dla pewnego $y$”, „dzieli” to „istnieje iloraz”. „Nieskończenie wiele” wyrażamy jako „nad każdą liczbą jest jeszcze jedna taka liczba”. Na zajęciach pokazano wzór na liczbę pierwszą: $P(x) \equiv x > s(0) \land \forall y \forall z (y \times z = x \to (y = s(0) \lor z = s(0)))$.
+!
+- a) $\forall x \, (x = x)$
+- b) $P(x) \equiv s(0) < x \land \forall y \forall z \, (y \times z = x \to (y = s(0) \lor z = s(0)))$. Równoważnie: $s(0) < x \land \neg \exists y \exists z \, (s(0) < y \land s(0) < z \land y \times z = x)$.
+- c) $Q(x) \equiv \exists y \, (x = y + y)$
+- d) $D(x, y) \equiv \exists z \, (y = x \times z)$
+- e) $R(x) \equiv \exists y \, (x = s(y + y))$, albo krócej $R(x) \equiv \neg Q(x)$.
+- f) $\forall x \exists y \, (x < y \land P(y))$, gdzie $P$ rozwijamy według punktu b).
+- g) $\forall x \, ((Q(x) \land s(s(0)) < x) \to \exists y \exists z \, (P(y) \land P(z) \land x = y + z))$
+
++ Zadanie 6
+Mając do dyspozycji język teorii mnogości z równością, czyli $\{\in, =\}$, oraz uniwersum dyskursu składające się z samych zbiorów, wyrazić następujące własności oraz zdania:
+- a) $P(x)$: $x$ jest zbiorem pustym.
+- b) Istnieje tylko jeden zbiór pusty.
+- c) $P(x, y)$: $x$ jest podzbiorem $y$.
+- d) $S(x, y)$: suma zbiorów $x$ oraz $y$.
+- e) $W(x, y)$: część wspólna zbiorów $x$ oraz $y$.
+- f) Każdy zbiór ma swój zbiór potęgowy.
+- g) Istnieją tylko zbiory.
+?
+Wszystko wyrażamy przez należenie. Dwa zbiory są równe, gdy mają te same elementy. „Suma” i „część wspólna” to nie predykaty, lecz operacje: wyrażamy je jako relację trójargumentową „$z$ jest sumą $x$ i $y$”, opisując warunek na dowolny element $t$ zbioru $z$. Zbiór potęgowy $x$ to zbiór, którego elementami są dokładnie podzbiory $x$.
+!
+- a) $P(x) \equiv \forall y \, \neg(y \in x)$
+- b) $\exists x \, (\forall y \, \neg(y \in x) \land \forall z \, (\forall y \, \neg(y \in z) \to z = x))$
+- c) $P(x, y) \equiv \forall z \, (z \in x \to z \in y)$
+- d) „$z$ jest sumą $x$ i $y$”: $S(x, y, z) \equiv \forall t \, (t \in z \equiv (t \in x \lor t \in y))$. Istnienie sumy: $\forall x \forall y \exists z \, S(x, y, z)$.
+- e) „$z$ jest częścią wspólną $x$ i $y$”: $W(x, y, z) \equiv \forall t \, (t \in z \equiv (t \in x \land t \in y))$.
+- f) $\forall x \exists y \forall z \, (z \in y \equiv \forall t \, (t \in z \to t \in x))$
+- g) Skoro uniwersum z założenia składa się z samych zbiorów, każdy obiekt jest zbiorem i zdanie to jest prawdziwe w każdym modelu. W języku $\{\in, =\}$ wyraża je dowolna tautologia, np. $\forall x \, (x = x)$. Nie da się tu napisać nic mocniejszego, bo język nie ma predykatu „jest zbiorem”, którym można by odróżnić zbiory od innych obiektów.

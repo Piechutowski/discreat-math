@@ -1,0 +1,489 @@
+= 8. Grafy
+
+W zestawie ćwiczeń ten dział ma numer 7. Oznaczenia i fakty używane w rozwiązaniach:
+- $\deg(v)$ to stopień wierzchołka $v$, czyli liczba końców krawędzi w $v$. Pętla zwiększa stopień o 2.
+- Lemat o uściskach dłoni: $\sum_{v \in V} \deg(v) = 2|E|$. Wniosek: liczba wierzchołków stopnia nieparzystego jest parzysta.
+- Droga długości $k$ to ciąg $v_0, e_1, v_1, e_2, \dots, e_k, v_k$, w którym krawędź $e_i$ łączy $v_{i-1}$ z $v_i$. Droga prosta nie powtarza krawędzi. Cykl to droga zamknięta ($v_k = v_0$, $k \ge 1$) bez powtórzonych krawędzi, w której poza $v_0 = v_k$ żaden wierzchołek się nie powtarza.
+- Jeśli $A$ jest macierzą sąsiedztwa grafu, to $(A^k)_{ij}$ jest liczbą dróg długości $k$ z $v_i$ do $v_j$.
+- Twierdzenie Eulera: graf spójny ma cykl Eulera (graf eulerowski) wtedy i tylko wtedy, gdy wszystkie jego wierzchołki mają stopień parzysty. Ma drogę Eulera, która nie jest zamknięta (graf pół-eulerowski), wtedy i tylko wtedy, gdy ma dokładnie dwa wierzchołki stopnia nieparzystego. Droga ta zaczyna się i kończy w tych wierzchołkach.
+- Graf hamiltonowski ma cykl przechodzący przez każdy wierzchołek dokładnie raz. Graf pół-hamiltonowski ma drogę Hamiltona, ale nie ma cyklu Hamiltona.
+- $K_n$ to graf pełny, $K_{n,m}$ pełny graf dwudzielny, a $Q_k$ kostka: wierzchołki to ciągi zerojedynkowe długości $k$, krawędź łączy ciągi różniące się na dokładnie jednej pozycji.
+- Dopełnienie $G^c$ grafu prostego $G$ ma te same wierzchołki i krawędź między $v \ne w$ dokładnie wtedy, gdy w $G$ jej nie ma.
+
+**Twierdzenie Orego** (ramka z zestawu). Załóżmy, że graf $G$ nie ma pętli ani krawędzi wielokrotnych i $|V(G)| = n \ge 3$. Jeśli $\deg(v) + \deg(w) \ge n$ dla każdej pary wierzchołków $v$ i $w$ niepołączonych krawędzią, to graf $G$ jest hamiltonowski. Szczególny przypadek to twierdzenie Diraca: wystarczy, że $\deg(v) \ge n/2$ dla każdego $v$.
+
+== Reprezentacje grafów
+
++ Zadanie 1
+Narysuj graf $G$, którego zbiorem wierzchołków jest $V(G) = \{v_1, v_2, v_3, v_4\}$, a poniżej jest macierz sąsiedztwa tego grafu. Element w wierszu $v_i$ i kolumnie $v_j$ to liczba krawędzi od $v_i$ do $v_j$ (np. od $v_2$ do $v_3$ prowadzą 2 krawędzie).
+| $M$ | $v_1$ | $v_2$ | $v_3$ | $v_4$ |
+| $v_1$ | 1 | 1 | 1 | 3 |
+| $v_2$ | 1 | 0 | 2 | 0 |
+| $v_3$ | 1 | 2 | 2 | 0 |
+| $v_4$ | 3 | 0 | 0 | 0 |
+?
+Macierz jest symetryczna, więc graf jest nieskierowany. Dla $i \ne j$ element $m_{ij}$ to liczba krawędzi równoległych między $v_i$ i $v_j$, a element $m_{ii}$ na przekątnej to liczba pętli przy $v_i$. Na koniec sprawdź lemat o uściskach dłoni (pętla daje 2 do stopnia).
+!
+Odczytujemy krawędzie z górnego trójkąta macierzy i z przekątnej:
+- pętle: jedna przy $v_1$, dwie przy $v_3$,
+- $v_1 v_2$: 1 krawędź, $v_1 v_3$: 1 krawędź, $v_1 v_4$: 3 krawędzie, $v_2 v_3$: 2 krawędzie, $v_2 v_4$ i $v_3 v_4$: brak.
+
+@rys 240 170
+w a 40 125 w $v_1$
+w b 190 125 e $v_2$
+w c 190 45 e $v_3$
+w d 40 45 s $v_4$
+p a 90
+k a b 0
+k a c 0
+k a d 0
+k a d 24
+k a d -24
+k b c 14
+k b c -14
+p c -70
+p c 200
+@
+
+Stopnie: $\deg(v_1) = 2 + 1 + 1 + 3 = 7$, $\deg(v_2) = 1 + 2 = 3$, $\deg(v_3) = 1 + 2 + 2 \cdot 2 = 7$, $\deg(v_4) = 3$. Suma stopni to $20 = 2 \cdot 10$, a krawędzi jest $3 + 1 + 1 + 3 + 2 = 10$, więc wszystko się zgadza.
+
++ Zadanie 2
+Narysuj graf $G$, który jest grafem skierowanym i ma zbiór wierzchołków $V(G) = \{v_1, v_2, v_3, v_4\}$ oraz zbiór krawędzi określony relacją sąsiedztwa $E(G) = R = \{(v_1, v_1), (v_2, v_2), (v_1, v_2), (v_2, v_1), (v_2, v_3), (v_3, v_4)\}$.
+?
+Każda para $(a, b) \in R$ to jedna krawędź skierowana (strzałka) od $a$ do $b$. Para $(a, a)$ to pętla. Pary $(v_1, v_2)$ i $(v_2, v_1)$ to dwie różne strzałki w przeciwnych kierunkach.
+!
+@rys 280 150
+w a 40 100 w $v_1$
+w b 150 100 e $v_2$
+w c 150 30 w $v_3$
+w d 250 30 e $v_4$
+ps a 120
+ps b 60
+s a b 16
+s b a 16
+s b c 0
+s c d 0
+@
+
+Stopnie wyjściowe i wejściowe: $v_1$: wychodzą 2, wchodzą 2; $v_2$: wychodzą 3, wchodzą 2; $v_3$: wychodzi 1, wchodzi 1; $v_4$: wychodzi 0, wchodzi 1. Obie sumy są równe $6 = |E|$, bo każda strzałka ma jeden początek i jeden koniec.
+
++ Zadanie 3
+Podane są grafy 1 oraz 2. Podaj formalną reprezentację podanych grafów, określając zbiór wierzchołków $V(G)$, zbiór krawędzi $E(G)$ oraz tabelę funkcji $f$ przypisującej każdej krawędzi jej końce. Podaj też macierze sąsiedztwa tych grafów.
+
+Graf 1:
+@rys 260 110
+w a 30 85 s $v_1$
+w b 160 85 s $v_2$
+w d 230 85 s $v_4$
+w c 95 35 w $v_3$
+k a b 0 $e_1$
+k a c 0 $e_2$
+p c -20 $e_3$
+@
+
+Graf 2 (skierowany):
+@rys 260 170
+w a 30 100 w $v_1$
+w b 110 25 s $v_2$
+w c 110 145 n $v_3$
+w d 200 110 n $v_4$
+s b a 0 $e_1$
+s b c 16 $e_2$
+s c b 16 $e_3$
+s b d 0 $e_4$
+ps d -20 $e_5$
+@
+?
+Graf to trójka $(V, E, f)$. W grafie nieskierowanym $f(e)$ to zbiór końców krawędzi (jedno lub dwuelementowy), w skierowanym para uporządkowana (początek, koniec). W macierzy sąsiedztwa grafu skierowanego element $(i, j)$ liczy strzałki od $v_i$ do $v_j$; w nieskierowanym macierz jest symetryczna, a pętla daje 1 na przekątnej.
+!
+**Graf 1.** $V = \{v_1, v_2, v_3, v_4\}$, $E = \{e_1, e_2, e_3\}$.
+| $e$ | $e_1$ | $e_2$ | $e_3$ |
+| $f(e)$ | $\{v_1, v_2\}$ | $\{v_1, v_3\}$ | $\{v_3\}$ |
+
+Macierz sąsiedztwa:
+| | $v_1$ | $v_2$ | $v_3$ | $v_4$ |
+| $v_1$ | 0 | 1 | 1 | 0 |
+| $v_2$ | 1 | 0 | 0 | 0 |
+| $v_3$ | 1 | 0 | 1 | 0 |
+| $v_4$ | 0 | 0 | 0 | 0 |
+
+Wierzchołek $v_4$ jest izolowany (wiersz i kolumna zer).
+
+**Graf 2.** $V = \{v_1, v_2, v_3, v_4\}$, $E = \{e_1, e_2, e_3, e_4, e_5\}$.
+| $e$ | $e_1$ | $e_2$ | $e_3$ | $e_4$ | $e_5$ |
+| $f(e)$ | $(v_2, v_1)$ | $(v_2, v_3)$ | $(v_3, v_2)$ | $(v_2, v_4)$ | $(v_4, v_4)$ |
+
+Macierz sąsiedztwa (wiersz to początek, kolumna to koniec):
+| | $v_1$ | $v_2$ | $v_3$ | $v_4$ |
+| $v_1$ | 0 | 0 | 0 | 0 |
+| $v_2$ | 1 | 0 | 1 | 1 |
+| $v_3$ | 0 | 1 | 0 | 0 |
+| $v_4$ | 0 | 0 | 0 | 1 |
+
+== Lemat o uściskach dłoni i liczba dróg
+
++ Zadanie 4
+Narysuj graf z podanymi własnościami lub udowodnij, że taki graf nie istnieje.
+- (a) Graf zawierający 4 wierzchołki o stopniach 1, 1, 3, 3.
+- (b) Graf zawierający 4 wierzchołki o stopniach 1, 1, 2, 3.
+?
+Najpierw lemat o uściskach dłoni: suma stopni musi być parzysta. Gdy jest parzysta, sprawdź osobno graf prosty (w grafie prostym o 4 wierzchołkach stopień 3 oznacza sąsiedztwo ze wszystkimi) i multigraf z krawędziami wielokrotnymi.
+!
+(a) Suma stopni to $8$, więc lemat nie wyklucza grafu. **Grafu prostego nie ma:** dwa wierzchołki stopnia 3 byłyby połączone z każdym innym, więc każdy z dwóch pozostałych wierzchołków miałby stopień co najmniej 2. **Multigraf istnieje:** wierzchołki $a, b$ stopnia 3 i $c, d$ stopnia 1, krawędzie: dwie równoległe $ab$ oraz $ac$ i $bd$. Wtedy $\deg(a) = \deg(b) = 3$, $\deg(c) = \deg(d) = 1$.
+
+@rys 200 80
+w a 70 40 n $a$
+w b 130 40 n $b$
+w c 15 40 w $c$
+w d 185 40 e $d$
+k a b 12
+k a b -12
+k c a 0
+k b d 0
+@
+
+(b) Suma stopni to $1 + 1 + 2 + 3 = 7$, liczba nieparzysta. Z lematu o uściskach dłoni suma stopni wynosi $2|E|$, więc taki graf (nawet z pętlami i krawędziami wielokrotnymi) **nie istnieje**.
+
++ Zadanie 5
+- (a) Zrób rysunki wszystkich pięciu grafów regularnych o czterech wierzchołkach, z których każdy ma stopień 2.
+- (b) Zrób rysunki wszystkich grafów regularnych o czterech wierzchołkach, z których każdy ma stopień 3 i nie ma pętli i krawędzi wielokrotnych.
+- (c) Zrób rysunki wszystkich grafów regularnych o pięciu wierzchołkach, z których każdy ma stopień 3.
+?
+(a) Graf 2-regularny jest sumą rozłącznych cykli, przy czym pętla to cykl długości 1, a dwie krawędzie równoległe to cykl długości 2. Rozłóż liczbę 4 na sumę długości cykli. (b) W grafie prostym o 4 wierzchołkach stopień 3 to sąsiedztwo ze wszystkimi. (c) Lemat o uściskach dłoni.
+!
+(a) Każdy wierzchołek ma dwa końce krawędzi, więc składowe są cyklami. Długości cykli sumują się do 4: $4$, $3 + 1$, $2 + 2$, $2 + 1 + 1$, $1 + 1 + 1 + 1$. Daje to dokładnie pięć grafów (z dokładnością do izomorfizmu):
+
+@rys 445 130
+w a1 12 40 c
+w a2 55 40 c
+w a3 55 85 c
+w a4 12 85 c
+k a1 a2 0
+k a2 a3 0
+k a3 a4 0
+k a4 a1 0
+t 34 8 (1) $C_4$
+w b1 92 40 c
+w b2 135 40 c
+w b3 113 80 c
+w b4 160 60 c
+k b1 b2 0
+k b2 b3 0
+k b3 b1 0
+p b4 90
+t 126 8 (2) $C_3$ + pętla
+w c1 200 40 c
+w c2 200 85 c
+w c3 238 40 c
+w c4 238 85 c
+k c1 c2 10
+k c1 c2 -10
+k c3 c4 10
+k c3 c4 -10
+t 219 8 (3)
+w d1 275 40 c
+w d2 275 85 c
+w d3 305 40 c
+w d4 305 85 c
+k d1 d2 10
+k d1 d2 -10
+p d3 0
+p d4 0
+t 290 8 (4)
+w e1 370 45 c
+w e2 370 80 c
+w e3 415 45 c
+w e4 415 80 c
+p e1 -90
+p e2 90
+p e3 -90
+p e4 90
+t 392 8 (5)
+@
+
+(b) W grafie prostym o 4 wierzchołkach stopień 3 oznacza, że wierzchołek jest połączony z trzema pozostałymi. Jedyny taki graf to $K_4$ (6 krawędzi).
+
+(c) Suma stopni wynosiłaby $5 \cdot 3 = 15$, a musi być parzysta ($2|E|$). Taki graf **nie istnieje**, więc nie ma czego rysować.
+
++ Zadanie 6
+Nieskierowany, 6-regularny graf $G$ ma 27 krawędzi. Ile wierzchołków zawiera $G$?
+?
+Lemat o uściskach dłoni dla grafu $k$-regularnego o $n$ wierzchołkach: $k \cdot n = 2|E|$.
+!
+$6n = 2 \cdot 27 = 54$, więc $n = 9$.
+
++ Zadanie 7
+Graf $G$ zawiera wierzchołki o stopniach 0, 2, 2, 3 oraz 9. Ile krawędzi ma $G$?
+?
+$|E| = \frac{1}{2} \sum \deg(v)$. Stopień 9 przy pięciu wierzchołkach jest możliwy, bo graf może mieć pętle i krawędzie wielokrotne.
+!
+$\sum \deg(v) = 0 + 2 + 2 + 3 + 9 = 16$, więc $|E| = 8$.
+
++ Zadanie 8
+Czy jest możliwe, aby w grupie 15 osób każda osoba miała dokładnie 5 przyjaciół w tej grupie? (Zakładamy, że przyjaźń jest relacją symetryczną: jeśli $x$ jest przyjacielem $y$, to $y$ jest przyjacielem $x$.) Uzasadnij swoją odpowiedź.
+?
+Zbuduj graf: osoby to wierzchołki, przyjaźnie to krawędzie. Policz sumę stopni.
+!
+**Nie.** W grafie przyjaźni suma stopni wynosiłaby $15 \cdot 5 = 75$, liczbę nieparzystą, a z lematu o uściskach dłoni musi być równa $2|E|$. Inaczej: liczba osób z nieparzystą liczbą przyjaciół musi być parzysta, a tu jest ich 15.
+
++ Zadanie 9
+- (a) Graf o 21 krawędziach ma 7 wierzchołków stopnia 1, 3 wierzchołki stopnia 2, 7 wierzchołków stopnia 3, a pozostałe wierzchołki mają stopień 4. Ile ma on wierzchołków?
+- (b) Jaka byłaby odpowiedź w ćwiczeniu (a), gdyby graf miał też 6 wierzchołków stopnia 0?
+
+W zestawie to zadanie występuje dwa razy.
+?
+Niech $x$ oznacza liczbę wierzchołków stopnia 4. Zapisz lemat o uściskach dłoni jako równanie z niewiadomą $x$. Wierzchołki stopnia 0 nie zmieniają sumy stopni.
+!
+(a) $7 \cdot 1 + 3 \cdot 2 + 7 \cdot 3 + 4x = 2 \cdot 21$, czyli $34 + 4x = 42$ i $x = 2$. Wierzchołków jest $7 + 3 + 7 + 2 = 19$.
+
+(b) Wierzchołki stopnia 0 nie wnoszą nic do sumy stopni, więc nadal $x = 2$, a wierzchołków jest $19 + 6 = 25$.
+
++ Zadanie 8.1
+Załóżmy, że wszystkie wierzchołki grafu $G$ mają stopień $p$, gdzie $p$ jest liczbą nieparzystą. Pokaż, że liczba krawędzi w grafie $G$ jest wielokrotnością $p$.
+?
+Lemat o uściskach dłoni: $n \cdot p = 2|E|$. Skoro $p$ jest nieparzyste, to które z czynników musi być parzyste?
+!
+Niech $n = |V(G)|$. Z lematu o uściskach dłoni $np = 2|E|$, więc $np$ jest parzyste. Ponieważ $p$ jest nieparzyste, $n$ musi być parzyste: $n = 2m$. Wtedy $2mp = 2|E|$, czyli $|E| = mp$, a to jest wielokrotność $p$.
+
++ Zadanie 8.2
+Pola wygrała rabat na loty linii lotniczych British Airways z Warszawy do Nowego Jorku, pod warunkiem że jej podróż będzie się składała z 5 lotów bezpośrednich pomiędzy dowolnymi miastami. Na ile sposobów może Pola przelecieć z Warszawy do Nowego Jorku, korzystając z rabatu? (Poniżej jest diagram wszystkich połączeń pomiędzy miastami objętych rabatem.)
+
+@rys 400 170
+w ny 45 40 s Nowy Jork
+w pa 140 40 s Paryż
+w lo 140 135 n Londyn
+w wa 260 135 n Warszawa
+w rz 260 40 s Rzym
+w pr 360 40 s Praga
+k ny lo 0
+k ny lo 18
+k ny lo -18
+k ny pa 0
+k ny pa 16
+k ny pa -16
+k lo pa 0
+k lo wa 0
+k lo wa 26
+k lo rz 9
+k lo rz -9
+k wa pa 9
+k wa pa -9
+k wa rz 0
+k wa pr 0
+k rz pr 0
+k rz pr 18
+@
+?
+Podróż to droga długości 5 w multigrafie połączeń, a różne krawędzie równoległe to różne loty. Liczba dróg długości $k$ z $v_i$ do $v_j$ to element $(A^k)_{ij}$ macierzy sąsiedztwa. Zamiast liczyć całe $A^5$ mnóż wektor: $x_0$ ma 1 przy Warszawie, $x_{k} = A x_{k-1}$, a odpowiedź to współrzędna Nowego Jorku w $x_5$.
+!
+Z rysunku odczytujemy liczby połączeń: NY i Londyn 3, NY i Paryż 3, Londyn i Paryż 1, Londyn i Warszawa 2, Londyn i Rzym 2, Warszawa i Paryż 2, Warszawa i Rzym 1, Warszawa i Praga 1, Rzym i Praga 2 (razem 17 krawędzi). Macierz sąsiedztwa w kolejności NY, Londyn (L), Paryż (P), Warszawa (W), Rzym (R), Praga (Pr):
+| | NY | L | P | W | R | Pr |
+| NY | 0 | 3 | 3 | 0 | 0 | 0 |
+| L | 3 | 0 | 1 | 2 | 2 | 0 |
+| P | 3 | 1 | 0 | 2 | 0 | 0 |
+| W | 0 | 2 | 2 | 0 | 1 | 1 |
+| R | 0 | 2 | 0 | 1 | 0 | 2 |
+| Pr | 0 | 0 | 0 | 1 | 2 | 0 |
+
+Współrzędne wektora $x_k$ to liczby dróg długości $k$ z Warszawy do kolejnych miast:
+| $k$ | NY | L | P | W | R | Pr |
+| 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| 1 | 0 | 2 | 2 | 0 | 1 | 1 |
+| 2 | 12 | 4 | 2 | 10 | 6 | 2 |
+| 3 | 18 | 70 | 60 | 20 | 22 | 22 |
+| 4 | 390 | 198 | 164 | 304 | 204 | 64 |
+
+Przykład rachunku: $x_3(\text{L}) = 3 \cdot 12 + 1 \cdot 2 + 2 \cdot 10 + 2 \cdot 6 = 70$. Na koniec do Nowego Jorku prowadzą tylko połączenia z Londynu i Paryża:
+$$ x_5(\text{NY}) = 3 \cdot 198 + 3 \cdot 164 = 594 + 492 = 1086. $$
+Pola ma **1086** możliwych podróży (wynik sprawdzony programem liczącym $A^5$).
+
++ Zadanie 9.1
+W grupie 5 osób {Ania, Bartek, Czarek, Dagmara, Emilia} Ania zna 3 osoby, Bartek zna wszystkich, Czarek i Dagmara znają po dwie osoby.
+- (a) Ile osób może Emilia znać? A ile musi znać?
+- (b) Narysuj graf reprezentujący jedną z możliwości z (a).
+- (c) Na podstawie odpowiedzi w (b) narysuj graf reprezentujący relację __nieznajomości__.
+?
+Lemat o uściskach dłoni ustala parzystość stopnia Emilii. Bartek zna wszystkich, więc Emilia zna co najmniej Bartka. Każdą kandydującą wartość sprawdź, próbując zbudować graf. Graf nieznajomości to dopełnienie grafu znajomości.
+!
+(a) Oznaczmy osoby literami $A, B, C, D, E$ i niech $e = \deg(E)$. Suma stopni $3 + 4 + 2 + 2 + e = 11 + e$ musi być parzysta, więc $e$ jest nieparzyste, czyli $e \in \{1, 3\}$ (stopień jest najwyżej 4). Obie wartości są możliwe:
+- $e = 1$: krawędzie $AB, AC, AD, BC, BD, BE$,
+- $e = 3$: krawędzie $AB, AD, AE, BC, BD, BE, CE$.
+
+Emilia może więc znać 1 albo 3 osoby i musi znać co najmniej jedną, Bartka.
+
+(b) i (c) Graf dla $e = 1$ (po lewej) oraz jego dopełnienie, czyli graf nieznajomości (po prawej). Graf pełny $K_5$ ma 10 krawędzi, graf znajomości 6, więc graf nieznajomości ma 4 krawędzie: $AE, CD, CE, DE$.
+
+@rys 340 145
+w a1 80 125 n $A$
+w b1 123 89 e $B$
+w c1 107 39 se $C$
+w d1 53 39 sw $D$
+w e1 37 89 w $E$
+k a1 b1 0
+k a1 c1 0
+k a1 d1 0
+k b1 c1 0
+k b1 d1 0
+k b1 e1 0
+t 80 8 (b) znajomości
+w a2 260 125 n $A$
+w b2 303 89 e $B$
+w c2 287 39 se $C$
+w d2 233 39 sw $D$
+w e2 217 89 w $E$
+k a2 e2 0
+k c2 d2 0
+k c2 e2 0
+k d2 e2 0
+t 260 8 (c) nieznajomości
+@
+
+== Grafy pełne, cykle, drogi, drogi proste
+
++ Zadanie 10
+(Przykład do kolokwium próbnego) Udowodnij, że dla $n > 0$ liczba krawędzi $K_n$ wynosi $\frac{n(n-1)}{2}$.
+?
+Są co najmniej trzy proste drogi: rekurencja $\kappa_1 = 0$, $\kappa_n = \kappa_{n-1} + n - 1$ (nowy wierzchołek łączy się ze wszystkimi starymi), zliczanie dwuelementowych podzbiorów zbioru wierzchołków, albo lemat o uściskach dłoni dla grafu $(n - 1)$-regularnego.
+!
+**Dowód 1 (rekurencja).** Niech $\kappa_n = |E(K_n)|$. $K_1$ nie ma krawędzi, więc $\kappa_1 = 0$. $K_n$ powstaje z $K_{n-1}$ przez dodanie wierzchołka połączonego z $n - 1$ starymi, więc $\kappa_n = \kappa_{n-1} + (n - 1)$. Iterując: $\kappa_n = 0 + 1 + 2 + \dots + (n - 1) = \frac{n(n-1)}{2}$.
+
+**Dowód 2 (zliczanie).** Każda krawędź $K_n$ to dwuelementowy podzbiór $n$-elementowego zbioru wierzchołków i każdy taki podzbiór jest krawędzią. Zatem $|E| = \binom{n}{2} = \frac{n(n-1)}{2}$.
+
+**Dowód 3 (indukcja).** Dla $n = 1$: $0 = \frac{1 \cdot 0}{2}$. Załóżmy, że $K_{n-1}$ ma $\frac{(n-1)(n-2)}{2}$ krawędzi. Dodajemy $n$-ty wierzchołek i $n - 1$ krawędzi:
+$$ \frac{(n-1)(n-2)}{2} + (n - 1) = \frac{(n-1)(n - 2 + 2)}{2} = \frac{n(n-1)}{2}. $$
+
+**Dowód 4 (uściski dłoni).** Każdy wierzchołek $K_n$ ma stopień $n - 1$, więc $2|E| = n(n - 1)$.
+
++ Zadanie 11
+Ile podgrafów izomorficznych z $K_5$ zawiera graf $K_9$? A ile podgrafów izomorficznych z $K_i$ zawiera graf $K_n$, dla $n \ge i$?
+?
+Podgraf izomorficzny z $K_i$ to wybór $i$ wierzchołków razem ze wszystkimi krawędziami między nimi. W $K_n$ wszystkie te krawędzie istnieją, więc liczy się tylko wybór wierzchołków.
+!
+Podgraf izomorficzny z $K_5$ ma 5 wierzchołków, z których każde dwa są połączone. W $K_9$ każdy 5-elementowy zbiór wierzchołków wyznacza dokładnie jeden taki podgraf (z wszystkimi 10 krawędziami między nimi), więc jest ich $\binom{9}{5} = 126$. Ogólnie $K_n$ zawiera $\binom{n}{i}$ podgrafów izomorficznych z $K_i$.
+
++ Zadanie 12
+Weźmy pełny graf $K_n$, gdzie $n > 2$.
+- (a) Znajdź liczbę cykli w $K_n$ długości $n$.
+- (b) Ile jest wszystkich cykli w grafie pełnym o 5 wierzchołkach?
+?
+Cykl (jako podgraf) długości $k$ w $K_n$ wyznacza wybór $k$ wierzchołków i ich uporządkowanie cykliczne. Ciągów $k$ różnych wierzchołków jest $k!$, a jeden cykl odpowiada $2k$ ciągom ($k$ punktów startowych i 2 kierunki).
+!
+(a) Cykl długości $n$ przechodzi przez wszystkie wierzchołki. Ustawień wierzchołków w ciąg jest $n!$, a ten sam cykl daje $n$ ciągów (punkt startowy) razy 2 (kierunek), więc cykli jest
+$$ \frac{n!}{2n} = \frac{(n-1)!}{2}. $$
+
+(b) W $K_5$ cykle mają długość 3, 4 lub 5. Cykli długości $k$ jest $\binom{5}{k} \cdot \frac{(k-1)!}{2}$:
+- długość 3: $\binom{5}{3} \cdot 1 = 10$,
+- długość 4: $\binom{5}{4} \cdot 3 = 15$,
+- długość 5: $\frac{4!}{2} = 12$.
+
+Razem $10 + 15 + 12 = 37$ cykli (wynik potwierdzony przeglądem wszystkich ciągów w programie).
+
++ Zadanie 13
+Weźmy $K_n$, gdzie $n > 3$.
+- (a) Znajdź liczbę dróg długości 3.
+- (b) Znajdź liczbę dróg długości 3, w których wierzchołki nie powtarzają się.
+- (c) Znajdź liczbę dróg prostych długości 3, tzn. dróg złożonych z różnych krawędzi.
+?
+Droga długości 3 w grafie prostym to ciąg wierzchołków $v_0 v_1 v_2 v_3$, w którym sąsiednie wyrazy są różne. Licz wybory kolejnych wierzchołków. W (c) krawędzie powtarzają się dokładnie wtedy, gdy $v_2 = v_0$ albo $v_3 = v_1$.
+!
+Drogę utożsamiamy z ciągiem wierzchołków $v_0 v_1 v_2 v_3$ (ma kierunek i punkt startowy). Jeśli drogi i jej odwrócenia nie rozróżniamy, każdy wynik dzielimy przez 2 (droga długości 3 nigdy nie jest równa swojemu odwróceniu).
+- (a) $v_0$ dowolny, każdy następny różny od poprzedniego: $n(n-1)^3$.
+- (b) Wszystkie cztery wierzchołki różne: $n(n-1)(n-2)(n-3)$.
+- (c) Krawędzie $v_0 v_1$, $v_1 v_2$, $v_2 v_3$ muszą być różne, czyli $v_2 \notin \{v_0, v_1\}$ oraz $v_3 \notin \{v_1, v_2\}$ (równość $v_0 v_1 = v_2 v_3$ wymagałaby $v_2 = v_0$ i jest już wykluczona). Wierzchołek $v_3 = v_0$ jest dozwolony (trójkąt). Wynik: $n(n-1)(n-2)^2$.
+
+Dla $n = 5$: $320$, $120$, $180$. Różnica $180 - 120 = 60 = 5 \cdot 4 \cdot 3$ to drogi zamknięte wokół trójkąta.
+
++ Zadanie 13.1
+__Obwodem__ grafu nazywamy długość najkrótszego cyklu w tym grafie. Wyznacz obwody grafów: $K_9$, $K_{5,7}$, $Q_5$.
+?
+Szukaj najkrótszego cyklu. Grafy proste nie mają cykli długości 1 i 2. Grafy dwudzielne nie mają cykli nieparzystych (zobacz zadanie 11 w następnym dziale). $Q_k$ jest dwudzielny: dziel ciągi według parzystości liczby jedynek.
+!
+- $K_9$: każde trzy wierzchołki tworzą trójkąt, a krótszych cykli w grafie prostym nie ma. Obwód **3**.
+- $K_{5,7}$: graf dwudzielny nie ma cykli długości 3. Cykl $a_1 b_1 a_2 b_2 a_1$ ma długość 4. Obwód **4**.
+- $Q_5$: krawędź zmienia liczbę jedynek o 1, więc $Q_5$ jest dwudzielny (parzysta i nieparzysta liczba jedynek) i nie ma trójkątów. Cykl $00000, 10000, 11000, 01000, 00000$ ma długość 4. Obwód **4**.
+
++ Zadanie 14
+Weźmy graf pełny $K_8$ o wierzchołkach $v_1, v_2, \dots, v_8$.
+- (a) Ile podgrafów grafu $K_8$ jest izomorficznych z grafem $K_5$?
+- (b) Ile istnieje dróg prostych, prowadzących z wierzchołka $v_1$ do wierzchołka $v_2$, mających trzy lub mniej krawędzi?
+- (c) Ile w sumie dróg prostych o trzech lub mniej krawędziach istnieje w grafie $K_8$?
+?
+(a) Jak w zadaniu 11. (b) Rozbij na długości 1, 2, 3 i wybieraj kolejne wierzchołki pośrednie, pilnując, by krawędzie się nie powtarzały. (c) Użyj wzorów z zadania 13 dla długości 1, 2, 3 (droga prosta to droga bez powtórzonych krawędzi).
+!
+(a) $\binom{8}{5} = 56$.
+
+(b) Drogi z $v_1$ do $v_2$:
+- długość 1: tylko krawędź $v_1 v_2$, czyli 1 droga,
+- długość 2: $v_1 x v_2$ z $x \notin \{v_1, v_2\}$, czyli 6 dróg,
+- długość 3: $v_1 x y v_2$. Gdyby $x = v_2$ albo $y = v_1$, powtórzyłaby się krawędź, więc $x \notin \{v_1, v_2\}$ i $y \notin \{v_1, v_2, x\}$: $6 \cdot 5 = 30$ dróg.
+
+Razem $1 + 6 + 30 = 37$.
+
+(c) Liczymy drogi proste jako ciągi wierzchołków (z kierunkiem):
+- długość 1: $8 \cdot 7 = 56$,
+- długość 2: $8 \cdot 7 \cdot 6 = 336$,
+- długość 3: $8 \cdot 7 \cdot 6^2 = 2016$ (z zadania 13 c, w tym $336$ dróg zamkniętych wokół trójkątów).
+
+Razem $56 + 336 + 2016 = 2408$. Kontrola: $56$ uporządkowanych par różnych wierzchołków razy $37$ z (b) daje $2072$, a do tego $336$ dróg zamkniętych: $2072 + 336 = 2408$. Jeśli drogi i jej odwrócenia nie rozróżniamy, wynik to $2408 / 2 = 1204$.
+
++ Zadanie 1 (grafy dwudzielne)
+Ile cykli o długości 4 znajduje się w pełnym grafie dwudzielnym $K_{n,m}$, gdzie $n, m \ge 2$?
+?
+Każdy cykl w grafie dwudzielnym przechodzi na przemian przez obie części. Cykl długości 4 używa dwóch wierzchołków z każdej części. Ile różnych cykli wyznacza taki wybór?
+!
+Cykl długości 4 ma postać $a_1 b_1 a_2 b_2 a_1$ z $a_1, a_2$ w części $n$-elementowej i $b_1, b_2$ w części $m$-elementowej. Wybór $\{a_1, a_2\}$ i $\{b_1, b_2\}$ wyznacza dokładnie jeden cykl (cztery krawędzie $a_i b_j$), więc cykli jest
+$$ \binom{n}{2} \binom{m}{2} = \frac{n(n-1)m(m-1)}{4}. $$
+Np. $K_{3,4}$ ma $3 \cdot 6 = 18$ takich cykli.
+
++ Zadanie 2 (grafy dwudzielne)
+Jaka jest maksymalna długość cyklu w pełnym grafie dwudzielnym $K_{n,m}$, gdzie $n, m \ge 2$?
+?
+Cykl naprzemiennie odwiedza obie części i żadnego wierzchołka nie powtarza. Ile wierzchołków mniejszej części może użyć?
+!
+Cykl ma tyle samo wierzchołków z każdej części, więc co najwyżej $\min(n, m)$ z każdej, a jego długość to co najwyżej $2 \min(n, m)$. Ta długość jest osiągana: dla $n \le m$ i wierzchołków $a_1, \dots, a_n$ oraz $b_1, \dots, b_m$ cykl $a_1 b_1 a_2 b_2 \dots a_n b_n a_1$ ma długość $2n$. Odpowiedź: $2 \min(n, m)$.
+
++ Zadanie 3* (grafy dwudzielne)
+Ile cykli o maksymalnej długości znajduje się w $K_{n,m}$, gdzie $n, m \ge 2$?
+?
+Niech $n \le m$. Wybierz $n$ wierzchołków większej części, a potem policz cykle Hamiltona w $K_{n,n}$: ciągi naprzemienne liczy się łatwo, a jeden cykl odpowiada $2 \cdot 2n$ ciągom.
+!
+Niech $n \le m$. Cykl długości $2n$ zawiera całą mniejszą część i $n$ wierzchołków większej: $\binom{m}{n}$ wyborów. W wybranym $K_{n,n}$ liczymy cykle Hamiltona. Ciągów $u_1 u_2 \dots u_{2n}$, które naprzemiennie przechodzą przez części i zaczynają się w mniejszej części, jest $n! \cdot n!$. Każdy cykl odpowiada $2n$ takim ciągom: $n$ punktów startowych w mniejszej części i 2 kierunki. Zatem cykli Hamiltona w $K_{n,n}$ jest $\frac{(n!)^2}{n} \cdot \frac{1}{2} = \frac{n!(n-1)!}{2}$, a odpowiedź to
+$$ \binom{m}{n} \cdot \frac{n!(n-1)!}{2}. $$
+Sprawdzenie: $K_{2,2}$ ma 1 cykl, $K_{3,3}$ ma 6, $K_{3,4}$ ma $4 \cdot 6 = 24$ (potwierdzone programem).
+
++ Zadanie 15
+Czy następujące twierdzenie jest prawdziwe: jeśli graf zawiera co najmniej tyle samo krawędzi co wierzchołków, to zawiera cykl?
+?
+Grafy bez cykli to lasy. Drzewo o $k$ wierzchołkach ma $k - 1$ krawędzi. Ile krawędzi ma las o $n$ wierzchołkach i $c$ składowych?
+!
+**Tak** (dla grafów o co najmniej jednym wierzchołku). Przypuśćmy, że $G$ nie ma cyklu. Wtedy $G$ jest lasem, czyli każda jego składowa jest drzewem. Jeśli składowe mają $k_1, \dots, k_c$ wierzchołków ($c \ge 1$), to krawędzi jest
+$$ (k_1 - 1) + \dots + (k_c - 1) = n - c \le n - 1 < n, $$
+co przeczy założeniu $|E| \ge |V|$. W multigrafie pętla i para krawędzi równoległych też są cyklami, więc teza tym bardziej zachodzi.
+
++ Zadanie 16*
+- (a) Pokaż, że jest dokładnie $2^{\binom{n}{2}}$ oznaczonych grafów prostych określonych na $n$ wierzchołkach.
+- (b) Ile z tych grafów ma dokładnie $m$ krawędzi?
+?
+Graf prosty na ustalonym zbiorze $n$ wierzchołków jest wyznaczony przez swój zbiór krawędzi, czyli dowolny podzbiór zbioru $\binom{n}{2}$ możliwych par.
+!
+(a) Możliwych krawędzi jest tyle, ile par nieuporządkowanych $\{u, v\}$, czyli $\binom{n}{2}$ (jak w grafie pełnym). Każdy graf prosty o tych wierzchołkach to dowolny podzbiór tego zbioru par, a różne podzbiory dają różne grafy oznaczone. Liczba podzbiorów zbioru $\binom{n}{2}$-elementowego to $2^{\binom{n}{2}}$.
+
+(b) Wybieramy $m$ krawędzi spośród $\binom{n}{2}$ możliwych: $\binom{\binom{n}{2}}{m}$ grafów.
+
++ Zadanie 17*
+Prosty graf, który jest izomorficzny do swojego dopełnienia, jest __samodopełniający__. Udowodnij, że jeśli $G$ jest samodopełniający, to $G$ ma $4k$ lub $4k + 1$ wierzchołków, gdzie $k$ jest liczbą całkowitą.
+?
+Izomorficzne grafy mają tyle samo krawędzi. $G$ i $G^c$ razem mają wszystkie krawędzie $K_n$. Zbadaj podzielność $n(n-1)$ przez 4, rozważając reszty $n$ z dzielenia przez 4.
+!
+Niech $|V(G)| = n$. Krawędzie $G$ i $G^c$ dzielą między siebie wszystkie krawędzie $K_n$, więc $|E(G)| + |E(G^c)| = \frac{n(n-1)}{2}$. Izomorfizm zachowuje liczbę krawędzi, więc $|E(G)| = |E(G^c)| = \frac{n(n-1)}{4}$. Zatem $4 \mid n(n-1)$. Liczby $n$ i $n - 1$ są kolejne, więc tylko jedna z nich jest parzysta i to ona musi być podzielna przez 4:
+- $4 \mid n$, czyli $n = 4k$, albo
+- $4 \mid n - 1$, czyli $n = 4k + 1$.
+
+Oba przypadki występują, np. droga $P_4$ (4 wierzchołki) i cykl $C_5$ (5 wierzchołków) są samodopełniające.
+
++ Zadanie 18*
+Jeśli $G$ jest grafem prostym zawierającym co najmniej dwa wierzchołki, udowodnij, że $G$ musi zawierać co najmniej dwa wierzchołki o tym samym stopniu.
+?
+Zasada szufladkowa Dirichleta. Jakie stopnie są możliwe w grafie prostym o $n$ wierzchołkach? Czy stopnie $0$ i $n - 1$ mogą wystąpić jednocześnie?
+!
+Niech $|V(G)| = n \ge 2$. W grafie prostym stopień wierzchołka należy do $\{0, 1, \dots, n - 1\}$. Stopnie $0$ i $n - 1$ nie mogą wystąpić razem: wierzchołek stopnia $n - 1$ jest połączony ze wszystkimi innymi, więc żaden nie ma stopnia 0. Zatem stopnie $n$ wierzchołków przyjmują co najwyżej $n - 1$ różnych wartości (albo $\{0, \dots, n - 2\}$, albo $\{1, \dots, n - 1\}$). Z zasady szufladkowej dwa wierzchołki mają ten sam stopień.

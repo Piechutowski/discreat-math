@@ -1,0 +1,266 @@
+= 5. Kombinatoryka i metody zliczania
+
+== Zasada szufladkowa Dirichleta
+
++ Zadanie 4 (cyfry jedności)
+Wykaż, że wśród dowolnie wybranych 11 liczb naturalnych znajdą się dwie, których cyfry jedności są równe.
+?
+Szufladami są możliwe cyfry jedności. Ile ich jest?
+!
+Cyfr jedności jest 10 (od 0 do 9), a liczb 11. Z zasady szufladkowej dwie liczby trafiają do tej samej szuflady, czyli mają tę samą cyfrę jedności.
+
++ Zadanie 6 (skarpety Very)
+Vera ma w szafie 5 rodzajów skarpet: 10 białych, 10 czarnych, 10 żółtych, 10 niebieskich i 10 czerwonych skarpet.
+- a) Ile skarpet musi Vera wyjąć z szafy, aby mieć gwarancję, że uzyskała jedną parę skarpet o dowolnym kolorze?
+- b) Ile skarpet musi wyjąć, aby zagwarantować dwie skarpetki różnego koloru?
+- c) Ile skarpet musi Vera wyjąć, aby zagwarantować dwie pary o różnych kolorach? Np. BB i NN lub ZZ i CC.
+- d) Ile, aby zagwarantować dwie pary o dowolnych różnych lub takich samych kolorach, np. BB i NN lub BB i BB?
+?
+W każdym punkcie zbuduj „najgorszy przypadek”: największy zbiór skarpet, który jeszcze **nie** spełnia warunku. Odpowiedź to jego liczność plus 1.
+!
+- a) 5 skarpet w pięciu różnych kolorach nie daje pary; szósta musi powtórzyć kolor. Odpowiedź: **6**.
+- b) Można wyjąć 10 skarpet tego samego koloru; jedenasta ma już inny kolor. Odpowiedź: **11**.
+- c) Najgorszy przypadek: wszystkie 10 skarpet jednego koloru (dużo par, ale jednego koloru) i po jednej z czterech pozostałych kolorów, razem 14. Piętnasta skarpeta tworzy parę w drugim kolorze. Odpowiedź: **15**.
+- d) Najgorszy przypadek: 3 skarpety jednego koloru (jedna para i jedna luźna) i po jednej z pozostałych czterech kolorów, razem 7, a to wciąż tylko jedna para. Ósma skarpeta daje drugą parę. Odpowiedź: **8**.
+
+Wyniki zgadzają się z odpowiedziami w zestawie: a) 6, b) 11, c) 15, d) 8.
+
++ Zadanie 6 (skrzynki jabłek)
+Do sklepu przywieziono 35 skrzynek z 4 różnymi gatunkami jabłek. W każdej skrzynce znajdowały się jabłka tylko tego samego gatunku. Czy wśród tej dostawy istnieje dziewięć skrzynek jabłek tego samego gatunku?
+?
+Uogólniona zasada szufladkowa: $n$ obiektów w $k$ szufladach, to w pewnej szufladzie jest co najmniej $\lceil n/k \rceil$ obiektów.
+!
+**Tak.** Gdyby każdego gatunku było co najwyżej 8 skrzynek, wszystkich byłoby najwyżej $4 \cdot 8 = 32 < 35$. Zatem pewien gatunek ma co najmniej $\lceil 35/4 \rceil = 9$ skrzynek.
+
++ Zadanie 7 (pary o równej sumie)
+Niech $A$ będzie podzbiorem zbioru $\{1, 2, 3, \ldots, 149, 150\}$ złożonym z 25 liczb. Wykaż, że istnieje para 2-elementowych podzbiorów zbioru $A$, mających te same sumy (na przykład pary $\{3, 89\}$ i $\{41, 51\}$ mają tę samą sumę, a mianowicie 92).
+?
+Obiektami są dwuelementowe podzbiory $A$, a szufladami możliwe sumy. Policz jedne i drugie.
+!
+Dwuelementowych podzbiorów $A$ jest $\binom{25}{2} = 300$. Suma dwóch różnych liczb z $\{1, \ldots, 150\}$ leży między $1 + 2 = 3$ a $149 + 150 = 299$, więc możliwych sum jest $297$. Ponieważ $300 > 297$, dwa różne podzbiory mają tę samą sumę. (Takie podzbiory są nawet rozłączne: gdyby $\{a, b\}$ i $\{a, c\}$ miały równe sumy, to $b = c$.)
+
++ Zadanie 8 (różnica podzielna przez 5)
+Dany jest zbiór $\{1, 2, 3, \ldots, 100\}$. Czy prawdą jest, że jeśli wybierzemy dowolne 6 liczb z tego przedziału, to zawsze co najmniej jedna z par da różnicę podzielną przez 5? Uzasadnij swoją odpowiedź.
+?
+$5 \mid a - b$ wtedy i tylko wtedy, gdy $a$ i $b$ dają tę samą resztę z dzielenia przez 5. Szufladami są reszty.
+!
+**Tak.** Reszt z dzielenia przez 5 jest 5, a liczb 6, więc dwie z nich mają tę samą resztę $r$: $a = 5s + r$, $b = 5t + r$. Wtedy $a - b = 5(s - t)$.
+
++ Zadanie 9 (podzielność przez 3)
+Niech $n_1, n_2, n_3$ będą różnymi dodatnimi liczbami całkowitymi. Wykaż, że co najmniej jedna z liczb $n_1, n_2, n_3, n_1 + n_2, n_2 + n_3$ lub $n_1 + n_2 + n_3$ jest podzielna przez 3. (W zestawie to samo zadanie występuje też jako zadanie 13 ze wskazówką: za pomocą funkcji $f = \text{MOD } 3$ przekształć zbiór $\{n_1, n_1 + n_2, n_1 + n_2 + n_3\}$ w $\Z_3$.)
+?
+Weź sumy częściowe $s_1 = n_1$, $s_2 = n_1 + n_2$, $s_3 = n_1 + n_2 + n_3$. Jeśli żadna nie dzieli się przez 3, to ich reszty leżą w $\{1, 2\}$. Trzy liczby, dwie szuflady. Różnica dwóch sum częściowych też jest na liście.
+!
+Rozważmy $s_1 = n_1$, $s_2 = n_1 + n_2$, $s_3 = n_1 + n_2 + n_3$. Jeśli któraś dzieli się przez 3, koniec. W przeciwnym razie trzy reszty należą do dwuelementowego zbioru $\{1, 2\}$, więc dwie są równe: $s_i \equiv s_j \; (\text{mod } 3)$ dla pewnych $i < j$. Wtedy $3 \mid s_j - s_i$, a możliwe różnice to:
+$$ s_2 - s_1 = n_2, \qquad s_3 - s_2 = n_3, \qquad s_3 - s_1 = n_2 + n_3. $$
+Każda z nich należy do listy z zadania.
+
++ Zadanie 10 (prawdopodobieństwo)
+Pięć liczb całkowitych jest losowo wybranych spośród $\{1, 2, \ldots, 2023\}$. Jakie jest prawdopodobieństwo, że dwie z wybranych liczb dają różnicę podzielną przez 4? (Podpowiedź: zasada szufladkowa oraz własności klas abstrakcji kongruencji mod $n$.)
+?
+Ile jest klas reszt modulo 4? Ile liczb wybieramy? Zdarzenie, które zachodzi zawsze, ma prawdopodobieństwo 1.
+!
+Reszt modulo 4 jest 4, a liczb 5. Zawsze dwie z nich należą do tej samej klasy, więc ich różnica dzieli się przez 4. Prawdopodobieństwo wynosi **1**.
+
++ Zadanie 8.1 (stopnie w grafie)
+Czy istnieje graf (prosty) zawierający $n \ge 2$ wierzchołków tak, że każdy wierzchołek jest innego stopnia?
+?
+Stopnie w grafie prostym o $n$ wierzchołkach należą do $\{0, 1, \ldots, n-1\}$. Czy mogą jednocześnie wystąpić stopnie $0$ i $n - 1$?
+!
+**Nie.** Stopień wierzchołka grafu prostego o $n$ wierzchołkach należy do $\{0, 1, \ldots, n - 1\}$, czyli możliwych wartości jest $n$. Ale wartości $0$ i $n - 1$ nie mogą wystąpić jednocześnie: wierzchołek stopnia $n - 1$ jest sąsiadem wszystkich, więc nikt nie ma stopnia 0. Zatem faktycznie dostępnych wartości jest najwyżej $n - 1$, a wierzchołków $n$. Z zasady szufladkowej dwa wierzchołki mają ten sam stopień.
+
++ Zadanie 8 (znajomi)
+Udowodnij, że w grupie 2024 ludzi przynajmniej 2 osoby mają taką samą liczbę znajomych (osoba A zna osobę B wtedy i tylko wtedy, gdy osoba B zna osobę A).
+?
+Przetłumacz na graf: osoby to wierzchołki, znajomości to krawędzie. Stosuje się rozumowanie z zadania 8.1.
+!
+Osoby to wierzchołki grafu prostego, a znajomości to krawędzie (relacja jest symetryczna i nikt nie jest „znajomym samego siebie”). Liczba znajomych to stopień wierzchołka. Jak w zadaniu 8.1: dla $n = 2024$ stopnie leżą w $\{0, \ldots, 2023\}$, ale $0$ i $2023$ się wykluczają, więc 2024 osoby mają do dyspozycji najwyżej 2023 wartości. Dwie osoby mają tę samą liczbę znajomych. (Pytania 8 i 8.1 są zasadniczo takie same, co zaznaczono w zestawie.)
+
++ Zadanie 9* (problem znajomych na imprezie)
+Ile osób musi być na imprezie, aby mieć gwarancję, że 3 z nich się znają lub 3 z nich się nie znają?
+?
+To liczba Ramseya $R(3, 3)$. Pokaż, że 6 osób wystarcza (weź jedną osobę i jej 5 relacji, zasada szufladkowa daje 3 jednego rodzaju), a 5 nie wystarcza (kontrprzykład na pięciokącie).
+@rys 160 118
+w p0 80 105 c
+w p1 37.2 73.91 c
+w p2 53.55 23.59 c
+w p3 106.45 23.59 c
+w p4 122.8 73.91 c
+kh p0 p1 0
+kh p1 p2 0
+kh p2 p3 0
+kh p3 p4 0
+kh p4 p0 0
+k p0 p2 0
+k p0 p3 0
+k p1 p3 0
+k p1 p4 0
+k p2 p4 0
+@
+!
+**Odpowiedź: 6 osób.**
+
+**6 wystarcza.** Weźmy dowolną osobę $X$. Pozostałych jest 5, a każda albo zna $X$, albo nie. Z zasady szufladkowej co najmniej $\lceil 5/2 \rceil = 3$ osoby są w tej samej relacji z $X$; powiedzmy, że $A, B, C$ znają $X$. Jeśli któraś para spośród $A, B, C$ się zna, to ta para z $X$ tworzy trójkę znajomych. Jeśli żadna para się nie zna, to $A, B, C$ są trójką wzajemnie nieznajomych. Przypadek „nie znają $X$” jest symetryczny.
+
+**5 nie wystarcza.** Na rysunku pięć osób stoi w wierzchołkach pięciokąta; pogrubione boki oznaczają znajomość, a cienkie przekątne jej brak. Każdy trójkąt w $K_5$ ma zarówno bok, jak i przekątną pięciokąta, więc nie ma trzech wzajemnych znajomych ani trzech wzajemnie nieznajomych.
+
++ Zadanie 10 (82 kredki)
+Czy przy 82 kredkach (o 9 kolorach?) można zawsze wybrać zestaw 10 kredek jednakowego koloru albo 10 kredek w różnych kolorach?
+?
+Rozważ dwa przypadki według liczby kolorów występujących wśród kredek: co najmniej 10 kolorów albo najwyżej 9.
+!
+**Tak, zawsze.** Jeśli wśród kredek występuje co najmniej 10 kolorów, bierzemy po jednej kredce z 10 różnych kolorów. Jeśli kolorów jest najwyżej 9, to z zasady szufladkowej pewien kolor ma co najmniej $\lceil 82/9 \rceil = 10$ kredek (bo $9 \cdot 9 = 81 < 82$). W szczególności przy dokładnie 9 kolorach zawsze dostajemy 10 kredek jednego koloru.
+
++ Zadanie 11 (30 kredek w czterech kolorach)
+Udowodnij, że w zestawie 30 kredek o kolorach czerwony, zielony, niebieski i pomarańczowy musi być co najmniej 10 czerwonych lub 8 zielonych lub 8 niebieskich lub 7 pomarańczowych.
+?
+Spróbuj policzyć, co da się zrobić przy układzie „minimalnie niespełniającym” założenia: najwięcej kredek, gdy żaden z warunków nie zachodzi.
+!
+Przypuśćmy, że żaden warunek nie zachodzi: czerwonych jest najwyżej 9, zielonych najwyżej 7, niebieskich najwyżej 7, pomarańczowych najwyżej 6. Wtedy kredek jest najwyżej $9 + 7 + 7 + 6 = 29 < 30$, sprzeczność.
+
++ Zadanie 12 (skarpetki w kolorach tęczy)
+W szufladzie mamy po cztery skarpetki z każdego z 7 kolorów tęczy (ROYGBIV). Ile skarpetek musimy wyjąć, aby mieć pewność, że wyjęliśmy cztery tego samego koloru?
+?
+Najgorszy przypadek: po trzy skarpetki z każdego koloru.
+!
+Można wyjąć $7 \cdot 3 = 21$ skarpetek bez czterech w jednym kolorze. Kolejna (22.) uzupełnia któryś kolor do czterech. Odpowiedź: **22**.
+
++ Zadanie 13 (suma 15)
+Dany jest zbiór $S = \{3, 4, 5, 6, 7, 8, 9, 10, 11, 12\}$. Załóżmy, że 6 liczb jest wybranych z $S$. Czy w wybranych liczbach musi istnieć para dająca sumę 15?
+?
+Podziel $S$ na pary liczb sumujących się do 15. Ile jest takich par?
+!
+**Tak.** $S$ rozpada się na 5 par o sumie 15: $\{3, 12\}, \{4, 11\}, \{5, 10\}, \{6, 9\}, \{7, 8\}$. Sześć wybranych liczb trafia do pięciu par, więc dwie należą do tej samej pary i dają sumę 15.
+
++ Zadanie 15 (wiek studentów)
+Na pewnej uczelni grupa ma 40 studentów. Wiadomo, że wszyscy w tej grupie są w przedziale wiekowym od 17 do 34 lat włącznie. Chcesz dokonać zakładu, że klasa zawiera co najmniej $n$ studentów w tym samym wieku. Jaka jest najwyższa wartość $n$ gwarantująca wygranie zakładu?
+?
+Policz możliwe roczniki (włącznie z końcami przedziału) i zastosuj $\lceil n/k \rceil$. Sprawdź, że większej wartości nie da się zagwarantować.
+!
+Możliwych wartości wieku jest $34 - 17 + 1 = 18$. Zatem w pewnym wieku jest co najmniej $\lceil 40/18 \rceil = 3$ studentów. Więcej nie da się zagwarantować: można rozłożyć 40 studentów tak, że 4 roczniki mają po 3 osoby, a 14 roczników po 2 osoby ($12 + 28 = 40$). Odpowiedź: $n = 3$.
+
++ Zadanie 16 (różnica podzielna przez $n$)
+Niech $a_1, a_2, a_3, \ldots, a_n$ będzie sekwencją $n$ liczb całkowitych, wśród których żadna nie jest podzielna przez $n$. Udowodnij, że istnieją $a_i, a_k$ takie, że $i \ne k$ oraz $a_i - a_k$ jest podzielna przez $n$.
+?
+Reszty z dzielenia przez $n$ należą do $\{0, 1, \ldots, n-1\}$, ale reszta 0 jest wykluczona.
+!
+Żadna liczba nie dzieli się przez $n$, więc reszty $a_1 \mod n, \ldots, a_n \mod n$ należą do $\{1, \ldots, n - 1\}$, czyli do $n - 1$ szuflad. Liczb jest $n$, więc dwie mają tę samą resztę: $a_i \equiv a_k \; (\text{mod } n)$ dla pewnych $i \ne k$. Wtedy $n \mid a_i - a_k$.
+
++ Zadanie 12* (podciąg o sumie podzielnej przez $n$)
+(a) Załóżmy, że $a_1, a_2, \ldots, a_n$ to ciąg $n$ liczb całkowitych, z których żadna nie jest podzielna przez $n$. Pokaż, że co najmniej jedna z różnic $a_i - a_j$ (dla $i \ne j$) musi być podzielna przez $n$. (b) Pokaż, że każdy skończony ciąg $x_1, x_2, \ldots, x_n$ złożony z $n$ liczb całkowitych ma spójny podciąg $x_{i+1}, x_{i+2}, \ldots, x_j$, którego suma jest podzielna przez $n$. (Na przykład ciąg 3, 4, 17, 7, 16 ma spójny podciąg 17, 7, 16 o sumie podzielnej przez 5.)
+?
+(a) To zadanie 16. (b) Rozważ sumy częściowe $s_k = x_1 + \cdots + x_k$. Jeśli któraś dzieli się przez $n$, gotowe. Jeśli nie, zastosuj (a) do ciągu $s_1, \ldots, s_n$: różnica $s_j - s_i$ to suma spójnego fragmentu.
+!
+- (a) Jak w zadaniu 16: $n$ liczb ma reszty w $n - 1$ niezerowych klasach, więc dwie reszty są równe i różnica tych liczb dzieli się przez $n$.
+- (b) Niech $s_k = x_1 + x_2 + \cdots + x_k$ dla $k = 1, \ldots, n$.
+
+**Przypadek 1:** pewna suma $s_k$ dzieli się przez $n$. Wtedy szukanym podciągiem jest $x_1, \ldots, x_k$.
+
+**Przypadek 2:** żadna z $n$ liczb $s_1, \ldots, s_n$ nie dzieli się przez $n$. Z części (a) istnieją $i < j$ z $s_i \equiv s_j \; (\text{mod } n)$, a wtedy
+$$ s_j - s_i = x_{i+1} + x_{i+2} + \cdots + x_j $$
+dzieli się przez $n$.
+
+Przykład: dla 3, 4, 17, 7, 16 sumy częściowe to 3, 7, 24, 31, 47, z resztami modulo 5 równymi 3, 2, 4, 1, 2. Równe są reszty $s_2$ i $s_5$, więc $x_3 + x_4 + x_5 = 17 + 7 + 16 = 40$ dzieli się przez 5.
+
+== Dodatkowe trudniejsze zadania z kombinatoryki
+
++ Dodatkowe 1
+Ile jest liczb naturalnych czterocyfrowych, w których żadne dwie spośród cyfr 1, 3, 5, 7, 9 nie sąsiadują ze sobą?
+?
+Zapisz każdą liczbę jako wzorzec z liter $N$ (cyfra nieparzysta) i $P$ (parzysta) bez dwóch $N$ obok siebie. Każda pozycja ma 5 możliwości, poza pierwszą pozycją typu $P$, gdzie zero jest zabronione (4 możliwości).
+!
+Wzorce długości 4 bez dwóch $N$ obok siebie: $PPPP$, $NPPP$, $PNPP$, $PPNP$, $PPPN$, $NPNP$, $NPPN$, $PNPN$ (jest ich 8). Na pozycjach 2 do 4 zawsze mamy po 5 cyfr do wyboru. Pierwsza pozycja: 4 cyfry, jeśli jest typu $P$ (bez zera), albo 5, jeśli jest typu $N$.
+- Wzorce zaczynające się od $P$: 5 wzorców, każdy daje $4 \cdot 5^3 = 500$ liczb, razem 2500.
+- Wzorce zaczynające się od $N$: 3 wzorce, każdy daje $5^4 = 625$ liczb, razem 1875.
+
+Odpowiedź: $2500 + 1875 = 4375$.
+
++ Dodatkowe 2
+Ile ciągów (i) binarnych oraz (ii) ternarnych długości 200 zawiera dokładnie 100 zer w 7 seriach? Seria zer to ciąg zer, przed którym nie stoi zero i po którym nie stoi zero.
+?
+To zadanie 9* z części o kombinacjach z powtórzeniami: osobno rozkład zer na 7 niepustych serii i osobno rozkład symboli niezerowych na 8 grup, z których 6 środkowych jest niepustych.
+!
+Jak w zadaniu 9*: (i) $\binom{99}{6} \binom{101}{7}$, (ii) $\binom{99}{6} \binom{101}{7} \cdot 2^{100}$.
+
++ Dodatkowe 3
+Ile jest liczb naturalnych 10-cyfrowych, których suma cyfr jest równa 6?
+?
+$d_1 + \cdots + d_{10} = 6$ z $d_1 \ge 1$. Ograniczenie $d_i \le 9$ jest tu automatycznie spełnione. Podstaw $d_1' = d_1 - 1$.
+!
+Po podstawieniu $d_1' = d_1 - 1$: $d_1' + d_2 + \cdots + d_{10} = 5$ w liczbach nieujemnych, $\binom{5 + 9}{9} = \binom{14}{9} = 2002$.
+
++ Dodatkowe 4
+Zbiór $A$ ma tę własność, że poprzez usuwanie z niego jednego lub dwóch elementów można utworzyć 190 różnych zbiorów. Ile elementów ma zbiór $A$?
+?
+Usunięcie jednego elementu daje $n$ zbiorów, usunięcie dwóch daje $\binom{n}{2}$ zbiorów, wszystkie różne. Rozwiąż $n + \binom{n}{2} = 190$.
+!
+$n + \frac{n(n-1)}{2} = \frac{n(n+1)}{2} = 190$, czyli $n(n+1) = 380 = 19 \cdot 20$. Zbiór $A$ ma **19** elementów.
+
++ Dodatkowe 5
+Ile jest liczb dziewięciocyfrowych, w których suma każdych trzech kolejnych cyfr jest równa 10?
+?
+Odejmij równości $d_i + d_{i+1} + d_{i+2} = 10$ i $d_{i+1} + d_{i+2} + d_{i+3} = 10$. Ciąg cyfr okazuje się okresowy, więc wystarczy policzyć trójki $d_1, d_2, d_3$ z $d_1 \ge 1$.
+!
+Z dwóch kolejnych równości wynika $d_{i+3} = d_i$, więc liczba ma postać $d_1 d_2 d_3 d_1 d_2 d_3 d_1 d_2 d_3$ i wystarczy policzyć trójki z $d_1 + d_2 + d_3 = 10$, $d_1 \ge 1$, $d_i \le 9$. Podstawienie $d_1' = d_1 - 1$ daje $d_1' + d_2 + d_3 = 9$: $\binom{11}{2} = 55$ rozwiązań, z których trzeba usunąć jedno z $d_1' = 9$ (czyli $d_1 = 10$). Odpowiedź: **54**.
+
++ Dodatkowe 6
+Ile jest ciągów pięciocyfrowych, których zapis dziesiętny składa się z trzech różnych cyfr?
+?
+Wybierz zbiór trzech cyfr, a potem policz ciągi długości 5, w których wszystkie trzy wybrane cyfry występują (funkcje „na”), zasadą włączeń i wyłączeń.
+!
+Zbiór cyfr: $\binom{10}{3} = 120$. Ciągów długości 5 nad tymi trzema cyframi, w których każda występuje: $3^5 - 3 \cdot 2^5 + 3 \cdot 1^5 = 243 - 96 + 3 = 150$. Razem $120 \cdot 150 = 18\,000$.
+
++ Dodatkowe 7
+Ile jest liczb naturalnych pięciocyfrowych, których zapis dziesiętny składa się z trzech różnych cyfr?
+?
+Weź wynik poprzedniego zadania i usuń ciągi zaczynające się od zera. Z symetrii każda cyfra jest pierwszą cyfrą w tej samej liczbie takich ciągów.
+!
+Zbiór ciągów z poprzedniego zadania nie zmienia się przy dowolnej permutacji cyfr, więc każda z 10 cyfr stoi na początku w $\frac{1}{10}$ z nich. Ciągów zaczynających się od zera jest $1800$, a liczb $18\,000 - 1800 = 16\,200$.
+
++ Dodatkowe 8
+W urnie znajduje się 27 kul w dwóch kolorach. Wiadomo, że wśród każdych 13 kul wybranych z urny jest co najmniej jedna czarna, a wśród każdych 16 kul jest co najmniej jedna biała. Ile białych kul znajduje się w urnie?
+?
+To samo zadanie co zadanie 25 (urna) w części o permutacjach i kombinacjach.
+!
+Białych jest co najwyżej 12, czarnych co najwyżej 15, a razem 27, więc białych kul jest **12** (pełne rozumowanie w zadaniu 25).
+
++ Dodatkowe 9
+Oblicz, ile jest dziewięciocyfrowych liczb naturalnych parzystych, w zapisie których każda z cyfr 5 i 3 występuje dokładnie 3 razy.
+?
+Ostatnia cyfra jest parzysta, więc piątki i trójki stoją na pierwszych 8 pozycjach. Policz wszystkie rozmieszczenia, a potem odejmij te z zerem na początku.
+!
+Na pierwszych 8 pozycjach wybieramy miejsca dla trzech piątek i trzech trójek: $\binom{8}{3} \binom{5}{3} = 560$. Dwie pozostałe pozycje z pierwszych ośmiu wypełniamy cyframi spoza $\{3, 5\}$ (8 możliwości), a ostatnią cyfrą parzystą (5 możliwości): $560 \cdot 8^2 \cdot 5 = 179\,200$ ciągów.
+
+Ciągi z zerem na początku: pozycje 2 do 8 zawierają trzy piątki, trzy trójki i jedną inną cyfrę: $\binom{7}{3} \binom{4}{3} \cdot 8 \cdot 5 = 140 \cdot 40 = 5600$.
+
+Odpowiedź: $179\,200 - 5600 = 173\,600$.
+
++ Dodatkowe 10
+Oblicz, ile jest liczb sześciocyfrowych, w których zapisie nie występuje zero, natomiast występują dwie dziewiątki, jedna szóstka i suma wszystkich cyfr jest równa 30.
+?
+Dwie dziewiątki i szóstka dają 24, więc trzy pozostałe cyfry (od 1 do 8, bez 6 i 9) sumują się do 6. Wypisz możliwe multizbiory i policz permutacje z powtórzeniami.
+!
+Pozostałe trzy cyfry mają sumę $30 - 18 - 6 = 6$ i są dodatnie, więc tworzą jeden z multizbiorów $\{4, 1, 1\}$, $\{3, 2, 1\}$, $\{2, 2, 2\}$ (żadna nie jest 6 ani 9).
+- $\{9, 9, 6, 4, 1, 1\}$: $\frac{6!}{2! \, 2!} = 180$,
+- $\{9, 9, 6, 3, 2, 1\}$: $\frac{6!}{2!} = 360$,
+- $\{9, 9, 6, 2, 2, 2\}$: $\frac{6!}{2! \, 3!} = 60$.
+
+Razem **600**.
+
++ Dodatkowe 11
+Ile jest permutacji zbioru $\{a, A, b, B, c, C, d, D\}$ takich, w których mała litera stoi przed dużą (niekoniecznie obok), np. acdDbBAC?
+?
+Dla każdej z czterech par (mała, duża) dokładnie połowa permutacji ma małą literę przed dużą, i warunki dla różnych par są niezależne.
+!
+Wszystkich permutacji jest $8!$. Zamiana miejscami litery małej i dużej w jednej parze to bijekcja zmieniająca tylko porządek w tej parze, więc dla każdej pary dokładnie połowa permutacji spełnia warunek. Dla czterech par: $\frac{8!}{2^4} = \frac{40\,320}{16} = 2520$.
+
+Inaczej: wybieramy pozycje dla pary $a, A$ ($\binom{8}{2}$ sposobów, kolejność wymuszona), potem dla $b, B$, itd.: $\binom{8}{2} \binom{6}{2} \binom{4}{2} \binom{2}{2} = 28 \cdot 15 \cdot 6 \cdot 1 = 2520$.
+
++ Dodatkowe 12
+Na ile sposobów można rozmieścić sześć ponumerowanych kul w pięciu ponumerowanych szufladach tak, aby w każdej szufladzie była przynajmniej jedna kula?
+?
+To liczba funkcji „na” ze zbioru 6-elementowego na 5-elementowy. Zasada włączeń i wyłączeń, albo: dokładnie jedna szuflada ma dwie kule.
+!
+Przy 6 kulach i 5 niepustych szufladach dokładnie jedna szuflada ma 2 kule, a pozostałe po jednej. Wybór pary kul, która trafi razem: $\binom{6}{2} = 15$; rozmieszczenie 5 „bloków” (para i 4 pojedyncze kule) w 5 szufladach: $5! = 120$. Razem $15 \cdot 120 = 1800$.
+
+Sprawdzenie z zasady włączeń i wyłączeń: $5^6 - 5 \cdot 4^6 + 10 \cdot 3^6 - 10 \cdot 2^6 + 5 \cdot 1^6 = 15\,625 - 20\,480 + 7290 - 640 + 5 = 1800$.

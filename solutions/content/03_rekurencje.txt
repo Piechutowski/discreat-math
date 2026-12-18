@@ -1,0 +1,260 @@
+= 3. Rekurencje
+
+Przydatne wzory: $1 + 2 + 3 + \cdots + n = \frac{n(n+1)}{2}$ dla $n \in \N$ oraz $a r^0 + a r^1 + \cdots + a r^{n-1} = a \frac{1 - r^n}{1 - r}$ dla $r \ne 1$.
+
+Metoda iteracji polega na wielokrotnym podstawianiu równania rekurencyjnego do samego siebie, aż wyrazi się $a_n$ przez wyraz początkowy i sumę, którą umiemy policzyć. Dla rekurencji liniowych jednorodnych drugiego rzędu $a_n = c_1 a_{n-1} + c_2 a_{n-2}$ stosujemy równanie charakterystyczne $t^2 = c_1 t + c_2$: dla różnych pierwiastków $r, s$ mamy $a_n = C r^n + D s^n$, a dla podwójnego pierwiastka $r$ mamy $a_n = (C + D n) r^n$.
+
+== Rekurencje z treścią
+
++ Zadanie 1 (liczba operacji algorytmu)
+Pewien algorytm komputerowy wykonuje dwa razy więcej operacji, gdy jest uruchomiony z wejściowymi danymi o rozmiarze $k$, niż gdy jest uruchomiony z wejściowymi danymi o rozmiarze $k - 1$ (gdzie $k \ge 1$). Gdy algorytm jest uruchamiany z wejściowymi danymi o rozmiarze 1, wykonuje 7 operacji.
+- (i) Znajdź równanie rekurencyjne podanej zależności na liczbę operacji $p_n$ przy ilości danych wejściowych $n$.
+- (ii) Znajdź formę jawną tej zależności metodą iteracji.
+- (iii) Udowodnij poprawność formy jawnej metodą indukcji matematycznej.
+?
+„Dwa razy więcej niż dla $k - 1$” to $p_k = 2 p_{k-1}$. Iterując, mnożysz przez 2 tyle razy, ile kroków dzieli $n$ od wartości początkowej $p_1$. To ciąg geometryczny.
+!
+- (i) $p_1 = 7$, $p_k = 2 p_{k-1}$ dla $k \ge 2$.
+- (ii) Iteracja: $p_n = 2 p_{n-1} = 2^2 p_{n-2} = 2^3 p_{n-3} = \cdots = 2^{n-1} p_1$, więc
+$$ p_n = 7 \cdot 2^{n-1}. $$
+- (iii) Dla $n = 1$: $7 \cdot 2^0 = 7 = p_1$. Jeśli $p_n = 7 \cdot 2^{n-1}$, to $p_{n+1} = 2 p_n = 7 \cdot 2^n$, co kończy krok indukcyjny.
+
++ Zadanie 2.1 (krawędzie krzywej Kocha)
+Znajdź wzór rekurencyjny dla liczby krawędzi $K_n$ w $n$-tej iteracji krzywej Kocha. Pierwsza iteracja to trójkąt równoboczny, w każdej kolejnej każdy odcinek dzielimy na trzy części i nad środkową dobudowujemy na zewnątrz trójkąt równoboczny (bez jego podstawy). Poniżej dwie pierwsze iteracje.
+@rys 240 112
+l 10 30 100 30
+l 100 30 55 107.94
+l 55 107.94 10 30
+l 140 30 170 30
+l 170 30 185 4.02
+l 185 4.02 200 30
+l 200 30 230 30
+l 230 30 215 55.98
+l 215 55.98 230 81.96
+l 230 81.96 200 81.96
+l 200 81.96 185 107.94
+l 185 107.94 170 81.96
+l 170 81.96 140 81.96
+l 140 81.96 155 55.98
+l 155 55.98 140 30
+@
+- (i) Znajdź równanie rekurencyjne podanej zależności.
+- (ii) Znajdź formę jawną tej zależności metodą iteracji.
+?
+Policz, na ile odcinków zamienia się jeden odcinek w jednym kroku konstrukcji (środkowa część znika, pojawiają się dwa boki dobudowanego trójkąta). Pierwsza iteracja ma 3 krawędzie.
+!
+W jednym kroku każdy odcinek zostaje zastąpiony przez 4 odcinki: dwie skrajne trzecie części oraz dwa boki nowego trójkąta.
+- (i) $K_1 = 3$, $K_n = 4 K_{n-1}$ dla $n \ge 2$.
+- (ii) $K_n = 4 K_{n-1} = 4^2 K_{n-2} = \cdots = 4^{n-1} K_1$, więc $K_n = 3 \cdot 4^{n-1}$.
+
+Kolejne wartości: $3, 12, 48, 192, \ldots$, zgodnie z rysunkami.
+
++ Zadanie 2.2 (krawędzie grafu pełnego)
+Znajdź wzór rekurencyjny na liczbę $\kappa_n$ krawędzi w grafie pełnym $K_n$, gdzie $n$ oznacza ilość wierzchołków. Graf pełny jest grafem (bez pętli), w którym każdy wierzchołek jest połączony jedną i tylko jedną krawędzią z każdym innym wierzchołkiem.
+- (iii) Znajdź równanie rekurencyjne podanej zależności.
+- (iv) Znajdź formę jawną tej zależności metodą iteracji.
+- (v) Udowodnij poprawność formy jawnej metodą indukcji matematycznej.
+?
+Zbuduj $K_n$ z $K_{n-1}$, dokładając jeden wierzchołek. Ile nowych krawędzi musi z niego wyjść? Przy iteracji pojawi się suma $1 + 2 + \cdots + (n-1)$.
+!
+- (iii) Nowy wierzchołek łączymy z każdym z $n - 1$ starych: $\kappa_1 = 0$, $\kappa_n = \kappa_{n-1} + (n - 1)$.
+- (iv) $\kappa_n = \kappa_{n-1} + (n-1) = \kappa_{n-2} + (n-2) + (n-1) = \cdots = \kappa_1 + 1 + 2 + \cdots + (n-1)$, więc
+$$ \kappa_n = \frac{n(n-1)}{2} = \binom{n}{2}. $$
+- (v) Dla $n = 1$: $\frac{1 \cdot 0}{2} = 0$. Krok: $\kappa_{n+1} = \frac{n(n-1)}{2} + n = \frac{n(n-1) + 2n}{2} = \frac{(n+1) n}{2}$.
+
++ Zadanie 3.1
+Na ile sposobów można podzielić zbiór na **dwa** niepuste zbiory? Znajdź równanie rekurencyjne dla liczby takich podziałów $p_n$ dla $n$-elementowego zbioru, po czym znajdź formę jawną tej zależności metodą iteracyjną.
+- (i) Znajdź równanie rekurencyjne podanej zależności.
+- (ii) Znajdź formę jawną tej zależności metodą iteracji.
+- (iii) Udowodnij poprawność formy jawnej metodą indukcji matematycznej.
+?
+Spójrz, co się dzieje z ostatnim elementem $n$. Albo tworzy sam jeden blok $\{n\}$ (wtedy reszta jest drugim blokiem), albo dołącza do jednego z dwóch bloków podziału pozostałych $n - 1$ elementów. Wynik: $p_n = 2 p_{n-1} + 1$.
+!
+- (i) Jeśli $\{n\}$ jest osobnym blokiem, drugi blok to $\{1, \ldots, n-1\}$: 1 sposób. W przeciwnym razie usunięcie $n$ daje podział $\{1, \ldots, n-1\}$ na dwa niepuste bloki, a $n$ można dołożyć do jednego z 2 bloków. Zatem
+$$ p_1 = 0, \qquad p_n = 2 p_{n-1} + 1 \quad (n \ge 2). $$
+- (ii) $p_n = 2 p_{n-1} + 1 = 4 p_{n-2} + 2 + 1 = \cdots = 2^{n-1} p_1 + (2^{n-2} + \cdots + 2 + 1) = 2^{n-1} - 1$.
+- (iii) Dla $n = 1$: $2^0 - 1 = 0$. Krok: $p_{n+1} = 2(2^{n-1} - 1) + 1 = 2^n - 1$.
+
+Sprawdzenie bez rekurencji: podział na dwa bloki wyznacza blok zawierający element 1, a ten jest dowolnym zbiorem złożonym z 1 i części pozostałych $n - 1$ elementów, byle nie wszystkich: $2^{n-1} - 1$ możliwości.
+
++ Zadanie 3.2
+Na ile sposobów można podzielić zbiór na **trzy** niepuste zbiory? (i) Znajdź równanie rekurencyjne dla liczby takich podziałów $p_n$ dla $n$-elementowego zbioru (może się przydać wzór jawny z podziału na dwa niepuste podzbiory). (ii) Znajdź formę jawną tej zależności metodą iteracji.
+?
+Rozumuj jak w zadaniu 3.1: element $n$ jest albo osobnym blokiem (wtedy pozostałe tworzą podział na **dwa** bloki, a tych jest $2^{n-2} - 1$), albo dołącza do jednego z trzech bloków podziału pozostałych elementów. Przy iteracji pojawią się dwie sumy geometryczne.
+!
+Oznaczmy przez $q_n$ liczbę podziałów zbioru $n$-elementowego na trzy niepuste bloki.
+- (i) Jeśli $\{n\}$ jest osobnym blokiem, pozostałe $n - 1$ elementów dzielimy na dwa bloki na $2^{n-2} - 1$ sposobów (zadanie 3.1). W przeciwnym razie $n$ dokładamy do jednego z 3 bloków podziału zbioru $(n-1)$-elementowego. Zatem
+$$ q_2 = 0, \qquad q_n = 3 q_{n-1} + 2^{n-2} - 1 \quad (n \ge 3). $$
+- (ii) Iterując, $q_n = \sum_{k=3}^{n} 3^{n-k} (2^{k-2} - 1)$. Pierwsza suma: $\sum_{k=3}^{n} 3^{n-k} 2^{k-2} = 2 \cdot 3^{n-2} - 2^{n-1}$ (suma geometryczna o ilorazie $\frac{2}{3}$). Druga suma: $\sum_{k=3}^{n} 3^{n-k} = \frac{3^{n-2} - 1}{2}$. Stąd
+$$ q_n = 2 \cdot 3^{n-2} - 2^{n-1} - \frac{3^{n-2} - 1}{2} = \frac{3^{n-1} - 2^n + 1}{2}. $$
+
+Sprawdzenie: $q_3 = \frac{9 - 8 + 1}{2} = 1$, $q_4 = \frac{27 - 16 + 1}{2} = 6$, $q_5 = \frac{81 - 32 + 1}{2} = 25$. To liczby Stirlinga drugiego rodzaju $S(n, 3)$.
+
++ Zadanie 4 (domino $2 \times n$)
+Mamy pudełko wymiaru $2 \times n$. W nim chcemy ułożyć kostki domina wymiaru $1 \times 2$ tak, aby nie było pustych miejsc i pudełko było dokładnie wypełnione (pokryte) kostkami (kostki są czyste, bez namalowanych oczek). Na ile sposobów możemy to zrobić? Znajdź wzór rekurencyjny dla $k_n$: liczby sposobów, na jakie możemy ułożyć kostki domina w pudełku o wymiarach $2 \times n$. (W zestawie jest przykład ułożenia dla $n = 12$.)
+?
+Patrz na lewy brzeg pudełka. Albo stoi tam jedna kostka pionowo (zostaje pudełko $2 \times (n-1)$), albo leżą dwie kostki poziomo jedna nad drugą (zostaje $2 \times (n-2)$). Innej możliwości nie ma. Wyjdzie ciąg Fibonacciego.
+!
+Lewy górny kwadrat jest przykryty albo kostką pionową, albo poziomą. Jeśli poziomą, to kwadrat pod nią też musi być przykryty kostką poziomą. Stąd
+$$ k_1 = 1, \qquad k_2 = 2, \qquad k_n = k_{n-1} + k_{n-2} \quad (n \ge 3). $$
+To ciąg Fibonacciego przesunięty o jeden: $k_n = F_{n+1}$, gdzie $F_1 = F_2 = 1$. Kolejne wartości: $1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233$, więc dla $n = 12$ jest $k_{12} = 233$ ułożeń. Wzór jawny (z równania $t^2 = t + 1$):
+$$ k_n = \frac{\varphi^{n+1} - \psi^{n+1}}{\sqrt{5}}, \qquad \varphi = \frac{1 + \sqrt{5}}{2}, \quad \psi = \frac{1 - \sqrt{5}}{2}. $$
+
++ Zadanie 5 (domino i kwadraty $2 \times 2$)
+Jest podobne do zadania poprzedniego, tylko tym razem dysponujemy nie tylko kostkami o wymiarach $1 \times 2$, ale też kostkami o wymiarach $2 \times 2$. (W zestawie jest przykładowy układ dla $n = 12$.)
+?
+Znowu patrz na lewy brzeg: pionowa kostka (zostaje $2 \times (n-1)$), dwie poziome albo jeden kwadrat $2 \times 2$ (w obu przypadkach zostaje $2 \times (n-2)$). Rozwiąż rekurencję równaniem charakterystycznym.
+!
+Lewy brzeg można zacząć na trzy sposoby: kostka pionowa, para kostek poziomych albo kwadrat $2 \times 2$. Zatem
+$$ m_1 = 1, \qquad m_2 = 3, \qquad m_n = m_{n-1} + 2 m_{n-2} \quad (n \ge 3). $$
+Równanie charakterystyczne $t^2 = t + 2$ ma pierwiastki $2$ i $-1$, więc $m_n = C 2^n + D (-1)^n$. Z warunków $2C - D = 1$ i $4C + D = 3$ dostajemy $C = \frac{2}{3}$, $D = \frac{1}{3}$:
+$$ m_n = \frac{2^{n+1} + (-1)^n}{3}. $$
+Kolejne wartości: $1, 3, 5, 11, 21, 43, \ldots$, a dla $n = 12$ mamy $m_{12} = \frac{8192 + 1}{3} = 2731$.
+
+== Wzory jawne metodą iteracji
+
++ Pytanie 6
+Znajdź wzór jawny metodą iteracyjną dla $a_k = a_{k-1} + k$ dla $k > 0$, gdzie $a_0 = 4$.
+?
+Rozpisz: $a_n = a_0 + 1 + 2 + \cdots + n$ i użyj wzoru na sumę kolejnych liczb naturalnych.
+!
+$$ a_n = a_{n-1} + n = a_{n-2} + (n-1) + n = \cdots = a_0 + (1 + 2 + \cdots + n) = 4 + \frac{n(n+1)}{2}. $$
+Sprawdzenie: $a_1 = 5$, $a_2 = 7$, a wzór daje $4 + 1 = 5$ i $4 + 3 = 7$.
+
++ Zadanie 7
+Znaleźć wzór jawny metodą iteracyjną dla $s_k = s_{k-1} + 2k$ dla $k \ge 1$, gdzie $s_0 = 3$.
+?
+Iteracja daje $s_0$ plus suma $2 \cdot 1 + 2 \cdot 2 + \cdots + 2n$. Wyłącz 2 przed nawias.
+!
+$$ s_n = s_0 + 2(1 + 2 + \cdots + n) = 3 + n(n+1) = n^2 + n + 3. $$
+Sprawdzenie: $s_1 = 5$, $s_2 = 9$, a wzór daje $1 + 1 + 3 = 5$ i $4 + 2 + 3 = 9$.
+
++ Pytanie 8
+Znajdź wzór jawny metodą iteracyjną dla $a_k = 3 a_{k-1} + 2$ dla $k > 0$, gdzie $a_0 = 1$.
+?
+Po $n$ podstawieniach: $a_n = 3^n a_0 + 2(3^{n-1} + \cdots + 3 + 1)$. Druga część to suma geometryczna o ilorazie 3.
+!
+$$ a_n = 3 a_{n-1} + 2 = 3^2 a_{n-2} + 2 \cdot 3 + 2 = \cdots = 3^n a_0 + 2 \sum_{i=0}^{n-1} 3^i = 3^n + 2 \cdot \frac{3^n - 1}{2} = 2 \cdot 3^n - 1. $$
+Sprawdzenie: $a_1 = 5$, $a_2 = 17$, a wzór daje $6 - 1$ i $18 - 1$.
+
++ Pytanie 8.1
+Znajdź wzór jawny metodą iteracyjną dla $a_k = 5 a_{k-1} + 3$ dla $k > 0$, gdzie $a_0 = 1$.
+?
+Tak samo jak w pytaniu 8: $a_n = 5^n a_0 + 3(5^{n-1} + \cdots + 1)$ i wzór na sumę geometryczną.
+!
+$$ a_n = 5^n a_0 + 3 \sum_{i=0}^{n-1} 5^i = 5^n + 3 \cdot \frac{5^n - 1}{4} = \frac{7 \cdot 5^n - 3}{4}. $$
+Sprawdzenie: $a_1 = 8$, $a_2 = 43$, a wzór daje $\frac{35 - 3}{4} = 8$ i $\frac{175 - 3}{4} = 43$.
+
++ Zadanie 9
+Znaleźć wzór jawny dla $t_n$ metodą iteracyjną: $t_0 = 1$, $t_n = t_{n-1} + 3^{n-1}$ dla $n \ge 1$.
+?
+Po rozpisaniu $t_n = t_0 + 3^0 + 3^1 + \cdots + 3^{n-1}$.
+!
+$$ t_n = t_0 + \sum_{i=0}^{n-1} 3^i = 1 + \frac{3^n - 1}{2} = \frac{3^n + 1}{2}. $$
+Sprawdzenie: $t_1 = 2$, $t_2 = 5$, a wzór daje $\frac{4}{2}$ i $\frac{10}{2}$.
+
++ Zadanie 10
+Znaleźć wzór jawny metodą iteracyjną dla $c_k = 2 c_{k-1} - 1$ dla $k \ge 1$, gdzie $c_0 = 1$.
+?
+Policz kilka wyrazów. Ogólnie $c_n = 2^n c_0 - (2^{n-1} + \cdots + 1)$. Zauważ, że $c = 1$ spełnia $c = 2c - 1$ (punkt stały).
+!
+$$ c_n = 2^n c_0 - \sum_{i=0}^{n-1} 2^i = 2^n - (2^n - 1) = 1. $$
+Ciąg jest stały: $c_n = 1$ dla wszystkich $n$, bo $c_0 = 1$ jest punktem stałym funkcji $f(c) = 2c - 1$, czyli $f(1) = 1$.
+
+== Rekurencje liniowe drugiego rzędu
+
++ Pytanie 11
+Znajdź wzór jawny dowolną metodą dla wzoru rekurencyjnego $b_k = 7 b_{k-1} - 10 b_{k-2}$ dla $k \ge 2$, gdzie $b_0 = 2$, $b_1 = 2$.
+?
+Równanie charakterystyczne $t^2 - 7t + 10 = 0$. Dla różnych pierwiastków $r, s$ szukamy $b_n = C r^n + D s^n$, a stałe wyznaczamy z $b_0$ i $b_1$.
+!
+$t^2 - 7t + 10 = (t - 2)(t - 5)$, więc $b_n = C \cdot 2^n + D \cdot 5^n$. Warunki początkowe:
+$$ C + D = 2, \qquad 2C + 5D = 2 \quad \implies \quad C = \frac{8}{3}, \; D = -\frac{2}{3}. $$
+$$ b_n = \frac{8 \cdot 2^n - 2 \cdot 5^n}{3} = \frac{2^{n+3} - 2 \cdot 5^n}{3}. $$
+Sprawdzenie: z rekurencji $b_2 = 14 - 20 = -6$, a ze wzoru $\frac{32 - 50}{3} = -6$.
+
++ Zadanie 12
+Znaleźć wzór jawny dla $b_k = 4 b_{k-1} - 4 b_{k-2}$ dla $k \ge 2$, gdzie $b_0 = 1$, $b_1 = 3$.
+?
+Równanie charakterystyczne ma pierwiastek podwójny. Wtedy rozwiązanie ma postać $b_n = (C + D n) r^n$.
+!
+$t^2 - 4t + 4 = (t - 2)^2$, więc $b_n = (C + D n) 2^n$. Z $b_0 = 1$ mamy $C = 1$, z $b_1 = 3$ mamy $2(1 + D) = 3$, czyli $D = \frac{1}{2}$:
+$$ b_n = 2^n + \frac{1}{2} n 2^n = 2^n (1 + n/2) = (n + 2) \, 2^{n-1}. $$
+Sprawdzenie: $b_2 = 12 - 4 = 8$, a wzór daje $4 \cdot 2 = 8$. Wynik zgadza się z odpowiedzią podaną w zestawie.
+
++ Zadanie 13
+Znaleźć wzór jawny dla $a_k = 2 a_{k-1} + 3 a_{k-2}$ dla $k \ge 2$, gdzie $a_0 = 1$, $a_1 = 2$.
+?
+Równanie charakterystyczne $t^2 - 2t - 3 = 0$, czyli $(t - 3)(t + 1) = 0$ (tak jak w odpowiedzi w zestawie).
+!
+Pierwiastki $3$ i $-1$, więc $a_n = C \cdot 3^n + D \cdot (-1)^n$. Warunki: $C + D = 1$ i $3C - D = 2$, stąd $C = \frac{3}{4}$, $D = \frac{1}{4}$:
+$$ a_n = \frac{3^{n+1} + (-1)^n}{4}. $$
+Sprawdzenie: $a_2 = 4 + 3 = 7$, a wzór daje $\frac{27 + 1}{4} = 7$.
+
+== Rekurencje dla słów i ciągów
+
++ Zadanie 14
+Na ile różnych sposobów $s_n$ można wejść na schody zbudowane z $n$ stopni, jeżeli w każdym kroku można pokonać 1 lub 2 stopnie? Podaj wzór rekurencyjny dla $s_n$.
+?
+Rozważ ostatni krok: na szczyt dochodzimy ze stopnia $n - 1$ albo $n - 2$. To ten sam schemat co domino w zadaniu 4.
+!
+Ostatni krok ma długość 1 (wcześniej $s_{n-1}$ sposobów dojścia na stopień $n - 1$) albo 2 (wcześniej $s_{n-2}$ sposobów). Zatem
+$$ s_1 = 1, \qquad s_2 = 2, \qquad s_n = s_{n-1} + s_{n-2} \quad (n \ge 3), $$
+czyli $s_n = F_{n+1}$ (liczby Fibonacciego): $1, 2, 3, 5, 8, 13, \ldots$ Wygodnie też przyjąć $s_0 = 1$ (pusty ciąg kroków).
+
++ Zadanie 15
+Niech $p_n$ będzie liczbą wszystkich podciągów ciągu $a_1 a_2 a_3 a_4 \ldots a_{n-1} a_n$, gdzie dla wszystkich $i \ne j$: $a_i \ne a_j$. Należy przyjąć, że ciąg pusty $\varepsilon$ mający długość zero jest podciągiem każdego ciągu. Znajdź $p_n$.
+?
+Podciąg powstaje przez wybranie niektórych wyrazów z zachowaniem kolejności. Skoro wyrazy są różne, różne wybory dają różne podciągi. Każdy podciąg ciągu długości $n$ albo zawiera $a_n$, albo nie.
+!
+Podciągi ciągu $a_1 \ldots a_n$, które nie zawierają $a_n$, to dokładnie podciągi ciągu $a_1 \ldots a_{n-1}$. Te, które zawierają $a_n$, powstają z nich przez dopisanie $a_n$ na końcu. Zatem
+$$ p_0 = 1, \qquad p_n = 2 p_{n-1}, \qquad p_n = 2^n. $$
+Odpowiada to wyborowi podzbioru zbioru pozycji $\{1, \ldots, n\}$; tu potrzebne jest założenie $a_i \ne a_j$, bo przy powtórzeniach różne wybory mogłyby dać ten sam podciąg.
+
+Uwaga: gdyby chodziło o podciągi spójne (kolejne wyrazy), to $p_n = p_{n-1} + n$ (nowe są te kończące się na $a_n$, jest ich $n$), więc $p_n = 1 + \frac{n(n+1)}{2}$.
+
++ Zadanie 16
+Niech $\Sigma = \{a, b, c\}$. Interesuje nas liczba $s_n$ słów długości $n$, które nie zawierają ciągu $aa$. Najpierw znajdź $s_1, s_2, s_3$, a następnie znajdź rekurencyjne równanie dla $s_n$. Powtórz to pytanie dla $\Sigma = \{a, b, c, d\}$.
+?
+Podziel dobre słowa według ostatniej litery. Jeśli ostatnia litera nie jest $a$, przed nią stoi dowolne dobre słowo długości $n - 1$. Jeśli ostatnia jest $a$, to przedostatnia nie jest $a$, a przed nimi stoi dowolne dobre słowo długości $n - 2$.
+!
+Dla alfabetu $\{a, b, c\}$:
+- ostatnia litera $b$ lub $c$: $2 s_{n-1}$ słów,
+- ostatnie litery $xa$, gdzie $x \in \{b, c\}$: $2 s_{n-2}$ słów.
+
+$$ s_0 = 1, \quad s_1 = 3, \quad s_n = 2 s_{n-1} + 2 s_{n-2} \quad (n \ge 2). $$
+Stąd $s_2 = 6 + 2 = 8$ (wszystkie 9 słów poza $aa$) oraz $s_3 = 16 + 6 = 22$. Sprawdzenie: słów długości 3 zawierających $aa$ jest $3 + 3 - 1 = 5$ (wzorce $aa?$ i $?aa$, wspólne $aaa$), a $27 - 5 = 22$.
+
+Dla alfabetu $\{a, b, c, d\}$ rozumowanie jest identyczne, tylko liter różnych od $a$ jest 3:
+$$ s_0 = 1, \quad s_1 = 4, \quad s_n = 3 s_{n-1} + 3 s_{n-2}, $$
+skąd $s_2 = 15$, $s_3 = 45 + 12 = 57$ (sprawdzenie: $64 - 7 = 57$).
+
++ Zadanie 17
+Niech $\Sigma = \{a, b, c\}$. Interesuje nas liczba $s_n$ słów długości $n$, które nie zawierają ciągu $ab$. Najpierw znajdź $s_1, s_2, s_3$, a następnie znajdź rekurencyjne równanie dla $s_n$. Powtórz to pytanie dla $\Sigma = \{a, b, c, d\}$.
+?
+Dopisz dowolną literę do dobrego słowa długości $n - 1$. Złe słowo powstaje tylko wtedy, gdy dopisujemy $b$ do słowa kończącego się na $a$. Ile jest dobrych słów długości $n - 1$ kończących się na $a$? (Dopisanie $a$ nigdy nie tworzy $ab$.)
+!
+Dobrych słów długości $n - 1$ kończących się na $a$ jest $s_{n-2}$: to dowolne dobre słowo długości $n - 2$ z dopisanym $a$. Wszystkich przedłużeń jest $3 s_{n-1}$, a złych $s_{n-2}$, więc
+$$ s_0 = 1, \quad s_1 = 3, \quad s_n = 3 s_{n-1} - s_{n-2} \quad (n \ge 2). $$
+Stąd $s_2 = 9 - 1 = 8$, $s_3 = 24 - 3 = 21$. Sprawdzenie: słów długości 3 z $ab$ jest $3 + 3 = 6$ (wzorce $ab?$ i $?ab$ nie mogą wystąpić jednocześnie), a $27 - 6 = 21$.
+
+Dla $\{a, b, c, d\}$: $s_n = 4 s_{n-1} - s_{n-2}$, $s_1 = 4$, $s_2 = 15$, $s_3 = 60 - 4 = 56$ (sprawdzenie: $64 - 8 = 56$).
+
++ Zadanie 18
+(i) Niech $\Sigma = \{a, b\}$. Interesuje nas liczba $s_n$ słów długości $n$, które zawierają parzystą liczbę symboli $a$. Najpierw znajdź $s_1, s_2, s_3$, a następnie znajdź rekurencyjne równanie dla $s_n$. (ii) Powtórz dla $\Sigma = \{a, b, c\}$.
+?
+Patrz na ostatnią literę. Jeśli nie jest $a$, parzystość liczby $a$ się nie zmienia; jeśli jest $a$, to przedrostek musi mieć **nieparzystą** liczbę $a$, a takich przedrostków jest (wszystkie) minus (parzyste). Zero też jest liczbą parzystą.
+!
+- (i) $\Sigma = \{a, b\}$. Ostatnia litera $b$: przedrostek ma parzyście wiele $a$, $s_{n-1}$ możliwości. Ostatnia litera $a$: przedrostek ma nieparzyście wiele $a$, $2^{n-1} - s_{n-1}$ możliwości. Zatem $s_n = s_{n-1} + (2^{n-1} - s_{n-1}) = 2^{n-1}$ dla $n \ge 1$. Rekurencyjnie: $s_1 = 1$, $s_n = 2 s_{n-1}$. Wartości: $s_1 = 1$ ($b$), $s_2 = 2$ ($aa, bb$), $s_3 = 4$ ($bbb, aab, aba, baa$).
+- (ii) $\Sigma = \{a, b, c\}$. Ostatnia litera $b$ lub $c$: $2 s_{n-1}$. Ostatnia litera $a$: $3^{n-1} - s_{n-1}$. Zatem
+$$ s_0 = 1, \qquad s_n = s_{n-1} + 3^{n-1}, \qquad s_n = \frac{3^n + 1}{2}. $$
+Wartości: $s_1 = 2$, $s_2 = 5$, $s_3 = 14$. Wzór jawny to dokładnie zadanie 9.
+
++ Zadanie 19*
+Niech $\Sigma = \{1, 2, 3, 4\}$. Interesuje nas liczba $s_n$ słów długości $n$, które nie zawierają ciągu $344$. Najpierw znajdź $s_1, s_2, s_3$, a następnie znajdź rekurencyjne równanie dla $s_n$.
+?
+Dopisz literę do dobrego słowa długości $n - 1$. Złe słowo powstaje tylko wtedy, gdy słowo kończyło się na $34$, a dopisujemy $4$. Sprawdź, że dopisanie $34$ do dobrego słowa nie może utworzyć wzorca $344$, więc dobrych słów kończących się na $34$ jest $s_{n-3}$.
+!
+Wzorzec $344$ nie nakłada się sam na siebie (żaden właściwy przedrostek nie jest jego przyrostkiem), więc dopisanie $34$ do dobrego słowa długości $n - 3$ daje dobre słowo. Dobrych słów długości $n - 1$ kończących się na $34$ jest więc $s_{n-3}$, a każde z nich po dopisaniu $4$ daje słowo złe. Pozostałe przedłużenia są dobre:
+$$ s_n = 4 s_{n-1} - s_{n-3} \quad (n \ge 3), \qquad s_0 = 1, \; s_1 = 4, \; s_2 = 16. $$
+Stąd $s_3 = 64 - 1 = 63$ (wykluczamy tylko słowo $344$), $s_4 = 252 - 4 = 248$. Sprawdzenie $s_4$: słów długości 4 z $344$ jest $4 + 4 = 8$ (wzorce $344?$ i $?344$), a $256 - 8 = 248$.
