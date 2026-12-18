@@ -5,7 +5,7 @@
 //
 // Usage:
 //
-//	go run ./tools/mdpdf -out discret_v2/pdf_en discret_v2/05__lec__relations.md ...
+//	go run ./tools/mdpdf -out 2026/pdf_en 2026/markdown_archive/05__lec__relations.md ...
 package main
 
 import (
