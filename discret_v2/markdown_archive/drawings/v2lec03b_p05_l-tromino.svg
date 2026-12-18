@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="110" viewBox="0 0 110 110">
+  <style>
+    .ink { stroke:#d8d8d8; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+    .ink-thin { stroke:#d8d8d8; fill:none; stroke-width:1.4; stroke-linecap:round; }
+    .txt { fill:#d8d8d8; stroke:none; font-family:Helvetica,Arial,sans-serif; }
+    .it { font-style:italic; }
+    .fill { fill:#d8d8d8; stroke:none; }
+    .tile { fill:#a9cbe0; stroke:none; }
+    .tile2 { fill:#1f9bd7; stroke:none; }
+    .choc { fill:#dd6f6f; stroke:#1a1a1a; stroke-width:1; }
+    .fallen { fill:#9a9a9a; stroke:#d8d8d8; stroke-width:1.4; }
+    .dom { fill:none; stroke:#d8d8d8; stroke-width:1.4; }
+    @media (prefers-color-scheme: light) {
+      .ink, .ink-thin, .dom { stroke:#1a1a1a; }
+      .fallen { stroke:#1a1a1a; }
+      .txt, .fill { fill:#1a1a1a; }
+    }
+  </style>
+  <rect class="ink" x="5" y="5" width="50" height="50"/>
+  <rect class="ink" x="5" y="55" width="50" height="50"/>
+  <rect class="ink" x="55" y="55" width="50" height="50"/>
+</svg>
