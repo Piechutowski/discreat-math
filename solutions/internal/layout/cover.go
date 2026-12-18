@@ -18,8 +18,8 @@ const (
 )
 
 var coverParagraphs = []string{
-	"Opracowanie obejmuje wszystkie zadania z polskiej wersji zestawu ćwiczeń z matematyki dyskretnej. Każdy " +
-		"rozdział ma dwie części.",
+	"Opracowanie obejmuje zadania z polskiej wersji zestawu ćwiczeń z matematyki dyskretnej, od logiki do " +
+		"relacji. Każdy rozdział ma dwie części.",
 	"Część „Zadania i podpowiedzi” podaje treść każdego zadania oraz ramkę z podpowiedzią: jakie definicje, " +
 		"twierdzenia i wzory warto przywołać. Warto spróbować rozwiązać zadanie samodzielnie, zanim zajrzy się dalej.",
 	"Część „Rozwiązania” przypomina treść i podaje pełne rozwiązanie. Napis „rozwiązanie →” przy zadaniu " +
