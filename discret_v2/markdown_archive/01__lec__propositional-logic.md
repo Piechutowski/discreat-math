@@ -1,34 +1,35 @@
-# Logic (dr Popieluch): Classical Propositional Calculus
+# Logic (dr Popieluch): Classical Propositional Calculus (*Klasyczny rachunek zdań*)
 
 > Translated from `pdf/KLASYCZNY RACHUNEK ZDAŃ (MP) 2024-25.pdf` (27 pages).
+> Polish terms are given in italics in parentheses, e.g. **tautology** (*tautologia*), so you can match them with the original.
 > Every page carries the header *"WSB, Subject: **Logic**, dr Mariusz Popieluch"*. The Polish abbreviation **KRZ** (*klasyczny rachunek zdań*) is translated as **CPC** (classical propositional calculus).
 > Phrases the teacher highlights in colour are rendered here in **bold**; boxed definitions are rendered as quotation blocks.
 
-## 1. Foundations of the classical propositional calculus (CPC)
+## 1. Foundations of the classical propositional calculus (CPC) (*podstawy klasycznego rachunku zdań*)
 
-The assumption of classical logic is that all the sentences it considers are **either true or false**. The principles established by this logic do not have to apply to other sentences. The subject of the **logical calculus** is to establish the structural criteria of the truth of sentences and of their consistency, and to study the formal criteria of entailment.
+The assumption of classical logic (*logika klasyczna*) is that all the sentences it considers are **either true or false**. The principles established by this logic do not have to apply to other sentences. The subject of the **logical calculus** (*rachunek logiczny*) is to establish the structural criteria of the truth of sentences and of their consistency (*niesprzeczność*), and to study the formal criteria of entailment (*wynikanie*).
 
 (The name "calculus" has a tradition in philosophy. G. W. Leibniz is the author of a programme of formalisation that would turn discourse into calculation, and of the slogan *"Calculemus"*. Leibniz believed that it would be possible to build a machine performing logical operations. This calculus is the activity of mechanically transforming symbols.)
 
-The subject of **semantics** is the study of the relations between linguistic signs and what those signs refer to. The basic semantic relations are the relations of **meaning** and **denotation**. Meaning is the way a sign is understood, and the relation between a sign and its meaning is called the relation of meaning. The relation of denotation, in turn, connects a sign with the object or property that the sign is supposed to describe or point to in an act of use (utterance).
+The subject of **semantics** (*semantyka*) is the study of the relations between linguistic signs and what those signs refer to. The basic semantic relations are the relations of **meaning** (*znaczenie*) and **denotation** (*oznaczanie*). Meaning is the way a sign is understood, and the relation between a sign and its meaning is called the relation of meaning. The relation of denotation, in turn, connects a sign with the object or property that the sign is supposed to describe or point to in an act of use (utterance).
 
 In many cases the meaning of a name is the set of features possessed by the objects it describes. For example, the meaning of the name "the current President of the Republic of Poland" is the set of features characterising the person who holds this responsible function in the structure of the Republic of Poland.
 
 Since linguistic signs can have many different meanings, and can also denote many different classes of objects, establishing the relations of meaning and denotation may not be easy. This applies in particular to expressions of natural language. Almost all terms of that language are ambiguous. One can see this by trying to fix the meanings of the Polish words *zamek* (a castle, a lock, or a zip) and *tryb* (a mode, a grammatical mood, or a cogwheel).
 
-**Syntax** (the study of sentence structure) is the general study of the kinds of signs and of the rules for combining them into compound expressions. **It is therefore a kind of logical grammar.** The basic syntactic categories distinguished in logic are the categories of names and sentences. The most important derived category is the category of functors, which are expressions that join other expressions into more complex ones.
+**Syntax** (*syntaktyka*, the study of sentence structure, *nauka o składni*) is the general study of the kinds of signs and of the rules for combining them into compound expressions. **It is therefore a kind of logical grammar.** The basic syntactic categories distinguished in logic are the categories of names and sentences. The most important derived category is the category of functors (*funktory*), which are expressions that join other expressions into more complex ones.
 
-The classical propositional calculus (CPC) is the basic system of classical logic. Its **syntax** analyses the complexity of sentences as a function of the sentence-forming functors with sentential arguments that are used, that is, of the sentential connectives. Its **semantics** describes the properties of these connectives using truth and falsehood.
+The classical propositional calculus (CPC) is the basic system of classical logic. Its **syntax** analyses the complexity of sentences as a function of the sentence-forming functors (*funktory zdaniotwórcze*) with sentential arguments that are used, that is, of the sentential connectives (*spójniki zdaniowe*). Its **semantics** describes the properties of these connectives using truth and falsehood.
 
-### 1.1. The notion of a sentence in the logical sense
+### 1.1. The notion of a sentence in the logical sense (*pojęcie zdania w sensie logicznym*)
 
-Of all the syntactically correct sentences of a language (everyday or scientific), we will be interested in those that can be assessed from the point of view of truth and falsehood. In other words, **we take into account only correctly built declarative sentences.**
+Of all the syntactically correct sentences of a language (everyday or scientific), we will be interested in those that can be assessed from the point of view of truth and falsehood. In other words, **we take into account only correctly built declarative sentences** (*zdania oznajmujące*).
 
-We will call such sentences **sentences in the logical sense**, and **truth and falsehood will be called logical values** (truth values). So we see that, because of the chosen two-valued semantics, the sentences in the logical sense will be exclusively the sentences to which we can assign one of these values.
+We will call such sentences **sentences in the logical sense** (*zdania w sensie logicznym*), and **truth and falsehood will be called logical values** (*wartości logiczne*), also called truth values. So we see that, because of the chosen two-valued semantics, the sentences in the logical sense will be exclusively the sentences to which we can assign one of these values.
 
 Truth and falsehood are assigned to true sentences and false sentences respectively. **A sentence is true if the reality it describes is as the sentence says. A sentence is false if things are not as it says.**
 
-These descriptions refer to the so-called classical definition of truth, given by Aristotle:
+These descriptions refer to the so-called classical definition of truth (*klasyczna definicja prawdy*), given by Aristotle:
 
 > *To say of what is that it is, and of what is not that it is not, is to speak the truth; while to say of what is that it is not, or of what is not that it is, is to speak falsely.*
 
@@ -54,14 +55,14 @@ At this point most people will protest, claiming that in the times of Bolesław 
 
 > **Although we may not know which of the states holds, exactly one of the truth values is assigned to the sentence. Hence knowing the truth value of a sentence is a sufficient but not a necessary condition** (because sometimes this value is simply unknown) **for regarding it as a sentence in the logical sense.**
 
-**The same holds for not yet proven mathematical hypotheses** (mathematical conjectures): we do not know at present whether a given hypothesis is true or not, but in a certain timeless sense it is (it must be) *already* true or false. This follows from the fact that mathematical hypotheses are not contingent in character, but rather necessary.
+**The same holds for not yet proven mathematical hypotheses** (*hipotezy matematyczne*), i.e. mathematical conjectures: we do not know at present whether a given hypothesis is true or not, but in a certain timeless sense it is (it must be) *already* true or false. This follows from the fact that mathematical hypotheses are not contingent in character, but rather necessary.
 
 The basic kinds of sentences that **are not subject to assessment from the point of view of truth and falsehood**, and hence are not sentences in the logical sense, are:
 
-- ✗ questions,
-- ✗ normative sentences,
-- ✗ imperative sentences (commands),
-- ✗ evaluative sentences.
+- ✗ questions (*pytania*),
+- ✗ normative sentences (*zdania normatywne*),
+- ✗ imperative sentences (*zdania rozkazujące*), i.e. commands,
+- ✗ evaluative sentences (*zdania oceniające*).
 
 **Example.** A question: 'Is Bartek at school today?', a norm: 'Love thy neighbour as thyself', a command: 'Attention!', an evaluation: 'Love is the highest good'.
 
@@ -115,19 +116,19 @@ x) Mariusz said that it is good to defend the weaker against being harmed by the
 
 **3. Discussion.** Compare sentences expressing mathematical hypotheses with declarative sentences about contingent events in the future. How do these kinds of sentences differ?
 
-### 1.2. Sentential connectives and compound sentences
+### 1.2. Sentential connectives and compound sentences (*spójniki zdaniowe i zdania złożone*)
 
-Sentential connectives are sentence-forming functors with sentential arguments. Classical logic has extracted the following **connectives** from everyday reasoning:
+Sentential connectives (*spójniki zdaniowe*) are sentence-forming functors with sentential arguments. Classical logic has extracted the following **connectives** from everyday reasoning:
 
 | Connective | Symbol | Reading |
 |---|---|---|
-| **negation** | $\sim$ | $\sim\alpha$ is read "it is not true that $\alpha$" |
-| **implication** | $\to$ | $\alpha \to \beta$ is read "**if $\alpha$, then $\beta$**", also "**$\beta$, if $\alpha$**" |
-| **disjunction** (alternative) | $\vee$ | $\alpha \vee \beta$ is read "$\alpha$ or $\beta$" |
-| **conjunction** | $\wedge$ | $\alpha \wedge \beta$ is read "$\alpha$ and $\beta$" |
-| **equivalence** | $\equiv$ | $\alpha \equiv \beta$ is read "$\alpha$ if and only if $\beta$" |
+| **negation** (*negacja*) | $\sim$ | $\sim\alpha$ is read "it is not true that $\alpha$" |
+| **implication** (*implikacja*) | $\to$ | $\alpha \to \beta$ is read "**if $\alpha$, then $\beta$**", also "**$\beta$, if $\alpha$**" |
+| **disjunction** (*alternatywa*) | $\vee$ | $\alpha \vee \beta$ is read "$\alpha$ or $\beta$" |
+| **conjunction** (*koniunkcja*) | $\wedge$ | $\alpha \wedge \beta$ is read "$\alpha$ and $\beta$" |
+| **equivalence** (*równoważność*) | $\equiv$ | $\alpha \equiv \beta$ is read "$\alpha$ if and only if $\beta$" |
 
-In an implication, the sentence $\alpha$ is called the **antecedent** (of the implication) and the sentence $\beta$ the **consequent** (of the implication).
+In an implication, the sentence $\alpha$ is called the **antecedent** (*poprzednik*) of the implication and the sentence $\beta$ the **consequent** (*następnik*) of the implication.
 
 The connectives listed occur very often in everyday and scientific reasoning. The class of connectives of CPC is much richer; it will be described precisely a little later by means of a criterion referring to truth values.
 
@@ -140,13 +141,13 @@ $\alpha \to \beta$: ***If** Ania likes sweets, **then** Ania likes chocolate.*
 
 $\sim\alpha \wedge \beta$: *Ania does not like sweets **but** she likes chocolate.*
 
-> **A simple sentence** (categorical sentence) is a sentence that does not contain a connective in the role of the main functor. This group includes:
+> **A simple sentence** (*zdanie proste*), also called a categorical sentence (*zdanie kategoryczne*), is a sentence that does not contain a connective in the role of the main functor (*funktor główny*). This group includes:
 >
-> - subject-predicate sentences,[^1]
-> - \* **classical categorical sentences**,
-> - general sentences,
-> - existential sentences,
-> - relational sentences.
+> - subject-predicate sentences (*zdania podmiotowo-orzecznikowe*),[^1]
+> - \* **classical categorical sentences** (*klasyczne zdania kategoryczne*),
+> - general sentences (*zdania ogólne*),
+> - existential sentences (*zdania egzystencjalne*),
+> - relational sentences (*zdania relacyjne*).
 
 \* Aristotle distinguished four types of sentences predicating relationships between categories, the so-called **categorical sentences**:
 
@@ -159,9 +160,9 @@ $\sim\alpha \wedge \beta$: *Ania does not like sweets **but** she likes chocolat
 
 [^1]: The *predicative* (*orzecznik*) is the part of a nominal predicate that describes the subject. Example: *Ania is a glutton.* 'Ania' is the subject, 'is a glutton' is the (nominal) predicate, and 'a glutton' is the predicative.
 
-Categorical sentences have a subject-predicate structure. Hence the use of the symbols S and P to denote the **subject** and the **predicate** (Latin ***subiectum*** and ***praedicatum***) in the model schemas of sentences of this kind. Syllogistics additionally assumes that S and P are non-empty general names.
+Categorical sentences have a subject-predicate structure. Hence the use of the symbols S and P to denote the **subject** (*podmiot*) and the **predicate** (*orzecznik*), in Latin ***subiectum*** and ***praedicatum***, in the model schemas of sentences of this kind. Syllogistics (*sylogistyka*) additionally assumes that S and P are non-empty general names.
 
-**General sentences** begin with a quantifier indicating, in a given context, the totality of objects. The classical categorical sentences with the schemas *Every S is P* and *No S is P* are general sentences. **Existential sentences** state the existence of objects and begin with the quantifier "There exists"; special sentences of this kind are the classical categorical sentences with the schemas *Some S are P* and *Some S are not P*. The last group of simple sentences, **relational sentences**, are sentences describing relationships (relations) between objects.
+**General sentences** begin with a quantifier (*kwantyfikator*) indicating, in a given context, the totality of objects. The classical categorical sentences with the schemas *Every S is P* and *No S is P* are general sentences. **Existential sentences** state the existence of objects and begin with the quantifier "There exists"; special sentences of this kind are the classical categorical sentences with the schemas *Some S are P* and *Some S are not P*. The last group of simple sentences, **relational sentences**, are sentences describing relationships (relations) between objects.
 
 **Example.**
 
@@ -171,15 +172,15 @@ Existential sentence: "There are decent people".
 
 Relational sentences: "Antek is taller than Kama", "Kutno lies north of Łódź".
 
-It is worth mentioning at this stage that in the language of CPC **general, existential and relational sentences are analysed as simple sentences**. In the classical predicate calculus things are different: there we have additional linguistic elements, such as quantifiers, predicates and relation symbols, operating on simple objects, which are names. That is, whereas in CPC the linguistic atoms are **simple sentences**, in the predicate calculus such atoms are **names**. So in this richer language, the predicate calculus, the sentences above are compound expressions.
+It is worth mentioning at this stage that in the language of CPC **general, existential and relational sentences are analysed as simple sentences**. In the classical predicate calculus things are different: there we have additional linguistic elements, such as quantifiers, predicates (*predykaty*) and relation symbols, operating on simple objects, which are names (*nazwy*). That is, whereas in CPC the linguistic atoms are **simple sentences**, in the predicate calculus such atoms are **names**. So in this richer language, the predicate calculus, the sentences above are compound expressions.
 
-**A compound sentence** is a sentence containing a connective in the role of the main functor:
+**A compound sentence** (*zdanie złożone*) is a sentence containing a connective in the role of the main functor:
 
-1. **negational** (sentences with the structure $\sim\alpha$)
-2. **implicational** (sentences with the structure $\alpha \to \beta$)
-3. **disjunctive** (sentences with the structure $\alpha \vee \beta$)
-4. **conjunctive** (sentences with the structure $\alpha \wedge \beta$)
-5. **equivalential** (sentences with the structure $\alpha \equiv \beta$)
+1. **negational** (*negacyjne*): sentences with the structure $\sim\alpha$
+2. **implicational** (*implikacyjne*): sentences with the structure $\alpha \to \beta$
+3. **disjunctive** (*alternatywne*): sentences with the structure $\alpha \vee \beta$
+4. **conjunctive** (*koniunkcyjne*): sentences with the structure $\alpha \wedge \beta$
+5. **equivalential** (*równoważnościowe*): sentences with the structure $\alpha \equiv \beta$
 
 **Example.** Compound sentences of each kind, in a linguistic **style** as free as possible:
 
@@ -193,13 +194,13 @@ The degree of complexity of a sentence depends on the number and arrangement of 
 
 To reconstruct the schemas of compound sentences we use:
 
-- sentential variables: $p, q, r, \ldots$
-- parentheses: $(\ )$
-- connective symbols: $\sim, \to, \vee, \wedge, \equiv$
+- sentential variables (*zmienne zdaniowe*): $p, q, r, \ldots$
+- parentheses (*nawiasy*): $(\ )$
+- connective symbols (*symbole spójników*): $\sim, \to, \vee, \wedge, \equiv$
 
 Sentential variables are symbols representing arbitrary sentences. Parentheses play the role of punctuation marks. The connectives represent negation, implication, disjunction, conjunction and equivalence respectively.
 
-IMPORTANT: When reconstructing the schemas of sentences of a natural or artificial language, **sentential variables should be used exclusively to represent simple sentences.** The schema obtained in this way presents the structure of the sentence under consideration most accurately and is its **main schema**.
+IMPORTANT: When reconstructing the schemas of sentences of a natural or artificial language, **sentential variables should be used exclusively to represent simple sentences.** The schema obtained in this way presents the structure of the sentence under consideration most accurately and is its **main schema** (*schemat główny*).
 
 **Example.**
 
@@ -307,15 +308,15 @@ $$
 
 (The exercise comes from the textbook: B. Stanosz, *Ćwiczenia z logiki* [Exercises in logic].)
 
-### 1.3. Syntax of CPC: formulas
+### 1.3. Syntax of CPC: formulas (*syntaktyka KRZ: formuły*)
 
-To become better acquainted with the formal structure of the formulas of the CPC language, we will look at its formal (recursive) definition. That is, we will now define the set of formulas of CPC.
+To become better acquainted with the formal structure of the formulas of the CPC language, we will look at its formal (recursive) definition (*definicja rekurencyjna*). That is, we will now define the set of formulas of CPC.
 
-The language of the classical propositional calculus is a formal language of sentential schemas. Its alphabet consists of *sentential variables*, *parentheses* and *connectives*. We assume that there are infinitely many sentential variables: if needed, to distinguish a larger number of variables, one may use indices, e.g. $p_1, p_2, p_3, \ldots, p_n$. Correctly built expressions of the propositional calculus will be called *formulas*.
+The language of the classical propositional calculus is a formal language of sentential schemas. Its alphabet consists of *sentential variables*, *parentheses* and *connectives*. We assume that there are infinitely many sentential variables: if needed, to distinguish a larger number of variables, one may use indices, e.g. $p_1, p_2, p_3, \ldots, p_n$. Correctly built expressions of the propositional calculus will be called *formulas* (*formuły*).
 
 We can also denote the set of all sentential variables by the letter $P$. That is, $P = \{p_n : n \in \mathbb{N}\}$.
 
-> **The set of all formulas (*For*)** is defined as follows:
+> **The set of all formulas**, denoted ***For*** (*zbiór wszystkich formuł*), is defined as follows:
 >
 > **(i)** sentential variables are formulas, $P \subseteq For$,
 >
@@ -327,9 +328,9 @@ We can also denote the set of all sentential variables by the letter $P$. That i
 
 To simplify the notation of formulas we will introduce an intuitive convention fixing the "binding strength" of the connectives. **We assume that the negation connective ($\sim$) binds most strongly.** This means that it applies to the formula that stands in the parenthesis opened immediately after it.
 
-#### The binding strength of connectives in the classical propositional calculus (CPC)
+#### The binding strength of connectives in the classical propositional calculus (CPC) (*moc wiązania spójników*)
 
-In the syntax of the language of the classical propositional calculus (CPC), a central aspect is recognising the structure of logical formulas. One of the key elements of this syntax is the hierarchy of binding strength of the logical connectives. The purpose of this hierarchy is to remove ambiguity in the interpretation of formulas, especially when parentheses are not used.
+In the syntax of the language of the classical propositional calculus (CPC), a central aspect is recognising the structure of logical formulas. One of the key elements of this syntax is the hierarchy of binding strength (*hierarchia mocy wiązania*) of the logical connectives. The purpose of this hierarchy is to remove ambiguity in the interpretation of formulas, especially when parentheses are not used.
 
 **Parentheses and unambiguity of formulas:** Parentheses in CPC serve to decide how the various connectives join the component sentences. When a formula contains parentheses, there is no doubt which parts of the sentence are bound together first. For example, the formula
 
@@ -402,7 +403,7 @@ The correct interpretation of the proper structure of formulas will be crucial w
 
 **Example.** The formula $(\sim(q))$ can be simplified to the formula $\sim q$. It is a negation. The formula $\sim((s) \wedge (t))$ can be simplified to $\sim s \wedge t$. We see that it is a conjunction.
 
-In the example above, in the first formula the **main connective** is $\sim$, and in the second the main connective is $\wedge$.
+In the example above, in the first formula the **main connective** (*spójnik główny*) is $\sim$, and in the second the main connective is $\wedge$.
 
 > *Translator's note:* by the convention just stated ($\sim$ binds most strongly), the string $\sim s \wedge t$ is read as $(\sim s) \wedge t$, which is a different formula from $\sim(s \wedge t)$. To keep the main connective $\sim$ of $\sim((s) \wedge (t))$, one may only simplify it to $\sim(s \wedge t)$. The teacher's text is reproduced as written.
 
@@ -420,11 +421,11 @@ $$
 
 Further removal of parentheses without changing the syntax of the formula is not possible. Note that this main schema has the form of an implication (implication is the main connective of this formula), because the conjunctions in the antecedent and the consequent bind more strongly than the implication.
 
-Checking the syntactic correctness and reading off the structure of an expression of the propositional calculus consists in applying **Ajdukiewicz's procedure**: searching for the main connectives successively in the whole expression, and then in its fragments, i.e. in the arguments of the successive connectives.
+Checking the syntactic correctness and reading off the structure of an expression of the propositional calculus consists in applying **Ajdukiewicz's procedure** (*procedura Ajdukiewicza*): searching for the main connectives successively in the whole expression, and then in its fragments, i.e. in the arguments of the successive connectives.
 
 Because of the homogeneity of the expressions of CPC, it is not necessary to construct either a "proper sequence" or derivatives. Everything is done on the basis of the definition of formulas.
 
-**Example.** Syntactic analysis of a formula according to Ajdukiewicz's procedure.
+**Example.** Syntactic analysis (*syntaktyczny rozbiór*) of a formula according to Ajdukiewicz's procedure.
 
 ![[v2lec01_p11_ajdukiewicz-tree.svg|560]]
 
@@ -482,15 +483,15 @@ k) If Jaś stands under Małgosia's windows every day or sends her letters on pa
 
 l) If the Self-Playing Hen or the Learned Salmon are somewhere nearby, then there will also be no trouble meeting Puss in Boots. (Characters from Polish fairy tales.)
 
-### 1.4. Formal semantics of CPC: truth tables
+### 1.4. Formal semantics of CPC: truth tables (*semantyka formalna KRZ: tabelki prawdziwościowe*)
 
-The truth value of a sentence is not its only characteristic. The second element is its content. The content of a sentence is what the sentence says, what it expresses or what it describes. **Semantics** introduces various ways of specifying content as what sentences contain. One possibility is to refer to the abstract notion of the proposition expressed by the sentence.
+The truth value of a sentence is not its only characteristic. The second element is its content (*treść*). The content of a sentence is what the sentence says, what it expresses or what it describes. **Semantics** introduces various ways of specifying content as what sentences contain. One possibility is to refer to the abstract notion of the proposition (*sąd*) expressed by the sentence.
 
-If a sentential connective is insensitive to the contents of the sentences it joins, in the sense that the truth value of the compound sentence is a function of the truth values of the component sentences and does not depend on their contents, then we say that it is a **truth-functional** or *extensional* connective (with respect to truth and falsehood).
+If a sentential connective is insensitive to the contents of the sentences it joins, in the sense that the truth value of the compound sentence is a function of the truth values of the component sentences (*zdania składowe*) and does not depend on their contents, then we say that it is a **truth-functional** (*prawdziwościowy*) or *extensional* (*ekstensjonalny*) connective (with respect to truth and falsehood).
 
-#### Semantic definition of the logical connectives
+#### Semantic definition of the logical connectives (*semantyczna definicja spójników logicznych*)
 
-All the sentential connectives considered so far are truth-functional connectives, and the way of expressing this fact is a description using zero-one tables (matrices). In the tables the values are the numbers 0 and 1, denoting falsehood and truth respectively. The negation function has one argument; the others are two-argument functions:
+All the sentential connectives considered so far are truth-functional connectives, and the way of expressing this fact is a description using zero-one tables (*tabelki zero-jedynkowe*), also called matrices (*matryce*). In the tables the values are the numbers 0 and 1, denoting falsehood and truth respectively. The negation function has one argument; the others are two-argument functions:
 
 | $\alpha$ | $\sim\alpha$ |
 |:-:|:-:|
@@ -537,7 +538,7 @@ The tables given make precise the intuitions connected with the everyday underst
 
 **Some of these stipulations may raise doubts.** The implication table has met with justified criticism as a precise rendering of the conditional clause of natural language.
 
-According to the implication table (also: material implication), the following sentences are true:
+According to the implication table (also: material implication, *implikacja materialna*), the following sentences are true:
 
 > If the moon is made of yellow cheese, then it is raining in Warsaw.
 >
@@ -545,51 +546,34 @@ According to the implication table (also: material implication), the following s
 
 The sense of the connective fixed by this table, in line with the intentions of Philo of Megara (4th century BC), was questioned by many logicians of the modern era, and even became the reason for constructing non-classical logics.
 
-**The motivation for such a semantic characterisation of implication** is that it is intuitively close to logical implication, from which we would expect that it meets the following criteria. We would like the following schemas of inference, with implication in the main role, to be *infallible* forms of inference:
+**The motivation for such a semantic characterisation of implication** is that it is intuitively close to logical implication, from which we would expect that it meets the following criteria. We would like the following schemas of inference (*schematy wnioskowania*), with implication in the main role, to be *infallible* forms of inference (*niezawodne formy wnioskowania*):
 
-$$
-\begin{array}{l}
-\alpha \to \beta \\
-\alpha \\ \hline
-\beta
-\end{array}
-\qquad\qquad
-\begin{array}{l}
-\alpha \to \beta \\
-\sim\beta \\ \hline
-\sim\alpha
-\end{array}
-$$
+<!-- Inference schemas as raw MathML: pandoc drops \hline, so the line above the conclusion is a cell border. -->
+<math display="block"><mtable><mtr><mtd columnalign="left"><mi>α</mi><mo>→</mo><mi>β</mi></mtd></mtr><mtr><mtd columnalign="left"><mi>α</mi></mtd></mtr><mtr><mtd columnalign="left" style="border-top: 1px solid currentColor; padding-top: 2px"><mi>β</mi></mtd></mtr></mtable><mspace width="4em"/><mtable><mtr><mtd columnalign="left"><mi>α</mi><mo>→</mo><mi>β</mi></mtd></mtr><mtr><mtd columnalign="left"><mo>∼</mo><mi>β</mi></mtd></mtr><mtr><mtd columnalign="left" style="border-top: 1px solid currentColor; padding-top: 2px"><mo>∼</mo><mi>α</mi></mtd></mtr></mtable></math>
 
-An example of the first schema (called *Modus Ponens*, or the *rule of detachment*) is:
+An example of the first schema, called *Modus Ponens* or the *rule of detachment* (*reguła odrywania*), is:
 
-> If I am a stork, then I am a bird.
-> I am a stork.
+> If I am a stork, then I am a bird.\
+> I am a stork.\
 > So, I am a bird. 😊
 
 An example of the second schema (called *Modus Tollens*) is:
 
-> If I am a stork, then I am a bird.
-> I am not a bird.
+> If I am a stork, then I am a bird.\
+> I am not a bird.\
 > So, I am not a stork. 😊
 
 And that the following schema should *not* be an infallible form of inference:
 
-$$
-\begin{array}{l}
-\alpha \to \beta \\
-\beta \\ \hline
-\alpha
-\end{array}
-$$
+<math display="block"><mtable><mtr><mtd columnalign="left"><mi>α</mi><mo>→</mo><mi>β</mi></mtd></mtr><mtr><mtd columnalign="left"><mi>β</mi></mtd></mtr><mtr><mtd columnalign="left" style="border-top: 1px solid currentColor; padding-top: 2px"><mi>α</mi></mtd></mtr></mtable></math>
 
 Example:
 
-> If I am a stork, then I am a bird.
-> I am a bird.
+> If I am a stork, then I am a bird.\
+> I am a bird.\
 > So, I am a stork. ☹️
 
-The only truth-functional connective satisfying the conditions above is precisely $\to$. Once we have defined logical entailment, we will be able to prove this.
+The only truth-functional connective satisfying the conditions above is precisely $\to$. Once we have defined logical entailment (*wynikanie logiczne*), we will be able to prove this.
 
 ---
 
@@ -605,11 +589,11 @@ The only truth-functional connective satisfying the conditions above is precisel
 
 ![[v2lec01_p14_four-cards.svg|440]]
 
-### 1.4.1 Formal semantics of CPC: valuations and interpretations
+### 1.4.1 Formal semantics of CPC: valuations and interpretations (*wartościowania i interpretacje*)
 
-Several times in earlier lectures and exercise classes we have used a phrase referring to a given combination of truth values assigned to the sentential variables, that is, to one of the rows of a truth table.
+Several times in earlier lectures and exercise classes we have used a phrase referring to a given combination of truth values assigned to the sentential variables, that is, to one of the rows of a truth table (*tabelka prawdziwościowa*).
 
-#### Valuations
+#### Valuations (*wartościowania*)
 
 Consider the following function:
 
@@ -621,7 +605,7 @@ $$
 \end{aligned}
 $$
 
-Such functions are called **valuations**, for the obvious reason that they give values to the sentential variables. We see that for two sentential variables there are four such functions. More generally, for $n$ sentential variables there will be $2^n$ different valuations.
+Such functions are called **valuations** (*wartościowania*), for the obvious reason that they give values to the sentential variables. We see that for two sentential variables there are four such functions. More generally, for $n$ sentential variables there will be $2^n$ different valuations.
 
 **Definition** (Valuation). More generally, we define valuations on the whole set of sentential variables (the original says "random variables"). The function $v$ is called a valuation:
 
@@ -631,9 +615,9 @@ $$
 
 We can also ask about the truth value of an arbitrary formula for a given valuation. For this we need the notion of an interpretation of the set of formulas of CPC.
 
-#### Interpretations
+#### Interpretations (*interpretacje*)
 
-A valuation can be extended *inductively* to a function $v : For \longrightarrow \{0, 1\}$ assigning truth values to all formulas. The function $v$ is called an **interpretation**.
+A valuation can be extended *inductively* to a function $v : For \longrightarrow \{0, 1\}$ assigning truth values to all formulas. The function $v$ is called an **interpretation** (*interpretacja*).
 
 | | |
 |---|---|
@@ -666,7 +650,7 @@ As we already mentioned, for two sentential variables there are four interpretat
 | 1 | 0 | 0 | 1 | 1 |
 | 0 | 0 | 1 | 0 | 0 |
 
-#### Computing the truth value of compound formulas (the "zero-one" method)
+#### Computing the truth value of compound formulas: the "zero-one" method (*metoda zero-jedynkowa*)
 
 We have now defined all the truth-functional connectives by means of truth tables. This definition applies to sentences of any complexity. In other words, the component sentences of the defined formulas do not have to be simple sentences. If we want to compute the value of an implication whose component sentences are simple sentences, we can substitute truth values directly for the sentential variables to obtain the truth value of the whole sentence, according to the definition.
 
@@ -801,18 +785,18 @@ d) $p = 1,\ q = 0,\ r = 1,\ s = 1$
 - (i) $(p \wedge q \equiv r \wedge s) \to ((p \equiv r) \wedge (q \equiv s))$
 - (ii) $(p \to q) \wedge (r \to s) \to (p \wedge s \to q \vee r)$
 
-### 1.4.2 Formal semantics of CPC: semantic properties of formulas
+### 1.4.2 Formal semantics of CPC: semantic properties of formulas (*semantyczne właściwości formuł*)
 
 (Numbered 1.4.1 again in the original.)
 
 We will now introduce useful terminology classifying formulas on the basis of their semantic properties. In particular, the notion of a *tautology* will be crucial.
 
-**Alethic properties of formulas.** A formula is:
+**Alethic properties of formulas** (*własności aletyczne formuł*). A formula is:
 
-- **satisfied** for a given combination of truth values of the sentential variables (it gets the value 1 in a given row of the truth table) if for these values the formula takes the value 1.
-- **satisfiable** (its truth is possible) if there exists a combination of truth values of the sentential variables for which this formula is satisfied.
-- **a tautology** (always true) if it is satisfied for every combination of truth values of the sentential variables.
-- **contradictory** (always false) if there is no combination of truth values of the sentential variables for which this formula is satisfied.
+- **satisfied** (*spełniona*) for a given combination of truth values of the sentential variables (it gets the value 1 in a given row of the truth table) if for these values the formula takes the value 1.
+- **satisfiable** (*spełnialna*), i.e. its truth is possible, if there exists a combination of truth values of the sentential variables for which this formula is satisfied.
+- **a tautology** (*tautologia*), i.e. always true, if it is satisfied for every combination of truth values of the sentential variables.
+- **contradictory** (*sprzeczna*), i.e. always false, if there is no combination of truth values of the sentential variables for which this formula is satisfied.
 
 **Example.** For which valuations of the interpretation is the formula $\sim p \wedge (p \to q)$ ***satisfied***?
 
@@ -876,7 +860,7 @@ The formula $p \wedge \sim p$ is **contradictory**.
 
 **Definition.** If a formula $\alpha$ is a tautology, we may use the notation $\vDash \alpha$.
 
-There is an equivalent way of assigning truth values, especially when we are interested in establishing whether an implication is a tautology. We can reason by the method of proof by contradiction: we assume that the formula is not a tautology, and show that this leads to a contradiction.
+There is an equivalent way of assigning truth values, especially when we are interested in establishing whether an implication is a tautology. We can reason by the method of proof by contradiction (*dowód niewprost*): we assume that the formula is not a tautology, and show that this leads to a contradiction.
 
 **Example.** Check whether $\vDash p \to (p \vee q)$.
 
@@ -884,31 +868,31 @@ We assume that it is not a tautology, that is, that there exists an interpretati
 
 If, on the other hand, we found an interpretation making the given formula false, that would mean that this formula is not a tautology.
 
-**Logical relations between formulas.** A pair of formulas is:
+**Logical relations between formulas** (*relacje logiczne pomiędzy formułami*). A pair of formulas is:
 
-- **equivalent** if for all valuations both formulas get the same value (in other words, $A \equiv B$ is a tautology).
+- **equivalent** (*równoważna*) if for all valuations both formulas get the same value (in other words, $A \equiv B$ is a tautology).
 
-**Example** (De Morgan's laws). The formulas $\sim(p \vee q)$ and $\sim p \wedge \sim q$ are equivalent. Similarly, the formulas $\sim(p \wedge q)$ and $\sim p \vee \sim q$ are equivalent. This is easy to check.
+**Example** (De Morgan's laws, *prawa De Morgana*). The formulas $\sim(p \vee q)$ and $\sim p \wedge \sim q$ are equivalent. Similarly, the formulas $\sim(p \wedge q)$ and $\sim p \vee \sim q$ are equivalent. This is easy to check.
 
-- **contradictory** if for all valuations the two formulas get opposite values.
+- **contradictory** (*sprzeczna*) if for all valuations the two formulas get opposite values.
 
 **Example.** On the basis of the previous example of equivalent formulas we can state that the following pairs of formulas are contradictory: the formulas $p \vee q$ and $\sim p \wedge \sim q$ are contradictory. Similarly, the formulas $p \wedge q$ and $\sim p \vee \sim q$ are contradictory (the original says "equivalent" here, a slip), which is also easy to check.
 
-**The contrary of formula A is formula B** if and only if for every combination of truth values of the sentential variables, A and B are not satisfied together (in other words, A and B cannot be true together but can be false together).
+**The contrary of formula A is formula B** (*przeciwieństwem formuły A jest formuła B*) if and only if for every combination of truth values of the sentential variables, A and B are not satisfied together (in other words, A and B cannot be true together but can be false together).
 
-**Formula A logically implies** (tautologically implies) **formula B** if and only if for every valuation satisfying A, B is also satisfied (in other words, when **$A \to B$ is a tautology**).
+**Formula A logically implies** (*logicznie implikuje*), or tautologically implies (*tautologicznie implikuje*), **formula B** if and only if for every valuation satisfying A, B is also satisfied (in other words, when **$A \to B$ is a tautology**).
 
 **Example.** The formula $p \wedge q$ logically implies $p \vee q$.
 
-**A set of formulas is consistent** if and only if there exists a valuation for which all the formulas belonging to this set are satisfied.
+**A set of formulas is consistent** (*zbiór formuł jest spójny*) if and only if there exists a valuation for which all the formulas belonging to this set are satisfied.
 
-> **Definition of logical entailment** (of correct inference)
+> **Definition of logical entailment** (*definicja wynikania logicznego*), i.e. of correct inference (*poprawne wnioskowanie*)
 >
-> The conclusion $q$ logically follows from the set of premises $\{p_1, p_2, \ldots, p_n\}$, which we write $\{p_1, p_2, \ldots, p_n\} \vDash q$, if and only if $\vDash (p_1 \wedge p_2 \wedge \ldots \wedge p_n) \longrightarrow q$.
+> The conclusion (*konkluzja*) $q$ logically follows (*logicznie wynika*) from the set of premises (*przesłanki*) $\{p_1, p_2, \ldots, p_n\}$, which we write $\{p_1, p_2, \ldots, p_n\} \vDash q$, if and only if $\vDash (p_1 \wedge p_2 \wedge \ldots \wedge p_n) \longrightarrow q$.
 >
 > Put differently, we say that the inference with premises $p_1, p_2, \ldots, p_n$ and conclusion $q$ is correct (valid).
 
-#### Complex inferences and the usefulness of formal methods
+#### Complex inferences and the usefulness of formal methods (*złożone wnioskowania i przydatność metod formalnych*)
 
 **Example**
 
@@ -930,15 +914,15 @@ Assuming that the sentences above are true, which of the following must be true?
 
 Reasoning can become quite complicated; for example, in mathematics certain formal mathematical proofs are an example here. So in mathematics, computer science, law or other exact sciences, knowledge of logic can help untangle certain difficulties.
 
-#### Counterexamples
+#### Counterexamples (*kontrprzykłady*)
 
-In general, a counterexample is a situation that falsifies a general statement. For example, a counterexample to the sentence "All ravens are black" would be pointing to a raven that is not black. And similarly with correct inference, which is defined in the form of a general statement, i.e. that in all possible situations in which the premises are true, the conclusion is also true: a counterexample would be pointing to a possible situation in which the conclusion is false despite the truth of the premises.
+In general, a counterexample (*kontrprzykład*) is a situation that falsifies a general statement. For example, a counterexample to the sentence "All ravens are black" would be pointing to a raven that is not black. And similarly with correct inference, which is defined in the form of a general statement, i.e. that in all possible situations in which the premises are true, the conclusion is also true: a counterexample would be pointing to a possible situation in which the conclusion is false despite the truth of the premises.
 
-#### Extensional versus intensional connectives
+#### Extensional versus intensional connectives (*spójniki ekstensjonalne a intensjonalne*)
 
-In CPC only truth-functional connectives are studied. Sentential connectives that do not have this property are called *intensional*. Logic distinguishes and formalises many intensional connectives because of their philosophical and practical significance.
+In CPC only truth-functional connectives are studied. Sentential connectives that do not have this property are called *intensional* (*intensjonalne*). Logic distinguishes and formalises many intensional connectives because of their philosophical and practical significance.
 
-The most representative connectives of this kind are the modal connectives: alethic (concerning truth, from the ancient Greek *aletheia*, truth, or revelation): "it is possible that", "it is necessary that"; deontic: "it is permitted", "it is obligatory"; and epistemic: "I believe that", "I know that".
+The most representative connectives of this kind are the modal connectives (*spójniki modalne*): alethic (*aletyczne*), concerning truth, from the ancient Greek *aletheia*, truth, or revelation: "it is possible that", "it is necessary that"; deontic (*deontyczne*): "it is permitted", "it is obligatory"; and epistemic (*epistemiczne*): "I believe that", "I know that".
 
 **Example.** Intensional connectives in the sentences:
 
@@ -981,9 +965,9 @@ e) $p \vee \sim p$
 
 f) $p \wedge \sim p$
 
-### 1.4.3 Formal semantics of CPC: equivalence of sentences and formulas
+### 1.4.3 Formal semantics of CPC: equivalence of sentences and formulas (*równoważność zdań i formuł*)
 
-Two sentences are equivalent if they have the same truth value, i.e. when both are true or both are false. Equivalence of sentences is therefore a relation independent of their content.
+Two sentences are equivalent (*równoważne*) if they have the same truth value, i.e. when both are true or both are false. Equivalence of sentences is therefore a relation independent of their content.
 
 **Example.** Consider the following sentences:
 
@@ -1056,13 +1040,13 @@ h) $p \to q$, $\ (q \to r) \to (p \to r)$
 
 i) $(p \to q) \wedge (r \to s)$, $\ p \vee r \to q \vee s$
 
-### 1.4.4 Formal semantics of CPC: functional completeness
+### 1.4.4 Formal semantics of CPC: functional completeness (*pełność funkcyjna*)
 
 (Numbered 1.4.3 again in the original.)
 
 Using negation, implication, disjunction, conjunction and equivalence, other truth-functional connectives can be defined. The question of the scope of the calculus and of a possible reduction of the set of connectives was taken up in 1920 by the American logician Emil Post, who gave an answer of extraordinary logical importance. (The original cites it as reference [17], which is not included in the notes.)
 
-Four truth-functional one-argument connectives can be distinguished:
+Four truth-functional one-argument connectives (*jednoargumentowe spójniki prawdziwościowe*) can be distinguished:
 
 | $\alpha$ | $\sim\alpha$ |
 |:-:|:-:|
@@ -1084,7 +1068,7 @@ Four truth-functional one-argument connectives can be distinguished:
 | 1 | 0 |
 | 0 | 0 |
 
-$A$ is the assertion connective, $V$ is the *verum* connective, and $F$ is *falsum*. Two-argument connectives, in turn, are specified by means of the following table:
+$A$ is the assertion connective (*spójnik asercji*), $V$ is the *verum* connective, and $F$ is *falsum*. Two-argument connectives (*spójniki dwuargumentowe*), in turn, are specified by means of the following table:
 
 | $p$ | $q$ | $p * q$ |
 |:-:|:-:|:-:|
@@ -1093,7 +1077,7 @@ $A$ is the assertion connective, $V$ is the *verum* connective, and $F$ is *fals
 | 1 | 0 | |
 | 0 | 0 | |
 
-#### Example: Understanding implication
+#### Example: Understanding implication (*zrozumienie implikacji*)
 
 **Question:** Which cards must be turned over in order to **check the validity** of the following statement about these cards?
 
