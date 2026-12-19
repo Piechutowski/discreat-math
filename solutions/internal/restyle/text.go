@@ -10,14 +10,10 @@ import (
 )
 
 const (
-	scaleRatioMin = 0.75
-	scaleRatioMax = 1.25
-
-	embeddedSizeRatio = 0.9
-
-	wordRatioShrink  = 1.15
-	wordRatioGrow    = 1.03
-	adjustmentGapMin = 150
+	embeddedSizeRatio = 0.82
+	spaceOriginal     = 0.25
+	adjustmentGapMin  = 150
+	wordOperator      = "\x00word"
 )
 
 type matrix [6]float64
@@ -30,6 +26,17 @@ type textMatrices struct {
 func textMatricesIdentity() textMatrices {
 	identity := matrix{1, 0, 0, 1, 0, 0}
 	return textMatrices{text: identity, line: identity}
+}
+
+func (value matrix) multiplied(other matrix) matrix {
+	return matrix{
+		value[0]*other[0] + value[1]*other[2],
+		value[0]*other[1] + value[1]*other[3],
+		value[2]*other[0] + value[3]*other[2],
+		value[2]*other[1] + value[3]*other[3],
+		value[4]*other[0] + value[5]*other[2] + other[4],
+		value[4]*other[1] + value[5]*other[3] + other[5],
+	}
 }
 
 func (value matrix) translated(x float64, y float64) matrix {
@@ -100,7 +107,26 @@ type showResult struct {
 	matrices   textMatrices
 	text       textState
 	operations []content.Operation
+	words      []placedWord
 	report     Report
+}
+
+type placedWord struct {
+	position      matrix
+	ctm           matrix
+	font          string
+	size          float64
+	sizeOriginal  float64
+	fitted        bool
+	charSpacing   float64
+	wordSpacing   float64
+	scale         float64
+	rise          float64
+	show          pdfobject.Array
+	glyphWidth    float64
+	fixedWidth    float64
+	originalWidth float64
+	spaceWidth    float64
 }
 
 type showElement struct {
@@ -122,7 +148,7 @@ type segment struct {
 }
 
 func showApply(
-	matrices textMatrices, state graphicsState, operation content.Operation, resources Resources,
+	matrices textMatrices, state graphicsState, operation content.Operation, resources Resources, wordBase int,
 ) (showResult, error) {
 	text := state.text
 	operand, ok := showOperand(operation)
@@ -152,8 +178,13 @@ func showApply(
 	}
 	offset := 0.0
 	for _, part := range segmentsBuild(showElements(operand, font, text), font) {
-		operations, report := segmentOperations(part, font, text, matrices.text.translated(offset, 0))
-		result.operations = append(result.operations, operations...)
+		words, report := segmentWords(part, font, text, matrices.text.translated(offset, 0), state.ctm)
+		for _, word := range words {
+			index := pdfobject.Integer(wordBase + len(result.words))
+			result.operations = append(result.operations,
+				content.Operation{Operator: wordOperator, Operands: []pdfobject.Object{index}})
+			result.words = append(result.words, word)
+		}
 		result.report = result.report.Merged(report)
 		offset += part.advance
 	}
@@ -279,12 +310,16 @@ func textSetOperations(
 	}
 }
 
-func segmentOperations(part segment, font Font, text textState, position matrix) ([]content.Operation, Report) {
+func segmentWords(part segment, font Font, text textState, position matrix, ctm matrix) ([]placedWord, Report) {
 	report := ReportNew()
 	glyphCount := 0
+	extent := 0.0
+	offset := 0.0
 	for _, element := range part.elements {
+		offset += element.advance
 		if !element.adjustment {
 			glyphCount++
+			extent = offset
 		}
 	}
 	if glyphCount == 0 {
@@ -296,8 +331,13 @@ func segmentOperations(part segment, font Font, text textState, position matrix)
 		if font.replace {
 			report.CharactersMissing = charactersMissing(part, font)
 		}
-		operations := textSetOperations(position, text, text.font, text.scale, text.wordSpacing, text.rise)
-		return append(operations, originalShow(part)), report
+		word := placedWord{
+			position: position, ctm: ctm, font: text.font, size: text.size, sizeOriginal: text.size,
+			charSpacing: text.charSpacing, wordSpacing: text.wordSpacing, scale: text.scale, rise: text.rise,
+			show: originalItems(part), fixedWidth: extent, originalWidth: extent,
+			spaceWidth: spaceOriginal * text.size * text.scale,
+		}
+		return []placedWord{word}, report
 	}
 	report.GlyphsReplaced = glyphCount
 	for _, pieces := range part.pieces {
@@ -305,11 +345,7 @@ func segmentOperations(part segment, font Font, text textState, position matrix)
 			report.glyphsUsed[part.face][item.glyph.Code] = true
 		}
 	}
-	replaced := text
-	replaced.size = text.size * faceSizeRatio(part.face)
-	scale := replacedScale(part, replaced)
-	operations := textSetOperations(position, replaced, FaceResourceNames[part.face], scale, 0, text.rise)
-	return append(operations, replacedShow(part, replaced, scale, position)...), report
+	return replacedWords(part, text, position, ctm), report
 }
 
 func charactersMissing(part segment, font Font) map[rune]int {
@@ -331,7 +367,7 @@ func charactersMissing(part segment, font Font) map[rune]int {
 	return missing
 }
 
-func originalShow(part segment) content.Operation {
+func originalItems(part segment) pdfobject.Array {
 	items := pdfobject.Array{}
 	for _, element := range part.elements {
 		if element.adjustment {
@@ -348,30 +384,7 @@ func originalShow(part segment) content.Operation {
 		}
 		items = append(items, pdfobject.String{Bytes: append([]byte{}, element.code...), Hex: true})
 	}
-	return content.Operation{Operator: "TJ", Operands: []pdfobject.Object{items}}
-}
-
-func replacedScale(part segment, text textState) float64 {
-	originalWidth, replacedWidth := 0.0, 0.0
-	for index, element := range part.elements {
-		if element.adjustment || element.space {
-			continue
-		}
-		originalWidth += element.advance
-		for _, item := range part.pieces[index] {
-			replacedWidth += (pieceWidth(item)*text.size + text.charSpacing) * text.scale
-		}
-	}
-	if originalWidth*replacedWidth <= 0 {
-		return text.scale
-	}
-	ratio := min(max(originalWidth/replacedWidth, scaleRatioMin), scaleRatioMax)
-	assert.That(ratio > 0, "a scale ratio is positive")
-	return text.scale * ratio
-}
-
-func pieceWidth(item piece) float64 {
-	return item.glyph.Width
+	return items
 }
 
 func faceSizeRatio(face fonts.Face) float64 {
@@ -381,43 +394,51 @@ func faceSizeRatio(face fonts.Face) float64 {
 	return 1
 }
 
-type replacedRun struct {
-	operations []content.Operation
-	items      pdfobject.Array
-	run        []byte
+func faceSpaceWidth(face fonts.Face) float64 {
+	if glyph, ok := fonts.GlyphFind(face, ' '); ok && glyph.Width > 0 {
+		return glyph.Width
+	}
+	glyph, ok := fonts.GlyphFind(fonts.FaceRegular, ' ')
+	assert.That(ok, "the regular face has a space")
+	return glyph.Width
 }
 
-func (state replacedRun) flushed() replacedRun {
-	if len(state.run) == 0 {
-		return state
+func replacedWords(part segment, text textState, position matrix, ctm matrix) []placedWord {
+	size := text.size * faceSizeRatio(part.face)
+	space := (faceSpaceWidth(part.face)*size + text.charSpacing) * text.scale
+	words := []placedWord{}
+	for _, item := range wordsBuild(part) {
+		assert.That(item.first < item.last, "a word holds elements")
+		word := placedWord{
+			position: position.translated(item.start, 0), ctm: ctm, font: FaceResourceNames[part.face],
+			size: size, sizeOriginal: text.size, fitted: true, charSpacing: text.charSpacing,
+			scale: text.scale, rise: text.rise, originalWidth: item.originalWidth, spaceWidth: space,
+		}
+		run := []byte{}
+		for index := item.first; index < item.last; index++ {
+			for _, found := range part.pieces[index] {
+				run = append(run, found.glyph.Bytes()...)
+				if !part.elements[index].space {
+					word.glyphWidth += found.glyph.Width * size * text.scale
+					word.fixedWidth += text.charSpacing * text.scale
+				}
+			}
+		}
+		word.show = pdfobject.Array{pdfobject.String{Bytes: run}}
+		words = append(words, word)
 	}
-	next := state
-	next.items = append(append(pdfobject.Array{}, state.items...), pdfobject.String{Bytes: state.run})
-	next.run = nil
-	return next
-}
-
-func (state replacedRun) closed() replacedRun {
-	next := state.flushed()
-	if len(next.items) == 0 {
-		return next
-	}
-	tj := content.Operation{Operator: "TJ", Operands: []pdfobject.Object{next.items}}
-	next.operations = append(append([]content.Operation{}, next.operations...), tj)
-	next.items = nil
-	return next
+	return words
 }
 
 type replacedWord struct {
 	start         float64
 	originalWidth float64
-	replacedWidth float64
 	first         int
 	last          int
 	ended         bool
 }
 
-func wordsBuild(part segment, text textState) []replacedWord {
+func wordsBuild(part segment) []replacedWord {
 	words := []replacedWord{}
 	offset := 0.0
 	for index, element := range part.elements {
@@ -438,53 +459,13 @@ func wordsBuild(part segment, text textState) []replacedWord {
 			if !open {
 				words = append(words, replacedWord{start: offset, first: index})
 			}
-			current := &words[len(words)-1]
-			current.originalWidth += element.advance
-			for _, item := range part.pieces[index] {
-				current.replacedWidth += (pieceWidth(item)*text.size + text.charSpacing) * text.scale
-			}
+			words[len(words)-1].originalWidth += element.advance
 		}
 		if len(words) > 0 {
 			words[len(words)-1].last = index + 1
 		}
 		offset += element.advance
 	}
+	assert.That(len(words) <= len(part.elements), "a word holds at least one element")
 	return words
-}
-
-func wordScale(word replacedWord, text textState, segmentRatio float64) float64 {
-	ratio := segmentRatio
-	if word.originalWidth > 0 && word.replacedWidth > 0 {
-		ratio = min(max(word.originalWidth/word.replacedWidth, segmentRatio/wordRatioShrink),
-			segmentRatio*wordRatioGrow)
-		ratio = min(max(ratio, scaleRatioMin), scaleRatioMax)
-	}
-	assert.That(ratio > 0, "a word scale ratio is positive")
-	return text.scale * ratio
-}
-
-func replacedShow(part segment, text textState, scale float64, position matrix) []content.Operation {
-	segmentRatio := 1.0
-	if text.scale != 0 {
-		segmentRatio = scale / text.scale
-	}
-	operations := []content.Operation{}
-	for _, word := range wordsBuild(part, text) {
-		assert.That(word.first < word.last, "a word holds elements")
-		start := position.translated(word.start, 0)
-		state := replacedRun{operations: []content.Operation{
-			{Operator: "Tm", Operands: []pdfobject.Object{
-				pdfobject.Real(start[0]), pdfobject.Real(start[1]), pdfobject.Real(start[2]),
-				pdfobject.Real(start[3]), pdfobject.Real(start[4]), pdfobject.Real(start[5]),
-			}},
-			{Operator: "Tz", Operands: []pdfobject.Object{pdfobject.Real(wordScale(word, text, segmentRatio) * 100)}},
-		}}
-		for index := word.first; index < word.last; index++ {
-			for _, item := range part.pieces[index] {
-				state.run = append(state.run, item.glyph.Bytes()...)
-			}
-		}
-		operations = append(operations, state.closed().operations...)
-	}
-	return operations
 }

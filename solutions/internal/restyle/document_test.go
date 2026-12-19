@@ -100,23 +100,36 @@ func numbers(t *testing.T, operation content.Operation) []float64 {
 	return values
 }
 
-func TestRestyleReplacesTheSerifFontAndKeepsEveryWordAtItsOriginalPlace(t *testing.T) {
+func naturalWidth(word string, size float64) float64 {
+	width := 0.0
+	for _, character := range strings.TrimSpace(word) {
+		glyph, _ := fonts.GlyphFind(fonts.FaceRegular, character)
+		width += glyph.Width * size
+	}
+	return width
+}
+
+func TestRestyleSetsPoppinsAtNaturalWidthOnTheOriginalLine(t *testing.T) {
 	operations, page, summary := restyledOperations(t)
 	if summary.Report.GlyphsReplaced != 10 || summary.Report.GlyphsKept != 0 {
 		t.Fatalf("replaced %d and kept %d glyphs, want 10 and 0",
 			summary.Report.GlyphsReplaced, summary.Report.GlyphsKept)
 	}
-	starts := []float64{}
+	starts, sizes := []float64{}, []float64{}
 	shown := []string{}
 	for _, operation := range operations {
 		switch operation.Operator {
 		case "Tm":
 			values := numbers(t, operation)
-			if len(starts) == 0 || starts[len(starts)-1] != values[4] {
-				starts = append(starts, values[4])
-			}
+			starts = append(starts, values[4])
 			if values[5] != 50 {
 				t.Fatalf("a word moved to the baseline %v, want 50", values[5])
+			}
+		case "Tf":
+			sizes = append(sizes, numbers(t, content.Operation{Operands: operation.Operands[1:]})[0])
+		case "Tz":
+			if scale := numbers(t, operation)[0]; scale != 100 {
+				t.Fatalf("a word is scaled horizontally to %v percent, want 100", scale)
 			}
 		case "TJ":
 			for _, item := range operation.Operands[0].(pdfobject.Array) {
@@ -126,11 +139,20 @@ func TestRestyleReplacesTheSerifFontAndKeepsEveryWordAtItsOriginalPlace(t *testi
 			}
 		}
 	}
-	if !slices.Equal(starts, []float64{20, 40, 52.5}) {
-		t.Fatalf("the words start at %v, want 20, 40 and 52.5", starts)
+	plain := []string{"Ala", "ma ", "kota"}
+	if len(starts) != 3 || len(sizes) != 3 || starts[0] != 20 {
+		t.Fatalf("the words start at %v with sizes %v, want three words from 20", starts, sizes)
+	}
+	gaps := []float64{}
+	for index := range 2 {
+		gaps = append(gaps, starts[index+1]-starts[index]-naturalWidth(plain[index], sizes[index]))
+	}
+	end := starts[2] + naturalWidth(plain[2], sizes[2])
+	if math.Abs(gaps[0]-gaps[1]) > 1e-3 || math.Abs(end-72.5) > 1e-3 {
+		t.Fatalf("the gaps are %v and the line ends at %v, want equal gaps and the end 72.5", gaps, end)
 	}
 	words := []string{}
-	for _, word := range []string{"Ala", "ma ", "kota"} {
+	for _, word := range plain {
 		encoded := []byte{}
 		for _, character := range word {
 			glyph, _ := fonts.GlyphFind(fonts.FaceRegular, character)

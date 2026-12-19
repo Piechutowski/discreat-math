@@ -62,6 +62,7 @@ type graphicsState struct {
 	fill   paint
 	stroke paint
 	text   textState
+	ctm    matrix
 }
 
 type Report struct {
@@ -112,7 +113,17 @@ func (report Report) Merged(other Report) Report {
 
 func graphicsStateInitial() graphicsState {
 	black := paint{space: colorSpace{kind: spaceGray, components: 1}, values: []float64{0}}
-	return graphicsState{fill: black, stroke: black, text: textState{scale: 1}}
+	return graphicsState{fill: black, stroke: black, text: textState{scale: 1}, ctm: matrix{1, 0, 0, 1, 0, 0}}
+}
+
+func ctmApply(state graphicsState, operation content.Operation) graphicsState {
+	numbers, numeric := numbersOf(operation.Operands)
+	if !numeric || len(numbers) != 6 {
+		return state
+	}
+	next := state
+	next.ctm = matrix(numbers).multiplied(state.ctm)
+	return next
 }
 
 func StreamTransform(operations []content.Operation, resources Resources) ([]content.Operation, Report, error) {
@@ -121,9 +132,14 @@ func StreamTransform(operations []content.Operation, resources Resources) ([]con
 	state := graphicsStateInitial()
 	stack := make([]graphicsState, 0, 16)
 	matrices := textMatricesIdentity()
+	words := []placedWord{}
 	inPath := false
 	for _, operation := range operations {
 		switch operation.Operator {
+		case "cm":
+			state = ctmApply(state, operation)
+			output = append(output, operation)
+		case wordOperator:
 		case "q":
 			if len(stack) >= stateDepthMax {
 				return nil, Report{}, errStateDepth
@@ -146,12 +162,13 @@ func StreamTransform(operations []content.Operation, resources Resources) ([]con
 		case "Td", "TD", "Tm", "T*":
 			matrices, state.text = textPositionApply(matrices, state.text, operation)
 		case "Tj", "TJ", "'", "\"":
-			result, err := showApply(matrices, state, operation, resources)
+			result, err := showApply(matrices, state, operation, resources, len(words))
 			if err != nil {
 				return nil, Report{}, err
 			}
 			matrices, state.text = result.matrices, result.text
 			output = append(output, result.operations...)
+			words = append(words, result.words...)
 			report = report.Merged(result.report)
 		case "m", "l", "c", "v", "y", "h", "re":
 			if !inPath {
@@ -171,7 +188,7 @@ func StreamTransform(operations []content.Operation, resources Resources) ([]con
 	}
 	assert.That(len(stack) <= stateDepthMax, "the state stack stays within its limit")
 	assert.That(report.GlyphsReplaced >= 0, "a glyph count is not negative")
-	return output, report, nil
+	return wordsExpand(output, words, wordsPlace(words)), report, nil
 }
 
 func numbersOf(operands []pdfobject.Object) ([]float64, bool) {
