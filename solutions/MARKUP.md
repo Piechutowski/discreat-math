@@ -39,6 +39,21 @@ Teoria po angielsku:
 go run . --kind theory --source theory/en --lang en --output ../00__theory_dark.pdf
 ```
 
+## Ciemne wersje gotowych plików PDF
+
+Program `cmd/darkpdf` przerabia gotowy, jasny plik PDF na wersję ciemną. Układ strony i tekst zostają te same. Strona dostaje ciemne tło, kolory tekstu, wypełnień, linii i obrazów są odwracane w jasności z zachowaniem odcienia, a tekst złożony krojem szeryfowym jest składany na nowo standardowym krojem Helvetica, który ma każdy czytnik PDF. Każde słowo zaczyna się w tym samym miejscu co w oryginale, a jego szerokość jest dopasowana skalą poziomą. Znaki, których Helvetica i Symbol nie mają, zostają w oryginalnym kroju. Kroje bezszeryfowe i o stałej szerokości zostają bez zmian. Obrazy, które już są ciemne, zostają bez zmian. Obie opcje są obowiązkowe:
+
+| opcja | znaczenie |
+| --- | --- |
+| `--input` | ścieżka jasnego pliku PDF |
+| `--output` | ścieżka wynikowego, ciemnego pliku PDF |
+
+Program wypisuje podsumowanie: liczbę stron i obrazów, liczbę glifów zastąpionych i pozostawionych, listę krojów oraz znaki bez odpowiednika. Wersje ciemne mają nazwę oryginału z końcówką `_dark`, na przykład z katalogu `solutions`:
+
+```bash
+go run ./cmd/darkpdf --input ../pdf_pl/02__recursion.pdf --output ../pdf_pl/02__recursion_dark.pdf
+```
+
 ## Wiersze
 
 Plik jest ciągiem wierszy. O rodzaju wiersza decyduje jego początek. Spacje i tabulatory na końcu wiersza są pomijane. Pusty wiersz kończy akapit, punkt i tabelę. Wiersz zwykłego tekstu, który następuje bez pustego wiersza po punkcie listy, dalej należy do tego punktu, dlatego po liście przed akapitem stawia się pusty wiersz. Wnętrze rysunku (między `@rys` a `@`) jest czytane osobno, według gramatyki rysunku.

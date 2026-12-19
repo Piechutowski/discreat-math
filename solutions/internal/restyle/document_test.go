@@ -1,0 +1,185 @@
+package restyle_test
+
+import (
+	"fmt"
+	"math"
+	"slices"
+	"strings"
+	"testing"
+
+	"github.com/Piechutowski/discreat-math/solutions/internal/content"
+	"github.com/Piechutowski/discreat-math/solutions/internal/pdffile"
+	"github.com/Piechutowski/discreat-math/solutions/internal/pdfobject"
+	"github.com/Piechutowski/discreat-math/solutions/internal/restyle"
+)
+
+const sampleContent = "BT /F1 10 Tf 1 0 0 1 20 50 Tm [(Ala) -500 (ma kota)] TJ ET\n0 0 1 rg 10 10 50 20 re f\n"
+
+func sampleWidths() string {
+	widths := []string{}
+	for code := 32; code <= 122; code++ {
+		if code == ' ' {
+			widths = append(widths, "250")
+			continue
+		}
+		widths = append(widths, "500")
+	}
+	return strings.Join(widths, " ")
+}
+
+func sampleDocument() []byte {
+	objects := []string{
+		"<< /Type /Catalog /Pages 2 0 R >>",
+		"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+		"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 100] /Resources << /Font << /F1 4 0 R >> >> " +
+			"/Contents 5 0 R >>",
+		"<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding " +
+			"/FirstChar 32 /LastChar 122 /Widths [" + sampleWidths() + "] >>",
+		fmt.Sprintf("<< /Length %d >>\nstream\n%sendstream", len(sampleContent), sampleContent),
+	}
+	buffer := []byte("%PDF-1.7\n")
+	offsets := []int{}
+	for index, body := range objects {
+		offsets = append(offsets, len(buffer))
+		buffer = fmt.Appendf(buffer, "%d 0 obj\n%s\nendobj\n", index+1, body)
+	}
+	xref := len(buffer)
+	buffer = fmt.Appendf(buffer, "xref\n0 %d\n0000000000 65535 f \n", len(objects)+1)
+	for _, offset := range offsets {
+		buffer = fmt.Appendf(buffer, "%010d 00000 n \n", offset)
+	}
+	return fmt.Appendf(buffer, "trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n", len(objects)+1, xref)
+}
+
+func restyledOperations(t *testing.T) ([]content.Operation, pdffile.Page, restyle.Summary) {
+	t.Helper()
+	document, err := pdffile.Read(sampleDocument())
+	if err != nil {
+		t.Fatalf("the sample does not read: %v", err)
+	}
+	restyled, summary, err := restyle.DocumentRestyle(document)
+	if err != nil {
+		t.Fatalf("the sample does not restyle: %v", err)
+	}
+	reread, err := pdffile.Read(pdffile.Write(restyled))
+	if err != nil {
+		t.Fatalf("the written sample does not read back: %v", err)
+	}
+	pages, err := reread.Pages()
+	if err != nil || len(pages) != 1 {
+		t.Fatalf("the written sample has %d pages, error %v", len(pages), err)
+	}
+	contents, _ := pages[0].Dictionary.Get("Contents")
+	stream, ok := reread.Resolve(contents).(pdfobject.Stream)
+	if !ok {
+		t.Fatalf("the written page has no content stream")
+	}
+	data, err := pdffile.StreamDecode(stream)
+	if err != nil {
+		t.Fatalf("the written content does not decode: %v", err)
+	}
+	operations, err := content.Parse(data)
+	if err != nil {
+		t.Fatalf("the written content does not parse: %v", err)
+	}
+	return operations, pages[0], summary
+}
+
+func numbers(t *testing.T, operation content.Operation) []float64 {
+	t.Helper()
+	values := []float64{}
+	for _, operand := range operation.Operands {
+		value, ok := pdfobject.NumberOf(operand)
+		if !ok {
+			t.Fatalf("%s has an operand that is not a number", operation.Operator)
+		}
+		values = append(values, value)
+	}
+	return values
+}
+
+func TestRestyleReplacesTheSerifFontAndKeepsEveryWordAtItsOriginalPlace(t *testing.T) {
+	operations, page, summary := restyledOperations(t)
+	if summary.Report.GlyphsReplaced != 10 || summary.Report.GlyphsKept != 0 {
+		t.Fatalf("replaced %d and kept %d glyphs, want 10 and 0",
+			summary.Report.GlyphsReplaced, summary.Report.GlyphsKept)
+	}
+	starts := []float64{}
+	shown := []string{}
+	for _, operation := range operations {
+		switch operation.Operator {
+		case "Tm":
+			values := numbers(t, operation)
+			if len(starts) == 0 || starts[len(starts)-1] != values[4] {
+				starts = append(starts, values[4])
+			}
+			if values[5] != 50 {
+				t.Fatalf("a word moved to the baseline %v, want 50", values[5])
+			}
+		case "TJ":
+			for _, item := range operation.Operands[0].(pdfobject.Array) {
+				if text, ok := item.(pdfobject.String); ok {
+					shown = append(shown, string(text.Bytes))
+				}
+			}
+		}
+	}
+	if !slices.Equal(starts, []float64{20, 40, 52.5}) {
+		t.Fatalf("the words start at %v, want 20, 40 and 52.5", starts)
+	}
+	if strings.Join(shown, "|") != "Ala|ma |kota" {
+		t.Fatalf("the shown text is %q", strings.Join(shown, "|"))
+	}
+	fonts, _ := page.Resources.Get("Font")
+	if dictionary, ok := fonts.(pdfobject.Dictionary); !ok || slices.Index(dictionary.Keys(), "SansRegular") < 0 {
+		t.Fatalf("the page resources lack the sans font: %v", fonts)
+	}
+}
+
+func FuzzRestyle(f *testing.F) {
+	f.Add(sampleDocument())
+	f.Fuzz(func(t *testing.T, data []byte) {
+		document, err := pdffile.Read(data)
+		if err != nil {
+			return
+		}
+		restyled, _, err := restyle.DocumentRestyle(document)
+		if err != nil {
+			return
+		}
+		if _, err := pdffile.Read(pdffile.Write(restyled)); err != nil {
+			t.Fatalf("a restyled document does not read back: %v", err)
+		}
+	})
+}
+
+func TestRestylePaintsTheBackgroundFirstAndRecoloursFills(t *testing.T) {
+	operations, _, _ := restyledOperations(t)
+	operators := []string{}
+	for _, operation := range operations[:min(len(operations), 5)] {
+		operators = append(operators, operation.Operator)
+	}
+	if !slices.Equal(operators, []string{"q", "rg", "re", "f", "Q"}) {
+		t.Fatalf("the stream starts with %v, want the background rectangle", operators)
+	}
+	background := numbers(t, operations[1])
+	page := []float64{restyle.PageColor.Red, restyle.PageColor.Green, restyle.PageColor.Blue}
+	for index := range page {
+		if math.Abs(background[index]-page[index]) > 1e-3 {
+			t.Fatalf("the background is %v, want %v", background, page)
+		}
+	}
+	fills := 0
+	for _, operation := range operations[5:] {
+		if operation.Operator != "rg" {
+			continue
+		}
+		fills++
+		if slices.Equal(numbers(t, operation), []float64{0, 0, 1}) {
+			t.Fatalf("a fill kept its light theme colour")
+		}
+	}
+	if fills == 0 {
+		t.Fatalf("the restyled stream sets no fill colour")
+	}
+}
