@@ -1,0 +1,45 @@
+= Metody dowodzenia i indukcja
+
+=== Dowód wprost
+Aby dowieść $A \to B$, załóż $A$ i wykaż, że wynika z tego $B$ (twierdzenie o dedukcji). Aby dowieść twierdzenia dla każdego $x$, weź dowolne $x$ i dowiedź go dla tego $x$ (generalizacja).
+
+=== Parzystość, podzielność, liczby pierwsze
+- $n$ jest **parzysta**, gdy $n = 2k$, a **nieparzysta**, gdy $n = 2k + 1$, dla pewnego $k \in \Z$.
+- $p \mid a$ oznacza $a = pk$ dla pewnego $k \in \Z$. Jeśli $p \mid a$ oraz $p \mid b$, to $p \mid a + b$ i $p \mid a - b$; jeśli $p \mid a$, to $p \mid ma$.
+- Wśród $m$ kolejnych liczb całkowitych dokładnie jedna jest podzielna przez $m$.
+- **Liczba pierwsza** to liczba naturalna większa od 1, której jedynymi dzielnikami są 1 i ona sama. Liczba $n > 1$, która jest iloczynem $ab$, gdzie $1 < a, b < n$, jest **złożona**.
+
+=== Kontrapozycja i sprowadzenie do sprzeczności
+**Kontrapozycja**: zamiast $H \to K$ dowodzimy $\neg K \to \neg H$, co jest równoważne na mocy $(p \to q) \equiv (\neg q \to \neg p)$.
+
+**Sprowadzenie do sprzeczności**: zakładamy zaprzeczenie twierdzenia i wyprowadzamy zdanie zawsze fałszywe. Wtedy twierdzenie jest prawdziwe.
+
+=== Indukcja matematyczna
+Aby dowieść $P(n)$ dla każdego $n \ge n_0$:
+- **Krok bazowy**: dowodzimy wprost $P(n_0)$, czasem kilka pierwszych wartości.
+- **Krok indukcyjny**: dla dowolnego $k \ge n_0$ zakładamy $P(k)$, czyli **hipotezę indukcyjną**, i dowodzimy $P(k + 1)$.
+- **Wniosek**: $P(n)$ zachodzi dla każdego $n \ge n_0$.
+
+Typowe kroki indukcyjne:
+- **Suma**: do sumy dla $k$ dodaj kolejny składnik i przekształć ją do wzoru dla $k + 1$.
+- **Iloczyn**: wynik dla $k$ pomnóż przez kolejny czynnik.
+- **Podzielność**: zapisz hipotezę jako równość z liczbą całkowitą, np. $a^k - 1 = mK$, a wyrażenie dla $k + 1$ rozbij na wielokrotność wyrażenia dla $k$ plus coś wyraźnie podzielnego, np. $a^{k+1} - 1 = a(a^k - 1) + (a - 1)$.
+- **Nierówność**: zacznij od jednej strony dla $k + 1$, wydziel stronę dla $k$, użyj hipotezy i zakończ prostszą nierównością, która często decyduje, od czego zaczyna się baza.
+- **Krok o 2**: dla twierdzenia tylko o liczbach nieparzystych przechodzimy od $P(k)$ do $P(k + 2)$.
+
+**Silna indukcja**: zakładamy $P(i)$ dla wszystkich $i$, gdzie $n_0 \le i < n$, i dowodzimy $P(n)$. Przydaje się, gdy $n$ rozpada się na mniejsze części, nie tylko na $n - 1$.
+
+=== Sumy, iloczyny, silnia, symbol Newtona
+- $\sum_{k=1}^{n+1} a_k = \sum_{k=1}^{n} a_k + a_{n+1}$ oraz $\prod_{k=1}^{n+1} a_k = (\prod_{k=1}^{n} a_k) \cdot a_{n+1}$.
+- $0! = 1$, $n! = 1 \cdot 2 \cdot \ldots \cdot n$, więc $(n+1)! = (n+1) \cdot n!$.
+- $(k+1)^2 = k^2 + 2k + 1$ oraz $(k+1)^3 = k^3 + 3k^2 + 3k + 1$.
+- $\binom{n}{k} = \frac{n!}{k! \, (n-k)!}$ to liczba $k$-elementowych podzbiorów zbioru $n$-elementowego, a $(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^k b^{n-k}$.
+
+=== Równość zbiorów
+$A = B$ wtedy i tylko wtedy, gdy $\forall x \, (x \in A \iff x \in B)$. Weź dowolne $x$ i przetłumacz działania na zbiorach na spójniki:
+| zbiór | $x$ należy do niego wtedy i tylko wtedy, gdy |
+| $A \cup B$ | $x \in A \lor x \in B$ |
+| $A \cap B$ | $x \in A \land x \in B$ |
+| $A \setminus B$ | $x \in A \land x \notin B$ |
+| $A^c$ | $x \notin A$ |
+Potem użyj praw logiki: praw De Morgana, rozdzielności $p \land (q \lor r) \equiv (p \land q) \lor (p \land r)$ i wyłączonego środka $p \land (q \lor \neg q) \equiv p$.

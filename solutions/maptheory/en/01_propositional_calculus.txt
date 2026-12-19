@@ -1,0 +1,71 @@
+= Propositional calculus
+
+=== Connectives and the main connective
+| Connective | Notation | Reading |
+| negation | $\neg \alpha$ | it is not true that $\alpha$ |
+| implication | $\alpha \to \beta$ | if $\alpha$, then $\beta$ |
+| disjunction | $\alpha \lor \beta$ | $\alpha$ or $\beta$ |
+| conjunction | $\alpha \land \beta$ | $\alpha$ and $\beta$ |
+| equivalence | $\alpha \equiv \beta$ | $\alpha$ if and only if $\beta$ |
+In $\alpha \to \beta$ the sentence $\alpha$ is the **antecedent** and $\beta$ the **consequent**.
+
+Binding strength, from the strongest: $\neg$, then $\land$ and $\lor$ (equally, read from left to right), then $\to$, then $\equiv$. So $p \land q \to r$ is $(p \land q) \to r$ and $p \equiv q \to r$ is $p \equiv (q \to r)$. The connective that acts last is the **main connective**.
+
+=== Truth tables
+| $\alpha$ | $\beta$ | $\neg \alpha$ | $\alpha \to \beta$ | $\alpha \lor \beta$ | $\alpha \land \beta$ | $\alpha \equiv \beta$ |
+| 1 | 1 | 0 | 1 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 0 | 1 | 0 | 0 |
+| 0 | 1 | 1 | 1 | 1 | 0 | 0 |
+| 0 | 0 | 1 | 1 | 0 | 0 | 1 |
+- $\alpha \to \beta$ is false only when $\alpha$ is true and $\beta$ is false.
+- $\alpha \lor \beta$ is false only when both are false.
+- $\alpha \land \beta$ is true only when both are true.
+- $\alpha \equiv \beta$ is true exactly when both have the same value.
+
+An implication with a true antecedent has the value of its consequent, $v(1 \to \beta) = v(\beta)$, and an implication with a false consequent has the value of the negated antecedent, $v(\alpha \to 0) = v(\neg \alpha)$.
+
+=== Valuation and interpretation
+A **valuation** $v$ gives each sentential variable the value 0 or 1. For $n$ variables there are $2^n$ valuations, that is $2^n$ rows of the truth table. A valuation extends to exactly one **interpretation**, the value of every formula, computed from the inside out with the tables of the connectives.
+
+=== The truth table method
+- Write down the different sentential variables of the formula.
+- Write down all $2^n$ combinations of their values.
+- Write down the subformulas in the order in which the formula is built, ending with the whole formula.
+- Compute each column only from the tables of the connectives.
+
+=== Semantic properties of formulas
+A formula is:
+- **satisfied** under a valuation if it takes the value 1 under it,
+- **satisfiable** if some valuation satisfies it,
+- **a tautology** if every valuation satisfies it; we write $\models \alpha$,
+- **contradictory** if no valuation satisfies it.
+
+To show $\models \alpha$ without a table, assume $v(\alpha) = 0$ and derive a contradiction. A valuation with $v(\alpha) = 0$ is a **counterexample**: it shows that $\alpha$ is not a tautology.
+
+=== Logical relations between formulas
+Two formulas $\alpha, \beta$ are:
+- **equivalent** if they have the same value under every valuation, that is $\models \alpha \equiv \beta$,
+- **contradictory** if they have opposite values under every valuation,
+- **contraries** if no valuation satisfies both: they cannot be true together but can be false together.
+
+$\alpha$ **logically implies** $\beta$ if every valuation satisfying $\alpha$ also satisfies $\beta$, that is $\models \alpha \to \beta$. Equivalent formulas can replace each other inside any formula.
+
+=== Important laws
+| Name | Law |
+| De Morgan for disjunction | $\neg(p \lor q) \equiv (\neg p \land \neg q)$ |
+| De Morgan for conjunction | $\neg(p \land q) \equiv (\neg p \lor \neg q)$ |
+| implication as a disjunction | $(p \to q) \equiv (\neg p \lor q)$ |
+| implication as a conjunction | $(p \to q) \equiv \neg(p \land \neg q)$ |
+| contraposition | $(p \to q) \equiv (\neg q \to \neg p)$ |
+| double negation | $\neg \neg p \equiv p$ |
+| excluded middle | $p \lor \neg p$ |
+| modus ponens | $((p \to q) \land p) \to q$ |
+| modus tollens | $((p \to q) \land \neg q) \to \neg p$ |
+| hypothetical syllogism | $((p \to q) \land (q \to r)) \to (p \to r)$ |
+
+=== Consistency and logical entailment
+A set of formulas is **consistent** if some valuation satisfies all its formulas at once.
+
+The conclusion $q$ **logically follows** from the premises $p_1, \ldots, p_n$, written $\{p_1, \ldots, p_n\} \models q$, if and only if
+$$ \models (p_1 \land p_2 \land \ldots \land p_n) \to q . $$
+Every valuation that satisfies all the premises satisfies the conclusion. A **counterexample** to an inference makes all premises true and the conclusion false. Hence $\Gamma \models \beta$ if and only if the set $\Gamma \cup \{\neg \beta\}$ is not consistent.

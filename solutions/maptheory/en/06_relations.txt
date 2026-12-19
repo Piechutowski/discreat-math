@@ -1,0 +1,58 @@
+= Relations
+
+=== Binary relation
+A **binary relation** on a set $A$ is any subset $R \subseteq A \times A$ of ordered pairs; $xRy$ means $(x, y) \in R$. The **image** of an element is $R[x] = \{y : xRy\}$, and $R$ **restricted** to $B \subseteq A$ is $R \cap (B \times B)$. Special relations: the empty relation $\emptyset$, the full relation $A \times A$, the identity $I_A = \{(x, x) : x \in A\}$ and the inverse $R^{-1} = \{(b, a) : (a, b) \in R\}$.
+
+=== Representations
+In a **directed graph** a pair $(a, b)$ is an arrow from $a$ to $b$, and $(a, a)$ is a loop. In the **binary matrix** the entry in row $i$ and column $j$ is 1 exactly when $(i, j) \in R$.
+
+=== The five basic properties
+A relation $R$ on $A$ is:
+- **reflexive** if $\forall x \; (x, x) \in R$,
+- **irreflexive** if $\forall x \; (x, x) \notin R$,
+- **symmetric** if $\forall a, b \; ((a, b) \in R \to (b, a) \in R)$,
+- **antisymmetric** if $\forall a, b \; ((a, b) \in R \land (b, a) \in R \to a = b)$,
+- **transitive** if $\forall a, b, c \; ((a, b) \in R \land (b, c) \in R \to (a, c) \in R)$.
+To disprove a property, one counterexample is enough: concrete elements for which the condition fails.
+
+=== Further properties
+- **Serial**: every element has a successor, $\forall a \, \exists b \; (a, b) \in R$.
+- **Euclidean**: $(a, b) \in R \land (a, c) \in R \to (b, c) \in R$; two successors of one element are related, and every element with a predecessor has a loop.
+- **Universal** on $B$: every two elements of $B$ are related, so $R$ restricted to $B$ is $B \times B$.
+- **Asymmetric**: $(a, b) \in R \to (b, a) \notin R$, which means irreflexive and antisymmetric.
+
+=== Relationships between the properties
+- Symmetry, antisymmetry, transitivity and the Euclidean property are implications, so they hold when their antecedent never does: the empty relation has all of them.
+- On a nonempty set no relation is both reflexive and irreflexive, but it can be neither.
+- A relation is both symmetric and antisymmetric exactly when $R \subseteq I_A$, and it can be neither.
+- In the matrix: reflexive means ones on the diagonal, irreflexive zeros on it, symmetric a matrix symmetric about the diagonal, antisymmetric at most one 1 in each pair of entries off the diagonal.
+
+=== Counting relations
+Count the matrix: $n$ diagonal entries and $\binom{n}{2}$ pairs of entries off the diagonal. A pair has 4 states freely, 2 under symmetry and 3 under antisymmetry.
+| relations | number |
+| all | $2^{n^2}$ |
+| reflexive, or irreflexive | $2^{n^2 - n}$ |
+| symmetric | $2^{\frac{n^2 + n}{2}}$ |
+| antisymmetric | $2^n \cdot 3^{\binom{n}{2}}$ |
+
+=== Closures
+The **transitive closure** $R^+$ is the smallest transitive relation containing $R$: $(a, c) \in R^+$ when $c$ can be reached from $a$ along arrows. Method: for every $(a, b)$ and $(b, c)$ add $(a, c)$ until nothing new appears. $R^+[x]$ is the set of elements reachable from $x$.
+
+=== Equivalence relations and classes
+An **equivalence relation** is reflexive, symmetric and transitive. Every relation of the form $a \sim b \iff f(a) = f(b)$ is one.
+
+The **equivalence class** of $a$ is $[a] = \{b : b \sim a\}$. Two classes are equal or disjoint, and together they cover the whole set. The set of all classes is the **quotient set**, and their number is the **index** of the relation.
+
+=== Congruence modulo n
+$a \equiv b \; (\text{mod } n)$ when $n \mid a - b$, that is, $a$ and $b$ differ by a multiple of $n$ and leave the same remainder when divided by $n$. It is an equivalence relation with exactly $n$ classes:
+$$ [r] = \{kn + r : k \in \Z\}, \qquad r = 0, 1, \ldots, n - 1 . $$
+Negative numbers too: $-4 = 3 \cdot (-2) + 2$, so $-4 \in [2]$ modulo 3.
+
+=== Partitions and equivalence relations
+A **partition** of $X$ is a family of nonempty, pairwise disjoint sets whose union is $X$. The classes of an equivalence relation form a partition, and every partition is the set of classes of the relation “in the same block”. So the equivalence relations on an $n$-element set are as many as its partitions, the Bell number $B_n$:
+$$ B_0 = 1, \qquad B_{n+1} = \sum_{k=0}^{n} \binom{n}{k} B_k, \qquad B_1 = 1, \; B_2 = 2, \; B_3 = 5, \; B_4 = 15 . $$
+
+=== The relation induced by a language
+$\Sigma^*$ is the set of all words over the alphabet $\Sigma$, with the empty word $\varepsilon$, and a language is any $L \subseteq \Sigma^*$. Words are related when they have the same future:
+$$ u R_L v \iff \forall z \in \Sigma^* \; (uz \in L \iff vz \in L) . $$
+It is an equivalence relation. To find its classes, group the words by what is still missing to reach a word of $L$; words that can never be completed form one dead class; a word of $L$ and a word outside $L$ are never related. Two classes differ when one suffix $z$ puts one word into $L$ and the other not.

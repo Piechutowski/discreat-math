@@ -1,0 +1,71 @@
+= Rachunek zdań
+
+=== Spójniki i spójnik główny
+| Spójnik | Zapis | Czytamy |
+| negacja | $\neg \alpha$ | nieprawda, że $\alpha$ |
+| implikacja | $\alpha \to \beta$ | jeżeli $\alpha$, to $\beta$ |
+| alternatywa | $\alpha \lor \beta$ | $\alpha$ lub $\beta$ |
+| koniunkcja | $\alpha \land \beta$ | $\alpha$ i $\beta$ |
+| równoważność | $\alpha \equiv \beta$ | $\alpha$ wtedy i tylko wtedy, gdy $\beta$ |
+W $\alpha \to \beta$ zdanie $\alpha$ to **poprzednik**, a $\beta$ to **następnik**.
+
+Siła wiązania, od najsilniejszego: $\neg$, potem $\land$ i $\lor$ (jednakowo, czytane od lewej do prawej), potem $\to$, potem $\equiv$. Zatem $p \land q \to r$ to $(p \land q) \to r$, a $p \equiv q \to r$ to $p \equiv (q \to r)$. Spójnik, który działa jako ostatni, to **spójnik główny**.
+
+=== Tabelki prawdziwościowe
+| $\alpha$ | $\beta$ | $\neg \alpha$ | $\alpha \to \beta$ | $\alpha \lor \beta$ | $\alpha \land \beta$ | $\alpha \equiv \beta$ |
+| 1 | 1 | 0 | 1 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 0 | 1 | 0 | 0 |
+| 0 | 1 | 1 | 1 | 1 | 0 | 0 |
+| 0 | 0 | 1 | 1 | 0 | 0 | 1 |
+- $\alpha \to \beta$ jest fałszywe tylko wtedy, gdy $\alpha$ jest prawdziwe, a $\beta$ fałszywe.
+- $\alpha \lor \beta$ jest fałszywe tylko wtedy, gdy oba człony są fałszywe.
+- $\alpha \land \beta$ jest prawdziwe tylko wtedy, gdy oba człony są prawdziwe.
+- $\alpha \equiv \beta$ jest prawdziwe dokładnie wtedy, gdy oba człony mają tę samą wartość.
+
+Implikacja o prawdziwym poprzedniku ma wartość następnika, $v(1 \to \beta) = v(\beta)$, a implikacja o fałszywym następniku ma wartość negacji poprzednika, $v(\alpha \to 0) = v(\neg \alpha)$.
+
+=== Wartościowanie i interpretacja
+**Wartościowanie** $v$ nadaje każdej zmiennej zdaniowej wartość 0 lub 1. Dla $n$ zmiennych jest $2^n$ wartościowań, czyli $2^n$ wierszy tabelki. Wartościowanie rozszerza się dokładnie do jednej **interpretacji**, czyli wartości każdej formuły, liczonej od środka na zewnątrz według tabelek spójników.
+
+=== Metoda tabelek
+- Wypisz różne zmienne zdaniowe formuły.
+- Wypisz wszystkie $2^n$ kombinacje ich wartości.
+- Wypisz podformuły w kolejności budowy formuły, kończąc na całej formule.
+- Licz każdą kolumnę wyłącznie z tabelek spójników.
+
+=== Semantyczne własności formuł
+Formuła jest:
+- **spełniona** przy wartościowaniu, jeśli przyjmuje przy nim wartość 1,
+- **spełnialna**, jeśli spełnia ją jakieś wartościowanie,
+- **tautologią**, jeśli spełnia ją każde wartościowanie; zapisujemy $\models \alpha$,
+- **sprzeczna**, jeśli nie spełnia jej żadne wartościowanie.
+
+Aby wykazać $\models \alpha$ bez tabelki, załóż $v(\alpha) = 0$ i wyprowadź sprzeczność. Wartościowanie z $v(\alpha) = 0$ to **kontrprzykład**: pokazuje, że $\alpha$ nie jest tautologią.
+
+=== Relacje logiczne między formułami
+Dwie formuły $\alpha, \beta$ są:
+- **równoważne**, jeśli przy każdym wartościowaniu mają tę samą wartość, czyli $\models \alpha \equiv \beta$,
+- **sprzeczne**, jeśli przy każdym wartościowaniu mają przeciwne wartości,
+- **przeciwne**, jeśli żadne wartościowanie nie spełnia obu: nie mogą być razem prawdziwe, ale mogą być razem fałszywe.
+
+$\alpha$ **logicznie implikuje** $\beta$, jeśli każde wartościowanie spełniające $\alpha$ spełnia też $\beta$, czyli $\models \alpha \to \beta$. Formuły równoważne można wymieniać w dowolnej formule.
+
+=== Ważne prawa
+| Nazwa | Prawo |
+| De Morgan dla alternatywy | $\neg(p \lor q) \equiv (\neg p \land \neg q)$ |
+| De Morgan dla koniunkcji | $\neg(p \land q) \equiv (\neg p \lor \neg q)$ |
+| implikacja przez alternatywę | $(p \to q) \equiv (\neg p \lor q)$ |
+| implikacja przez koniunkcję | $(p \to q) \equiv \neg(p \land \neg q)$ |
+| kontrapozycja | $(p \to q) \equiv (\neg q \to \neg p)$ |
+| podwójne przeczenie | $\neg \neg p \equiv p$ |
+| wyłączony środek | $p \lor \neg p$ |
+| modus ponens | $((p \to q) \land p) \to q$ |
+| modus tollens | $((p \to q) \land \neg q) \to \neg p$ |
+| sylogizm hipotetyczny | $((p \to q) \land (q \to r)) \to (p \to r)$ |
+
+=== Spójność i wynikanie logiczne
+Zbiór formuł jest **spójny**, jeśli jakieś wartościowanie spełnia naraz wszystkie jego formuły.
+
+Wniosek $q$ **wynika logicznie** z przesłanek $p_1, \ldots, p_n$, co zapisujemy $\{p_1, \ldots, p_n\} \models q$, wtedy i tylko wtedy, gdy
+$$ \models (p_1 \land p_2 \land \ldots \land p_n) \to q . $$
+Każde wartościowanie, które spełnia wszystkie przesłanki, spełnia wniosek. **Kontrprzykład** dla wnioskowania czyni wszystkie przesłanki prawdziwymi, a wniosek fałszywym. Stąd $\Gamma \models \beta$ wtedy i tylko wtedy, gdy zbiór $\Gamma \cup \{\neg \beta\}$ nie jest spójny.

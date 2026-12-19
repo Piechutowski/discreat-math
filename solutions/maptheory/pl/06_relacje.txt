@@ -1,0 +1,58 @@
+= Relacje
+
+=== Relacja binarna
+**Relacja binarna** na zbiorze $A$ to dowolny podzbiór $R \subseteq A \times A$ par uporządkowanych; $xRy$ oznacza $(x, y) \in R$. **Obraz** elementu to $R[x] = \{y : xRy\}$, a relacja $R$ **ograniczona** do $B \subseteq A$ to $R \cap (B \times B)$. Relacje szczególne: pusta $\emptyset$, pełna $A \times A$, tożsamościowa $I_A = \{(x, x) : x \in A\}$ i odwrotna $R^{-1} = \{(b, a) : (a, b) \in R\}$.
+
+=== Reprezentacje
+W **grafie skierowanym** para $(a, b)$ to strzałka od $a$ do $b$, a $(a, a)$ to pętla. W **macierzy binarnej** pole w wierszu $i$ i kolumnie $j$ ma wartość 1 dokładnie wtedy, gdy $(i, j) \in R$.
+
+=== Pięć podstawowych własności
+Relacja $R$ na $A$ jest:
+- **zwrotna**, gdy $\forall x \; (x, x) \in R$,
+- **przeciwzwrotna**, gdy $\forall x \; (x, x) \notin R$,
+- **symetryczna**, gdy $\forall a, b \; ((a, b) \in R \to (b, a) \in R)$,
+- **antysymetryczna**, gdy $\forall a, b \; ((a, b) \in R \land (b, a) \in R \to a = b)$,
+- **przechodnia**, gdy $\forall a, b, c \; ((a, b) \in R \land (b, c) \in R \to (a, c) \in R)$.
+Aby obalić własność, wystarczy jeden kontrprzykład: konkretne elementy, dla których warunek nie zachodzi.
+
+=== Dalsze własności
+- **Seryjna**: każdy element ma następnik, $\forall a \, \exists b \; (a, b) \in R$.
+- **Euklidesowa**: $(a, b) \in R \land (a, c) \in R \to (b, c) \in R$; dwa następniki jednego elementu są w relacji, a każdy element, który ma poprzednika, ma pętlę.
+- **Uniwersalna** na $B$: każde dwa elementy $B$ są w relacji, więc $R$ ograniczona do $B$ to $B \times B$.
+- **Asymetryczna**: $(a, b) \in R \to (b, a) \notin R$, czyli przeciwzwrotna i antysymetryczna.
+
+=== Zależności między własnościami
+- Symetria, antysymetria, przechodniość i euklidesowość są implikacjami, więc zachodzą, gdy ich poprzednik nigdy nie zachodzi: relacja pusta ma je wszystkie.
+- Na zbiorze niepustym żadna relacja nie jest jednocześnie zwrotna i przeciwzwrotna, ale może nie być żadną z nich.
+- Relacja jest jednocześnie symetryczna i antysymetryczna dokładnie wtedy, gdy $R \subseteq I_A$, i może nie być żadną z nich.
+- W macierzy: zwrotna to jedynki na przekątnej, przeciwzwrotna zera na niej, symetryczna to macierz symetryczna względem przekątnej, antysymetryczna to najwyżej jedna jedynka w każdej parze pól poza przekątną.
+
+=== Liczba relacji
+Licz macierz: $n$ pól na przekątnej i $\binom{n}{2}$ par pól poza nią. Para ma 4 stany bez ograniczeń, 2 przy symetrii i 3 przy antysymetrii.
+| relacje | liczba |
+| wszystkie | $2^{n^2}$ |
+| zwrotne albo przeciwzwrotne | $2^{n^2 - n}$ |
+| symetryczne | $2^{\frac{n^2 + n}{2}}$ |
+| antysymetryczne | $2^n \cdot 3^{\binom{n}{2}}$ |
+
+=== Domknięcia
+**Domknięcie przechodnie** $R^+$ to najmniejsza relacja przechodnia zawierająca $R$: $(a, c) \in R^+$, gdy z $a$ da się dojść do $c$ po strzałkach. Metoda: dla każdych $(a, b)$ i $(b, c)$ dokładaj $(a, c)$, aż nic nowego nie przybywa. $R^+[x]$ to zbiór elementów osiągalnych z $x$.
+
+=== Relacje równoważności i klasy abstrakcji
+**Relacja równoważności** jest zwrotna, symetryczna i przechodnia. Każda relacja postaci $a \sim b \iff f(a) = f(b)$ jest relacją równoważności.
+
+**Klasa abstrakcji** elementu $a$ to $[a] = \{b : b \sim a\}$. Dwie klasy są równe albo rozłączne, a razem pokrywają cały zbiór. Zbiór wszystkich klas to **przestrzeń ilorazowa**, a ich liczba to **indeks** relacji.
+
+=== Kongruencja modulo n
+$a \equiv b \; (\text{mod } n)$, gdy $n \mid a - b$, czyli $a$ i $b$ różnią się o wielokrotność $n$ i dają tę samą resztę z dzielenia przez $n$. To relacja równoważności o dokładnie $n$ klasach:
+$$ [r] = \{kn + r : k \in \Z\}, \qquad r = 0, 1, \ldots, n - 1 . $$
+Także liczby ujemne: $-4 = 3 \cdot (-2) + 2$, więc $-4 \in [2]$ modulo 3.
+
+=== Podziały a relacje równoważności
+**Podział** zbioru $X$ to rodzina niepustych, parami rozłącznych zbiorów, których suma to $X$. Klasy relacji równoważności tworzą podział, a każdy podział to zbiór klas relacji „w tym samym bloku”. Relacji równoważności na zbiorze $n$-elementowym jest więc tyle, ile jego podziałów, czyli liczba Bella $B_n$:
+$$ B_0 = 1, \qquad B_{n+1} = \sum_{k=0}^{n} \binom{n}{k} B_k, \qquad B_1 = 1, \; B_2 = 2, \; B_3 = 5, \; B_4 = 15 . $$
+
+=== Relacja indukowana przez język
+$\Sigma^*$ to zbiór wszystkich słów nad alfabetem $\Sigma$, ze słowem pustym $\varepsilon$, a język to dowolny $L \subseteq \Sigma^*$. Słowa są w relacji, gdy mają tę samą przyszłość:
+$$ u R_L v \iff \forall z \in \Sigma^* \; (uz \in L \iff vz \in L) . $$
+To relacja równoważności. Aby znaleźć jej klasy, grupuj słowa według tego, czego brakuje do słowa z $L$; słowa, których nie da się uzupełnić, tworzą jedną klasę martwą; słowo z $L$ i słowo spoza $L$ nigdy nie są w relacji. Dwie klasy są różne, gdy jedna końcówka $z$ wprowadza jedno słowo do $L$, a drugie nie.

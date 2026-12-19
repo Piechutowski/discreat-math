@@ -1,0 +1,35 @@
+= Recurrences
+
+=== Recurrence relations
+A sequence is **defined recursively** when (P) its first terms are given, the **initial values**, and (R) every further term is expressed by the preceding terms. The rule (R) is the **recurrence relation**. A relation of **order** $k$ uses the $k$ preceding terms, $a_n = \varphi(n, a_{n-1}, \ldots, a_{n-k})$, and needs $k$ initial values.
+
+=== Recursive thinking
+Assume that the earlier terms are known and express $a_n$ by them. Look at the last step, the last element or the edge of an object of size $n$, and split all possibilities into disjoint cases. Each case leaves a smaller object of the same kind, so it is counted by an earlier term. The result is the sum over the cases.
+
+=== Counting words recursively
+$\Sigma$ is an alphabet, there are $|\Sigma|^n$ words of length $n$, and $\lambda$ is the empty word. Let $s_n$ be the number of words of length $n$ that satisfy the condition. Find $s_0, s_1, s_2$ by listing the words, then split the words by their last letter:
+- a last letter that may follow any good word gives $s_{n-1}$ words,
+- a last letter that restricts the letter before it sends you one step further back, to $s_{n-2}$,
+- words that do not satisfy a condition are counted as all words minus those that do.
+
+=== Explicit form and useful sums
+To **solve** a recurrence is to find an **explicit formula**: $a_n$ expressed by $n$ and the initial values only.
+$$ 1 + 2 + \cdots + n = \frac{n(n+1)}{2} $$
+$$ a + ar + ar^2 + \cdots + ar^{n-1} = a \frac{1 - r^n}{1 - r}, \quad r \ne 1 $$
+In particular $1 + 2 + 2^2 + \cdots + 2^{n-1} = 2^n - 1$.
+
+=== The iteration method
+Substitute the recurrence into itself again and again, without carrying out the operations, until a pattern shows. Then write $a_n$ by the initial value and a sum you can compute, and check the formula by induction.
+- $a_n = a_{n-1} + f(n)$ gives $a_n = a_0 + f(1) + f(2) + \cdots + f(n)$.
+- $a_n = c \, a_{n-1} + d$ gives $a_n = c^n a_0 + d(c^{n-1} + \cdots + c + 1)$, and the bracket is a geometric sum.
+When the sequence starts at $a_1$, there are $n - 1$ steps instead of $n$.
+
+=== The characteristic equation
+For $a_n = A a_{n-1} + B a_{n-2}$ with $B \ne 0$ the **characteristic equation** is
+$$ t^2 = At + B, \quad \text{that is} \quad t^2 - At - B = 0 . $$
+- **Two distinct roots** $r_1, r_2$: $a_n = c_1 r_1^n + c_2 r_2^n$.
+- **One double root** $r$: $a_n = c_1 r^n + c_2 n r^n$.
+
+Find $c_1, c_2$ from the initial values: substitute $n = 0$ and $n = 1$ and solve the two equations. The roots of $ax^2 + bx + c = 0$ are
+$$ x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}, $$
+two distinct ones for $b^2 - 4ac > 0$ and a double one for $b^2 - 4ac = 0$. Watch the signs: $a_n = 7a_{n-1} - 12a_{n-2}$ gives $t^2 - 7t + 12 = 0$.

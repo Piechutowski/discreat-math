@@ -1,0 +1,35 @@
+= Rekurencje
+
+=== Zależności rekurencyjne
+Ciąg jest **zdefiniowany rekurencyjnie**, gdy (P) dane są jego pierwsze wyrazy, czyli **wartości początkowe**, oraz (R) każdy dalszy wyraz jest wyrażony przez wyrazy poprzednie. Reguła (R) to **zależność rekurencyjna**. Zależność **rzędu** $k$ korzysta z $k$ poprzednich wyrazów, $a_n = \varphi(n, a_{n-1}, \ldots, a_{n-k})$, i potrzebuje $k$ wartości początkowych.
+
+=== Myślenie rekurencyjne
+Załóż, że wcześniejsze wyrazy są znane, i wyraź przez nie $a_n$. Spójrz na ostatni krok, ostatni element albo brzeg obiektu wielkości $n$ i podziel wszystkie możliwości na rozłączne przypadki. Każdy przypadek zostawia mniejszy obiekt tego samego rodzaju, więc liczy go wcześniejszy wyraz. Wynik to suma po przypadkach.
+
+=== Liczenie słów rekurencyjnie
+$\Sigma$ to alfabet, słów długości $n$ jest $|\Sigma|^n$, a $\lambda$ to słowo puste. Niech $s_n$ będzie liczbą słów długości $n$ spełniających warunek. Wyznacz $s_0, s_1, s_2$, wypisując słowa, a potem podziel słowa według ostatniej litery:
+- ostatnia litera, która może stać po dowolnym dobrym słowie, daje $s_{n-1}$ słów,
+- ostatnia litera, która ogranicza literę przed sobą, każe cofnąć się o krok dalej, do $s_{n-2}$,
+- słowa niespełniające warunku liczymy jako wszystkie słowa minus te, które go spełniają.
+
+=== Forma jawna i przydatne sumy
+**Rozwiązać** rekurencję to znaleźć **wzór jawny**: $a_n$ wyrażone tylko przez $n$ i wartości początkowe.
+$$ 1 + 2 + \cdots + n = \frac{n(n+1)}{2} $$
+$$ a + ar + ar^2 + \cdots + ar^{n-1} = a \frac{1 - r^n}{1 - r}, \quad r \ne 1 $$
+W szczególności $1 + 2 + 2^2 + \cdots + 2^{n-1} = 2^n - 1$.
+
+=== Metoda iteracyjna
+Podstawiaj rekurencję do samej siebie, nie wykonując działań, aż zobaczysz wzorzec. Potem zapisz $a_n$ przez wartość początkową i sumę, którą umiesz policzyć, i sprawdź wzór indukcją.
+- $a_n = a_{n-1} + f(n)$ daje $a_n = a_0 + f(1) + f(2) + \cdots + f(n)$.
+- $a_n = c \, a_{n-1} + d$ daje $a_n = c^n a_0 + d(c^{n-1} + \cdots + c + 1)$, a nawias jest sumą geometryczną.
+Gdy ciąg zaczyna się od $a_1$, kroków jest $n - 1$ zamiast $n$.
+
+=== Równanie charakterystyczne
+Dla $a_n = A a_{n-1} + B a_{n-2}$, gdzie $B \ne 0$, **równanie charakterystyczne** to
+$$ t^2 = At + B, \quad \text{czyli} \quad t^2 - At - B = 0 . $$
+- **Dwa różne pierwiastki** $r_1, r_2$: $a_n = c_1 r_1^n + c_2 r_2^n$.
+- **Jeden pierwiastek podwójny** $r$: $a_n = c_1 r^n + c_2 n r^n$.
+
+Stałe $c_1, c_2$ wyznacz z wartości początkowych: podstaw $n = 0$ i $n = 1$ i rozwiąż dwa równania. Pierwiastki $ax^2 + bx + c = 0$ to
+$$ x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}, $$
+dwa różne dla $b^2 - 4ac > 0$ i jeden podwójny dla $b^2 - 4ac = 0$. Uważaj na znaki: $a_n = 7a_{n-1} - 12a_{n-2}$ daje $t^2 - 7t + 12 = 0$.
