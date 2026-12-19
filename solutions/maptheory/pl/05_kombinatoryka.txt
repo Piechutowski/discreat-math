@@ -1,0 +1,70 @@
+= Kombinatoryka
+
+=== Prawo iloczynu i reguła dodawania
+**Prawo iloczynu**: jeśli operacja ma $k$ kroków i krok $i$ można wykonać na $n_i$ sposobów bez względu na wcześniejsze kroki, to całą operację można wykonać na $n_1 \cdot n_2 \cdot \ldots \cdot n_k$ sposobów.
+
+**Reguła dodawania**: jeśli obiekty dzielą się na rozłączne przypadki, ich liczba jest sumą liczb w przypadkach.
+
+Pierwsza cyfra liczby nie może być zerem, więc ma 9 możliwości.
+
+=== Permutacje i wariacje
+- **Permutacje** $n$ elementów (wszystkie uporządkowania): $n!$, przy czym $0! = 1$.
+- **Wariacje bez powtórzeń** ($k$ z $n$ elementów w kolejności, bez powtórzeń): $V(n, k) = \frac{n!}{(n-k)!} = n(n-1) \cdots (n-k+1)$.
+- **Wariacje z powtórzeniami**: $n^k$.
+- **Funkcje** $f: A \to B$: wszystkich jest $|B|^{|A|}$, różnowartościowych $V(|B|, |A|)$, a gdy $|A| > |B|$, nie ma żadnej.
+- **Elementy, które mają stać razem**: sklej je w jeden element.
+- **Okrągły stół**: ustawienia różniące się obrotem są takie same, więc $n$ osób można posadzić na $(n-1)!$ sposobów.
+
+=== Permutacje z powtórzeniami
+Gdy $n$ elementów dzieli się na grupy elementów jednakowych o licznościach $n_1, \ldots, n_m$ (powtarzające się litery), różnych ustawień jest
+$$ \frac{n!}{n_1! \, n_2! \cdots n_m!} . $$
+
+=== Kombinacje i symbol Newtona
+**Kombinacja** $k$ elementów z $n$ pomija kolejność: to $k$-elementowy podzbiór. Jest ich
+$$ \binom{n}{k} = \frac{n!}{k! \, (n-k)!} . $$
+- $k$-elementowy podzbiór zbioru $n$-elementowego to to samo co $n$-bitowy ciąg z $k$ jedynkami, więc wybór **pozycji** dla $k$ wyróżnionych miejsc to $\binom{n}{k}$.
+- Zbiór $n$-elementowy ma $2^n$ podzbiorów.
+- Kilka grup naraz: mnożymy, np. $\binom{12}{3} \binom{8}{2}$.
+- Pary (partie, uściski dłoni): $\binom{n}{2} = \frac{n(n-1)}{2}$.
+- Najkrótsze drogi w kratce, $a$ kroków w prawo i $b$ w górę: $\binom{a + b}{b}$.
+
+=== Własności symbolu Newtona
+$$ \binom{n}{k} = \binom{n}{n-k}, \qquad \binom{n}{k} = \binom{n-1}{k} + \binom{n-1}{k-1}, \qquad \sum_{k=0}^{n} \binom{n}{k} = 2^n $$
+Zasada Pascala dzieli podzbiory $k$-elementowe na te bez ustalonego elementu i te z nim.
+
+=== Zestawienie wzorów
+| wybór $k$ z $n$ | bez powtórzeń | z powtórzeniami |
+| kolejność ważna | $\frac{n!}{(n-k)!}$ | $n^k$ |
+| kolejność nieważna | $\binom{n}{k}$ | $\binom{n+k-1}{k}$ |
+| wszystkie elementy | $n!$ | $\frac{n!}{n_1! \cdots n_m!}$ |
+
+=== Zliczanie przez dopełnienie
+$|A| = |U| - |A^c|$. Stosuj, gdy warunek mówi „co najmniej jeden” (dopełnienie to „żaden”) albo „nie obok siebie” (odejmij ustawienia, w których tworzą jeden blok).
+
+=== Zasada włączeń i wyłączeń
+$$ |A \cup B| = |A| + |B| - |A \cap B| $$
+$$ |A \cup B \cup C| = |A| + |B| + |C| - |A \cap B| - |A \cap C| - |B \cap C| + |A \cap B \cap C| $$
+W $\{1, \ldots, n\}$ jest $\lfloor n/d \rfloor$ liczb podzielnych przez $d$. Funkcji ze zbioru $k$-elementowego **na** zbiór $n$-elementowy jest $\sum_{i=0}^{n} (-1)^i \binom{n}{i} (n-i)^k$.
+
+=== Metoda luk
+Aby ustawić $k$ elementów jednego rodzaju wśród $m$ elementów drugiego tak, by żadne dwa pierwszego rodzaju nie sąsiadowały, ustaw najpierw $m$ elementów. Zostawiają one $m + 1$ luk, a $k$ elementów trafia do różnych luk: $\binom{m+1}{k}$ sposobów, albo $m! \, k! \binom{m+1}{k}$, gdy wszystkie elementy są różne. Ciągów binarnych długości $n$ z $k$ jedynkami, z których żadne dwie nie sąsiadują: $\binom{n-k+1}{k}$.
+
+=== Kombinacje z powtórzeniami
+Wybór $k$ obiektów z $n$ rodzajów (wielozbiór) albo rozdanie $k$ identycznych przedmiotów $n$ odbiorcom można wykonać na
+$$ \binom{n + k - 1}{k} = \binom{n + k - 1}{n - 1} $$
+sposobów: $k$ gwiazdek i $n - 1$ kresek. To także liczba rozwiązań $x_1 + \ldots + x_n = k$ w liczbach całkowitych nieujemnych.
+- **Dolne ograniczenie** $x_i \ge c$: podstaw $y_i = x_i - c$, co zmniejsza prawą stronę o $c$. Rozwiązań dodatnich: $\binom{k-1}{n-1}$.
+- **Górne ograniczenie** $x_i \le c$: odejmij rozwiązania z $x_i \ge c + 1$ (dopełnienie albo włączenia i wyłączenia).
+- Gdy przedmioty są różne, każdy wybiera odbiorcę: $n^k$.
+
+=== Podziały zbioru
+Podział **uporządkowany** (bloki rozróżnialne) na bloki o rozmiarach $n_1, \ldots, n_m$:
+$$ \frac{n!}{n_1! \, n_2! \cdots n_m!} = \binom{n}{n_1} \binom{n - n_1}{n_2} \cdots $$
+Podział **nieuporządkowany**: dodatkowo dziel przez $a!$ dla każdej grupy $a$ bloków tego samego rozmiaru. Na $n$ par: $\frac{(2n)!}{n! \, 2^n}$.
+
+=== Zasada szufladkowa Dirichleta
+Jeśli $m$ przedmiotów trafia do $n$ szuflad i $m > n$, to w jakiejś szufladzie są co najmniej dwa przedmioty. Ogólniej w jakiejś szufladzie jest co najmniej $\lceil m/n \rceil$ przedmiotów.
+- Ustal, co jest przedmiotem, a co szufladą: kolory, reszty, możliwe sumy, możliwe wartości.
+- $a - b$ dzieli się przez $d$ dokładnie wtedy, gdy $a$ i $b$ dają tę samą resztę z dzielenia przez $d$, więc szufladami są reszty $0, 1, \ldots, d - 1$.
+- „Ile trzeba wyciągnąć, aby mieć pewność”: weź największy wybór, który jeszcze nie spełnia warunku, plus jeden.
+- Sumy częściowe $x_1 + \ldots + x_j$ o równych resztach różnią się o sumę bloku, która jest wtedy podzielna.

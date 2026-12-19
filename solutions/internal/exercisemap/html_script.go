@@ -4,6 +4,7 @@ type jsonData struct {
 	Exercises  []jsonExercise `json:"exercises"`
 	Entries    []jsonEntry    `json:"entries"`
 	EntriesPl  []jsonEntry    `json:"entriesPl"`
+	Topics     []jsonTopic    `json:"topics"`
 	Sections   []jsonSection  `json:"sections"`
 	Stages     []string       `json:"stages"`
 	StagesPl   []string       `json:"stagesPl"`
@@ -31,6 +32,7 @@ type jsonExercise struct {
 	TitlePl   string   `json:"titlePl"`
 	MissingPl string   `json:"missingPl"`
 	LabelsPl  []string `json:"labelsPl"`
+	Topics    []int    `json:"topics"`
 }
 
 type jsonSection struct {

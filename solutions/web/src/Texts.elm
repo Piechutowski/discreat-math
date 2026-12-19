@@ -49,6 +49,11 @@ type alias Texts =
     , resetYes : String
     , resetNo : String
     , kinds : List String
+    , theory : String
+    , theoryNeeded : String
+    , theoryOf : String
+    , showAll : String
+    , hideAll : String
     }
 
 
@@ -133,6 +138,11 @@ english =
     , resetYes = "Replace my ticks"
     , resetNo = "Keep my ticks"
     , kinds = [ "Lecture only", "Builds on exercises", "Needs more than the lectures" ]
+    , theory = "Theory"
+    , theoryNeeded = "Theory you need"
+    , theoryOf = "Theory: "
+    , showAll = "Open all"
+    , hideAll = "Close all"
     }
 
 
@@ -188,4 +198,9 @@ polish =
     , resetYes = "Zastąp moje zaznaczenia"
     , resetNo = "Zachowaj moje zaznaczenia"
     , kinds = [ "Tylko wykład", "Bazuje na zadaniach", "Wymaga więcej niż wykład" ]
+    , theory = "Teoria"
+    , theoryNeeded = "Potrzebna teoria"
+    , theoryOf = "Teoria: "
+    , showAll = "Otwórz wszystko"
+    , hideAll = "Zamknij wszystko"
     }

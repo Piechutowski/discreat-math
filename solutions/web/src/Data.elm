@@ -12,6 +12,7 @@ module Data exposing
     , NodeBox
     , Path
     , Section
+    , Topic
     , decoder
     )
 
@@ -114,6 +115,16 @@ type alias Exercise =
     , titlePl : String
     , missingPl : String
     , labelsPl : List String
+    , topics : List Int
+    }
+
+
+type alias Topic =
+    { section : Int
+    , title : String
+    , titlePl : String
+    , body : List Block
+    , bodyPl : List Block
     }
 
 
@@ -148,6 +159,7 @@ type alias Data =
     { exercises : List Exercise
     , entries : Array Entry
     , entriesPl : Array Entry
+    , topics : Array Topic
     , sections : List Section
     , stages : List String
     , stagesPl : List String
@@ -173,6 +185,7 @@ decoder =
         |> andMap (D.field "exercises" (D.list exerciseDecoder))
         |> andMap (D.field "entries" (D.array entryDecoder))
         |> andMap (D.field "entriesPl" (D.array entryDecoder))
+        |> andMap (D.field "topics" (D.array topicDecoder))
         |> andMap (D.field "sections" (D.list sectionDecoder))
         |> andMap (D.field "stages" (D.list D.string))
         |> andMap (D.field "stagesPl" (D.list D.string))
@@ -202,6 +215,17 @@ exerciseDecoder =
         |> andMap (D.field "titlePl" D.string)
         |> andMap (D.field "missingPl" D.string)
         |> andMap (D.field "labelsPl" (D.list D.string))
+        |> andMap (D.field "topics" (D.list D.int))
+
+
+topicDecoder : D.Decoder Topic
+topicDecoder =
+    D.map5 Topic
+        (D.field "sec" D.int)
+        (D.field "title" D.string)
+        (D.field "titlePl" D.string)
+        (D.field "body" (D.list blockDecoder))
+        (D.field "bodyPl" (D.list blockDecoder))
 
 
 sectionDecoder : D.Decoder Section

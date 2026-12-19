@@ -3,7 +3,7 @@ port module Main exposing (main)
 import Array exposing (Array)
 import Browser
 import Browser.Events
-import Data exposing (Data, Edge, Entry, Exercise, NodeBox, Section)
+import Data exposing (Data, Edge, Entry, Exercise, NodeBox, Section, Topic)
 import Dict exposing (Dict)
 import Html exposing (Html, button, div, h1, h2, input, label, li, p, span, text, textarea, ul)
 import Html.Attributes exposing (checked, class, readonly, rows, style, type_, value)
@@ -44,6 +44,8 @@ type alias State =
     , exportOpen : Bool
     , resetAsk : Bool
     , copied : Maybe Bool
+    , theorySection : Maybe Int
+    , theoryOpen : Set Int
     }
 
 
@@ -62,6 +64,10 @@ type Msg
     | ResetConfirm
     | ResetCancel
     | KeyPressed String
+    | TheoryShow Int
+    | TheoryClose
+    | TopicToggle Int
+    | TopicsSet (Set Int)
     | Ignore
 
 
@@ -118,12 +124,26 @@ stateNew flags =
                 _ ->
                     ( "", False )
 
+        theoryOpening =
+            case String.split "/" (String.dropLeft 1 flags.opening) of
+                [ "theory", index ] ->
+                    String.toInt index
+
+                _ ->
+                    Nothing
+
         revealed =
             if revealAll then
                 Dict.get openId byId
                     |> Maybe.map .entries
                     |> Maybe.withDefault []
                     |> List.concatMap (\index -> [ String.fromInt index ++ ":hint", String.fromInt index ++ ":solution" ])
+                    |> (++)
+                        (Dict.get openId byId
+                            |> Maybe.map .topics
+                            |> Maybe.withDefault []
+                            |> List.map (\index -> "topic:" ++ String.fromInt index)
+                        )
                     |> Set.fromList
 
             else
@@ -139,6 +159,18 @@ stateNew flags =
     , exportOpen = False
     , resetAsk = False
     , copied = Nothing
+    , theorySection = theoryOpening
+    , theoryOpen =
+        case theoryOpening of
+            Just index ->
+                flags.data.topics
+                    |> Array.toIndexedList
+                    |> List.filter (\( _, found ) -> found.section == index)
+                    |> List.map Tuple.first
+                    |> Set.fromList
+
+            Nothing ->
+                Set.empty
     }
 
 
@@ -240,10 +272,26 @@ updateState msg state =
 
         KeyPressed key ->
             if key == "Escape" then
-                ( { state | selected = Nothing, exportOpen = False, resetAsk = False }, Cmd.none )
+                ( { state | selected = Nothing, exportOpen = False, resetAsk = False, theorySection = Nothing }, Cmd.none )
 
             else
                 ( state, Cmd.none )
+
+        TheoryShow index ->
+            ( { state | theorySection = Just index, theoryOpen = Set.empty }, Cmd.none )
+
+        TheoryClose ->
+            ( { state | theorySection = Nothing }, Cmd.none )
+
+        TopicToggle index ->
+            if Set.member index state.theoryOpen then
+                ( { state | theoryOpen = Set.remove index state.theoryOpen }, Cmd.none )
+
+            else
+                ( { state | theoryOpen = Set.insert index state.theoryOpen }, Cmd.none )
+
+        TopicsSet open ->
+            ( { state | theoryOpen = open }, Cmd.none )
 
         Ignore ->
             ( state, Cmd.none )
@@ -356,8 +404,8 @@ view model =
         Ready state ->
             div [ class "min-h-screen bg-[#1c1c20] px-10 pt-8 pb-28 font-sans text-[#e4e4ee]" ]
                 (introView state
-                    :: List.map (sectionView state) state.data.sections
-                    ++ [ toolbarView state, overlayView state, exportView state, resetView state ]
+                    :: List.indexedMap (sectionView state) state.data.sections
+                    ++ [ toolbarView state, overlayView state, theoryView state, exportView state, resetView state ]
                 )
 
 
@@ -425,8 +473,15 @@ focusSets state =
         |> Maybe.map (\item -> ( Set.fromList (item.id :: item.up), Set.fromList (item.id :: item.down), item.id ))
 
 
-sectionView : State -> Section -> Html Msg
-sectionView state section =
+sectionTopics : State -> Int -> List ( Int, Topic )
+sectionTopics state index =
+    state.data.topics
+        |> Array.toIndexedList
+        |> List.filter (\( _, found ) -> found.section == index)
+
+
+sectionView : State -> Int -> Section -> Html Msg
+sectionView state index section =
     let
         focus =
             focusSets state
@@ -435,7 +490,14 @@ sectionView state section =
             words state
     in
     div [ class "mt-12" ]
-        [ h2 [ class "mb-2 text-2xl font-bold text-[#b9bcff]" ] [ text (sectionTitle state section) ]
+        [ div [ class "mb-2 flex items-center gap-4" ]
+            [ h2 [ class "text-2xl font-bold text-[#b9bcff]" ] [ text (sectionTitle state section) ]
+            , if List.isEmpty (sectionTopics state index) then
+                text ""
+
+              else
+                button [ class buttonClass, onClick (TheoryShow index) ] [ text t.theory ]
+            ]
         , p [ class "mb-3" ]
             [ text (t.countsLine (countValue 0 section.counts) (countValue 1 section.counts) (countValue 2 section.counts)) ]
         , div [ class "overflow-x-auto pb-2" ]
@@ -714,6 +776,7 @@ overlayView state =
                     , stopPropagationOn "click" (D.succeed ( Ignore, True ))
                     ]
                     (overlayHeader state item
+                        :: neededView state item
                         :: List.concat (List.map2 (entryView state) item.entries (exerciseLabels state item))
                     )
                 ]
@@ -817,6 +880,135 @@ entryView state index heading =
                     text ""
                 ]
             ]
+
+
+topicTitle : State -> Topic -> String
+topicTitle state found =
+    if inPolish state then
+        found.titlePl
+
+    else
+        found.title
+
+
+topicBody : State -> Topic -> List (Html Msg)
+topicBody state found =
+    if inPolish state then
+        Render.blocks found.bodyPl
+
+    else
+        Render.blocks found.body
+
+
+topicBox : State -> Topic -> Html Msg
+topicBox state found =
+    div [ class "mt-2 rounded-lg border border-[#3f4a7a] bg-[#1e2233] p-4" ]
+        (p [ class "mb-1 text-sm font-bold text-[#b9bcff]" ] [ text (topicTitle state found) ] :: topicBody state found)
+
+
+neededView : State -> Exercise -> Html Msg
+neededView state item =
+    let
+        t =
+            words state
+
+        key index =
+            "topic:" ++ String.fromInt index
+
+        found =
+            List.filterMap (\index -> Array.get index state.data.topics |> Maybe.map (Tuple.pair index)) item.topics
+
+        chipClass index =
+            if Set.member (key index) state.revealed then
+                "cursor-pointer rounded-md border border-[#7477c4] bg-[#7477c4] px-2.5 py-1 text-sm text-white"
+
+            else
+                "cursor-pointer rounded-md border border-[#7477c4] bg-transparent px-2.5 py-1 text-sm text-[#d5d7ff] hover:bg-[#33334a]"
+    in
+    div [ class "mb-2" ]
+        (div [ class "flex flex-wrap items-center gap-2" ]
+            (Html.b [ class "mr-1" ] [ text (t.theoryNeeded ++ ":") ]
+                :: List.map
+                    (\( index, topic ) ->
+                        button [ class (chipClass index), onClick (Reveal (key index)) ] [ text (topicTitle state topic) ]
+                    )
+                    found
+            )
+            :: List.filterMap
+                (\( index, topic ) ->
+                    if Set.member (key index) state.revealed then
+                        Just (topicBox state topic)
+
+                    else
+                        Nothing
+                )
+                found
+        )
+
+
+theoryView : State -> Html Msg
+theoryView state =
+    case state.theorySection |> Maybe.andThen (\index -> sectionAt state index |> Maybe.map (Tuple.pair index)) of
+        Nothing ->
+            text ""
+
+        Just ( index, section ) ->
+            let
+                t =
+                    words state
+
+                topics =
+                    sectionTopics state index
+
+                allIndexes =
+                    Set.fromList (List.map Tuple.first topics)
+            in
+            div [ class "fixed inset-0 z-40 flex justify-center overflow-y-auto bg-black/70 px-4", onClick TheoryClose ]
+                [ div
+                    [ class "my-10 h-fit w-full max-w-[57.6rem] rounded-xl border border-[#4a4a58] bg-[#26262e] p-6 shadow-2xl"
+                    , stopPropagationOn "click" (D.succeed ( Ignore, True ))
+                    ]
+                    (div [ class "mb-4 flex items-start justify-between gap-4 border-b border-[#4a4a58] pb-4" ]
+                        [ h2 [ class "text-xl font-bold" ] [ text (t.theoryOf ++ sectionTitle state section) ]
+                        , div [ class "flex gap-2" ]
+                            [ button [ class buttonClass, onClick (TopicsSet allIndexes) ] [ text t.showAll ]
+                            , button [ class buttonClass, onClick (TopicsSet Set.empty) ] [ text t.hideAll ]
+                            , button [ class buttonClass, onClick TheoryClose ] [ text t.close ]
+                            ]
+                        ]
+                        :: List.map (theoryTopicView state) topics
+                    )
+                ]
+
+
+theoryTopicView : State -> ( Int, Topic ) -> Html Msg
+theoryTopicView state ( index, found ) =
+    let
+        open =
+            Set.member index state.theoryOpen
+    in
+    div [ class "mb-2" ]
+        [ button
+            [ class "flex w-full cursor-pointer items-center justify-between rounded-lg bg-[#1f1f26] px-4 py-2 text-left font-bold hover:bg-[#2b2b36]"
+            , onClick (TopicToggle index)
+            ]
+            [ span [] [ text (topicTitle state found) ]
+            , span [ class "text-[#a8a8b8]" ]
+                [ text
+                    (if open then
+                        "−"
+
+                     else
+                        "+"
+                    )
+                ]
+            ]
+        , if open then
+            div [ class "px-4 pt-2 pb-3" ] (topicBody state found)
+
+          else
+            text ""
+        ]
 
 
 exportView : State -> Html Msg

@@ -24,6 +24,8 @@ type Input struct {
 	Progress      string
 	Content       []ContentFile
 	ContentPolish []ContentFile
+	Theory        []ContentFile
+	TheoryPolish  []ContentFile
 	Script        string
 	Style         string
 }
@@ -64,6 +66,11 @@ func atlasBuild(input Input) (atlas, texts, error) {
 	if err := sourcesCheck(exercises, parsed.english, sourcesAll()); err != nil {
 		return atlas{}, texts{}, err
 	}
+	topicIndex, err := theoryCheck(exercises, parsed.topics, theoryLinksAll())
+	if err != nil {
+		return atlas{}, texts{}, err
+	}
+	parsed.topicIndex = topicIndex
 	graphs := make([]graph, sectionCount)
 	for which := range sectionCount {
 		graphs[which] = graphBuild(exercises, index, which)
@@ -87,7 +94,18 @@ func textsParse(input Input) (texts, error) {
 		return texts{}, err
 	}
 	assert.That(len(pairs) == len(english.keys), "every English text has its Polish counterpart")
-	return texts{english: english, polish: polish, pairs: pairs}, nil
+	topics, err := theoryParse(input.Theory)
+	if err != nil {
+		return texts{}, err
+	}
+	topicsPolish, err := theoryParse(input.TheoryPolish)
+	if err != nil {
+		return texts{}, err
+	}
+	if err := theoryPaired(topics, topicsPolish); err != nil {
+		return texts{}, err
+	}
+	return texts{english: english, polish: polish, pairs: pairs, topics: topics, topicsPolish: topicsPolish}, nil
 }
 
 func (which section) title() string {

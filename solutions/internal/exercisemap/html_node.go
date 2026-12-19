@@ -8,9 +8,12 @@ import (
 )
 
 type texts struct {
-	english content
-	polish  content
-	pairs   map[string]string
+	english      content
+	polish       content
+	pairs        map[string]string
+	topics       []topic
+	topicsPolish []topic
+	topicIndex   map[string]int
 }
 
 func dataBuild(view atlas, parsed texts, links map[string][]string) jsonData {
@@ -25,8 +28,13 @@ func dataBuild(view atlas, parsed texts, links map[string][]string) jsonData {
 		entriesPolish = append(entriesPolish, entryEncode(parsed.polish.entries[parsed.pairs[key]]))
 	}
 	exercises := make([]jsonExercise, 0, len(view.exercises))
+	theory := theoryLinksAll()
 	for position, item := range view.exercises {
-		exercises = append(exercises, exerciseData(view, position, links[item.id], entryIndex, parsed.pairs))
+		next := exerciseData(view, position, links[item.id], entryIndex, parsed.pairs)
+		for _, key := range theory[item.id] {
+			next.Topics = append(next.Topics, parsed.topicIndex[key])
+		}
+		exercises = append(exercises, next)
 	}
 	sections := make([]jsonSection, 0, int(sectionCount))
 	for which := range sectionCount {
@@ -34,6 +42,7 @@ func dataBuild(view atlas, parsed texts, links map[string][]string) jsonData {
 	}
 	data := jsonData{
 		Exercises: exercises, Entries: entries, EntriesPl: entriesPolish, Sections: sections,
+		Topics: topicsEncode(parsed.topics, parsed.topicsPolish),
 		Stages: stageLines(), StagesPl: stageLinesPolish(),
 		Counts: view.originCounts(sectionCount), NodeWidth: nodeWidth, NodeHeight: nodeHeight,
 	}

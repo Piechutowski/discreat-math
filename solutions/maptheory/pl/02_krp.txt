@@ -1,0 +1,57 @@
+= Rachunek predykatów
+
+=== Język rachunku predykatów
+Oprócz spójników język ma **zmienne nazwowe** $x, y, z, \ldots$, **stałe nazwowe** $a, b, c, 1, 2, \ldots$, **predykaty** $P, Q, R, \ldots$, **symbole funkcyjne** $f, g, \ldots$ oraz **kwantyfikatory** $\forall$ („dla każdego”) i $\exists$ („dla pewnego”, „istnieje co najmniej jeden”).
+
+**Formuła atomowa** to predykat zastosowany do stałych, zmiennych lub wyrażeń funkcyjnych, np. $L(p, m)$ albo $m = f(ch)$. Formuły złożone budujemy spójnikami i kwantyfikatorami. Kwantyfikatory wiążą silniej niż spójniki: $\forall x P(x) \land p$ to $(\forall x P(x)) \land p$, więc zasięg kwantyfikatora trzeba ująć w nawias.
+
+Zmienna w zasięgu swojego kwantyfikatora jest **związana**, w przeciwnym razie jest **wolna**. Wartość logiczną ma tylko formuła bez zmiennych wolnych, czyli **zdanie**.
+
+=== Schematy tłumaczenia
+| Rodzaj | Zdanie | Schemat |
+| ogólno-twierdzące | Każde $S$ jest $P$. | $\forall x (S(x) \to P(x))$ |
+| szczegółowo-twierdzące | Niektóre $S$ są $P$. | $\exists x (S(x) \land P(x))$ |
+| ogólno-przeczące | Żadne $S$ nie jest $P$. | $\forall x (S(x) \to \neg P(x))$ |
+| szczegółowo-przeczące | Niektóre $S$ nie są $P$. | $\exists x (S(x) \land \neg P(x))$ |
+Zdania ogólne mają implikację, a szczegółowe koniunkcję.
+
+**Kolejność kwantyfikatorów** ma znaczenie: w $\forall x \exists y$ wartość $y$ może zależeć od $x$, a w $\exists y \forall x$ jedno $y$ musi pasować do każdego $x$.
+
+**Kwantyfikatory ograniczone**:
+$$ \forall_{x \in A} \varphi \;\equiv\; \forall x (x \in A \to \varphi), \qquad \exists_{x \in A} \varphi \;\equiv\; \exists x (x \in A \land \varphi) $$
+
+**Liczenie obiektów** o własności $P$:
+| Ile | Schemat |
+| co najmniej jeden | $\exists x P(x)$ |
+| dokładnie jeden | $\exists x (P(x) \land \forall y (P(y) \to y = x))$ |
+| co najwyżej jeden | $\forall x \forall y ((P(x) \land P(y)) \to x = y)$ |
+| co najmniej dwa | $\exists x \exists y (P(x) \land P(y) \land \neg(x = y))$ |
+| dokładnie dwa | $\exists x \exists y (P(x) \land P(y) \land \neg(x = y) \land \forall z (P(z) \to (z = x \lor z = y)))$ |
+| co najwyżej dwa | $\forall x \forall y \forall z ((P(x) \land P(y) \land P(z)) \to (x = y \lor x = z \lor y = z))$ |
+
+=== Interpretacja i model
+**Interpretacja** ustala **dziedzinę** (zbiór obiektów, o których mówimy) i znaczenie każdej stałej, symbolu funkcyjnego i predykatu w tej dziedzinie. **Model** formuły to interpretacja, w której formuła jest prawdziwa. To samo zdanie może być prawdziwe w jednej dziedzinie i fałszywe w innej.
+
+$\forall x \varphi(x)$ obala jeden kontrprzykład z dziedziny, a $\exists x \varphi(x)$ wykazuje jeden przykład z dziedziny.
+
+=== Dziedziny liczbowe
+- $\N$ nie ma elementów odwrotnych ani względem dodawania, ani mnożenia.
+- $\Z$ ma odwrotności względem dodawania (liczby ujemne), ale nie względem mnożenia.
+- $\Q$ i $\R$ mają odwrotności względem obu działań, tylko 0 nie ma odwrotności względem mnożenia. Tylko w $\R$ liczby nieujemne mają pierwiastki kwadratowe.
+
+=== Prawa logiczne kwantyfikatorów
+**Prawa De Morgana**:
+$$ \neg \forall x \varphi(x) \equiv \exists x \neg \varphi(x), \qquad \neg \exists x \varphi(x) \equiv \forall x \neg \varphi(x) $$
+**Przestawianie kwantyfikatorów**: kwantyfikatory tego samego rodzaju można zamieniać miejscami, oraz
+$$ \exists x \forall y \varphi(x, y) \to \forall y \exists x \varphi(x, y), $$
+ale implikacja odwrotna nie jest prawem.
+
+**Rozdzielność**:
+$$ \forall x (P(x) \land Q(x)) \equiv (\forall x P(x) \land \forall x Q(x)), \qquad \exists x (P(x) \lor Q(x)) \equiv (\exists x P(x) \lor \exists x Q(x)) $$
+$$ (\forall x P(x) \lor \forall x Q(x)) \to \forall x (P(x) \lor Q(x)), \qquad \exists x (P(x) \land Q(x)) \to (\exists x P(x) \land \exists x Q(x)) $$
+Dwóch ostatnich nie można odwrócić. Aby pokazać, że odwrócenie nie jest prawem, zbuduj małą interpretację, w której poprzednik jest prawdziwy, a następnik fałszywy.
+
+=== Języki teorii
+**Arytmetyka** $\{0, s, +, \times, <, =\}$: $s$ to następnik, $s(x) = x + 1$, więc $1 = s(0)$. Własność definiujemy formułą z jedną zmienną wolną, np. liczba pierwsza:
+$$ P(x) \equiv x > s(0) \land \neg \exists y \exists z (y > s(0) \land z > s(0) \land y \times z = x) $$
+**Teoria mnogości** $\{\in, =\}$: zbiory są równe, gdy mają te same elementy, $x = y \equiv \forall t (t \in x \equiv t \in y)$, a $x$ jest podzbiorem $y$, gdy $\forall t (t \in x \to t \in y)$.

@@ -98,7 +98,59 @@ func testInput(t *testing.T, progress string) Input {
 	t.Helper()
 	return Input{
 		Progress: progress, Content: contentFilesRead(t, "en"), ContentPolish: contentFilesRead(t, "pl"),
+		Theory: theoryFilesRead(t, "en"), TheoryPolish: theoryFilesRead(t, "pl"),
 		Script: "var Elm = {};", Style: "body {}",
+	}
+}
+
+func theoryFilesRead(t *testing.T, language string) []ContentFile {
+	t.Helper()
+	paths, err := filepath.Glob(filepath.Join("../../maptheory", language, "*.txt"))
+	if err != nil || len(paths) == 0 {
+		t.Fatalf("the %s theory folder holds no files: %v", language, err)
+	}
+	sort.Strings(paths)
+	files := []ContentFile{}
+	for _, path := range paths {
+		data, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatalf("%s cannot be read: %v", path, err)
+		}
+		files = append(files, ContentFile{Name: strings.TrimSuffix(filepath.Base(path), ".txt"), Text: string(data)})
+	}
+	return files
+}
+
+func TestEveryTheoryTopicIsNeededAndEveryExerciseNamesItsTheory(t *testing.T) {
+	view, parsed, err := atlasBuild(testInput(t, ""))
+	if err != nil {
+		t.Fatalf("matching the exercises with the theory fails: %v", err)
+	}
+	if len(parsed.topics) != len(parsed.topicsPolish) {
+		t.Fatalf("%d English and %d Polish topics", len(parsed.topics), len(parsed.topicsPolish))
+	}
+	broken := theoryLinksAll()
+	broken["prop.1"] = []string{"01_propositional_calculus/No such topic"}
+	if _, err := theoryCheck(view.exercises, parsed.topics, broken); err == nil {
+		t.Fatalf("the check accepts an exercise that names a missing topic")
+	}
+	unused := theoryLinksAll()
+	unused["prop.9"] = []string{tRelations}
+	unused["proof.2f"] = []string{tSetsEquals}
+	unused["proof.2g"] = []string{tSetsEquals}
+	unused["proof.2h"] = []string{tSetsEquals}
+	if _, err := theoryCheck(view.exercises, parsed.topics, unused); err == nil {
+		t.Fatalf("the check accepts a topic that no exercise needs")
+	}
+	foreign := theoryLinksAll()
+	foreign["rec.1"] = []string{tDirect}
+	if _, err := theoryCheck(view.exercises, parsed.topics, foreign); err == nil {
+		t.Fatalf("the check accepts an exercise with no topic of its own section")
+	}
+	for _, found := range parsed.topics {
+		if strings.HasPrefix(found.key, "03_recurrences/") && found.section != sectionRecurrence {
+			t.Fatalf("the topic %s is placed in section %d", found.key, found.section)
+		}
 	}
 }
 

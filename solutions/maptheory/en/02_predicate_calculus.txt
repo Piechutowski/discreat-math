@@ -1,0 +1,57 @@
+= Predicate calculus
+
+=== The language of predicate calculus
+Besides the connectives, the language has **name variables** $x, y, z, \ldots$, **name constants** $a, b, c, 1, 2, \ldots$, **predicates** $P, Q, R, \ldots$, **function symbols** $f, g, \ldots$ and the **quantifiers** $\forall$ (“for every”) and $\exists$ (“for some”, “there exists at least one”).
+
+An **atomic formula** is a predicate applied to constants, variables or function expressions, e.g. $L(p, m)$ or $m = f(ch)$. Compound formulas are built with the connectives and quantifiers. Quantifiers bind more strongly than connectives: $\forall x P(x) \land p$ is $(\forall x P(x)) \land p$, so the scope of a quantifier must be put in brackets.
+
+A variable inside the scope of its quantifier is **bound**, otherwise it is **free**. Only a formula without free variables, a **sentence**, has a truth value.
+
+=== Translation schemas
+| Type | Sentence | Schema |
+| universal affirmative | Every $S$ is $P$. | $\forall x (S(x) \to P(x))$ |
+| particular affirmative | Some $S$ are $P$. | $\exists x (S(x) \land P(x))$ |
+| universal negative | No $S$ is $P$. | $\forall x (S(x) \to \neg P(x))$ |
+| particular negative | Some $S$ are not $P$. | $\exists x (S(x) \land \neg P(x))$ |
+Universal sentences take an implication, particular ones a conjunction.
+
+**The order of quantifiers** matters: in $\forall x \exists y$ the $y$ may depend on $x$, while in $\exists y \forall x$ one $y$ must work for every $x$.
+
+**Restricted quantifiers**:
+$$ \forall_{x \in A} \varphi \;\equiv\; \forall x (x \in A \to \varphi), \qquad \exists_{x \in A} \varphi \;\equiv\; \exists x (x \in A \land \varphi) $$
+
+**Counting objects** with the property $P$:
+| How many | Schema |
+| at least one | $\exists x P(x)$ |
+| exactly one | $\exists x (P(x) \land \forall y (P(y) \to y = x))$ |
+| at most one | $\forall x \forall y ((P(x) \land P(y)) \to x = y)$ |
+| at least two | $\exists x \exists y (P(x) \land P(y) \land \neg(x = y))$ |
+| exactly two | $\exists x \exists y (P(x) \land P(y) \land \neg(x = y) \land \forall z (P(z) \to (z = x \lor z = y)))$ |
+| at most two | $\forall x \forall y \forall z ((P(x) \land P(y) \land P(z)) \to (x = y \lor x = z \lor y = z))$ |
+
+=== Interpretation and model
+An **interpretation** fixes the **domain** (the set of objects we talk about) and the meaning of every constant, function symbol and predicate in it. A **model** of a formula is an interpretation in which it is true. The same sentence can be true in one domain and false in another.
+
+$\forall x \varphi(x)$ is refuted by one counterexample from the domain, and $\exists x \varphi(x)$ is shown by one example from the domain.
+
+=== Number domains
+- $\N$ has no inverse elements for addition or multiplication.
+- $\Z$ has inverses for addition (negative numbers), but not for multiplication.
+- $\Q$ and $\R$ have inverses for both operations, except that 0 has no inverse for multiplication. Only in $\R$ do non-negative numbers have square roots.
+
+=== Logical laws of the quantifiers
+**De Morgan's laws**:
+$$ \neg \forall x \varphi(x) \equiv \exists x \neg \varphi(x), \qquad \neg \exists x \varphi(x) \equiv \forall x \neg \varphi(x) $$
+**Exchanging quantifiers**: quantifiers of the same kind can be swapped, and
+$$ \exists x \forall y \varphi(x, y) \to \forall y \exists x \varphi(x, y), $$
+but the converse is not a law.
+
+**Distributivity**:
+$$ \forall x (P(x) \land Q(x)) \equiv (\forall x P(x) \land \forall x Q(x)), \qquad \exists x (P(x) \lor Q(x)) \equiv (\exists x P(x) \lor \exists x Q(x)) $$
+$$ (\forall x P(x) \lor \forall x Q(x)) \to \forall x (P(x) \lor Q(x)), \qquad \exists x (P(x) \land Q(x)) \to (\exists x P(x) \land \exists x Q(x)) $$
+The last two cannot be reversed. To show that a converse fails, build a small interpretation where its antecedent is true and its consequent false.
+
+=== Languages of theories
+**Arithmetic** $\{0, s, +, \times, <, =\}$: $s$ is the successor, $s(x) = x + 1$, so $1 = s(0)$. A property is defined by a formula with one free variable, e.g. a prime number:
+$$ P(x) \equiv x > s(0) \land \neg \exists y \exists z (y > s(0) \land z > s(0) \land y \times z = x) $$
+**Set theory** $\{\in, =\}$: sets are equal when they have the same elements, $x = y \equiv \forall t (t \in x \equiv t \in y)$, and $x$ is a subset of $y$ when $\forall t (t \in x \to t \in y)$.

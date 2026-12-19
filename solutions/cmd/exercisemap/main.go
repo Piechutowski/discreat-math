@@ -13,7 +13,7 @@ import (
 )
 
 const (
-	usage = "usage: exercisemap --content content --mock mock --progress ../progress.txt " +
+	usage = "usage: exercisemap --content content --mock mock --theory maptheory --progress ../progress.txt " +
 		"--script web/build/elm.js --style web/build/style.css " +
 		"--html ../exercise_map.html --markdown ../exercise_map.md"
 	inputBytesMax  = 8 << 20
@@ -23,6 +23,7 @@ const (
 type paths struct {
 	content  string
 	mock     string
+	theory   string
 	progress string
 	script   string
 	style    string
@@ -34,14 +35,15 @@ func main() {
 	files := paths{}
 	flag.StringVar(&files.content, "content", "", "folder with en and pl folders of exercise files")
 	flag.StringVar(&files.mock, "mock", "", "folder with en and pl folders of the mock test")
+	flag.StringVar(&files.theory, "theory", "", "folder with en and pl folders of the theory notes")
 	flag.StringVar(&files.progress, "progress", "", "list of solved exercises to read")
 	flag.StringVar(&files.script, "script", "", "compiled Elm program")
 	flag.StringVar(&files.style, "style", "", "compiled Tailwind style sheet")
 	flag.StringVar(&files.html, "html", "", "HTML map to write")
 	flag.StringVar(&files.markdown, "markdown", "", "Markdown list to write")
 	flag.Parse()
-	for _, value := range []string{files.content, files.mock, files.progress, files.script, files.style, files.html,
-		files.markdown} {
+	for _, value := range []string{files.content, files.mock, files.theory, files.progress, files.script, files.style,
+		files.html, files.markdown} {
 		if value == "" {
 			fmt.Fprintln(os.Stderr, usage)
 			os.Exit(2)
@@ -76,8 +78,17 @@ func run(files paths) error {
 	if err != nil {
 		return err
 	}
+	theory, err := contentRead(filepath.Join(files.theory, "en"))
+	if err != nil {
+		return err
+	}
+	theoryPolish, err := contentRead(filepath.Join(files.theory, "pl"))
+	if err != nil {
+		return err
+	}
 	input := exercisemap.Input{
-		Progress: progress, Content: english, ContentPolish: polish, Script: script, Style: style,
+		Progress: progress, Content: english, ContentPolish: polish, Theory: theory, TheoryPolish: theoryPolish,
+		Script: script, Style: style,
 	}
 	pages, err := exercisemap.PagesBuild(input)
 	if err != nil {

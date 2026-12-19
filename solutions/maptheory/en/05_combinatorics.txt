@@ -1,0 +1,70 @@
+= Combinatorics
+
+=== The product rule and the rule of sum
+**Product rule**: if an operation has $k$ steps and step $i$ can be done in $n_i$ ways whatever the earlier steps were, the whole operation can be done in $n_1 \cdot n_2 \cdot \ldots \cdot n_k$ ways.
+
+**Rule of sum**: if the objects split into disjoint cases, their number is the sum of the numbers in the cases.
+
+The first digit of a number cannot be 0, so it has 9 choices.
+
+=== Permutations and variations
+- **Permutations** of $n$ elements (all orderings): $n!$, with $0! = 1$.
+- **Variations without repetition** ($k$ of $n$ elements in order, no repeats): $V(n, k) = \frac{n!}{(n-k)!} = n(n-1) \cdots (n-k+1)$.
+- **Variations with repetition**: $n^k$.
+- **Functions** $f: A \to B$: $|B|^{|A|}$ in total, and $V(|B|, |A|)$ one-to-one, none when $|A| > |B|$.
+- **Elements that must stand together**: glue them into one element.
+- **Round table**: arrangements that differ by a rotation are the same, so $n$ people can be seated in $(n-1)!$ ways.
+
+=== Permutations with repetition
+When the $n$ elements fall into groups of identical elements of sizes $n_1, \ldots, n_m$ (repeated letters), the number of different arrangements is
+$$ \frac{n!}{n_1! \, n_2! \cdots n_m!} . $$
+
+=== Combinations and the Newton symbol
+A **combination** of $k$ elements from $n$ ignores the order: it is a $k$-element subset. Their number is
+$$ \binom{n}{k} = \frac{n!}{k! \, (n-k)!} . $$
+- A $k$-element subset of an $n$-element set is the same as an $n$-bit string with $k$ ones, so choosing **positions** for $k$ marked places is $\binom{n}{k}$.
+- An $n$-element set has $2^n$ subsets.
+- Several groups at once: multiply, e.g. $\binom{12}{3} \binom{8}{2}$.
+- Pairs (games, handshakes): $\binom{n}{2} = \frac{n(n-1)}{2}$.
+- Shortest grid routes with $a$ steps right and $b$ up: $\binom{a + b}{b}$.
+
+=== Properties of the Newton symbol
+$$ \binom{n}{k} = \binom{n}{n-k}, \qquad \binom{n}{k} = \binom{n-1}{k} + \binom{n-1}{k-1}, \qquad \sum_{k=0}^{n} \binom{n}{k} = 2^n $$
+Pascal's rule splits the $k$-element subsets into those without and with a fixed element.
+
+=== Summary of the formulas
+| choice of $k$ from $n$ | without repetition | with repetition |
+| order matters | $\frac{n!}{(n-k)!}$ | $n^k$ |
+| order does not matter | $\binom{n}{k}$ | $\binom{n+k-1}{k}$ |
+| all elements | $n!$ | $\frac{n!}{n_1! \cdots n_m!}$ |
+
+=== Counting by the complement
+$|A| = |U| - |A^c|$. Use it when the condition says “at least one” (its complement is “none”) or “not next to each other” (subtract the arrangements where they form one block).
+
+=== The inclusion-exclusion principle
+$$ |A \cup B| = |A| + |B| - |A \cap B| $$
+$$ |A \cup B \cup C| = |A| + |B| + |C| - |A \cap B| - |A \cap C| - |B \cap C| + |A \cap B \cap C| $$
+$\{1, \ldots, n\}$ holds $\lfloor n/d \rfloor$ numbers divisible by $d$. The number of functions from a $k$-element set **onto** an $n$-element set is $\sum_{i=0}^{n} (-1)^i \binom{n}{i} (n-i)^k$.
+
+=== The gap method
+To place $k$ elements of one kind among $m$ elements of another so that no two of the first kind are adjacent, first arrange the $m$ elements. They leave $m + 1$ gaps, and the $k$ elements go into different gaps: $\binom{m+1}{k}$ ways, or $m! \, k! \binom{m+1}{k}$ when all elements are different. Binary strings of length $n$ with $k$ ones, no two adjacent: $\binom{n-k+1}{k}$.
+
+=== Combinations with repetition
+Choosing $k$ objects of $n$ kinds (a multiset), or giving $k$ identical objects to $n$ recipients, can be done in
+$$ \binom{n + k - 1}{k} = \binom{n + k - 1}{n - 1} $$
+ways: $k$ stars and $n - 1$ bars. It is also the number of solutions of $x_1 + \ldots + x_n = k$ in non-negative integers.
+- **Lower bound** $x_i \ge c$: substitute $y_i = x_i - c$, which lowers the right-hand side by $c$. Positive solutions: $\binom{k-1}{n-1}$.
+- **Upper bound** $x_i \le c$: subtract the solutions with $x_i \ge c + 1$ (complement or inclusion-exclusion).
+- When the objects are different, each chooses its recipient: $n^k$.
+
+=== Partitions of a set
+**Ordered** partition (the blocks are distinguishable) into blocks of sizes $n_1, \ldots, n_m$:
+$$ \frac{n!}{n_1! \, n_2! \cdots n_m!} = \binom{n}{n_1} \binom{n - n_1}{n_2} \cdots $$
+**Unordered** partition: additionally divide by $a!$ for every group of $a$ blocks of the same size. Into $n$ pairs: $\frac{(2n)!}{n! \, 2^n}$.
+
+=== The pigeonhole principle
+If $m$ objects go into $n$ boxes and $m > n$, some box gets at least two objects. More generally some box gets at least $\lceil m/n \rceil$ objects.
+- Decide what the objects are and what the boxes are: colours, remainders, possible sums, possible values.
+- $a - b$ is divisible by $d$ exactly when $a$ and $b$ leave the same remainder when divided by $d$, so the boxes are the remainders $0, 1, \ldots, d - 1$.
+- “How many must be drawn to be sure”: take the largest selection that still fails, plus one.
+- Partial sums $x_1 + \ldots + x_j$ with equal remainders differ by the sum of a block, which is then divisible.
