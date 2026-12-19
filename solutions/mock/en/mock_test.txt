@@ -1,0 +1,125 @@
+= Mock test
+
+== Version 1
+
++ Version 1, question 1
+Is the formula
+$$ (p \to (p \land q)) \equiv ((\sim p \lor \sim q) \to \sim q) $$
+a tautology? Justify your answer with a truth table. (3 points)
+?
+Two variables give four rows. Fill in the left implication and the right implication first, then the equivalence, which is the main connective because it binds most weakly.
+!
+| $p$ | $q$ | $p \land q$ | $p \to (p \land q)$ | $\sim p \lor \sim q$ | $\sim q$ | $(\sim p \lor \sim q) \to \sim q$ | whole formula |
+| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 1 |
+| 1 | 0 | 0 | 0 | 1 | 1 | 1 | 0 |
+| 0 | 1 | 0 | 1 | 1 | 0 | 0 | 0 |
+| 0 | 0 | 0 | 1 | 1 | 1 | 1 | 1 |
+
+The formula is **not a tautology**: it is false for $p = 1, q = 0$ and for $p = 0, q = 1$. It is **satisfiable**, because the first and the last row give 1.
+
+A check without the table: the left side is equivalent to $p \to q$, and the right side simplifies to $(p \land q) \lor \sim q$, that is $p \lor \sim q$, which is $q \to p$. So the formula says $(p \to q) \equiv (q \to p)$, which fails exactly when $p$ and $q$ differ.
+
++ Version 1, question 2
+In part (a) the domain is the natural numbers $\N$, and in part (b) the domain is the integers $\Z$. Give the truth values of the sentences below. (4 points)
+- (a) $\exists n \forall m (n = m \lor n < m)$
+- (b) $\exists n \forall m (n = m \lor n < m)$
+?
+Read $n = m \lor n < m$ as $n \le m$. Then the sentence says that the domain has a least element.
+!
+- (a) **True.** The witness is $n = 0$: every natural number $m$ satisfies $0 \le m$.
+- (b) **False.** For any integer $n$ take $m = n - 1$. Then $n = m$ and $n < m$ are both false, so no $n$ works for every $m$.
+
++ Version 1, question 3
+Determine the properties of the relation $\le$ defined on the integers.
+- (i) Answer yes or no: (a) reflexive, (b) irreflexive, (c) symmetric, (d) transitive.
+- (ii) Give the matrix representation of the relation $\le$ on the set $\{0, 1, 2, 3, 4\}$.
+?
+Test each definition on small numbers such as 0 and 1. In the matrix, the entry in row $i$ and column $j$ is 1 exactly when $i \le j$.
+!
+- (a) reflexive: **yes**, since $x \le x$.
+- (b) irreflexive: **no**, since $0 \le 0$.
+- (c) symmetric: **no**, since $0 \le 1$ but not $1 \le 0$.
+- (d) transitive: **yes**, since $x \le y$ and $y \le z$ give $x \le z$.
+
+The teacher also adds that $\le$ is **antisymmetric** and says he forgot to print this property, so expect it on the test.
+
+| $\le$ | 0 | 1 | 2 | 3 | 4 |
+| 0 | 1 | 1 | 1 | 1 | 1 |
+| 1 | 0 | 1 | 1 | 1 | 1 |
+| 2 | 0 | 0 | 1 | 1 | 1 |
+| 3 | 0 | 0 | 0 | 1 | 1 |
+| 4 | 0 | 0 | 0 | 0 | 1 |
+
++ Version 1, question 4
+How many 10-digit numbers are there whose decimal notation contains exactly four zeros? (2 points)
+?
+The first digit of a number cannot be 0. Choose the places for the zeros among the other places, then fill the remaining places.
+!
+The four zeros go into 4 of the last 9 places, in $\binom{9}{4}$ ways. Each of the remaining 6 places, the first digit included, gets one of the 9 nonzero digits, in $9^6$ ways. So the answer is
+$$ \binom{9}{4} \cdot 9^6 = 126 \cdot 531441 = 66961566. $$
+The count $\binom{10}{4} \cdot 9^6$ is wrong, because it lets a zero stand in the first place.
+
++ Version 1, question 5
+Find the explicit formula for the recurrence $a_n = 7a_{n-1} - 12a_{n-2}$, $a_0 = 3$, $a_1 = 13$. (2 points)
+?
+Write the characteristic equation $x^2 = 7x - 12$, find its two roots, and fix the two constants from $a_0$ and $a_1$.
+!
+The characteristic equation is $x^2 - 7x + 12 = 0$, that is $(x - 3)(x - 4) = 0$, with the roots $3$ and $4$. So $a_n = \alpha \cdot 3^n + \beta \cdot 4^n$.
+- From $a_0 = 3$: $\alpha + \beta = 3$.
+- From $a_1 = 13$: $3\alpha + 4\beta = 13$.
+
+Substituting $\alpha = 3 - \beta$ gives $9 + \beta = 13$, so $\beta = 4$ and $\alpha = -1$. Hence
+$$ a_n = 4^{n+1} - 3^n. $$
+Check: $a_2 = 7 \cdot 13 - 12 \cdot 3 = 55$ and $4^3 - 3^2 = 55$.
+
+== Version 2
+
++ Version 2, question 1
+How many permutations of the letters of the word KOMPUTER are there? Give an algebraic expression, not a numerical result. (3 points)
+?
+Check whether any letter repeats. If none does, this is an ordinary permutation of all the letters.
+!
+All 8 letters are different, so there are $8!$ permutations.
+
++ Version 2, question 2
+Give five consecutive terms of the sequence defined by the recurrence relation $a_1 = 0$, $a_2 = 1$, $a_n = 2a_{n-1} + a_{n-2}$. That is, give the values $a_3, a_4, a_5, a_6, a_7$. (4 points)
+?
+Compute the terms one after another, each from the two terms before it. The sequence starts at $a_1$, not at $a_0$.
+!
+- $a_3 = 2 \cdot 1 + 0 = 2$
+- $a_4 = 2 \cdot 2 + 1 = 5$
+- $a_5 = 2 \cdot 5 + 2 = 12$
+- $a_6 = 2 \cdot 12 + 5 = 29$
+- $a_7 = 2 \cdot 29 + 12 = 70$
+
++ Version 2, question 3
+Given the predicates $S(x)$: $x$ is a student, and $P(x)$: $x$ likes doughnuts, express the following sentences in the language of the classical predicate calculus. Remember the parentheses! (4 points)
+- 1. Every student likes doughnuts.
+- 2. Some students do not like doughnuts.
+?
+A universal sentence takes an implication under the quantifier, and a particular sentence takes a conjunction. The quantifier binds more strongly than the connectives, so put the whole formula in brackets.
+!
+- 1. $\forall x (S(x) \to P(x))$
+- 2. $\exists x (S(x) \land \sim P(x))$
+
++ Version 2, question 4
+Let $R \subseteq A \times A$ be a binary relation on the set $A$. Moreover, $R$ is a Euclidean relation:
+$$ \forall x, y, z \in A \; (((x, y) \in R \land (x, z) \in R) \to (y, z) \in R). $$
+Let $R[x] = \{y \in A : (x, y) \in R\}$ be the image of $x$ under $R$. Prove that the restriction of $R$ to the set $R[x]$ is a universal relation. (2 points)
+?
+The restriction of $R$ to a set $B$ is $R \cap (B \times B)$, and a relation on $B$ is universal when every two elements of $B$ are related. Take two elements of $R[x]$ and write down what membership in $R[x]$ means.
+!
+Take any $y, z \in R[x]$. By the definition of $R[x]$ we have $(x, y) \in R$ and $(x, z) \in R$. The Euclidean property gives $(y, z) \in R$. So every pair from $R[x] \times R[x]$ lies in $R$, which means that the restriction of $R$ to $R[x]$ equals $R[x] \times R[x]$: it is universal. The case $y = z$ is covered by the same argument.
+
+The teacher writes the same argument as a proof by contradiction: if $(y, z) \notin R$ for some $y, z \in R[x]$, this contradicts the Euclidean property.
+
++ Version 2, question 5
+If $\{\alpha_1, \alpha_2, \ldots, \alpha_n\}$ is a consistent set of formulas of the classical propositional calculus and $\{\alpha_1, \alpha_2, \ldots, \alpha_n, \sim \beta\}$ is an inconsistent set, then what can we say about the formula $(\alpha_1 \land \alpha_2 \land \ldots \land \alpha_n) \to \beta$? (2 points)
+?
+An inconsistent set has no valuation that makes all its formulas true. Take any valuation and look at the two cases: some $\alpha_i$ is false, or all of them are true.
+!
+The formula is a **tautology**, that is $\beta$ follows logically from $\alpha_1, \ldots, \alpha_n$.
+
+Take any valuation $v$. If some $\alpha_i$ is false under $v$, the implication is true. If all $\alpha_i$ are true and $\beta$ were false, then $v(\sim \beta) = 1$ and $v$ would make every formula of $\{\alpha_1, \ldots, \alpha_n, \sim \beta\}$ true, which contradicts its inconsistency. So $\beta$ is true and the implication is true again.
+
+The consistency of $\{\alpha_1, \ldots, \alpha_n\}$ is not needed for the conclusion. It only rules out the case where the implication is true because its antecedent can never be true.
