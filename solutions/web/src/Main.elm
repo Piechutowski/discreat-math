@@ -710,7 +710,7 @@ overlayView state =
                 , onClick Close
                 ]
                 [ div
-                    [ class "my-10 h-fit w-full max-w-3xl rounded-xl border border-[#4a4a58] bg-[#26262e] p-6 shadow-2xl"
+                    [ class "my-10 h-fit w-full max-w-[57.6rem] rounded-xl border border-[#4a4a58] bg-[#26262e] p-6 shadow-2xl"
                     , stopPropagationOn "click" (D.succeed ( Ignore, True ))
                     ]
                     (overlayHeader state item
