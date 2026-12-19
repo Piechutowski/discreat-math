@@ -192,8 +192,28 @@ subscriptions : Model -> Sub Msg
 subscriptions _ =
     Sub.batch
         [ textCopied Copied
-        , Browser.Events.onKeyDown (D.map KeyPressed (D.field "key" D.string))
+        , Browser.Events.onKeyDown keyDecoder
         ]
+
+
+keyDecoder : D.Decoder Msg
+keyDecoder =
+    D.map4
+        (\key modified tag editable ->
+            if modified || editable || tag == "INPUT" || tag == "TEXTAREA" then
+                KeyPressed (if key == "Escape" then key else "")
+
+            else
+                KeyPressed key
+        )
+        (D.field "key" D.string)
+        (D.map3 (\ctrl meta alt -> ctrl || meta || alt)
+            (D.field "ctrlKey" D.bool)
+            (D.field "metaKey" D.bool)
+            (D.field "altKey" D.bool)
+        )
+        (D.oneOf [ D.at [ "target", "tagName" ] D.string, D.succeed "" ])
+        (D.oneOf [ D.at [ "target", "isContentEditable" ] D.bool, D.succeed False ])
 
 
 update : Msg -> Model -> ( Model, Cmd Msg )
@@ -273,6 +293,9 @@ updateState msg state =
         KeyPressed key ->
             if key == "Escape" then
                 ( { state | selected = Nothing, exportOpen = False, resetAsk = False, theorySection = Nothing }, Cmd.none )
+
+            else if key == "l" || key == "L" then
+                updateState (LanguageSet (languageOther state.language)) state
 
             else
                 ( state, Cmd.none )
@@ -430,6 +453,7 @@ introView state =
             , li [] [ Html.b [] [ text t.click ], text t.clickText ]
             , li [] [ Html.b [] [ text t.tick ], text t.tickText ]
             , li [] [ Html.b [] [ text t.export ], text t.exportText ]
+            , li [] [ Html.b [] [ text t.press ], text t.pressText ]
             ]
         , div [ class "my-4 flex flex-wrap gap-4 text-sm" ]
             [ chip "bg-[#4c4f8c]" (t.legendLecture ++ countAt 0 state.data.counts)
@@ -695,10 +719,28 @@ toolbarView state =
         [ span [] [ text (t.done (Set.size state.done) (List.length state.data.exercises)) ]
         , button [ class buttonClass, onClick ExportOpen ] [ text t.export ]
         , button [ class buttonClass, onClick ResetAsk ] [ text t.reset ]
-        , div [ class "flex overflow-hidden rounded-md border border-[#7477c4]" ]
-            [ languageButton state English "EN"
-            , languageButton state Polish "PL"
-            ]
+        , languageSwitch state
+        ]
+
+
+languageOther : Language -> Language
+languageOther language =
+    case language of
+        English ->
+            Polish
+
+        Polish ->
+            English
+
+
+languageSwitch : State -> Html Msg
+languageSwitch state =
+    div
+        [ class "flex shrink-0 overflow-hidden rounded-md border border-[#7477c4] text-sm"
+        , Html.Attributes.title (words state).languageKey
+        ]
+        [ languageButton state English "EN"
+        , languageButton state Polish "PL"
         ]
 
 
@@ -800,7 +842,10 @@ overlayHeader state item =
                 [ p [ class "text-xs text-[#a8a8b8]" ] [ text (t.step ++ String.fromInt item.step ++ ", " ++ section) ]
                 , h2 [ class "text-xl font-bold" ] [ text (exerciseName state item ++ ": " ++ exerciseTitle state item) ]
                 ]
-            , button [ class buttonClass, onClick Close ] [ text t.close ]
+            , div [ class "flex shrink-0 items-center gap-2" ]
+                [ languageSwitch state
+                , button [ class buttonClass, onClick Close ] [ text t.close ]
+                ]
             ]
         , p [ class "mt-2" ] [ Html.b [] [ text (kindLabel state item.kind) ], text (". " ++ t.lecture ++ item.lecture) ]
         , linkList state t.solveFirst item.needs item
@@ -970,8 +1015,9 @@ theoryView state =
                     ]
                     (div [ class "mb-4 flex items-start justify-between gap-4 border-b border-[#4a4a58] pb-4" ]
                         [ h2 [ class "text-xl font-bold" ] [ text (t.theoryOf ++ sectionTitle state section) ]
-                        , div [ class "flex gap-2" ]
-                            [ button [ class buttonClass, onClick (TopicsSet allIndexes) ] [ text t.showAll ]
+                        , div [ class "flex shrink-0 items-center gap-2" ]
+                            [ languageSwitch state
+                            , button [ class buttonClass, onClick (TopicsSet allIndexes) ] [ text t.showAll ]
                             , button [ class buttonClass, onClick (TopicsSet Set.empty) ] [ text t.hideAll ]
                             , button [ class buttonClass, onClick TheoryClose ] [ text t.close ]
                             ]

@@ -1873,8 +1873,8 @@ var _Platform_worker = F4(function(impl, flagDecoder, debugMetadata, args)
 		flagDecoder,
 		args,
 		impl.bo,
-		impl.ck,
-		impl.cb,
+		impl.cn,
+		impl.ce,
 		function() { return function() {} }
 	);
 });
@@ -3959,10 +3959,10 @@ var _Browser_element = _Debugger_element || F4(function(impl, flagDecoder, debug
 		flagDecoder,
 		args,
 		impl.bo,
-		impl.ck,
-		impl.cb,
+		impl.cn,
+		impl.ce,
 		function(sendToApp, initialModel) {
-			var view = impl.cm;
+			var view = impl.cp;
 			/**/
 			var domNode = args['node'];
 			//*/
@@ -3995,11 +3995,11 @@ var _Browser_document = _Debugger_document || F4(function(impl, flagDecoder, deb
 		flagDecoder,
 		args,
 		impl.bo,
-		impl.ck,
-		impl.cb,
+		impl.cn,
+		impl.ce,
 		function(sendToApp, initialModel) {
 			var divertHrefToApp = impl.X && impl.X(sendToApp)
-			var view = impl.cm;
+			var view = impl.cp;
 			var title = _VirtualDom_doc.title;
 			var bodyNode = _VirtualDom_doc.body;
 			var currNode = _VirtualDom_virtualize(bodyNode);
@@ -4068,8 +4068,8 @@ function _Browser_makeAnimator(model, draw)
 
 function _Browser_application(impl)
 {
-	var onUrlChange = impl.bK;
-	var onUrlRequest = impl.bL;
+	var onUrlChange = impl.bL;
+	var onUrlRequest = impl.bM;
 	var key = function() { key.a(onUrlChange(_Browser_getUrl())); };
 
 	return _Browser_document({
@@ -4103,9 +4103,9 @@ function _Browser_application(impl)
 		{
 			return A3(impl.bo, flags, _Browser_getUrl(), key);
 		},
-		cm: impl.cm,
-		ck: impl.ck,
-		cb: impl.cb
+		cp: impl.cp,
+		cn: impl.cn,
+		ce: impl.ce
 	});
 }
 
@@ -5214,7 +5214,7 @@ var $author$project$Main$Ready = function (a) {
 var $elm$json$Json$Decode$decodeValue = _Json_run;
 var $author$project$Main$Flags = F4(
 	function (data, saved, opening, language) {
-		return {a: data, r: language, V: opening, aE: saved};
+		return {a: data, o: language, V: opening, aE: saved};
 	});
 var $author$project$Data$Data = function (exercises) {
 	return function (entries) {
@@ -5226,7 +5226,7 @@ var $author$project$Data$Data = function (exercises) {
 							return function (counts) {
 								return function (nodeWidth) {
 									return function (nodeHeight) {
-										return {ad: counts, ag: entries, a5: entriesPl, a6: exercises, bG: nodeHeight, bH: nodeWidth, bW: sections, b5: stages, b6: stagesPl, aK: topics};
+										return {ad: counts, ag: entries, a5: entriesPl, a6: exercises, bH: nodeHeight, bI: nodeWidth, bZ: sections, b8: stages, b9: stagesPl, aK: topics};
 									};
 								};
 							};
@@ -5241,31 +5241,31 @@ var $author$project$Data$andMap = $elm$json$Json$Decode$map2($elm$core$Basics$ap
 var $elm$json$Json$Decode$array = _Json_decodeArray;
 var $author$project$Data$Entry = F4(
 	function (title, statement, hint, solution) {
-		return {bk: hint, b2: solution, b7: statement, Q: title};
+		return {bk: hint, b5: solution, ca: statement, Q: title};
 	});
 var $author$project$Data$Block = F5(
 	function (kind, inlines, math, rows, figure) {
-		return {bc: figure, an: inlines, P: kind, aq: math, bU: rows};
+		return {bc: figure, an: inlines, P: kind, aq: math, bX: rows};
 	});
 var $elm$json$Json$Decode$field = _Json_decodeField;
 var $author$project$Data$Figure = F4(
 	function (width, height, paths, labels) {
-		return {ak: height, ap: labels, bO: paths, aa: width};
+		return {ak: height, ap: labels, bP: paths, aa: width};
 	});
 var $elm$json$Json$Decode$float = _Json_decodeFloat;
 var $author$project$Data$Label = F5(
 	function (x, y, shiftX, shiftY, inlines) {
-		return {an: inlines, bX: shiftX, bY: shiftY, aM: x, aN: y};
+		return {an: inlines, b_: shiftX, b$: shiftY, aM: x, aN: y};
 	});
 var $author$project$Data$Inline = F5(
 	function (kind, text, style, color, math) {
-		return {S: color, P: kind, aq: math, ca: style, aJ: text};
+		return {S: color, P: kind, aq: math, cd: style, aJ: text};
 	});
 var $elm$json$Json$Decode$int = _Json_decodeInt;
 var $elm$json$Json$Decode$map5 = _Json_map5;
 var $author$project$Data$MathData = F3(
 	function (display, root, nodes) {
-		return {a$: display, as: nodes, bT: root};
+		return {a$: display, as: nodes, bW: root};
 	});
 var $elm$json$Json$Decode$bool = _Json_decodeBool;
 var $elm$json$Json$Decode$map3 = _Json_map3;
@@ -5282,7 +5282,7 @@ var $author$project$Data$MathNode = function (kind) {
 										return function (first) {
 											return function (second) {
 												return function (third) {
-													return {aT: children, aW: cls, S: color, a2: drawn, be: first, P: kind, bs: large, bz: level, bC: mu, bV: second, aJ: text, cf: third, cl: variant};
+													return {aT: children, aW: cls, S: color, a2: drawn, be: first, P: kind, bt: large, bA: level, bD: mu, bY: second, aJ: text, ci: third, co: variant};
 												};
 											};
 										};
@@ -5400,7 +5400,7 @@ var $author$project$Data$labelDecoder = A6(
 var $elm$json$Json$Decode$map4 = _Json_map4;
 var $author$project$Data$Path = F5(
 	function (d, width, color, fill, strong) {
-		return {S: color, a_: d, bd: fill, b9: strong, aa: width};
+		return {S: color, a_: d, bd: fill, cc: strong, aa: width};
 	});
 var $author$project$Data$pathDecoder = A6(
 	$elm$json$Json$Decode$map5,
@@ -5481,7 +5481,7 @@ var $author$project$Data$Exercise = function (id) {
 																return function (missingPl) {
 																	return function (labelsPl) {
 																		return function (topics) {
-																			return {a0: done, a1: down, ag: entries, am: id, P: kind, ap: labels, br: labelsPl, bu: lecture, bA: missing, bB: missingPl, bD: name, bE: namePl, bF: needs, aG: section, b8: step, Q: title, _: titlePl, aK: topics, cj: up};
+																			return {a0: done, a1: down, ag: entries, am: id, P: kind, ap: labels, br: labelsPl, bv: lecture, bB: missing, bC: missingPl, bE: name, bF: namePl, bG: needs, aG: section, cb: step, Q: title, _: titlePl, aK: topics, cm: up};
 																		};
 																	};
 																};
@@ -5582,11 +5582,11 @@ var $author$project$Data$exerciseDecoder = A2(
 																			$elm$json$Json$Decode$succeed($author$project$Data$Exercise))))))))))))))))))));
 var $author$project$Data$Section = F9(
 	function (title, _short, titlePl, shortPl, counts, width, height, nodes, edges) {
-		return {ad: counts, a3: edges, ak: height, as: nodes, bZ: _short, b_: shortPl, Q: title, _: titlePl, aa: width};
+		return {ad: counts, a3: edges, ak: height, as: nodes, b0: _short, b1: shortPl, Q: title, _: titlePl, aa: width};
 	});
 var $author$project$Data$Edge = F2(
 	function (from, to) {
-		return {bf: from, ci: to};
+		return {bf: from, cl: to};
 	});
 var $author$project$Data$edgeDecoder = A3(
 	$elm$json$Json$Decode$map2,
@@ -6093,7 +6093,7 @@ var $author$project$Main$stateNew = function (flags) {
 		a0: done,
 		E: false,
 		J: $elm$core$Maybe$Nothing,
-		r: $author$project$Texts$fromCode(flags.r),
+		o: $author$project$Texts$fromCode(flags.o),
 		y: false,
 		j: revealed,
 		z: A2(
@@ -6142,10 +6142,51 @@ var $author$project$Main$init = function (value) {
 var $author$project$Main$Copied = function (a) {
 	return {$: 9, a: a};
 };
+var $elm$core$Platform$Sub$batch = _Platform_batch;
 var $author$project$Main$KeyPressed = function (a) {
 	return {$: 13, a: a};
 };
-var $elm$core$Platform$Sub$batch = _Platform_batch;
+var $elm$json$Json$Decode$at = F2(
+	function (fields, decoder) {
+		return A3($elm$core$List$foldr, $elm$json$Json$Decode$field, decoder, fields);
+	});
+var $author$project$Main$keyDecoder = A5(
+	$elm$json$Json$Decode$map4,
+	F4(
+		function (key, modified, tag, editable) {
+			return (modified || (editable || ((tag === 'INPUT') || (tag === 'TEXTAREA')))) ? $author$project$Main$KeyPressed(
+				(key === 'Escape') ? key : '') : $author$project$Main$KeyPressed(key);
+		}),
+	A2($elm$json$Json$Decode$field, 'key', $elm$json$Json$Decode$string),
+	A4(
+		$elm$json$Json$Decode$map3,
+		F3(
+			function (ctrl, meta, alt) {
+				return ctrl || (meta || alt);
+			}),
+		A2($elm$json$Json$Decode$field, 'ctrlKey', $elm$json$Json$Decode$bool),
+		A2($elm$json$Json$Decode$field, 'metaKey', $elm$json$Json$Decode$bool),
+		A2($elm$json$Json$Decode$field, 'altKey', $elm$json$Json$Decode$bool)),
+	$elm$json$Json$Decode$oneOf(
+		_List_fromArray(
+			[
+				A2(
+				$elm$json$Json$Decode$at,
+				_List_fromArray(
+					['target', 'tagName']),
+				$elm$json$Json$Decode$string),
+				$elm$json$Json$Decode$succeed('')
+			])),
+	$elm$json$Json$Decode$oneOf(
+		_List_fromArray(
+			[
+				A2(
+				$elm$json$Json$Decode$at,
+				_List_fromArray(
+					['target', 'isContentEditable']),
+				$elm$json$Json$Decode$bool),
+				$elm$json$Json$Decode$succeed(false)
+			])));
 var $elm$browser$Browser$Events$Document = 0;
 var $elm$browser$Browser$Events$MySub = F3(
 	function (a, b, c) {
@@ -6430,12 +6471,11 @@ var $author$project$Main$subscriptions = function (_v0) {
 		_List_fromArray(
 			[
 				$author$project$Main$textCopied($author$project$Main$Copied),
-				$elm$browser$Browser$Events$onKeyDown(
-				A2(
-					$elm$json$Json$Decode$map,
-					$author$project$Main$KeyPressed,
-					A2($elm$json$Json$Decode$field, 'key', $elm$json$Json$Decode$string)))
+				$elm$browser$Browser$Events$onKeyDown($author$project$Main$keyDecoder)
 			]));
+};
+var $author$project$Main$LanguageSet = function (a) {
+	return {$: 5, a: a};
 };
 var $elm$core$Set$member = F2(
 	function (key, _v0) {
@@ -6463,6 +6503,13 @@ var $author$project$Main$exportText = function (state) {
 	} else {
 		var ids = _v0;
 		return A2($elm$core$String$join, '\n', ids) + '\n';
+	}
+};
+var $author$project$Main$languageOther = function (language) {
+	if (!language) {
+		return 1;
+	} else {
+		return 0;
 	}
 };
 var $elm$json$Json$Encode$string = _Json_wrap;
@@ -6845,162 +6892,178 @@ var $author$project$Texts$toCode = function (language) {
 };
 var $author$project$Main$updateState = F2(
 	function (msg, state) {
-		switch (msg.$) {
-			case 0:
-				var id = msg.a;
-				return _Utils_Tuple2(
-					_Utils_update(
+		updateState:
+		while (true) {
+			switch (msg.$) {
+				case 0:
+					var id = msg.a;
+					return _Utils_Tuple2(
+						_Utils_update(
+							state,
+							{J: id}),
+						$elm$core$Platform$Cmd$none);
+				case 1:
+					var id = msg.a;
+					return _Utils_Tuple2(
+						_Utils_update(
+							state,
+							{
+								J: $elm$core$Maybe$Nothing,
+								j: $elm$core$Set$empty,
+								z: $elm$core$Maybe$Just(id)
+							}),
+						$elm$core$Platform$Cmd$none);
+				case 2:
+					return _Utils_Tuple2(
+						_Utils_update(
+							state,
+							{j: $elm$core$Set$empty, z: $elm$core$Maybe$Nothing}),
+						$elm$core$Platform$Cmd$none);
+				case 3:
+					var key = msg.a;
+					return A2($elm$core$Set$member, key, state.j) ? _Utils_Tuple2(
+						_Utils_update(
+							state,
+							{
+								j: A2($elm$core$Set$remove, key, state.j)
+							}),
+						$elm$core$Platform$Cmd$none) : _Utils_Tuple2(
+						_Utils_update(
+							state,
+							{
+								j: A2($elm$core$Set$insert, key, state.j)
+							}),
+						$elm$core$Platform$Cmd$none);
+				case 4:
+					var id = msg.a;
+					var done = A2($elm$core$Set$member, id, state.a0) ? A2($elm$core$Set$remove, id, state.a0) : A2($elm$core$Set$insert, id, state.a0);
+					return _Utils_Tuple2(
+						_Utils_update(
+							state,
+							{a0: done}),
+						$author$project$Main$progressSave(
+							A2(
+								$elm$core$String$join,
+								' ',
+								A2($author$project$Main$doneIds, state.a, done))));
+				case 5:
+					var language = msg.a;
+					return _Utils_Tuple2(
+						_Utils_update(
+							state,
+							{o: language}),
+						$author$project$Main$languageSave(
+							$author$project$Texts$toCode(language)));
+				case 6:
+					return _Utils_Tuple2(
+						_Utils_update(
+							state,
+							{C: $elm$core$Maybe$Nothing, E: true}),
+						$elm$core$Platform$Cmd$none);
+				case 7:
+					return _Utils_Tuple2(
+						_Utils_update(
+							state,
+							{E: false}),
+						$elm$core$Platform$Cmd$none);
+				case 8:
+					return _Utils_Tuple2(
 						state,
-						{J: id}),
-					$elm$core$Platform$Cmd$none);
-			case 1:
-				var id = msg.a;
-				return _Utils_Tuple2(
-					_Utils_update(
-						state,
-						{
-							J: $elm$core$Maybe$Nothing,
-							j: $elm$core$Set$empty,
-							z: $elm$core$Maybe$Just(id)
-						}),
-					$elm$core$Platform$Cmd$none);
-			case 2:
-				return _Utils_Tuple2(
-					_Utils_update(
-						state,
-						{j: $elm$core$Set$empty, z: $elm$core$Maybe$Nothing}),
-					$elm$core$Platform$Cmd$none);
-			case 3:
-				var key = msg.a;
-				return A2($elm$core$Set$member, key, state.j) ? _Utils_Tuple2(
-					_Utils_update(
-						state,
-						{
-							j: A2($elm$core$Set$remove, key, state.j)
-						}),
-					$elm$core$Platform$Cmd$none) : _Utils_Tuple2(
-					_Utils_update(
-						state,
-						{
-							j: A2($elm$core$Set$insert, key, state.j)
-						}),
-					$elm$core$Platform$Cmd$none);
-			case 4:
-				var id = msg.a;
-				var done = A2($elm$core$Set$member, id, state.a0) ? A2($elm$core$Set$remove, id, state.a0) : A2($elm$core$Set$insert, id, state.a0);
-				return _Utils_Tuple2(
-					_Utils_update(
-						state,
-						{a0: done}),
-					$author$project$Main$progressSave(
-						A2(
-							$elm$core$String$join,
-							' ',
-							A2($author$project$Main$doneIds, state.a, done))));
-			case 5:
-				var language = msg.a;
-				return _Utils_Tuple2(
-					_Utils_update(
-						state,
-						{r: language}),
-					$author$project$Main$languageSave(
-						$author$project$Texts$toCode(language)));
-			case 6:
-				return _Utils_Tuple2(
-					_Utils_update(
-						state,
-						{C: $elm$core$Maybe$Nothing, E: true}),
-					$elm$core$Platform$Cmd$none);
-			case 7:
-				return _Utils_Tuple2(
-					_Utils_update(
-						state,
-						{E: false}),
-					$elm$core$Platform$Cmd$none);
-			case 8:
-				return _Utils_Tuple2(
-					state,
-					$author$project$Main$textCopy(
-						$author$project$Main$exportText(state)));
-			case 9:
-				var result = msg.a;
-				return _Utils_Tuple2(
-					_Utils_update(
-						state,
-						{
-							C: $elm$core$Maybe$Just(result)
-						}),
-					$elm$core$Platform$Cmd$none);
-			case 10:
-				return _Utils_Tuple2(
-					_Utils_update(
-						state,
-						{y: true}),
-					$elm$core$Platform$Cmd$none);
-			case 12:
-				return _Utils_Tuple2(
-					_Utils_update(
-						state,
-						{y: false}),
-					$elm$core$Platform$Cmd$none);
-			case 11:
-				var repository = $author$project$Main$repositoryDone(state.a);
-				return _Utils_Tuple2(
-					_Utils_update(
-						state,
-						{a0: repository, y: false}),
-					$author$project$Main$progressSave(
-						A2(
-							$elm$core$String$join,
-							' ',
-							A2($author$project$Main$doneIds, state.a, repository))));
-			case 13:
-				var key = msg.a;
-				return (key === 'Escape') ? _Utils_Tuple2(
-					_Utils_update(
-						state,
-						{E: false, y: false, z: $elm$core$Maybe$Nothing, G: $elm$core$Maybe$Nothing}),
-					$elm$core$Platform$Cmd$none) : _Utils_Tuple2(state, $elm$core$Platform$Cmd$none);
-			case 14:
-				var index = msg.a;
-				return _Utils_Tuple2(
-					_Utils_update(
-						state,
-						{
-							n: $elm$core$Set$empty,
-							G: $elm$core$Maybe$Just(index)
-						}),
-					$elm$core$Platform$Cmd$none);
-			case 15:
-				return _Utils_Tuple2(
-					_Utils_update(
-						state,
-						{G: $elm$core$Maybe$Nothing}),
-					$elm$core$Platform$Cmd$none);
-			case 16:
-				var index = msg.a;
-				return A2($elm$core$Set$member, index, state.n) ? _Utils_Tuple2(
-					_Utils_update(
-						state,
-						{
-							n: A2($elm$core$Set$remove, index, state.n)
-						}),
-					$elm$core$Platform$Cmd$none) : _Utils_Tuple2(
-					_Utils_update(
-						state,
-						{
-							n: A2($elm$core$Set$insert, index, state.n)
-						}),
-					$elm$core$Platform$Cmd$none);
-			case 17:
-				var open = msg.a;
-				return _Utils_Tuple2(
-					_Utils_update(
-						state,
-						{n: open}),
-					$elm$core$Platform$Cmd$none);
-			default:
-				return _Utils_Tuple2(state, $elm$core$Platform$Cmd$none);
+						$author$project$Main$textCopy(
+							$author$project$Main$exportText(state)));
+				case 9:
+					var result = msg.a;
+					return _Utils_Tuple2(
+						_Utils_update(
+							state,
+							{
+								C: $elm$core$Maybe$Just(result)
+							}),
+						$elm$core$Platform$Cmd$none);
+				case 10:
+					return _Utils_Tuple2(
+						_Utils_update(
+							state,
+							{y: true}),
+						$elm$core$Platform$Cmd$none);
+				case 12:
+					return _Utils_Tuple2(
+						_Utils_update(
+							state,
+							{y: false}),
+						$elm$core$Platform$Cmd$none);
+				case 11:
+					var repository = $author$project$Main$repositoryDone(state.a);
+					return _Utils_Tuple2(
+						_Utils_update(
+							state,
+							{a0: repository, y: false}),
+						$author$project$Main$progressSave(
+							A2(
+								$elm$core$String$join,
+								' ',
+								A2($author$project$Main$doneIds, state.a, repository))));
+				case 13:
+					var key = msg.a;
+					if (key === 'Escape') {
+						return _Utils_Tuple2(
+							_Utils_update(
+								state,
+								{E: false, y: false, z: $elm$core$Maybe$Nothing, G: $elm$core$Maybe$Nothing}),
+							$elm$core$Platform$Cmd$none);
+					} else {
+						if ((key === 'l') || (key === 'L')) {
+							var $temp$msg = $author$project$Main$LanguageSet(
+								$author$project$Main$languageOther(state.o)),
+								$temp$state = state;
+							msg = $temp$msg;
+							state = $temp$state;
+							continue updateState;
+						} else {
+							return _Utils_Tuple2(state, $elm$core$Platform$Cmd$none);
+						}
+					}
+				case 14:
+					var index = msg.a;
+					return _Utils_Tuple2(
+						_Utils_update(
+							state,
+							{
+								n: $elm$core$Set$empty,
+								G: $elm$core$Maybe$Just(index)
+							}),
+						$elm$core$Platform$Cmd$none);
+				case 15:
+					return _Utils_Tuple2(
+						_Utils_update(
+							state,
+							{G: $elm$core$Maybe$Nothing}),
+						$elm$core$Platform$Cmd$none);
+				case 16:
+					var index = msg.a;
+					return A2($elm$core$Set$member, index, state.n) ? _Utils_Tuple2(
+						_Utils_update(
+							state,
+							{
+								n: A2($elm$core$Set$remove, index, state.n)
+							}),
+						$elm$core$Platform$Cmd$none) : _Utils_Tuple2(
+						_Utils_update(
+							state,
+							{
+								n: A2($elm$core$Set$insert, index, state.n)
+							}),
+						$elm$core$Platform$Cmd$none);
+				case 17:
+					var open = msg.a;
+					return _Utils_Tuple2(
+						_Utils_update(
+							state,
+							{n: open}),
+						$elm$core$Platform$Cmd$none);
+				default:
+					return _Utils_Tuple2(state, $elm$core$Platform$Cmd$none);
+			}
 		}
 	});
 var $author$project$Main$update = F2(
@@ -7145,32 +7208,35 @@ var $author$project$Texts$english = {
 	bp: 'Every exercise of the exercise set and the mock test is one box. A line joins an exercise to an exercise that builds on it: solve the upper one first. The small number in a box is its step in the overall practice order.',
 	bq: _List_fromArray(
 		['Lecture only', 'Builds on exercises', 'Needs more than the lectures']),
-	bt: 'Leads to',
-	bu: 'Lecture: ',
-	bv: 'Exercise from another section to solve first',
-	bw: 'Lecture only: ',
-	bx: 'Builds on exercises: ',
-	by: 'Needs more than the lectures: ',
-	bA: 'Missing from the lectures: ',
-	bI: 'nothing',
-	bJ: 'Nothing is marked as solved yet.',
-	bN: 'Order of the sections when you follow the steps:',
+	bs: 'Switch the language (key L)',
+	bu: 'Leads to',
+	bv: 'Lecture: ',
+	bw: 'Exercise from another section to solve first',
+	bx: 'Lecture only: ',
+	by: 'Builds on exercises: ',
+	bz: 'Needs more than the lectures: ',
+	bB: 'Missing from the lectures: ',
+	bJ: 'nothing',
+	bK: 'Nothing is marked as solved yet.',
+	bO: 'Order of the sections when you follow the steps:',
+	bQ: 'Press L',
+	bR: ' anywhere, also in an open exercise, to switch between English and Polish. Escape closes a window.',
 	aD: 'Reset to repository',
-	bP: 'Keep my ticks',
-	bQ: 'Replace your ticks in this browser with the progress stored in the repository?',
-	bR: 'Replace my ticks',
-	b$: 'Open all',
-	b0: 'Show hint',
-	b1: 'Show solution',
-	b2: 'Solution',
-	b3: 'Solve first',
-	b4: 'Solved',
-	b8: 'Step ',
-	cc: 'Theory',
-	cd: 'Theory you need',
-	ce: 'Theory: ',
-	cg: 'Tick',
-	ch: ' the checkbox in a box when you have solved it. Your ticks are saved in this browser.',
+	bS: 'Keep my ticks',
+	bT: 'Replace your ticks in this browser with the progress stored in the repository?',
+	bU: 'Replace my ticks',
+	b2: 'Open all',
+	b3: 'Show hint',
+	b4: 'Show solution',
+	b5: 'Solution',
+	b6: 'Solve first',
+	b7: 'Solved',
+	cb: 'Step ',
+	cf: 'Theory',
+	cg: 'Theory you need',
+	ch: 'Theory: ',
+	cj: 'Tick',
+	ck: ' the checkbox in a box when you have solved it. Your ticks are saved in this browser.',
 	Q: 'Discrete mathematics: exercise map'
 };
 var $author$project$Texts$polish = {
@@ -7201,32 +7267,35 @@ var $author$project$Texts$polish = {
 	bp: 'Każde zadanie z zestawu i z kolokwium próbnego to jedno pole. Linia łączy zadanie z zadaniem, które na nim bazuje: najpierw rozwiąż to wyższe. Mała liczba w polu to jego krok w kolejności nauki.',
 	bq: _List_fromArray(
 		['Tylko wykład', 'Bazuje na zadaniach', 'Wymaga więcej niż wykład']),
-	bt: 'Prowadzi do',
-	bu: 'Wykład (strony w angielskich PDF): ',
-	bv: 'Zadanie z innego działu do rozwiązania wcześniej',
-	bw: 'Tylko wykład: ',
-	bx: 'Bazuje na zadaniach: ',
-	by: 'Wymaga więcej niż wykład: ',
-	bA: 'Brakuje na wykładach: ',
-	bI: 'nic',
-	bJ: 'Nic nie jest jeszcze zaznaczone jako rozwiązane.',
-	bN: 'Kolejność działów przy nauce krok po kroku:',
+	bs: 'Zmień język (klawisz L)',
+	bu: 'Prowadzi do',
+	bv: 'Wykład (strony w angielskich PDF): ',
+	bw: 'Zadanie z innego działu do rozwiązania wcześniej',
+	bx: 'Tylko wykład: ',
+	by: 'Bazuje na zadaniach: ',
+	bz: 'Wymaga więcej niż wykład: ',
+	bB: 'Brakuje na wykładach: ',
+	bJ: 'nic',
+	bK: 'Nic nie jest jeszcze zaznaczone jako rozwiązane.',
+	bO: 'Kolejność działów przy nauce krok po kroku:',
+	bQ: 'Naciśnij L',
+	bR: ' w dowolnym miejscu, także w otwartym zadaniu, aby przełączyć język między polskim a angielskim. Escape zamyka okno.',
 	aD: 'Przywróć z repozytorium',
-	bP: 'Zachowaj moje zaznaczenia',
-	bQ: 'Zastąpić zaznaczenia w tej przeglądarce postępem zapisanym w repozytorium?',
-	bR: 'Zastąp moje zaznaczenia',
-	b$: 'Otwórz wszystko',
-	b0: 'Pokaż podpowiedź',
-	b1: 'Pokaż rozwiązanie',
-	b2: 'Rozwiązanie',
-	b3: 'Najpierw rozwiąż',
-	b4: 'Rozwiązane',
-	b8: 'Krok ',
-	cc: 'Teoria',
-	cd: 'Potrzebna teoria',
-	ce: 'Teoria: ',
-	cg: 'Zaznacz',
-	ch: ' pole wyboru, gdy rozwiążesz zadanie. Zaznaczenia zapisują się w tej przeglądarce.',
+	bS: 'Zachowaj moje zaznaczenia',
+	bT: 'Zastąpić zaznaczenia w tej przeglądarce postępem zapisanym w repozytorium?',
+	bU: 'Zastąp moje zaznaczenia',
+	b2: 'Otwórz wszystko',
+	b3: 'Pokaż podpowiedź',
+	b4: 'Pokaż rozwiązanie',
+	b5: 'Rozwiązanie',
+	b6: 'Najpierw rozwiąż',
+	b7: 'Rozwiązane',
+	cb: 'Krok ',
+	cf: 'Teoria',
+	cg: 'Potrzebna teoria',
+	ch: 'Teoria: ',
+	cj: 'Zaznacz',
+	ck: ' pole wyboru, gdy rozwiążesz zadanie. Zaznaczenia zapisują się w tej przeglądarce.',
 	Q: 'Matematyka dyskretna: mapa zadań'
 };
 var $author$project$Texts$texts = function (language) {
@@ -7237,7 +7306,7 @@ var $author$project$Texts$texts = function (language) {
 	}
 };
 var $author$project$Main$words = function (state) {
-	return $author$project$Texts$texts(state.r);
+	return $author$project$Texts$texts(state.o);
 };
 var $author$project$Main$exportView = function (state) {
 	var t = $author$project$Main$words(state);
@@ -7325,7 +7394,7 @@ var $author$project$Main$exportView = function (state) {
 											return t.aY;
 										}
 									} else {
-										return $elm$core$Set$isEmpty(state.a0) ? t.bJ : '';
+										return $elm$core$Set$isEmpty(state.a0) ? t.bK : '';
 									}
 								}())
 							]))
@@ -7387,13 +7456,13 @@ var $author$project$Main$countAt = F2(
 	});
 var $elm$html$Html$h1 = _VirtualDom_node('h1');
 var $author$project$Main$inPolish = function (state) {
-	return state.r === 1;
+	return state.o === 1;
 };
 var $elm$html$Html$li = _VirtualDom_node('li');
 var $elm$html$Html$ul = _VirtualDom_node('ul');
 var $author$project$Main$introView = function (state) {
 	var t = $author$project$Main$words(state);
-	var stages = $author$project$Main$inPolish(state) ? state.a.b6 : state.a.b5;
+	var stages = $author$project$Main$inPolish(state) ? state.a.b9 : state.a.b8;
 	return A2(
 		$elm$html$Html$div,
 		_List_fromArray(
@@ -7468,9 +7537,9 @@ var $author$project$Main$introView = function (state) {
 								_List_Nil,
 								_List_fromArray(
 									[
-										$elm$html$Html$text(t.cg)
+										$elm$html$Html$text(t.cj)
 									])),
-								$elm$html$Html$text(t.ch)
+								$elm$html$Html$text(t.ck)
 							])),
 						A2(
 						$elm$html$Html$li,
@@ -7485,6 +7554,20 @@ var $author$project$Main$introView = function (state) {
 										$elm$html$Html$text(t.ai)
 									])),
 								$elm$html$Html$text(t.a9)
+							])),
+						A2(
+						$elm$html$Html$li,
+						_List_Nil,
+						_List_fromArray(
+							[
+								A2(
+								$elm$html$Html$b,
+								_List_Nil,
+								_List_fromArray(
+									[
+										$elm$html$Html$text(t.bQ)
+									])),
+								$elm$html$Html$text(t.bR)
 							]))
 					])),
 				A2(
@@ -7499,21 +7582,21 @@ var $author$project$Main$introView = function (state) {
 						$author$project$Main$chip,
 						'bg-[#4c4f8c]',
 						_Utils_ap(
-							t.bw,
+							t.bx,
 							A2($author$project$Main$countAt, 0, state.a.ad))),
 						A2(
 						$author$project$Main$chip,
 						'bg-[#2c6b5d]',
 						_Utils_ap(
-							t.bx,
+							t.by,
 							A2($author$project$Main$countAt, 1, state.a.ad))),
 						A2(
 						$author$project$Main$chip,
 						'bg-[#8a4a2a]',
 						_Utils_ap(
-							t.by,
+							t.bz,
 							A2($author$project$Main$countAt, 2, state.a.ad))),
-						A2($author$project$Main$chip, 'border-2 border-dashed border-[#8a8aa0]', t.bv)
+						A2($author$project$Main$chip, 'border-2 border-dashed border-[#8a8aa0]', t.bw)
 					])),
 				A2(
 				$elm$html$Html$p,
@@ -7523,7 +7606,7 @@ var $author$project$Main$introView = function (state) {
 					]),
 				_List_fromArray(
 					[
-						$elm$html$Html$text(t.bN)
+						$elm$html$Html$text(t.bO)
 					])),
 				A2(
 				$elm$html$Html$ul,
@@ -7582,7 +7665,7 @@ var $author$project$Render$colorText = function (color) {
 };
 var $author$project$Render$atomClass = function (node) {
 	var variant = function () {
-		var _v1 = node.cl;
+		var _v1 = node.co;
 		switch (_v1) {
 			case 1:
 				return 'italic';
@@ -7607,7 +7690,7 @@ var $author$project$Render$atomClass = function (node) {
 				return '';
 		}
 	}();
-	var size = node.bs ? 'text-[1.35em] align-middle' : '';
+	var size = node.bt ? 'text-[1.35em] align-middle' : '';
 	return A2(
 		$elm$core$String$join,
 		' ',
@@ -7752,7 +7835,7 @@ var $author$project$Render$mathNodeContent = F3(
 								]),
 							_List_fromArray(
 								[
-									A3($author$project$Render$mathChild, nodes, display, node.bV)
+									A3($author$project$Render$mathChild, nodes, display, node.bY)
 								]))
 						]));
 			case 4:
@@ -7783,7 +7866,7 @@ var $author$project$Render$mathNodeContent = F3(
 							_List_fromArray(
 								[
 									A3($author$project$Render$mathChild, nodes, display, node.be),
-									A3($author$project$Render$mathChild, nodes, display, node.bV)
+									A3($author$project$Render$mathChild, nodes, display, node.bY)
 								])),
 							A2(
 							$elm$html$Html$span,
@@ -7831,7 +7914,7 @@ var $author$project$Render$mathNodeContent = F3(
 							A2(
 							$elm$html$Html$Attributes$style,
 							'margin-right',
-							$elm$core$String$fromFloat(node.bC / 18) + 'em')
+							$elm$core$String$fromFloat(node.bD / 18) + 'em')
 						]),
 					_List_Nil);
 			case 7:
@@ -7852,18 +7935,18 @@ var $author$project$Render$mathNodeContent = F3(
 	});
 var $author$project$Render$scriptsView = F3(
 	function (nodes, display, node) {
-		var below = A3($author$project$Render$mathChild, nodes, display, node.cf);
+		var below = A3($author$project$Render$mathChild, nodes, display, node.ci);
 		var baseLarge = function () {
 			var _v0 = A2($elm$core$Array$get, node.be - 1, nodes);
 			if (!_v0.$) {
 				var baseNode = _v0.a;
-				return baseNode.bs;
+				return baseNode.bt;
 			} else {
 				return false;
 			}
 		}();
 		var base = A3($author$project$Render$mathChild, nodes, display, node.be);
-		var above = A3($author$project$Render$mathChild, nodes, display, node.bV);
+		var above = A3($author$project$Render$mathChild, nodes, display, node.bY);
 		return (baseLarge && display) ? A2(
 			$elm$html$Html$span,
 			_List_fromArray(
@@ -7889,7 +7972,7 @@ var $author$project$Render$scriptsView = F3(
 						]),
 					_List_fromArray(
 						[below]))
-				])) : (((node.bV > 0) && (node.cf > 0)) ? A2(
+				])) : (((node.bY > 0) && (node.ci > 0)) ? A2(
 			$elm$html$Html$span,
 			_List_Nil,
 			_List_fromArray(
@@ -7914,7 +7997,7 @@ var $author$project$Render$scriptsView = F3(
 							_List_fromArray(
 								[below]))
 						]))
-				])) : ((node.bV > 0) ? A2(
+				])) : ((node.bY > 0) ? A2(
 			$elm$html$Html$span,
 			_List_Nil,
 			_List_fromArray(
@@ -7953,7 +8036,7 @@ var $author$project$Render$mathView = function (math) {
 			]),
 		_List_fromArray(
 			[
-				A3($author$project$Render$mathNode, math.as, math.a$, math.bT)
+				A3($author$project$Render$mathNode, math.as, math.a$, math.bW)
 			]));
 };
 var $author$project$Render$styleText = function (value) {
@@ -7989,7 +8072,7 @@ var $author$project$Render$inline = function (item) {
 			_List_fromArray(
 				[
 					$elm$html$Html$Attributes$class(
-					$author$project$Render$styleText(item.ca) + (' ' + $author$project$Render$colorText(item.S)))
+					$author$project$Render$styleText(item.cd) + (' ' + $author$project$Render$colorText(item.S)))
 				]),
 			_List_fromArray(
 				[
@@ -8018,7 +8101,7 @@ var $author$project$Render$labelView = F2(
 					A2(
 					$elm$html$Html$Attributes$style,
 					'transform',
-					'translate(' + ($elm$core$String$fromInt(label.bX) + ('%, ' + ($elm$core$String$fromInt(label.bY) + '%)'))))
+					'translate(' + ($elm$core$String$fromInt(label.b_) + ('%, ' + ($elm$core$String$fromInt(label.b$) + '%)'))))
 				]),
 			$author$project$Render$inlines(label.an));
 	});
@@ -8048,7 +8131,7 @@ var $elm$svg$Svg$path = $elm$svg$Svg$trustedNode('path');
 var $elm$svg$Svg$Attributes$stroke = _VirtualDom_attribute('stroke');
 var $elm$svg$Svg$Attributes$strokeWidth = _VirtualDom_attribute('stroke-width');
 var $author$project$Render$pathView = function (path) {
-	var color = A2($author$project$Render$colorStroke, path.S, path.b9);
+	var color = A2($author$project$Render$colorStroke, path.S, path.cc);
 	return A2(
 		$elm$svg$Svg$path,
 		_List_fromArray(
@@ -8104,7 +8187,7 @@ var $author$project$Render$figureView = function (figure) {
 								$elm$core$String$fromFloat(height)),
 								$elm$svg$Svg$Attributes$class('absolute left-0 top-0')
 							]),
-						A2($elm$core$List$map, $author$project$Render$pathView, figure.bO)),
+						A2($elm$core$List$map, $author$project$Render$pathView, figure.bP)),
 					A2(
 						$elm$core$List$map,
 						$author$project$Render$labelView(figure),
@@ -8213,7 +8296,7 @@ var $author$project$Render$block = function (item) {
 				return $elm$html$Html$text('');
 			}
 		case 'table':
-			return $author$project$Render$tableView(item.bU);
+			return $author$project$Render$tableView(item.bX);
 		case 'fig':
 			var _v2 = item.bc;
 			if (!_v2.$) {
@@ -8343,7 +8426,7 @@ var $author$project$Main$entryView = F3(
 								[
 									$elm$html$Html$Attributes$class('rounded-lg bg-[#1f1f26] p-4')
 								]),
-							$author$project$Render$blocks(entry.b7)),
+							$author$project$Render$blocks(entry.ca)),
 							A2(
 							$elm$html$Html$div,
 							_List_fromArray(
@@ -8363,7 +8446,7 @@ var $author$project$Main$entryView = F3(
 									_List_fromArray(
 										[
 											$elm$html$Html$text(
-											shown(hintKey) ? t.bi : t.b0)
+											shown(hintKey) ? t.bi : t.b3)
 										])),
 									A2(
 									$elm$html$Html$button,
@@ -8376,7 +8459,7 @@ var $author$project$Main$entryView = F3(
 									_List_fromArray(
 										[
 											$elm$html$Html$text(
-											shown(solutionKey) ? t.bj : t.b1)
+											shown(solutionKey) ? t.bj : t.b4)
 										]))
 								])),
 							shown(hintKey) ? A2(
@@ -8414,9 +8497,9 @@ var $author$project$Main$entryView = F3(
 										]),
 									_List_fromArray(
 										[
-											$elm$html$Html$text(t.b2)
+											$elm$html$Html$text(t.b5)
 										])),
-								$author$project$Render$blocks(entry.b2))) : $elm$html$Html$text('')
+								$author$project$Render$blocks(entry.b5))) : $elm$html$Html$text('')
 						]))
 				]);
 		}
@@ -8505,7 +8588,7 @@ var $author$project$Main$neededView = F2(
 								]),
 							_List_fromArray(
 								[
-									$elm$html$Html$text(t.cd + ':')
+									$elm$html$Html$text(t.cg + ':')
 								])),
 						A2(
 							$elm$core$List$map,
@@ -8548,11 +8631,11 @@ var $author$project$Main$DoneToggle = function (a) {
 var $elm$html$Html$Attributes$checked = $elm$html$Html$Attributes$boolProperty('checked');
 var $author$project$Main$exerciseMissing = F2(
 	function (state, item) {
-		return $author$project$Main$inPolish(state) ? item.bB : item.bA;
+		return $author$project$Main$inPolish(state) ? item.bC : item.bB;
 	});
 var $author$project$Main$exerciseName = F2(
 	function (state, item) {
-		return $author$project$Main$inPolish(state) ? item.bE : item.bD;
+		return $author$project$Main$inPolish(state) ? item.bF : item.bE;
 	});
 var $author$project$Main$exerciseTitle = F2(
 	function (state, item) {
@@ -8571,6 +8654,38 @@ var $author$project$Main$kindLabel = F2(
 					$author$project$Main$words(state).bq)));
 	});
 var $elm$html$Html$label = _VirtualDom_node('label');
+var $author$project$Main$languageButton = F3(
+	function (state, language, caption) {
+		return A2(
+			$elm$html$Html$button,
+			_List_fromArray(
+				[
+					$elm$html$Html$Attributes$class(
+					_Utils_eq(state.o, language) ? 'cursor-pointer bg-[#7477c4] px-2.5 py-1 font-bold text-white' : 'cursor-pointer bg-[#2a2a33] px-2.5 py-1 text-[#c8c8d6] hover:bg-[#3a3a48]'),
+					$elm$html$Html$Events$onClick(
+					$author$project$Main$LanguageSet(language))
+				]),
+			_List_fromArray(
+				[
+					$elm$html$Html$text(caption)
+				]));
+	});
+var $elm$html$Html$Attributes$title = $elm$html$Html$Attributes$stringProperty('title');
+var $author$project$Main$languageSwitch = function (state) {
+	return A2(
+		$elm$html$Html$div,
+		_List_fromArray(
+			[
+				$elm$html$Html$Attributes$class('flex shrink-0 overflow-hidden rounded-md border border-[#7477c4] text-sm'),
+				$elm$html$Html$Attributes$title(
+				$author$project$Main$words(state).bs)
+			]),
+		_List_fromArray(
+			[
+				A3($author$project$Main$languageButton, state, 0, 'EN'),
+				A3($author$project$Main$languageButton, state, 1, 'PL')
+			]));
+};
 var $elm$core$List$any = F2(
 	function (isOkay, list) {
 		any:
@@ -8611,7 +8726,7 @@ var $author$project$Main$leadsTo = F2(
 			A2(
 				$elm$core$List$filter,
 				function (other) {
-					return A2($elm$core$List$member, item.am, other.bF);
+					return A2($elm$core$List$member, item.am, other.bG);
 				},
 				state.a.a6));
 	});
@@ -8621,14 +8736,14 @@ var $author$project$Main$Open = function (a) {
 var $author$project$Main$sectionAt = F2(
 	function (state, index) {
 		return $elm$core$List$head(
-			A2($elm$core$List$drop, index, state.a.bW));
+			A2($elm$core$List$drop, index, state.a.bZ));
 	});
 var $author$project$Main$sectionShort = F2(
 	function (state, index) {
 		var _v0 = A2($author$project$Main$sectionAt, state, index);
 		if (!_v0.$) {
 			var section = _v0.a;
-			return $author$project$Main$inPolish(state) ? section.b_ : section.bZ;
+			return $author$project$Main$inPolish(state) ? section.b1 : section.b0;
 		} else {
 			return '';
 		}
@@ -8682,7 +8797,7 @@ var $author$project$Main$linkList = F4(
 				$elm$core$List$isEmpty(ids) ? _List_fromArray(
 					[
 						$elm$html$Html$text(
-						$author$project$Main$words(state).bI)
+						$author$project$Main$words(state).bJ)
 					]) : A2(
 					$elm$core$List$map,
 					A2($author$project$Main$exerciseLink, state, item),
@@ -8734,7 +8849,7 @@ var $author$project$Main$overlayHeader = F2(
 									_List_fromArray(
 										[
 											$elm$html$Html$text(
-											t.b8 + ($elm$core$String$fromInt(item.b8) + (', ' + section)))
+											t.cb + ($elm$core$String$fromInt(item.cb) + (', ' + section)))
 										])),
 									A2(
 									$elm$html$Html$h2,
@@ -8749,15 +8864,25 @@ var $author$project$Main$overlayHeader = F2(
 										]))
 								])),
 							A2(
-							$elm$html$Html$button,
+							$elm$html$Html$div,
 							_List_fromArray(
 								[
-									$elm$html$Html$Attributes$class($author$project$Main$buttonClass),
-									$elm$html$Html$Events$onClick($author$project$Main$Close)
+									$elm$html$Html$Attributes$class('flex shrink-0 items-center gap-2')
 								]),
 							_List_fromArray(
 								[
-									$elm$html$Html$text(t.R)
+									$author$project$Main$languageSwitch(state),
+									A2(
+									$elm$html$Html$button,
+									_List_fromArray(
+										[
+											$elm$html$Html$Attributes$class($author$project$Main$buttonClass),
+											$elm$html$Html$Events$onClick($author$project$Main$Close)
+										]),
+									_List_fromArray(
+										[
+											$elm$html$Html$text(t.R)
+										]))
 								]))
 						])),
 					A2(
@@ -8776,13 +8901,13 @@ var $author$project$Main$overlayHeader = F2(
 									$elm$html$Html$text(
 									A2($author$project$Main$kindLabel, state, item.P))
 								])),
-							$elm$html$Html$text('. ' + (t.bu + item.bu))
+							$elm$html$Html$text('. ' + (t.bv + item.bv))
 						])),
-					A4($author$project$Main$linkList, state, t.b3, item.bF, item),
+					A4($author$project$Main$linkList, state, t.b6, item.bG, item),
 					A4(
 					$author$project$Main$linkList,
 					state,
-					t.bt,
+					t.bu,
 					A2($author$project$Main$leadsTo, state, item),
 					item),
 					(missing === '') ? $elm$html$Html$text('') : A2(
@@ -8794,7 +8919,7 @@ var $author$project$Main$overlayHeader = F2(
 					_List_fromArray(
 						[
 							$elm$html$Html$text(
-							_Utils_ap(t.bA, missing))
+							_Utils_ap(t.bB, missing))
 						])),
 					A2(
 					$elm$html$Html$label,
@@ -8821,7 +8946,7 @@ var $author$project$Main$overlayHeader = F2(
 											true)))
 								]),
 							_List_Nil),
-							$elm$html$Html$text(t.b4)
+							$elm$html$Html$text(t.b7)
 						]))
 				]));
 	});
@@ -8898,7 +9023,7 @@ var $author$project$Main$resetView = function (state) {
 					]),
 				_List_fromArray(
 					[
-						$elm$html$Html$text(t.bQ)
+						$elm$html$Html$text(t.bT)
 					])),
 				A2(
 				$elm$html$Html$div,
@@ -8917,7 +9042,7 @@ var $author$project$Main$resetView = function (state) {
 							]),
 						_List_fromArray(
 							[
-								$elm$html$Html$text(t.bR)
+								$elm$html$Html$text(t.bU)
 							])),
 						A2(
 						$elm$html$Html$button,
@@ -8928,7 +9053,7 @@ var $author$project$Main$resetView = function (state) {
 							]),
 						_List_fromArray(
 							[
-								$elm$html$Html$text(t.bP)
+								$elm$html$Html$text(t.bS)
 							]))
 					]))
 			])) : $elm$html$Html$text('');
@@ -8955,15 +9080,15 @@ var $author$project$Main$edgeView = F4(
 	function (data, focus, nodes, edge) {
 		var _v0 = _Utils_Tuple2(
 			A2($elm$core$Array$get, edge.bf, nodes),
-			A2($elm$core$Array$get, edge.ci, nodes));
+			A2($elm$core$Array$get, edge.cl, nodes));
 		if ((!_v0.a.$) && (!_v0.b.$)) {
 			var from = _v0.a.a;
 			var to = _v0.b.a;
-			var startY = from.aN + data.bG;
-			var startX = from.aM + ((data.bH / 2) | 0);
+			var startY = from.aN + data.bH;
+			var startX = from.aM + ((data.bI / 2) | 0);
 			var endY = to.aN;
 			var middle = ((startY + endY) / 2) | 0;
-			var endX = to.aM + ((data.bH / 2) | 0);
+			var endX = to.aM + ((data.bI / 2) | 0);
 			var path = 'M ' + (A2($author$project$Main$point, startX, startY) + (' C ' + (A2($author$project$Main$point, startX, middle) + (', ' + (A2($author$project$Main$point, endX, middle) + (', ' + A2($author$project$Main$point, endX, endY)))))));
 			var _v1 = function () {
 				if (focus.$ === 1) {
@@ -9011,7 +9136,7 @@ var $author$project$Main$focusSets = function (state) {
 		function (item) {
 			return _Utils_Tuple3(
 				$elm$core$Set$fromList(
-					A2($elm$core$List$cons, item.am, item.cj)),
+					A2($elm$core$List$cons, item.am, item.cm)),
 				$elm$core$Set$fromList(
 					A2($elm$core$List$cons, item.am, item.a1)),
 				item.am);
@@ -9125,11 +9250,11 @@ var $author$project$Main$nodeView = F3(
 						A2(
 						$elm$html$Html$Attributes$style,
 						'width',
-						$elm$core$String$fromInt(state.a.bH) + 'px'),
+						$elm$core$String$fromInt(state.a.bI) + 'px'),
 						A2(
 						$elm$html$Html$Attributes$style,
 						'height',
-						$elm$core$String$fromInt(state.a.bG) + 'px'),
+						$elm$core$String$fromInt(state.a.bH) + 'px'),
 						$elm$html$Html$Events$onClick(
 						$author$project$Main$Open(item.am)),
 						$elm$html$Html$Events$onMouseEnter(
@@ -9149,7 +9274,7 @@ var $author$project$Main$nodeView = F3(
 						_List_fromArray(
 							[
 								$elm$html$Html$text(
-								$elm$core$String$fromInt(item.b8))
+								$elm$core$String$fromInt(item.cb))
 							])),
 						box.bb ? A2(
 						$elm$html$Html$span,
@@ -9253,7 +9378,7 @@ var $author$project$Main$sectionView = F3(
 								]),
 							_List_fromArray(
 								[
-									$elm$html$Html$text(t.cc)
+									$elm$html$Html$text(t.cf)
 								]))
 						])),
 					A2(
@@ -9439,17 +9564,18 @@ var $author$project$Main$theoryView = function (state) {
 										[
 											$elm$html$Html$text(
 											_Utils_ap(
-												t.ce,
+												t.ch,
 												A2($author$project$Main$sectionTitle, state, section)))
 										])),
 									A2(
 									$elm$html$Html$div,
 									_List_fromArray(
 										[
-											$elm$html$Html$Attributes$class('flex gap-2')
+											$elm$html$Html$Attributes$class('flex shrink-0 items-center gap-2')
 										]),
 									_List_fromArray(
 										[
+											$author$project$Main$languageSwitch(state),
 											A2(
 											$elm$html$Html$button,
 											_List_fromArray(
@@ -9460,7 +9586,7 @@ var $author$project$Main$theoryView = function (state) {
 												]),
 											_List_fromArray(
 												[
-													$elm$html$Html$text(t.b$)
+													$elm$html$Html$text(t.b2)
 												])),
 											A2(
 											$elm$html$Html$button,
@@ -9496,25 +9622,6 @@ var $author$project$Main$theoryView = function (state) {
 };
 var $author$project$Main$ExportOpen = {$: 6};
 var $author$project$Main$ResetAsk = {$: 10};
-var $author$project$Main$LanguageSet = function (a) {
-	return {$: 5, a: a};
-};
-var $author$project$Main$languageButton = F3(
-	function (state, language, caption) {
-		return A2(
-			$elm$html$Html$button,
-			_List_fromArray(
-				[
-					$elm$html$Html$Attributes$class(
-					_Utils_eq(state.r, language) ? 'cursor-pointer bg-[#7477c4] px-2.5 py-1 font-bold text-white' : 'cursor-pointer bg-[#2a2a33] px-2.5 py-1 text-[#c8c8d6] hover:bg-[#3a3a48]'),
-					$elm$html$Html$Events$onClick(
-					$author$project$Main$LanguageSet(language))
-				]),
-			_List_fromArray(
-				[
-					$elm$html$Html$text(caption)
-				]));
-	});
 var $elm$core$Dict$sizeHelp = F2(
 	function (n, dict) {
 		sizeHelp:
@@ -9582,17 +9689,7 @@ var $author$project$Main$toolbarView = function (state) {
 					[
 						$elm$html$Html$text(t.aD)
 					])),
-				A2(
-				$elm$html$Html$div,
-				_List_fromArray(
-					[
-						$elm$html$Html$Attributes$class('flex overflow-hidden rounded-md border border-[#7477c4]')
-					]),
-				_List_fromArray(
-					[
-						A3($author$project$Main$languageButton, state, 0, 'EN'),
-						A3($author$project$Main$languageButton, state, 1, 'PL')
-					]))
+				$author$project$Main$languageSwitch(state)
 			]));
 };
 var $author$project$Main$view = function (model) {
@@ -9623,7 +9720,7 @@ var $author$project$Main$view = function (model) {
 					A2(
 						$elm$core$List$indexedMap,
 						$author$project$Main$sectionView(state),
-						state.a.bW),
+						state.a.bZ),
 					_List_fromArray(
 						[
 							$author$project$Main$toolbarView(state),
@@ -9635,7 +9732,7 @@ var $author$project$Main$view = function (model) {
 	}
 };
 var $author$project$Main$main = $elm$browser$Browser$element(
-	{bo: $author$project$Main$init, cb: $author$project$Main$subscriptions, ck: $author$project$Main$update, cm: $author$project$Main$view});
+	{bo: $author$project$Main$init, ce: $author$project$Main$subscriptions, cn: $author$project$Main$update, cp: $author$project$Main$view});
 _Platform_export({'Main':{'init':$author$project$Main$main($elm$json$Json$Decode$value)(0)}});}(this));
 </script>
 <script>

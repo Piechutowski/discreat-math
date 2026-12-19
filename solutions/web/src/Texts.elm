@@ -54,6 +54,9 @@ type alias Texts =
     , theoryOf : String
     , showAll : String
     , hideAll : String
+    , press : String
+    , pressText : String
+    , languageKey : String
     }
 
 
@@ -143,6 +146,9 @@ english =
     , theoryOf = "Theory: "
     , showAll = "Open all"
     , hideAll = "Close all"
+    , press = "Press L"
+    , pressText = " anywhere, also in an open exercise, to switch between English and Polish. Escape closes a window."
+    , languageKey = "Switch the language (key L)"
     }
 
 
@@ -203,4 +209,7 @@ polish =
     , theoryOf = "Teoria: "
     , showAll = "Otwórz wszystko"
     , hideAll = "Zamknij wszystko"
+    , press = "Naciśnij L"
+    , pressText = " w dowolnym miejscu, także w otwartym zadaniu, aby przełączyć język między polskim a angielskim. Escape zamyka okno."
+    , languageKey = "Zmień język (klawisz L)"
     }
