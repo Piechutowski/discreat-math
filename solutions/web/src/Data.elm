@@ -110,6 +110,10 @@ type alias Exercise =
     , done : Bool
     , entries : List Int
     , labels : List String
+    , namePl : String
+    , titlePl : String
+    , missingPl : String
+    , labelsPl : List String
     }
 
 
@@ -130,6 +134,8 @@ type alias Edge =
 type alias Section =
     { title : String
     , short : String
+    , titlePl : String
+    , shortPl : String
     , counts : List Int
     , width : Int
     , height : Int
@@ -141,8 +147,10 @@ type alias Section =
 type alias Data =
     { exercises : List Exercise
     , entries : Array Entry
+    , entriesPl : Array Entry
     , sections : List Section
     , stages : List String
+    , stagesPl : List String
     , counts : List Int
     , nodeWidth : Int
     , nodeHeight : Int
@@ -164,8 +172,10 @@ decoder =
     D.succeed Data
         |> andMap (D.field "exercises" (D.list exerciseDecoder))
         |> andMap (D.field "entries" (D.array entryDecoder))
+        |> andMap (D.field "entriesPl" (D.array entryDecoder))
         |> andMap (D.field "sections" (D.list sectionDecoder))
         |> andMap (D.field "stages" (D.list D.string))
+        |> andMap (D.field "stagesPl" (D.list D.string))
         |> andMap (D.field "counts" (D.list D.int))
         |> andMap (D.field "nodeWidth" D.int)
         |> andMap (D.field "nodeHeight" D.int)
@@ -188,6 +198,10 @@ exerciseDecoder =
         |> andMap (D.field "done" D.bool)
         |> andMap (D.field "entries" (D.list D.int))
         |> andMap (D.field "labels" (D.list D.string))
+        |> andMap (D.field "namePl" D.string)
+        |> andMap (D.field "titlePl" D.string)
+        |> andMap (D.field "missingPl" D.string)
+        |> andMap (D.field "labelsPl" (D.list D.string))
 
 
 sectionDecoder : D.Decoder Section
@@ -195,6 +209,8 @@ sectionDecoder =
     D.succeed Section
         |> andMap (D.field "title" D.string)
         |> andMap (D.field "short" D.string)
+        |> andMap (D.field "titlePl" D.string)
+        |> andMap (D.field "shortPl" D.string)
         |> andMap (D.field "counts" (D.list D.int))
         |> andMap (D.field "width" D.int)
         |> andMap (D.field "height" D.int)

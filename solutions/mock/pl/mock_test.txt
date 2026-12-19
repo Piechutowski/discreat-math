@@ -1,0 +1,125 @@
+= Kolokwium próbne
+
+== Wersja 1
+
++ Wersja 1, zadanie 1
+Czy formuła
+$$ (p \to (p \land q)) \equiv ((\sim p \lor \sim q) \to \sim q) $$
+jest tautologią? Uzasadnij odpowiedź tabelką prawdziwościową. (3 pkt)
+?
+Dwie zmienne dają cztery wiersze. Najpierw wypełnij lewą i prawą implikację, potem równoważność, która jest spójnikiem głównym, bo wiąże najsłabiej.
+!
+| $p$ | $q$ | $p \land q$ | $p \to (p \land q)$ | $\sim p \lor \sim q$ | $\sim q$ | $(\sim p \lor \sim q) \to \sim q$ | cała formuła |
+| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 1 |
+| 1 | 0 | 0 | 0 | 1 | 1 | 1 | 0 |
+| 0 | 1 | 0 | 1 | 1 | 0 | 0 | 0 |
+| 0 | 0 | 0 | 1 | 1 | 1 | 1 | 1 |
+
+Formuła **nie jest tautologią**: jest fałszywa dla $p = 1, q = 0$ oraz dla $p = 0, q = 1$. Jest **spełnialna**, bo pierwszy i ostatni wiersz dają 1.
+
+Sprawdzenie bez tabelki: lewa strona jest równoważna $p \to q$, a prawa upraszcza się do $(p \land q) \lor \sim q$, czyli $p \lor \sim q$, czyli $q \to p$. Formuła mówi więc $(p \to q) \equiv (q \to p)$, co jest fałszem dokładnie wtedy, gdy $p$ i $q$ mają różne wartości.
+
++ Wersja 1, zadanie 2
+W części (a) dziedziną są liczby naturalne $\N$, a w części (b) liczby całkowite $\Z$. Podaj wartości logiczne poniższych zdań. (4 pkt)
+- (a) $\exists n \forall m (n = m \lor n < m)$
+- (b) $\exists n \forall m (n = m \lor n < m)$
+?
+Czytaj $n = m \lor n < m$ jako $n \le m$. Wtedy zdanie mówi, że dziedzina ma element najmniejszy.
+!
+- (a) **Prawda.** Świadkiem jest $n = 0$: każda liczba naturalna $m$ spełnia $0 \le m$.
+- (b) **Fałsz.** Dla dowolnej liczby całkowitej $n$ weź $m = n - 1$. Wtedy $n = m$ oraz $n < m$ są fałszywe, więc żadne $n$ nie działa dla każdego $m$.
+
++ Wersja 1, zadanie 3
+Określ własności relacji $\le$ określonej na liczbach całkowitych.
+- (i) Odpowiedz tak lub nie: (a) zwrotna, (b) przeciwzwrotna, (c) symetryczna, (d) przechodnia.
+- (ii) Podaj reprezentację macierzową relacji $\le$ na zbiorze $\{0, 1, 2, 3, 4\}$.
+?
+Sprawdź każdą definicję na małych liczbach, na przykład 0 i 1. W macierzy pole w wierszu $i$ i kolumnie $j$ ma wartość 1 dokładnie wtedy, gdy $i \le j$.
+!
+- (a) zwrotna: **tak**, bo $x \le x$.
+- (b) przeciwzwrotna: **nie**, bo $0 \le 0$.
+- (c) symetryczna: **nie**, bo $0 \le 1$, ale nie $1 \le 0$.
+- (d) przechodnia: **tak**, bo z $x \le y$ i $y \le z$ wynika $x \le z$.
+
+Prowadzący dopisał też, że $\le$ jest **antysymetryczna**, i zaznaczył, że zapomniał dodać tę własność, więc warto się jej spodziewać na kolokwium.
+
+| $\le$ | 0 | 1 | 2 | 3 | 4 |
+| 0 | 1 | 1 | 1 | 1 | 1 |
+| 1 | 0 | 1 | 1 | 1 | 1 |
+| 2 | 0 | 0 | 1 | 1 | 1 |
+| 3 | 0 | 0 | 0 | 1 | 1 |
+| 4 | 0 | 0 | 0 | 0 | 1 |
+
++ Wersja 1, zadanie 4
+Ile jest liczb dziesięciocyfrowych, których zapis dziesiętny zawiera dokładnie cztery zera? (2 pkt)
+?
+Pierwsza cyfra liczby nie może być zerem. Wybierz miejsca dla zer spośród pozostałych miejsc, a potem wypełnij resztę.
+!
+Cztery zera trafiają na 4 z ostatnich 9 miejsc, na $\binom{9}{4}$ sposobów. Każde z pozostałych 6 miejsc, łącznie z pierwszą cyfrą, dostaje jedną z 9 cyfr niezerowych, na $9^6$ sposobów. Odpowiedź to
+$$ \binom{9}{4} \cdot 9^6 = 126 \cdot 531441 = 66961566. $$
+Wynik $\binom{10}{4} \cdot 9^6$ jest błędny, bo dopuszcza zero na pierwszym miejscu.
+
++ Wersja 1, zadanie 5
+Znajdź wzór jawny rekurencji $a_n = 7a_{n-1} - 12a_{n-2}$, $a_0 = 3$, $a_1 = 13$. (2 pkt)
+?
+Zapisz równanie charakterystyczne $x^2 = 7x - 12$, znajdź jego dwa pierwiastki i wyznacz dwie stałe z $a_0$ i $a_1$.
+!
+Równanie charakterystyczne to $x^2 - 7x + 12 = 0$, czyli $(x - 3)(x - 4) = 0$, z pierwiastkami $3$ i $4$. Zatem $a_n = \alpha \cdot 3^n + \beta \cdot 4^n$.
+- Z $a_0 = 3$: $\alpha + \beta = 3$.
+- Z $a_1 = 13$: $3\alpha + 4\beta = 13$.
+
+Po podstawieniu $\alpha = 3 - \beta$ dostajemy $9 + \beta = 13$, więc $\beta = 4$ i $\alpha = -1$. Stąd
+$$ a_n = 4^{n+1} - 3^n. $$
+Sprawdzenie: $a_2 = 7 \cdot 13 - 12 \cdot 3 = 55$ oraz $4^3 - 3^2 = 55$.
+
+== Wersja 2
+
++ Wersja 2, zadanie 1
+Ile jest permutacji liter słowa KOMPUTER? Podaj wyrażenie algebraiczne, a nie wynik liczbowy. (3 pkt)
+?
+Sprawdź, czy któraś litera się powtarza. Jeśli nie, jest to zwykła permutacja wszystkich liter.
+!
+Wszystkie 8 liter jest różnych, więc permutacji jest $8!$.
+
++ Wersja 2, zadanie 2
+Podaj pięć kolejnych wyrazów ciągu określonego zależnością rekurencyjną $a_1 = 0$, $a_2 = 1$, $a_n = 2a_{n-1} + a_{n-2}$, czyli wartości $a_3, a_4, a_5, a_6, a_7$. (4 pkt)
+?
+Licz wyrazy po kolei, każdy z dwóch poprzednich. Ciąg zaczyna się od $a_1$, a nie od $a_0$.
+!
+- $a_3 = 2 \cdot 1 + 0 = 2$
+- $a_4 = 2 \cdot 2 + 1 = 5$
+- $a_5 = 2 \cdot 5 + 2 = 12$
+- $a_6 = 2 \cdot 12 + 5 = 29$
+- $a_7 = 2 \cdot 29 + 12 = 70$
+
++ Wersja 2, zadanie 3
+Dane są predykaty $S(x)$: $x$ jest studentem oraz $P(x)$: $x$ lubi pączki. Zapisz poniższe zdania w języku Klasycznego Rachunku Predykatów. Pamiętaj o nawiasach! (4 pkt)
+- 1. Każdy student lubi pączki.
+- 2. Niektórzy studenci nie lubią pączków.
+?
+Zdanie ogólne ma pod kwantyfikatorem implikację, a zdanie szczegółowe koniunkcję. Kwantyfikator wiąże silniej niż spójniki, więc całą formułę weź w nawias.
+!
+- 1. $\forall x (S(x) \to P(x))$
+- 2. $\exists x (S(x) \land \sim P(x))$
+
++ Wersja 2, zadanie 4
+Niech $R \subseteq A \times A$ będzie relacją binarną określoną na zbiorze $A$. Ponadto $R$ jest relacją euklidesową:
+$$ \forall x, y, z \in A \; (((x, y) \in R \land (x, z) \in R) \to (y, z) \in R). $$
+Niech $R[x] = \{y \in A : (x, y) \in R\}$ będzie obrazem $x$ względem $R$. Udowodnij, że ograniczenie relacji $R$ do zbioru $R[x]$ jest relacją uniwersalną. (2 pkt)
+?
+Ograniczenie relacji $R$ do zbioru $B$ to $R \cap (B \times B)$, a relacja na $B$ jest uniwersalna, gdy każde dwa elementy $B$ są w relacji. Weź dwa elementy $R[x]$ i zapisz, co znaczy należenie do $R[x]$.
+!
+Weźmy dowolne $y, z \in R[x]$. Z definicji $R[x]$ mamy $(x, y) \in R$ oraz $(x, z) \in R$. Własność euklidesowa daje $(y, z) \in R$. Każda para z $R[x] \times R[x]$ należy więc do $R$, czyli ograniczenie $R$ do $R[x]$ jest równe $R[x] \times R[x]$: jest uniwersalne. Przypadek $y = z$ obejmuje ten sam argument.
+
+Prowadzący zapisał ten sam argument jako dowód nie wprost: gdyby $(y, z) \notin R$ dla pewnych $y, z \in R[x]$, byłoby to sprzeczne z euklidesowością.
+
++ Wersja 2, zadanie 5
+Jeśli $\{\alpha_1, \alpha_2, \ldots, \alpha_n\}$ jest spójnym zbiorem formuł Klasycznego Rachunku Zdań, a $\{\alpha_1, \alpha_2, \ldots, \alpha_n, \sim \beta\}$ jest zbiorem niespójnym, to co możemy powiedzieć o formule $(\alpha_1 \land \alpha_2 \land \ldots \land \alpha_n) \to \beta$? (2 pkt)
+?
+Zbiór niespójny nie ma wartościowania, przy którym wszystkie jego formuły są prawdziwe. Weź dowolne wartościowanie i rozważ dwa przypadki: któraś formuła $\alpha_i$ jest fałszywa albo wszystkie są prawdziwe.
+!
+Formuła jest **tautologią**, czyli $\beta$ wynika logicznie z $\alpha_1, \ldots, \alpha_n$.
+
+Weźmy dowolne wartościowanie $v$. Jeśli któraś formuła $\alpha_i$ jest przy $v$ fałszywa, implikacja jest prawdziwa. Jeśli wszystkie $\alpha_i$ są prawdziwe, a $\beta$ byłaby fałszywa, to $v(\sim \beta) = 1$ i $v$ spełniałoby każdą formułę zbioru $\{\alpha_1, \ldots, \alpha_n, \sim \beta\}$, wbrew jego niespójności. Zatem $\beta$ jest prawdziwa i implikacja znowu jest prawdziwa.
+
+Spójność zbioru $\{\alpha_1, \ldots, \alpha_n\}$ nie jest potrzebna do tego wniosku. Wyklucza jedynie przypadek, w którym implikacja jest prawdziwa tylko dlatego, że jej poprzednik nigdy nie jest prawdziwy.

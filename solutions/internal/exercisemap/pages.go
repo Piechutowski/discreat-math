@@ -21,10 +21,11 @@ type atlas struct {
 }
 
 type Input struct {
-	Progress string
-	Content  []ContentFile
-	Script   string
-	Style    string
+	Progress      string
+	Content       []ContentFile
+	ContentPolish []ContentFile
+	Script        string
+	Style         string
 }
 
 func PagesBuild(input Input) (Pages, error) {
@@ -43,22 +44,25 @@ func PagesBuild(input Input) (Pages, error) {
 	return pages, nil
 }
 
-func atlasBuild(input Input) (atlas, content, error) {
+func atlasBuild(input Input) (atlas, texts, error) {
 	exercises := catalogBuild(stages)
 	index, err := catalogCheck(exercises)
 	if err != nil {
-		return atlas{}, content{}, err
+		return atlas{}, texts{}, err
+	}
+	if err := polishCheck(exercises); err != nil {
+		return atlas{}, texts{}, err
 	}
 	done, err := progressParse(input.Progress, index)
 	if err != nil {
-		return atlas{}, content{}, err
+		return atlas{}, texts{}, err
 	}
-	parsed, err := contentParse(input.Content)
+	parsed, err := textsParse(input)
 	if err != nil {
-		return atlas{}, content{}, err
+		return atlas{}, texts{}, err
 	}
-	if err := sourcesCheck(exercises, parsed, sourcesAll()); err != nil {
-		return atlas{}, content{}, err
+	if err := sourcesCheck(exercises, parsed.english, sourcesAll()); err != nil {
+		return atlas{}, texts{}, err
 	}
 	graphs := make([]graph, sectionCount)
 	for which := range sectionCount {
@@ -67,6 +71,23 @@ func atlasBuild(input Input) (atlas, content, error) {
 	view := atlas{exercises: exercises, index: index, graphs: graphs, links: chainsBuild(exercises, index), done: done}
 	assert.That(len(view.graphs) == int(sectionCount), "every section has a graph")
 	return view, parsed, nil
+}
+
+func textsParse(input Input) (texts, error) {
+	english, err := contentParse(input.Content)
+	if err != nil {
+		return texts{}, err
+	}
+	polish, err := contentParse(input.ContentPolish)
+	if err != nil {
+		return texts{}, err
+	}
+	pairs, err := contentPaired(english, polish)
+	if err != nil {
+		return texts{}, err
+	}
+	assert.That(len(pairs) == len(english.keys), "every English text has its Polish counterpart")
+	return texts{english: english, polish: polish, pairs: pairs}, nil
 }
 
 func (which section) title() string {

@@ -1,9 +1,9 @@
 port module Main exposing (main)
 
-import Array
+import Array exposing (Array)
 import Browser
 import Browser.Events
-import Data exposing (Data, Edge, Exercise, NodeBox, Section)
+import Data exposing (Data, Edge, Entry, Exercise, NodeBox, Section)
 import Dict exposing (Dict)
 import Html exposing (Html, button, div, h1, h2, input, label, li, p, span, text, textarea, ul)
 import Html.Attributes exposing (checked, class, readonly, rows, style, type_, value)
@@ -13,9 +13,13 @@ import Render
 import Set exposing (Set)
 import Svg
 import Svg.Attributes as SvgA
+import Texts exposing (Language(..), Texts)
 
 
 port progressSave : String -> Cmd msg
+
+
+port languageSave : String -> Cmd msg
 
 
 port textCopy : String -> Cmd msg
@@ -33,6 +37,7 @@ type alias State =
     { data : Data
     , byId : Dict String Exercise
     , done : Set String
+    , language : Language
     , hovered : Maybe String
     , selected : Maybe String
     , revealed : Set String
@@ -48,6 +53,7 @@ type Msg
     | Close
     | Reveal String
     | DoneToggle String
+    | LanguageSet Language
     | ExportOpen
     | ExportClose
     | Copy
@@ -63,6 +69,7 @@ type alias Flags =
     { data : Data
     , saved : Maybe String
     , opening : String
+    , language : String
     }
 
 
@@ -83,67 +90,70 @@ init value =
             ( Failed (D.errorToString error), Cmd.none )
 
         Ok flags ->
-            let
-                byId =
-                    Dict.fromList (List.map (\item -> ( item.id, item )) flags.data.exercises)
+            ( Ready (stateNew flags), Cmd.none )
 
-                repository =
-                    flags.data.exercises |> List.filter .done |> List.map .id |> Set.fromList
 
-                done =
-                    case flags.saved of
-                        Just saved ->
-                            String.words saved |> List.filter (\id -> Dict.member id byId) |> Set.fromList
+stateNew : Flags -> State
+stateNew flags =
+    let
+        byId =
+            Dict.fromList (List.map (\item -> ( item.id, item )) flags.data.exercises)
 
-                        Nothing ->
-                            repository
+        done =
+            case flags.saved of
+                Just saved ->
+                    String.words saved |> List.filter (\id -> Dict.member id byId) |> Set.fromList
 
-                ( openId, revealAll ) =
-                    case String.split "/" (String.dropLeft 1 flags.opening) of
-                        [ id ] ->
-                            ( id, False )
+                Nothing ->
+                    repositoryDone flags.data
 
-                        [ id, "solution" ] ->
-                            ( id, True )
+        ( openId, revealAll ) =
+            case String.split "/" (String.dropLeft 1 flags.opening) of
+                [ id ] ->
+                    ( id, False )
 
-                        _ ->
-                            ( "", False )
+                [ id, "solution" ] ->
+                    ( id, True )
 
-                selected =
-                    Dict.get openId byId |> Maybe.map .id
+                _ ->
+                    ( "", False )
 
-                revealed =
-                    if revealAll then
-                        Dict.get openId byId
-                            |> Maybe.map .entries
-                            |> Maybe.withDefault []
-                            |> List.concatMap (\index -> [ String.fromInt index ++ ":hint", String.fromInt index ++ ":solution" ])
-                            |> Set.fromList
+        revealed =
+            if revealAll then
+                Dict.get openId byId
+                    |> Maybe.map .entries
+                    |> Maybe.withDefault []
+                    |> List.concatMap (\index -> [ String.fromInt index ++ ":hint", String.fromInt index ++ ":solution" ])
+                    |> Set.fromList
 
-                    else
-                        Set.empty
-            in
-            ( Ready
-                { data = flags.data
-                , byId = byId
-                , done = done
-                , hovered = Nothing
-                , selected = selected
-                , revealed = revealed
-                , exportOpen = False
-                , resetAsk = False
-                , copied = Nothing
-                }
-            , Cmd.none
-            )
+            else
+                Set.empty
+    in
+    { data = flags.data
+    , byId = byId
+    , done = done
+    , language = Texts.fromCode flags.language
+    , hovered = Nothing
+    , selected = Dict.get openId byId |> Maybe.map .id
+    , revealed = revealed
+    , exportOpen = False
+    , resetAsk = False
+    , copied = Nothing
+    }
+
+
+repositoryDone : Data -> Set String
+repositoryDone data =
+    data.exercises |> List.filter .done |> List.map .id |> Set.fromList
 
 
 flagsDecoder : D.Decoder Flags
 flagsDecoder =
-    D.map3 Flags
+    D.map4 Flags
         (D.field "data" Data.decoder)
         (D.field "saved" (D.nullable D.string))
         (D.field "opening" D.string)
+        (D.field "language" D.string)
 
 
 subscriptions : Model -> Sub Msg
@@ -198,6 +208,9 @@ updateState msg state =
             in
             ( { state | done = done }, progressSave (String.join " " (doneIds state.data done)) )
 
+        LanguageSet language ->
+            ( { state | language = language }, languageSave (Texts.toCode language) )
+
         ExportOpen ->
             ( { state | exportOpen = True, copied = Nothing }, Cmd.none )
 
@@ -219,7 +232,7 @@ updateState msg state =
         ResetConfirm ->
             let
                 repository =
-                    state.data.exercises |> List.filter .done |> List.map .id |> Set.fromList
+                    repositoryDone state.data
             in
             ( { state | done = repository, resetAsk = False }
             , progressSave (String.join " " (doneIds state.data repository))
@@ -251,6 +264,89 @@ exportText state =
             String.join "\n" ids ++ "\n"
 
 
+words : State -> Texts
+words state =
+    Texts.texts state.language
+
+
+inPolish : State -> Bool
+inPolish state =
+    state.language == Polish
+
+
+exerciseName : State -> Exercise -> String
+exerciseName state item =
+    if inPolish state then
+        item.namePl
+
+    else
+        item.name
+
+
+exerciseTitle : State -> Exercise -> String
+exerciseTitle state item =
+    if inPolish state then
+        item.titlePl
+
+    else
+        item.title
+
+
+exerciseMissing : State -> Exercise -> String
+exerciseMissing state item =
+    if inPolish state then
+        item.missingPl
+
+    else
+        item.missing
+
+
+exerciseLabels : State -> Exercise -> List String
+exerciseLabels state item =
+    if inPolish state then
+        item.labelsPl
+
+    else
+        item.labels
+
+
+entries : State -> Array Entry
+entries state =
+    if inPolish state then
+        state.data.entriesPl
+
+    else
+        state.data.entries
+
+
+sectionAt : State -> Int -> Maybe Section
+sectionAt state index =
+    state.data.sections |> List.drop index |> List.head
+
+
+sectionShort : State -> Int -> String
+sectionShort state index =
+    case sectionAt state index of
+        Just section ->
+            if inPolish state then
+                section.shortPl
+
+            else
+                section.short
+
+        Nothing ->
+            ""
+
+
+sectionTitle : State -> Section -> String
+sectionTitle state section =
+    if inPolish state then
+        section.titlePl
+
+    else
+        section.title
+
+
 view : Model -> Html Msg
 view model =
     case model of
@@ -260,31 +356,41 @@ view model =
         Ready state ->
             div [ class "min-h-screen bg-[#1c1c20] px-10 pt-8 pb-28 font-sans text-[#e4e4ee]" ]
                 (introView state
-                    :: List.indexedMap (sectionView state) state.data.sections
+                    :: List.map (sectionView state) state.data.sections
                     ++ [ toolbarView state, overlayView state, exportView state, resetView state ]
                 )
 
 
 introView : State -> Html Msg
 introView state =
+    let
+        t =
+            words state
+
+        stages =
+            if inPolish state then
+                state.data.stagesPl
+
+            else
+                state.data.stages
+    in
     div [ class "max-w-5xl" ]
-        [ h1 [ class "mb-3 text-3xl font-bold" ] [ text "Discrete mathematics: exercise map" ]
-        , p [ class "leading-relaxed" ]
-            [ text "Every exercise of the exercise set and the mock test is one box. A line joins an exercise to an exercise that builds on it: solve the upper one first. The small number in a box is its step in the overall practice order." ]
+        [ h1 [ class "mb-3 text-3xl font-bold" ] [ text t.title ]
+        , p [ class "leading-relaxed" ] [ text t.intro ]
         , ul [ class "my-3 list-disc space-y-1 pl-6 leading-relaxed" ]
-            [ li [] [ Html.b [] [ text "Hover" ], text " over a box to light up everything it builds on and everything that builds on it." ]
-            , li [] [ Html.b [] [ text "Click" ], text " a box to open the exercise. Its hint and solution stay hidden until you press their buttons." ]
-            , li [] [ Html.b [] [ text "Tick" ], text " the checkbox in a box when you have solved it. Your ticks are saved in this browser." ]
-            , li [] [ Html.b [] [ text "Export progress" ], text " copies the list of solved exercises, so you can give it to Claude to store it in the repository." ]
+            [ li [] [ Html.b [] [ text t.hover ], text t.hoverText ]
+            , li [] [ Html.b [] [ text t.click ], text t.clickText ]
+            , li [] [ Html.b [] [ text t.tick ], text t.tickText ]
+            , li [] [ Html.b [] [ text t.export ], text t.exportText ]
             ]
         , div [ class "my-4 flex flex-wrap gap-4 text-sm" ]
-            [ chip "bg-[#4c4f8c]" ("Lecture only: " ++ countAt 0 state.data.counts)
-            , chip "bg-[#2c6b5d]" ("Builds on exercises: " ++ countAt 1 state.data.counts)
-            , chip "bg-[#8a4a2a]" ("Needs more than the lectures: " ++ countAt 2 state.data.counts)
-            , chip "border-2 border-dashed border-[#8a8aa0]" "Exercise from another section to solve first"
+            [ chip "bg-[#4c4f8c]" (t.legendLecture ++ countAt 0 state.data.counts)
+            , chip "bg-[#2c6b5d]" (t.legendMixed ++ countAt 1 state.data.counts)
+            , chip "bg-[#8a4a2a]" (t.legendOutside ++ countAt 2 state.data.counts)
+            , chip "border-2 border-dashed border-[#8a8aa0]" t.legendExternal
             ]
-        , p [ class "mt-4" ] [ text "Order of the sections when you follow the steps:" ]
-        , ul [ class "my-2 list-disc space-y-1 pl-6" ] (List.map (\line -> li [] [ text line ]) state.data.stages)
+        , p [ class "mt-4" ] [ text t.order ]
+        , ul [ class "my-2 list-disc space-y-1 pl-6" ] (List.map (\line -> li [] [ text line ]) stages)
         ]
 
 
@@ -296,6 +402,11 @@ chip classes content =
 countAt : Int -> List Int -> String
 countAt index counts =
     counts |> List.drop index |> List.head |> Maybe.withDefault 0 |> String.fromInt
+
+
+countValue : Int -> List Int -> Int
+countValue index counts =
+    counts |> List.drop index |> List.head |> Maybe.withDefault 0
 
 
 focusSets : State -> Maybe ( Set String, Set String, String )
@@ -314,25 +425,19 @@ focusSets state =
         |> Maybe.map (\item -> ( Set.fromList (item.id :: item.up), Set.fromList (item.id :: item.down), item.id ))
 
 
-sectionView : State -> Int -> Section -> Html Msg
-sectionView state index section =
+sectionView : State -> Section -> Html Msg
+sectionView state section =
     let
         focus =
             focusSets state
+
+        t =
+            words state
     in
     div [ class "mt-12" ]
-        [ h2 [ class "mb-2 text-2xl font-bold text-[#b9bcff]" ] [ text section.title ]
+        [ h2 [ class "mb-2 text-2xl font-bold text-[#b9bcff]" ] [ text (sectionTitle state section) ]
         , p [ class "mb-3" ]
-            [ text
-                ("Lecture only: "
-                    ++ countAt 0 section.counts
-                    ++ ". Builds on exercises: "
-                    ++ countAt 1 section.counts
-                    ++ ". Needs more than the lectures: "
-                    ++ countAt 2 section.counts
-                    ++ "."
-                )
-            ]
+            [ text (t.countsLine (countValue 0 section.counts) (countValue 1 section.counts) (countValue 2 section.counts)) ]
         , div [ class "overflow-x-auto pb-2" ]
             [ div
                 [ class "relative rounded-xl bg-[#222227] bg-[radial-gradient(#3a3a44_1px,transparent_1px)] bg-[length:22px_22px]"
@@ -351,7 +456,7 @@ sectionView state index section =
         ]
 
 
-edgeView : Data -> Maybe ( Set String, Set String, String ) -> Array.Array NodeBox -> Edge -> Svg.Svg Msg
+edgeView : Data -> Maybe ( Set String, Set String, String ) -> Array NodeBox -> Edge -> Svg.Svg Msg
 edgeView data focus nodes edge =
     case ( Array.get edge.from nodes, Array.get edge.to nodes ) of
         ( Just from, Just to ) ->
@@ -473,10 +578,10 @@ nodeView state focus box =
 
                 name =
                     if box.external then
-                        sectionShort state item.section ++ " " ++ item.name
+                        sectionShort state item.section ++ " " ++ exerciseName state item
 
                     else
-                        item.name
+                        exerciseName state item
             in
             div
                 [ class ("absolute flex cursor-pointer select-none flex-col items-center justify-center gap-0.5 rounded-lg text-white transition-opacity " ++ kindClass ++ " " ++ focusClass ++ " " ++ doneClass)
@@ -509,40 +614,45 @@ nodeView state focus box =
                         ]
                         []
                 , Html.b [ class "text-sm" ] [ text name ]
-                , span [ class "px-2 text-center text-[11px]" ] [ text item.title ]
+                , span [ class "px-2 text-center text-[11px]" ] [ text (exerciseTitle state item) ]
                 ]
 
 
-sectionShort : State -> Int -> String
-sectionShort state index =
-    state.data.sections |> List.drop index |> List.head |> Maybe.map .short |> Maybe.withDefault ""
-
-
-sectionTitle : State -> Int -> String
-sectionTitle state index =
-    state.data.sections |> List.drop index |> List.head |> Maybe.map .title |> Maybe.withDefault ""
-
-
-kindLabel : Int -> String
-kindLabel kind =
-    case kind of
-        0 ->
-            "Lecture only"
-
-        1 ->
-            "Builds on exercises"
-
-        _ ->
-            "Needs more than the lectures"
+kindLabel : State -> Int -> String
+kindLabel state kind =
+    (words state).kinds |> List.drop kind |> List.head |> Maybe.withDefault ""
 
 
 toolbarView : State -> Html Msg
 toolbarView state =
+    let
+        t =
+            words state
+    in
     div [ class "fixed bottom-4 right-5 z-30 flex items-center gap-3 rounded-lg border border-[#4a4a58] bg-[#2a2a33] px-3 py-2 text-sm" ]
-        [ span [] [ text ("Done: " ++ String.fromInt (Set.size state.done) ++ " of " ++ String.fromInt (List.length state.data.exercises)) ]
-        , button [ class buttonClass, onClick ExportOpen ] [ text "Export progress" ]
-        , button [ class buttonClass, onClick ResetAsk ] [ text "Reset to repository" ]
+        [ span [] [ text (t.done (Set.size state.done) (List.length state.data.exercises)) ]
+        , button [ class buttonClass, onClick ExportOpen ] [ text t.export ]
+        , button [ class buttonClass, onClick ResetAsk ] [ text t.reset ]
+        , div [ class "flex overflow-hidden rounded-md border border-[#7477c4]" ]
+            [ languageButton state English "EN"
+            , languageButton state Polish "PL"
+            ]
         ]
+
+
+languageButton : State -> Language -> String -> Html Msg
+languageButton state language caption =
+    button
+        [ class
+            (if state.language == language then
+                "cursor-pointer bg-[#7477c4] px-2.5 py-1 font-bold text-white"
+
+             else
+                "cursor-pointer bg-[#2a2a33] px-2.5 py-1 text-[#c8c8d6] hover:bg-[#3a3a48]"
+            )
+        , onClick (LanguageSet language)
+        ]
+        [ text caption ]
 
 
 buttonClass : String
@@ -555,7 +665,7 @@ linkList state heading ids item =
     p [ class "my-1" ]
         (Html.b [] [ text (heading ++ ": ") ]
             :: (if List.isEmpty ids then
-                    [ text "nothing" ]
+                    [ text (words state).nothing ]
 
                 else
                     List.map (exerciseLink state item) ids
@@ -570,10 +680,10 @@ exerciseLink state current id =
             let
                 name =
                     if other.section == current.section then
-                        other.name
+                        exerciseName state other
 
                     else
-                        sectionShort state other.section ++ " " ++ other.name
+                        sectionShort state other.section ++ " " ++ exerciseName state other
             in
             button [ class "mr-3 cursor-pointer text-[#b9bcff] underline", onClick (Open id) ] [ text name ]
 
@@ -604,29 +714,39 @@ overlayView state =
                     , stopPropagationOn "click" (D.succeed ( Ignore, True ))
                     ]
                     (overlayHeader state item
-                        :: List.concat (List.map2 (entryView state) item.entries item.labels)
+                        :: List.concat (List.map2 (entryView state) item.entries (exerciseLabels state item))
                     )
                 ]
 
 
 overlayHeader : State -> Exercise -> Html Msg
 overlayHeader state item =
+    let
+        t =
+            words state
+
+        missing =
+            exerciseMissing state item
+
+        section =
+            sectionAt state item.section |> Maybe.map (sectionTitle state) |> Maybe.withDefault ""
+    in
     div [ class "mb-4 border-b border-[#4a4a58] pb-4" ]
         [ div [ class "flex items-start justify-between gap-4" ]
             [ div []
-                [ p [ class "text-xs text-[#a8a8b8]" ] [ text ("Step " ++ String.fromInt item.step ++ ", " ++ sectionTitle state item.section) ]
-                , h2 [ class "text-xl font-bold" ] [ text (item.name ++ ": " ++ item.title) ]
+                [ p [ class "text-xs text-[#a8a8b8]" ] [ text (t.step ++ String.fromInt item.step ++ ", " ++ section) ]
+                , h2 [ class "text-xl font-bold" ] [ text (exerciseName state item ++ ": " ++ exerciseTitle state item) ]
                 ]
-            , button [ class buttonClass, onClick Close ] [ text "Close" ]
+            , button [ class buttonClass, onClick Close ] [ text t.close ]
             ]
-        , p [ class "mt-2" ] [ Html.b [] [ text (kindLabel item.kind) ], text (". Lecture: " ++ item.lecture) ]
-        , linkList state "Solve first" item.needs item
-        , linkList state "Leads to" (leadsTo state item) item
-        , if item.missing == "" then
+        , p [ class "mt-2" ] [ Html.b [] [ text (kindLabel state item.kind) ], text (". " ++ t.lecture ++ item.lecture) ]
+        , linkList state t.solveFirst item.needs item
+        , linkList state t.leadsTo (leadsTo state item) item
+        , if missing == "" then
             text ""
 
           else
-            p [ class "my-1 text-[#ffb38a]" ] [ text ("Missing from the lectures: " ++ item.missing) ]
+            p [ class "my-1 text-[#ffb38a]" ] [ text (t.missing ++ missing) ]
         , label [ class "mt-2 inline-flex cursor-pointer items-center gap-2" ]
             [ input
                 [ type_ "checkbox"
@@ -635,19 +755,22 @@ overlayHeader state item =
                 , stopPropagationOn "click" (D.succeed ( DoneToggle item.id, True ))
                 ]
                 []
-            , text "Solved"
+            , text t.solved
             ]
         ]
 
 
 entryView : State -> Int -> String -> List (Html Msg)
 entryView state index heading =
-    case Array.get index state.data.entries of
+    case Array.get index (entries state) of
         Nothing ->
             []
 
         Just entry ->
             let
+                t =
+                    words state
+
                 hintKey =
                     String.fromInt index ++ ":hint"
 
@@ -664,31 +787,31 @@ entryView state index heading =
                     [ button [ class buttonClass, onClick (Reveal hintKey) ]
                         [ text
                             (if shown hintKey then
-                                "Hide hint"
+                                t.hideHint
 
                              else
-                                "Show hint"
+                                t.showHint
                             )
                         ]
                     , button [ class buttonClass, onClick (Reveal solutionKey) ]
                         [ text
                             (if shown solutionKey then
-                                "Hide solution"
+                                t.hideSolution
 
                              else
-                                "Show solution"
+                                t.showSolution
                             )
                         ]
                     ]
                 , if shown hintKey then
                     div [ class "mt-3 rounded-lg border border-[#7a6a2a] bg-[#2e2a1c] p-4" ]
-                        (p [ class "mb-1 text-sm font-bold text-[#f0d27a]" ] [ text "Hint" ] :: Render.blocks entry.hint)
+                        (p [ class "mb-1 text-sm font-bold text-[#f0d27a]" ] [ text t.hint ] :: Render.blocks entry.hint)
 
                   else
                     text ""
                 , if shown solutionKey then
                     div [ class "mt-3 rounded-lg border border-[#2f6f4f] bg-[#1c2e25] p-4" ]
-                        (p [ class "mb-1 text-sm font-bold text-[#8fe0b0]" ] [ text "Solution" ] :: Render.blocks entry.solution)
+                        (p [ class "mb-1 text-sm font-bold text-[#8fe0b0]" ] [ text t.solution ] :: Render.blocks entry.solution)
 
                   else
                     text ""
@@ -698,10 +821,14 @@ entryView state index heading =
 
 exportView : State -> Html Msg
 exportView state =
+    let
+        t =
+            words state
+    in
     if state.exportOpen then
         modal ExportClose
-            [ h2 [ class "mb-2 text-lg font-bold" ] [ text "Export progress" ]
-            , p [ class "mb-2 text-sm" ] [ text "Paste this text to Claude to store your progress in the repository." ]
+            [ h2 [ class "mb-2 text-lg font-bold" ] [ text t.exportTitle ]
+            , p [ class "mb-2 text-sm" ] [ text t.exportNote ]
             , textarea
                 [ readonly True
                 , rows 10
@@ -710,20 +837,20 @@ exportView state =
                 ]
                 []
             , div [ class "mt-3 flex items-center gap-3" ]
-                [ button [ class buttonClass, onClick Copy ] [ text "Copy to clipboard" ]
-                , button [ class buttonClass, onClick ExportClose ] [ text "Close" ]
+                [ button [ class buttonClass, onClick Copy ] [ text t.copy ]
+                , button [ class buttonClass, onClick ExportClose ] [ text t.close ]
                 , span [ class "text-sm" ]
                     [ text
                         (case state.copied of
                             Just True ->
-                                "Copied."
+                                t.copied
 
                             Just False ->
-                                "Copying was blocked: select the text and copy it."
+                                t.copyBlocked
 
                             Nothing ->
                                 if Set.isEmpty state.done then
-                                    "Nothing is marked as solved yet."
+                                    t.nothingSolved
 
                                 else
                                     ""
@@ -738,13 +865,17 @@ exportView state =
 
 resetView : State -> Html Msg
 resetView state =
+    let
+        t =
+            words state
+    in
     if state.resetAsk then
         modal ResetCancel
-            [ h2 [ class "mb-2 text-lg font-bold" ] [ text "Reset to repository" ]
-            , p [ class "mb-3 text-sm" ] [ text "Replace your ticks in this browser with the progress stored in the repository?" ]
+            [ h2 [ class "mb-2 text-lg font-bold" ] [ text t.reset ]
+            , p [ class "mb-3 text-sm" ] [ text t.resetQuestion ]
             , div [ class "flex gap-3" ]
-                [ button [ class buttonClass, onClick ResetConfirm ] [ text "Replace my ticks" ]
-                , button [ class buttonClass, onClick ResetCancel ] [ text "Keep my ticks" ]
+                [ button [ class buttonClass, onClick ResetConfirm ] [ text t.resetYes ]
+                , button [ class buttonClass, onClick ResetCancel ] [ text t.resetNo ]
                 ]
             ]
 

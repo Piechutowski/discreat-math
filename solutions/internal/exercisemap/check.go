@@ -102,6 +102,22 @@ func exerciseCheck(item exercise) error {
 	return nil
 }
 
+func textsCheck(id string, texts []string, limits []int) error {
+	assert.That(id != "", "texts are checked for an exercise")
+	assert.That(len(texts) == len(limits), "every text has its limit")
+	for index, text := range texts {
+		if utf8.RuneCountInString(text) > limits[index] {
+			return fmt.Errorf("exercise %s has %q, longer than %d characters", id, text, limits[index])
+		}
+		for _, dash := range dashesForbidden {
+			if strings.Contains(text, dash) {
+				return fmt.Errorf("exercise %s contains a dash in %q", id, text)
+			}
+		}
+	}
+	return nil
+}
+
 func exerciseNeedsCheck(item exercise, earlier map[string]int) error {
 	assert.That(item.id != "", "the exercise has an id before its needs are checked")
 	if len(item.needs) > needsMax {

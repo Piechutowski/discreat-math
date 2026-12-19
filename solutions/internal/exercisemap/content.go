@@ -3,6 +3,7 @@ package exercisemap
 import (
 	"fmt"
 	"strconv"
+	"strings"
 
 	"github.com/Piechutowski/discreat-math/solutions/internal/markup"
 	"github.com/Piechutowski/volt/assert"
@@ -16,8 +17,10 @@ type ContentFile struct {
 }
 
 type content struct {
-	keys    []string
-	entries map[string]markup.Exercise
+	keys     []string
+	entries  map[string]markup.Exercise
+	names    []string
+	fileKeys [][]string
 }
 
 func contentParse(files []ContentFile) (content, error) {
@@ -34,6 +37,7 @@ func contentParse(files []ContentFile) (content, error) {
 			return content{}, fmt.Errorf("%s: %w", file.Name, err)
 		}
 		occurrences := map[string]int{}
+		keys := []string{}
 		for _, chapter := range document.Chapters {
 			for _, item := range chapter.Exercises {
 				occurrences[item.Label]++
@@ -42,13 +46,40 @@ func contentParse(files []ContentFile) (content, error) {
 					key += "#" + strconv.Itoa(occurrences[item.Label])
 				}
 				assert.That(parsed.entries[key].Label == "", "a key names one exercise")
-				parsed.keys = append(parsed.keys, key)
+				keys = append(keys, key)
 				parsed.entries[key] = item
 			}
 		}
+		parsed.keys = append(parsed.keys, keys...)
+		parsed.names = append(parsed.names, file.Name)
+		parsed.fileKeys = append(parsed.fileKeys, keys)
 	}
 	assert.That(len(parsed.keys) == len(parsed.entries), "every key is kept once")
 	return parsed, nil
+}
+
+func contentPaired(english content, polish content) (map[string]string, error) {
+	assert.That(len(english.names) == len(english.fileKeys), "every English file has its keys")
+	assert.That(len(polish.names) == len(polish.fileKeys), "every Polish file has its keys")
+	if len(english.names) != len(polish.names) {
+		return nil, fmt.Errorf("%d English and %d Polish exercise files", len(english.names), len(polish.names))
+	}
+	pairs := map[string]string{}
+	for index, name := range english.names {
+		other := polish.names[index]
+		if strings.SplitN(name, "_", 2)[0] != strings.SplitN(other, "_", 2)[0] {
+			return nil, fmt.Errorf("the English file %s has no Polish counterpart, %s is in its place", name, other)
+		}
+		if len(english.fileKeys[index]) != len(polish.fileKeys[index]) {
+			return nil, fmt.Errorf("%s has %d exercises but %s has %d", name, len(english.fileKeys[index]),
+				other, len(polish.fileKeys[index]))
+		}
+		for position, key := range english.fileKeys[index] {
+			pairs[key] = polish.fileKeys[index][position]
+		}
+	}
+	assert.That(len(pairs) == len(english.keys), "every English exercise has a Polish counterpart")
+	return pairs, nil
 }
 
 func sourcesAll() map[string][]string {

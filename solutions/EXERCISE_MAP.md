@@ -6,7 +6,7 @@
 
 The page is assembled by a Go program from four inputs:
 
-* the exercise files in `content/en` and `mock/en`, in the format described in `MARKUP.md`;
+* the exercise files in `content/en`, `content/pl`, `mock/en` and `mock/pl`, in the format described in `MARKUP.md`. The Polish files must hold the same exercises in the same order as the English ones, because the page pairs them one by one;
 * `progress.txt` at the top of the repository, the list of solved exercises, one id per line;
 * the Elm program in `web/src`, compiled to `web/build/elm.js`;
 * the Tailwind style sheet, compiled from `web/style.css` to `web/build/style.css`.
@@ -30,11 +30,13 @@ cd web && tailwindcss -i style.css -o build/style.css --minify && cd ..
 Assemble the page and the list:
 
 ```bash
-go run ./cmd/exercisemap --content content/en --mock mock/en --progress ../progress.txt --script web/build/elm.js --style web/build/style.css --html ../exercise_map.html --markdown ../exercise_map.md
+go run ./cmd/exercisemap --content content --mock mock --progress ../progress.txt --script web/build/elm.js --style web/build/style.css --html ../exercise_map.html --markdown ../exercise_map.md
 ```
 
 ## Progress
 
 Ticks on the page are saved in the browser (`localStorage`, and a cookie when the page is served over the web). **Export progress** shows the ids of the solved exercises, one per line, and copies them. Pasting them into `progress.txt` and running the last command above stores them in the repository: the boxes then come ticked in the page, and ticked in `exercise_map.md`. **Reset to repository** in the page brings back the ticks stored in `progress.txt`.
+
+The **EN** and **PL** buttons at the bottom right switch the whole page, the exercises, hints and solutions included, between English and Polish. The choice is saved the same way as the ticks. The Polish box titles are in `internal/exercisemap/catalog_polish_titles.go`.
 
 A link such as `exercise_map.html#comb.p8` opens that exercise, and `exercise_map.html#comb.p8/solution` opens it with its hint and solution shown.

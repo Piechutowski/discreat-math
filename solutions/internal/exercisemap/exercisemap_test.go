@@ -73,10 +73,10 @@ func TestEveryGraphPlacesBoxesWithoutOverlapAndEdgesDownwards(t *testing.T) {
 	}
 }
 
-func contentFilesRead(t *testing.T) []ContentFile {
+func contentFilesRead(t *testing.T, language string) []ContentFile {
 	t.Helper()
 	files := []ContentFile{}
-	for _, folder := range []string{"../../content/en", "../../mock/en"} {
+	for _, folder := range []string{"../../content/" + language, "../../mock/" + language} {
 		paths, err := filepath.Glob(filepath.Join(folder, "*.txt"))
 		if err != nil || len(paths) == 0 {
 			t.Fatalf("%s holds no exercise files: %v", folder, err)
@@ -96,7 +96,41 @@ func contentFilesRead(t *testing.T) []ContentFile {
 
 func testInput(t *testing.T, progress string) Input {
 	t.Helper()
-	return Input{Progress: progress, Content: contentFilesRead(t), Script: "var Elm = {};", Style: "body {}"}
+	return Input{
+		Progress: progress, Content: contentFilesRead(t, "en"), ContentPolish: contentFilesRead(t, "pl"),
+		Script: "var Elm = {};", Style: "body {}",
+	}
+}
+
+func TestPolishFilesPairWithEnglishFilesExerciseByExercise(t *testing.T) {
+	english, err := contentParse(contentFilesRead(t, "en"))
+	if err != nil {
+		t.Fatalf("the English files do not parse: %v", err)
+	}
+	polish, err := contentParse(contentFilesRead(t, "pl"))
+	if err != nil {
+		t.Fatalf("the Polish files do not parse: %v", err)
+	}
+	pairs, err := contentPaired(english, polish)
+	if err != nil {
+		t.Fatalf("the files do not pair: %v", err)
+	}
+	if pairs["mock_test/Version 2, question 5"] != "mock_test/Wersja 2, zadanie 5" {
+		t.Fatalf("the last mock question pairs with %q", pairs["mock_test/Version 2, question 5"])
+	}
+	shorter := polish
+	shorter.fileKeys = append([][]string{}, polish.fileKeys...)
+	shorter.fileKeys[0] = shorter.fileKeys[0][1:]
+	if _, err := contentPaired(english, shorter); err == nil {
+		t.Fatalf("the pairing accepts a Polish file with an exercise missing")
+	}
+	socks, part := namesPolish.Replace("PH 6 socks"), namesPolish.Replace("Ex 1 a to d")
+	if socks != "Dir. 6 skarpetki" || part != "Zad. 1 a do d" {
+		t.Fatalf("Polish names are wrong: %q", namesPolish.Replace("PH 6 socks"))
+	}
+	if exercisesPolish(1) != "1 zadanie" || exercisesPolish(22) != "22 zadania" || exercisesPolish(12) != "12 zadań" {
+		t.Fatalf("Polish plurals are wrong")
+	}
 }
 
 func TestPagesNameEveryExerciseAndUseNoDash(t *testing.T) {
@@ -161,7 +195,7 @@ func TestEveryBoxHasItsTextAndEveryTextHasABox(t *testing.T) {
 	}
 	broken := sourcesAll()
 	broken["prop.1"] = []string{"01_propositional_calculus/Exercise 99"}
-	if err := sourcesCheck(view.exercises, parsed, broken); err == nil {
+	if err := sourcesCheck(view.exercises, parsed.english, broken); err == nil {
 		t.Fatalf("the check accepts a box that points to a missing exercise")
 	}
 }
