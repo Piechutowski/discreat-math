@@ -1,0 +1,280 @@
+= 4. Combinatorics and counting methods
+
+== The pigeonhole principle
+
++ Exercise 4
+Show that among any 11 natural numbers there are two whose units digits are equal.
+?
+The boxes (pigeonholes) are the possible units digits. How many of them are there?
+!
+There are 10 units digits (0 to 9) and 11 numbers. By the pigeonhole principle two numbers fall into the same box, that is, they have the same units digit.
+
++ Exercise \textcolor{red}{6}
+\textcolor{red}{Vera has 5 kinds of socks in her wardrobe: 10 white socks, 10 black socks, 10 yellow socks, 10 blue socks and 10 red socks.}
+- \textcolor{red}{a) How many socks must Vera take out of the wardrobe to be guaranteed one pair of socks of any colour?}
+- \textcolor{red}{b) How many socks must she take out to guarantee two socks of different colours?}
+- \textcolor{red}{c) How many socks must Vera take out to guarantee two pairs of different colours? For example WW and BB, or YY and RR, etc.}
+- \textcolor{red}{d) Two pairs of any colours, different or the same, e.g. WW and BB, or WW and WW, etc.}
+?
+In each part build the “worst case”: the largest set of socks that still does **not** satisfy the condition. The answer is its size plus 1.
+!
+- a) 5 socks in five different colours give no pair; the sixth one must repeat a colour. Answer: **6**.
+- b) One can take out 10 socks of the same colour; the eleventh one has a different colour. Answer: **11**.
+- c) Worst case: all 10 socks of one colour (many pairs, but all of one colour) and one sock of each of the four other colours, 14 in total. The fifteenth sock makes a pair in a second colour. Answer: **15**.
+- d) Worst case: 3 socks of one colour (one pair and one loose sock) and one sock of each of the other four colours, 7 in total, and this is still only one pair. The eighth sock gives a second pair. Answer: **8**.
+
+The results agree with the answer printed in the set: a) 6, b) 11, c) 15, d) 8.
+
++ Exercise 6
+35 crates with 4 different varieties of apples were delivered to a shop. Each crate contained apples of one variety only. Is there, in this delivery, a set of nine crates of apples of the same variety? (Hint: the pigeonhole principle.)
+?
+Generalised pigeonhole principle: if $n$ objects are placed in $k$ boxes, then some box holds at least $\lceil n/k \rceil$ objects.
+!
+**Yes.** If every variety had at most 8 crates, there would be at most $4 \cdot 8 = 32 < 35$ crates in total. So some variety has at least $\lceil 35/4 \rceil = 9$ crates.
+
++ Exercise \textcolor{red}{7 (Homework)}
+\textcolor{red}{Let $A$ be a subset of the set $\{1, 2, 3, \ldots, 149, 150\}$ consisting of 25 numbers. Show that there is a pair of 2-element subsets of $A$ having the same sum (for example, the pairs $\{3, 89\}$ and $\{41, 51\}$ have the same sum, namely 92).}
+?
+The objects are the two-element subsets of $A$, and the boxes are the possible sums. Count both.
+!
+There are $\binom{25}{2} = 300$ two-element subsets of $A$. The sum of two different numbers from $\{1, \ldots, 150\}$ lies between $1 + 2 = 3$ and $149 + 150 = 299$, so there are $297$ possible sums. Since $300 > 297$, two different subsets have the same sum. (Such subsets are even disjoint: if $\{a, b\}$ and $\{a, c\}$ had equal sums, then $b = c$.)
+
++ Exercise 8
+The set $\{1, 2, 3, \ldots, 100\}$ is given. Is it true that if we choose any 6 numbers from this range, then at least one of the pairs always gives a difference divisible by 5? Justify your answer.
+?
+$5 \mid a - b$ if and only if $a$ and $b$ leave the same remainder when divided by 5. The boxes are the remainders.
+!
+**Yes.** There are 5 remainders modulo 5 and 6 numbers, so two of them have the same remainder $r$: $a = 5s + r$, $b = 5t + r$. Then $a - b = 5(s - t)$.
+
++ Exercise \textcolor{red}{9}
+\textcolor{red}{Let $n_1, n_2, n_3$ be distinct positive integers. Show that at least one of the numbers $n_1, n_2, n_3, n_1 + n_2, n_2 + n_3$ or $n_1 + n_2 + n_3$ is divisible by 3.}
+?
+Take the partial sums $s_1 = n_1$, $s_2 = n_1 + n_2$, $s_3 = n_1 + n_2 + n_3$. If none of them is divisible by 3, their remainders lie in $\{1, 2\}$. Three numbers, two boxes. The difference of two partial sums is also on the list.
+!
+Consider $s_1 = n_1$, $s_2 = n_1 + n_2$, $s_3 = n_1 + n_2 + n_3$. If one of them is divisible by 3, we are done. Otherwise the three remainders belong to the two-element set $\{1, 2\}$, so two of them are equal: $s_i \equiv s_j \; (\text{mod } 3)$ for some $i < j$. Then $3 \mid s_j - s_i$, and the possible differences are:
+$$ s_2 - s_1 = n_2, \qquad s_3 - s_2 = n_3, \qquad s_3 - s_1 = n_2 + n_3. $$
+Each of them is on the list in the exercise. The set prints the same exercise a second time as Exercise 13, there with a hint.
+
++ Exercise 10
+Five integers are chosen at random from $\{1, 2, \ldots, 2023\}$. What is the probability that two of the chosen numbers give a difference divisible by 4? (Hint: the pigeonhole principle, and properties of the equivalence classes of congruence mod $n$.)
+?
+How many residue classes modulo 4 are there? How many numbers do we choose? An event that always happens has probability 1.
+!
+There are 4 remainders modulo 4 and 5 numbers. Two of them always belong to the same class, so their difference is divisible by 4. The probability is **1**.
+
++ Exercise \textcolor{purple}{8.1}
+\textcolor{purple}{Is there a graph with $n$ vertices in which every vertex has a different degree?}
+?
+The solution printed in the set speaks about simple graphs (no loops and no multiple edges). The degrees in a simple graph with $n$ vertices belong to $\{0, 1, \ldots, n-1\}$. Can the degrees $0$ and $n - 1$ occur at the same time?
+!
+**No**, when $n \ge 2$. As in the solution printed in the set, we express the exercise in the language of simple graphs. The degree of a vertex of a simple graph with $n$ vertices belongs to $\{0, 1, \ldots, n - 1\}$, so there are $n$ possible values. But the values $0$ and $n - 1$ cannot occur at the same time: a vertex of degree $n - 1$ is a neighbour of all the others, so nobody has degree 0. Hence at most $n - 1$ values are actually available, while there are $n$ vertices. By the pigeonhole principle two vertices have the same degree. The set gives the same reasoning (“Questions 8 and 8.1 are essentially the same”).
+
+Edge case: for $n = 1$ the only vertex has degree 0 and the condition holds trivially, because there are no two vertices to compare.
+
++ Exercise 8
+Prove that in a group of 2024 people at least 2 people have the same number of acquaintances (person A knows person B if and only if person B knows person A).
+?
+Translate it into a graph: people are vertices, acquaintances are edges. The reasoning of Exercise 8.1 applies.
+!
+People are the vertices of a simple graph, and acquaintances are the edges (the relation is symmetric and nobody is “an acquaintance of themselves”). The number of acquaintances is the degree of a vertex. As in Exercise 8.1: for $n = 2024$ the degrees lie in $\{0, \ldots, 2023\}$, but $0$ and $2023$ exclude each other, so 2024 people have at most 2023 values available. Two people have the same number of acquaintances. (Questions 8 and 8.1 are essentially the same, as the set notes.)
+
++ Exercise 9*
+The party acquaintance problem. How many people must be at a party to guarantee that 3 of them all know each other or 3 of them all do not know each other?
+?
+This is the Ramsey number $R(3, 3)$. Show that 6 people suffice (take one person and their 5 relations; the pigeonhole principle gives 3 of one kind), and that 5 people do not suffice (a counterexample on a pentagon).
+@rys 160 118
+w p0 80 105 c
+w p1 37.2 73.91 c
+w p2 53.55 23.59 c
+w p3 106.45 23.59 c
+w p4 122.8 73.91 c
+kh p0 p1 0
+kh p1 p2 0
+kh p2 p3 0
+kh p3 p4 0
+kh p4 p0 0
+k p0 p2 0
+k p0 p3 0
+k p1 p3 0
+k p1 p4 0
+k p2 p4 0
+@
+!
+**Answer: 6 people.**
+
+**6 suffice.** Take any person $X$. There are 5 others, and each of them either knows $X$ or does not. By the pigeonhole principle at least $\lceil 5/2 \rceil = 3$ people are in the same relation with $X$; say $A, B, C$ know $X$. If some pair among $A, B, C$ know each other, this pair together with $X$ forms a triple of acquaintances. If no pair knows each other, then $A, B, C$ are a triple of mutual strangers. The case “they do not know $X$” is symmetric.
+
+**5 do not suffice.** In the figure five people stand at the vertices of a pentagon; the thick sides mean acquaintance, and the thin diagonals mean its absence. Every triangle in $K_5$ has both a side and a diagonal of the pentagon, so there are neither three mutual acquaintances nor three mutual strangers.
+
++ Exercise \textcolor{navy}{10}
+\textcolor{navy}{With 82 crayons (in 9 colours?), can one always choose a set of 10 crayons of the same colour or of all different colours?}
+?
+Consider two cases by the number of colours that occur among the crayons: at least 10 colours, or at most 9.
+!
+We read “of all different colours” as 10 crayons of pairwise different colours.
+
+**Yes, always.** If at least 10 colours occur among the crayons, we take one crayon of each of 10 different colours. If there are at most 9 colours, then by the pigeonhole principle some colour has at least $\lceil 82/9 \rceil = 10$ crayons (because $9 \cdot 9 = 81 < 82$). In particular, with exactly 9 colours we always get 10 crayons of one colour.
+
++ Exercise \textcolor{navy}{11}
+\textcolor{navy}{Prove that in a set of 30 crayons in the colours red, green, blue and orange there must be at least 10 red, or 8 green, or 8 blue, or 7 orange crayons.}
+?
+Try to count what we get with an arrangement that “minimally fails” the condition: the largest number of crayons when none of the conditions holds.
+!
+Suppose that no condition holds: there are at most 9 red, at most 7 green, at most 7 blue and at most 6 orange crayons. Then there are at most $9 + 7 + 7 + 6 = 29 < 30$ crayons, a contradiction.
+
++ Exercise \textcolor{navy}{12}
+\textcolor{navy}{Socks again! A drawer holds four socks of each of the 7 colours of the rainbow (ROYGBIV). How many socks must we take out to be sure that we have taken four of the same colour?}
+?
+Worst case: three socks of each colour.
+!
+One can take out $7 \cdot 3 = 21$ socks without four of one colour. The next one (the 22nd) completes some colour to four. Answer: **22**.
+
++ Exercise 13
+Let $n_1$, $n_2$ and $n_3$ be distinct positive integers. Show that at least one of the numbers $n_1$, $n_2$, $n_3$, $n_1 + n_2$, $n_2 + n_3$ or $n_1 + n_2 + n_3$ is divisible by 3. __Hint__: using the function $f = \text{MOD } 3$, map the set $\{n_1, n_1 + n_2, n_1 + n_2 + n_3\}$ into $\Z_3$.
+?
+This is the same exercise as Exercise 9 above; the set prints it a second time, here with a hint. The function $f$ assigns to every partial sum its remainder modulo 3.
+!
+This repeats Exercise 9, where the full solution is. In short, following the hint: $f$ maps the partial sums $n_1$, $n_1 + n_2$, $n_1 + n_2 + n_3$ into $\Z_3 = \{0, 1, 2\}$. If one of them goes to 0, that sum is divisible by 3. Otherwise the three sums go to the two elements $1$ and $2$, so two of them have the same image, and their difference, that is $n_2$, $n_3$ or $n_2 + n_3$, is divisible by 3. Hence at least one of the listed numbers is divisible by 3.
+
++ Exercise \textcolor{navy}{13}
+\textcolor{navy}{The set $S = \{3, 4, 5, 6, 7, 8, 9, 10, 11, 12\}$ is given. Suppose 6 numbers are chosen from $S$. Must there be a pair among the chosen numbers whose sum is 15?}
+?
+Split $S$ into pairs of numbers that add up to 15. How many such pairs are there?
+!
+**Yes.** $S$ splits into 5 pairs with sum 15: $\{3, 12\}, \{4, 11\}, \{5, 10\}, \{6, 9\}, \{7, 8\}$. The six chosen numbers fall into five pairs, so two of them belong to the same pair and add up to 15.
+
++ Exercise \textcolor{navy}{15}
+\textcolor{navy}{At a certain university a group has 40 students. It is known that everyone in this group is in the age range 17 to 34 inclusive. You want to bet that the class contains at least $n$ students of the same age. What is the largest value of $n$ that guarantees winning the bet?}
+?
+Count the possible ages (including both ends of the range) and apply $\lceil n/k \rceil$. Check that no larger value can be guaranteed.
+!
+There are $34 - 17 + 1 = 18$ possible ages. So some age has at least $\lceil 40/18 \rceil = 3$ students. More cannot be guaranteed: the 40 students can be distributed so that 4 ages have 3 students each and 14 ages have 2 students each ($12 + 28 = 40$). Answer: $n = 3$.
+
++ Exercise \textcolor{navy}{16}
+\textcolor{navy}{Let $a_1, a_2, a_3, \ldots, a_n$ be a sequence of $n$ integers, none of which is divisible by $n$. Prove that there exist $a_i, a_k$ with $i \ne k$ such that $a_i - a_k$ is divisible by $n$.}
+?
+The remainders of division by $n$ belong to $\{0, 1, \ldots, n-1\}$, but the remainder 0 is excluded.
+!
+No number is divisible by $n$, so the remainders $a_1 \mod n, \ldots, a_n \mod n$ belong to $\{1, \ldots, n - 1\}$, that is, to $n - 1$ boxes. There are $n$ numbers, so two of them have the same remainder: $a_i \equiv a_k \; (\text{mod } n)$ for some $i \ne k$. Then $n \mid a_i - a_k$.
+
++ Exercise \textcolor{red}{12*}
+- \textcolor{red}{(a) Suppose $a_1, a_2, \ldots, a_n$ is a sequence of $n$ integers none of which is divisible by $n$. Show that at least one of the differences $a_i - a_j$ (for $i \ne j$) must be divisible by $n$.}
+- \textcolor{red}{(b) (VERY NICE) Show that every finite sequence $\{x_n\}$: $x_1, x_2, \ldots, x_n$ of $n$ integers has a consecutive subsequence $x_{i+1}, x_{i+2}, \ldots, x_j$ whose sum is divisible by $n$. (For instance, the sequence 3, 4, 17, 7, 16 has the consecutive subsequence 17, 7, 16 whose sum is divisible by 5.) The answer is a corollary of the answer from (a).}
+?
+The set gives this exercise in English, so the statement is quoted unchanged. (a) This is Exercise 16. (b) Consider the partial sums $s_k = x_1 + \cdots + x_k$. If one of them is divisible by $n$, we are done. If not, apply (a) to the sequence $s_1, \ldots, s_n$: the difference $s_j - s_i$ is the sum of a consecutive block.
+!
+- (a) As in Exercise 16: $n$ numbers have remainders in $n - 1$ nonzero classes, so two remainders are equal and the difference of these numbers is divisible by $n$.
+- (b) Let $s_k = x_1 + x_2 + \cdots + x_k$ for $k = 1, \ldots, n$.
+
+**Case 1:** some sum $s_k$ is divisible by $n$. Then the required subsequence is $x_1, \ldots, x_k$.
+
+**Case 2:** none of the $n$ numbers $s_1, \ldots, s_n$ is divisible by $n$. By part (a) there exist $i < j$ with $s_i \equiv s_j \; (\text{mod } n)$, and then
+$$ s_j - s_i = x_{i+1} + x_{i+2} + \cdots + x_j $$
+is divisible by $n$.
+
+Example: for 3, 4, 17, 7, 16 the partial sums are 3, 7, 24, 31, 47, with remainders modulo 5 equal to 3, 2, 4, 1, 2. The remainders of $s_2$ and $s_5$ are equal, so $x_3 + x_4 + x_5 = 17 + 7 + 16 = 40$ is divisible by 5.
+
+The set gives an answer to (a) and a proof of (b) with the same two cases; the solution above agrees with them.
+
+== Additional harder combinatorics exercises
+
++ Additional 1
+How many four-digit natural numbers are there in which no two of the digits 1, 3, 5, 7, 9 stand next to each other?
+?
+Write each number as a pattern of the letters $O$ (odd digit) and $E$ (even digit) with no two letters $O$ next to each other. Every position has 5 choices, except a first position of type $E$, where zero is forbidden (4 choices).
+!
+Patterns of length 4 with no two letters $O$ next to each other: $EEEE$, $OEEE$, $EOEE$, $EEOE$, $EEEO$, $OEOE$, $OEEO$, $EOEO$ (there are 8 of them). Positions 2 to 4 always have 5 digits to choose from. The first position has 4 digits if it is of type $E$ (no zero), or 5 if it is of type $O$.
+- Patterns starting with $E$: 5 patterns, each gives $4 \cdot 5^3 = 500$ numbers, 2500 in total.
+- Patterns starting with $O$: 3 patterns, each gives $5^4 = 625$ numbers, 1875 in total.
+
+Answer: $2500 + 1875 = 4375$.
+
++ Additional 2
+\textcolor{red}{How many (i) binary and (ii) ternary sequences of length 200 contain exactly 100 zeros in 7 runs? A run of zeros is a block of zeros that is not preceded by a zero and not followed by a zero.}
+?
+This repeats Exercise 9* of the part on partitions of a set and combinations with repetition: separately the distribution of the zeros into 7 nonempty runs, and separately the distribution of the nonzero symbols into 8 groups, of which the 6 middle ones are nonempty.
+!
+This is the same exercise as Exercise 9* in the part on partitions of a set and combinations with repetition, where the full solution is. Result: (i) $\binom{99}{6} \binom{101}{7}$, (ii) $\binom{99}{6} \binom{101}{7} \cdot 2^{100}$.
+
++ Additional 3
+\textcolor{red}{How many 10-digit natural numbers have digit sum equal to 6?}
+?
+$d_1 + \cdots + d_{10} = 6$ with $d_1 \ge 1$. The restriction $d_i \le 9$ holds automatically here. Substitute $d_1' = d_1 - 1$.
+!
+After the substitution $d_1' = d_1 - 1$: $d_1' + d_2 + \cdots + d_{10} = 5$ in nonnegative integers, $\binom{5 + 9}{9} = \binom{14}{9} = 2002$.
+
++ Additional 4
+A set $A$ has the property that by removing one or two elements from it one can form 190 different sets. How many elements does the set $A$ have?
+?
+Removing one element gives $n$ sets, removing two gives $\binom{n}{2}$ sets, all of them different. Solve $n + \binom{n}{2} = 190$.
+!
+$n + \frac{n(n-1)}{2} = \frac{n(n+1)}{2} = 190$, so $n(n+1) = 380 = 19 \cdot 20$. The set $A$ has **19** elements.
+
++ Additional 5
+\textcolor{red}{How many nine-digit numbers are there in which the sum of every three consecutive digits equals 10?}
+?
+Subtract the equations $d_i + d_{i+1} + d_{i+2} = 10$ and $d_{i+1} + d_{i+2} + d_{i+3} = 10$. The sequence of digits turns out to be periodic, so it is enough to count the triples $d_1, d_2, d_3$ with $d_1 \ge 1$.
+!
+Two consecutive equations give $d_{i+3} = d_i$, so the number has the form $d_1 d_2 d_3 d_1 d_2 d_3 d_1 d_2 d_3$ and it is enough to count the triples with $d_1 + d_2 + d_3 = 10$, $d_1 \ge 1$, $d_i \le 9$. The substitution $d_1' = d_1 - 1$ gives $d_1' + d_2 + d_3 = 9$: $\binom{11}{2} = 55$ solutions, from which the one with $d_1' = 9$ (that is, $d_1 = 10$) must be removed. Answer: **54**.
+
++ Additional 6
+\textcolor{red}{How many five-digit strings are there whose decimal notation consists of three different digits?}
+?
+Choose the set of three digits, and then count the strings of length 5 in which all three chosen digits occur (surjections) by the inclusion-exclusion principle.
+!
+The set of digits: $\binom{10}{3} = 120$. Strings of length 5 over these three digits in which each of them occurs: $3^5 - 3 \cdot 2^5 + 3 \cdot 1^5 = 243 - 96 + 3 = 150$. In total $120 \cdot 150 = 18\,000$.
+
++ Additional 7
+\textcolor{red}{How many five-digit natural numbers are there whose decimal notation consists of three different digits?}
+?
+Take the result of the previous exercise and remove the strings that start with zero. By symmetry every digit is the first digit of the same number of such strings.
+!
+The set of strings from the previous exercise does not change under any permutation of the digits, so each of the 10 digits stands at the start of $\frac{1}{10}$ of them. There are $1800$ strings starting with zero, and $18\,000 - 1800 = 16\,200$ numbers.
+
++ Additional 8
+An urn contains 27 balls of two colours. It is known that among any 13 balls taken from the urn there is at least one black ball, and among any 16 balls there is at least one white ball. How many white balls are in the urn?
+?
+This repeats the first Exercise 25 of this chapter (the urn with 27 balls).
+!
+This is the same exercise as the first Exercise 25 of this chapter, where the full reasoning is. There are at most 12 white balls and at most 15 black balls, 27 in total, so there are **12** white balls.
+
++ Additional 9
+Compute how many nine-digit even natural numbers there are in whose notation each of the digits 5 and 3 appears exactly 3 times.
+?
+The last digit is even, so the fives and the threes stand in the first 8 positions. Count all arrangements, and then subtract those with zero at the start.
+!
+In the first 8 positions we choose places for three fives and three threes: $\binom{8}{3} \binom{5}{3} = 560$. The two remaining positions among the first eight are filled with digits outside $\{3, 5\}$ (8 choices each), and the last position with an even digit (5 choices): $560 \cdot 8^2 \cdot 5 = 179\,200$ strings.
+
+Strings with zero at the start: positions 2 to 8 hold three fives, three threes and one other digit: $\binom{7}{3} \binom{4}{3} \cdot 8 \cdot 5 = 140 \cdot 40 = 5600$.
+
+Answer: $179\,200 - 5600 = 173\,600$.
+
++ Additional 10
+Compute how many six-digit numbers there are whose notation contains no zero, but contains two nines and one six, and whose digits add up to 30.
+?
+Two nines and a six give 24, so the three remaining digits (from 1 to 8, other than 6 and 9) add up to 6. List the possible multisets and count the permutations with repetition.
+!
+The remaining three digits have sum $30 - 18 - 6 = 6$ and are positive, so they form one of the multisets $\{4, 1, 1\}$, $\{3, 2, 1\}$, $\{2, 2, 2\}$ (none of them is 6 or 9).
+- $\{9, 9, 6, 4, 1, 1\}$: $\frac{6!}{2! \, 2!} = 180$,
+- $\{9, 9, 6, 3, 2, 1\}$: $\frac{6!}{2!} = 360$,
+- $\{9, 9, 6, 2, 2, 2\}$: $\frac{6!}{2! \, 3!} = 60$.
+
+**600** in total.
+
++ Additional 11
+\textcolor{red}{How many permutations of the set $\{a, A, b, B, c, C, d, D\}$ are there in which each lowercase letter stands before its uppercase letter (not necessarily next to it), e.g. acdDbBAC?}
+?
+For each of the four pairs (lowercase, uppercase) exactly half of the permutations have the lowercase letter first, and the conditions for different pairs are independent.
+!
+There are $8!$ permutations in total. Swapping the lowercase and the uppercase letter of one pair is a bijection that changes only the order within this pair, so for each pair exactly half of the permutations satisfy the condition. For four pairs: $\frac{8!}{2^4} = \frac{40\,320}{16} = 2520$.
+
+Another way: we choose the positions for the pair $a, A$ ($\binom{8}{2}$ ways, the order is forced), then for $b, B$, and so on: $\binom{8}{2} \binom{6}{2} \binom{4}{2} \binom{2}{2} = 28 \cdot 15 \cdot 6 \cdot 1 = 2520$.
+
++ Additional 12
+In how many ways can six numbered balls be placed in five numbered drawers so that every drawer contains at least one ball?
+?
+This is the number of surjections from a 6-element set onto a 5-element set. Use the inclusion-exclusion principle, or note that exactly one drawer has two balls.
+!
+With 6 balls and 5 nonempty drawers exactly one drawer has 2 balls and each of the others has one. The choice of the pair of balls that go together: $\binom{6}{2} = 15$; placing the 5 “blocks” (the pair and the 4 single balls) in the 5 drawers: $5! = 120$. In total $15 \cdot 120 = 1800$.
+
+Check with the inclusion-exclusion principle: $5^6 - 5 \cdot 4^6 + 10 \cdot 3^6 - 10 \cdot 2^6 + 5 \cdot 1^6 = 15\,625 - 20\,480 + 7290 - 640 + 5 = 1800$.

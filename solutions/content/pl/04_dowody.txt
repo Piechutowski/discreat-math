@@ -1,0 +1,274 @@
+= 4. Metody dowodzenia
+
+- Metoda bezpośrednia (wprost)
+- Metody niewprost: kontrapozycja, sprowadzenie do sprzeczności (__reductio ad absurdum__)
+- Indukcja matematyczna (zadania z zeszytu)
+
+Schemat indukcji matematycznej: (1) baza, czyli sprawdzenie tezy dla najmniejszego $n_0$; (2) krok indukcyjny, czyli dowód, że jeśli teza zachodzi dla $n$ (założenie indukcyjne), to zachodzi dla $n + 1$. Przy podzielności zwykle zapisujemy wyrażenie dla $n + 1$ jako (wielokrotność wyrażenia dla $n$) plus (coś oczywiście podzielnego).
+
+== 1. Udowodnij metodą indukcji matematycznej poniższe twierdzenia
+
++ Zadanie 1a
+Zadania z zeszytu
+?
+Ten punkt odsyła do zadań rozwiązywanych na zajęciach w zeszycie. Zestaw nie podaje tu żadnej treści.
+!
+Zestaw nie podaje tu zadania do rozwiązania. Przykłady dowodów indukcyjnych są w kolejnych punktach, od b) do r).
+
++ Zadanie 1b
+Liczba o formie $n^3 - n$ jest podzielna przez 3, dla wszystkich $n \in \N$.
+$$ n(n^2 - 1) = n(n - 1)(n + 1) = (n - 1)n(n + 1) $$
+?
+Rozwiń $(n+1)^3 - (n+1)$ i wydziel z niego $n^3 - n$. Reszta ma postać $3(\ldots)$. Rozkład podany w zestawie pokazuje, że $n^3 - n$ to iloczyn trzech kolejnych liczb.
+!
+**Baza:** $n = 0$: $0^3 - 0 = 0$, podzielne przez 3.
+
+**Krok:** zakładamy $3 \mid n^3 - n$. Wtedy
+$$ (n+1)^3 - (n+1) = n^3 + 3n^2 + 3n + 1 - n - 1 = (n^3 - n) + 3(n^2 + n). $$
+Pierwszy składnik dzieli się przez 3 z założenia, drugi jest wielokrotnością 3, więc suma dzieli się przez 3.
+
+Dowód bezpośredni, zgodny z rozkładem z zestawu: $n^3 - n = (n-1) n (n+1)$, a wśród trzech kolejnych liczb całkowitych jedna jest podzielna przez 3.
+
++ Zadanie 1c
+Liczba o formie $7^n - 1$ jest podzielna przez 6, dla wszystkich $n \in \N$.
+?
+Zapisz $7^{n+1} - 1 = 7(7^n - 1) + 6$.
+!
+**Baza:** $n = 0$: $7^0 - 1 = 0$.
+
+**Krok:** jeśli $6 \mid 7^n - 1$, to $7^{n+1} - 1 = 7 \cdot 7^n - 7 + 6 = 7(7^n - 1) + 6$, a oba składniki dzielą się przez 6.
+
++ Zadanie 1d
+Liczba o formie $2^{2n} - 1$ jest podzielna przez 3, dla wszystkich $n \in \N$.
+?
+$2^{2n} = 4^n$. Zapisz $4^{n+1} - 1 = 4(4^n - 1) + 3$.
+!
+**Baza:** $n = 0$: $2^0 - 1 = 0$.
+
+**Krok:** jeśli $3 \mid 4^n - 1$, to $2^{2(n+1)} - 1 = 4 \cdot 4^n - 1 = 4(4^n - 1) + 3$, a oba składniki dzielą się przez 3.
+
++ Zadanie 1e
+Liczba o formie $3^n + 7^n$ jest podzielna przez 10, dla wszystkich __nieparzystych__ $n \in \N$.
+?
+Indukcja po liczbach nieparzystych: baza $n = 1$, krok $n \to n + 2$. Zapisz $3^{n+2} + 7^{n+2} = 9 \cdot 3^n + 49 \cdot 7^n = 9(3^n + 7^n) + 40 \cdot 7^n$.
+!
+**Baza:** $n = 1$: $3 + 7 = 10$.
+
+**Krok** $n \to n + 2$: jeśli $10 \mid 3^n + 7^n$, to
+$$ 3^{n+2} + 7^{n+2} = 9 \cdot 3^n + 49 \cdot 7^n = 9(3^n + 7^n) + 40 \cdot 7^n, $$
+a oba składniki dzielą się przez 10. Ponieważ kolejne liczby nieparzyste różnią się o 2, teza zachodzi dla wszystkich nieparzystych $n$.
+
++ Zadanie 1f
+Liczba wszystkich podzbiorów zbioru $n$-elementowego wynosi $2^n$.
+?
+W kroku dołóż do zbioru nowy element $a$. Podzbiory nowego zbioru dzielą się na te bez $a$ i te z $a$; obu rodzajów jest tyle, ile podzbiorów starego zbioru.
+!
+**Baza:** $n = 0$: zbiór pusty ma jeden podzbiór ($\emptyset$), a $2^0 = 1$.
+
+**Krok:** niech $|A| = n$ i $A' = A \cup \{a\}$, $a \notin A$. Każdy podzbiór $X \subseteq A'$ albo nie zawiera $a$ (wtedy $X \subseteq A$, jest ich $2^n$ z założenia), albo zawiera $a$ (wtedy $X = Y \cup \{a\}$ dla jednoznacznego $Y \subseteq A$, też $2^n$ możliwości). Razem $2^n + 2^n = 2^{n+1}$.
+
++ Zadanie 1g
+Mając monety o nominałach 2 grosze i 5 groszy, można utworzyć dowolną sumę $n$ groszy, dla $n \ge 4$.
+?
+Możesz użyć indukcji z krokiem 2 (dwie bazy: 4 i 5, a potem dokładamy monetę 2 gr). Albo zwykła indukcja: jeśli w przedstawieniu $n$ jest piątka, zamień ją na trzy dwójki; jeśli nie ma, zamień dwie dwójki na piątkę.
+!
+**Sposób 1 (indukcja z krokiem 2).** Bazy: $4 = 2 + 2$ i $5 = 5$. Jeśli $n$ da się wypłacić, to $n + 2$ też: dokładamy monetę 2 gr. Każda liczba $n \ge 4$ powstaje z 4 lub z 5 przez dodawanie dwójek.
+
+**Sposób 2 (zwykła indukcja).** Baza $n = 4 = 2 + 2$. Załóżmy, że $n \ge 4$ jest wypłacone.
+- Jeśli użyto co najmniej jednej monety 5 gr, zastępujemy ją trzema monetami 2 gr: suma rośnie o 1.
+- Jeśli nie użyto piątki, to same dwójki dają $n \ge 4$, więc są co najmniej dwie. Zastępujemy dwie dwójki jedną piątką: suma rośnie o 1.
+
+W obu przypadkach otrzymujemy $n + 1$.
+
++ Zadanie 1h
+Mamy kolekcję $3^n$ identycznych złotych monet, oprócz jednej fałszywej (lżejszej) z ołowiu i pomalowanej na złoto. Mamy też wagę szalkową. Pokaż, że można znaleźć fałszywą monetę, dokonując $n$ pomiarów.
+?
+Podziel monety na trzy równe grupy po $3^{n-1}$. Jedno ważenie dwóch grup wskazuje grupę z fałszywą monetą (lżejsza szalka albo, przy równowadze, grupa odłożona). Dalej działa założenie indukcyjne.
+!
+W zestawie ten akapit nie ma litery. Stoi między punktami g) i i), więc oznaczamy go jako h).
+
+**Baza:** $n = 0$: jest $3^0 = 1$ moneta, to ona jest fałszywa, 0 ważeń. (Dla $n = 1$: kładziemy po jednej monecie na szalki; lżejsza jest fałszywa, a przy równowadze fałszywa jest trzecia.)
+
+**Krok:** mamy $3^{n+1}$ monet. Dzielimy je na trzy grupy $G_1, G_2, G_3$ po $3^n$ monet i kładziemy $G_1$ na jedną szalkę, a $G_2$ na drugą.
+- Jeśli jedna szalka jest lżejsza, fałszywa moneta jest w tej grupie.
+- Jeśli waga jest w równowadze, fałszywa moneta jest w $G_3$.
+
+Po jednym ważeniu zostaje grupa $3^n$ monet z jedną lżejszą, w której z założenia indukcyjnego znajdziemy fałszywą monetę w $n$ ważeniach. Razem $n + 1$ ważeń.
+
++ Zadanie 1i
+$\sum_{k=1}^{n} (2k - 1) = n^2$. Podobny przykład: $2 + 6 + 10 + \cdots + (4n - 2) = 2n^2$.
+?
+W kroku do sumy dla $n$ dodaj kolejny składnik $2(n+1) - 1$ i sprawdź, że wychodzi $(n+1)^2$. Wzór skróconego mnożenia: $(n+1)^2 = n^2 + 2n + 1$.
+!
+**Baza:** $n = 1$: $2 \cdot 1 - 1 = 1 = 1^2$.
+
+**Krok:**
+$$ \sum_{k=1}^{n+1} (2k - 1) = n^2 + 2(n+1) - 1 = n^2 + 2n + 1 = (n+1)^2. $$
+Podobny przykład: baza $2 = 2 \cdot 1^2$; krok $2n^2 + (4(n+1) - 2) = 2n^2 + 4n + 2 = 2(n+1)^2$.
+
++ Zadanie 1j
+$\sum_{k=1}^{n} k \cdot k! = (n+1)! - 1$
+?
+W kroku dodaj $(n+1) \cdot (n+1)!$ i wyłącz $(n+1)!$ przed nawias. Pamiętaj, że $(n+2) \cdot (n+1)! = (n+2)!$.
+!
+**Baza:** $n = 1$: $1 \cdot 1! = 1 = 2! - 1$.
+
+**Krok:**
+$$ \sum_{k=1}^{n+1} k \cdot k! = (n+1)! - 1 + (n+1)(n+1)! = (n+1)! \, (1 + n + 1) - 1 = (n+2)! - 1. $$
+
++ Zadanie 1k
+$2^n > 2n$ dla wszystkich $n > 2$.
+?
+Baza $n = 3$. W kroku: $2^{n+1} = 2 \cdot 2^n > 2 \cdot 2n = 4n$, a potem pokaż, że $4n \ge 2(n+1)$.
+!
+**Baza:** $n = 3$: $8 > 6$.
+
+**Krok:** jeśli $2^n > 2n$, to $2^{n+1} = 2 \cdot 2^n > 4n = 2n + 2n \ge 2n + 2 = 2(n+1)$, bo $2n \ge 2$.
+
+(Nierówność zachodzi też dla $n = 1$ i nie zachodzi dla $n = 2$, gdzie $4 = 4$.)
+
++ Zadanie 1l
+$2^n < n!$ dla wszystkich $n > 3$
+?
+Baza $n = 4$: $16 < 24$. W kroku: $2^{n+1} = 2 \cdot 2^n < 2 \cdot n!$, a $2 < n + 1$.
+!
+**Baza:** $n = 4$: $2^4 = 16 < 24 = 4!$.
+
+**Krok:** jeśli $2^n < n!$, to $2^{n+1} = 2 \cdot 2^n < 2 \cdot n! < (n+1) \cdot n! = (n+1)!$, bo $n + 1 > 2$.
+
++ Zadanie 1l
+$3^n > 2n + 1$ dla wszystkich $n > 1$
+?
+Baza $n = 2$. W kroku $3^{n+1} = 3 \cdot 3^n > 3(2n + 1) = 6n + 3$ i porównaj z $2(n+1) + 1 = 2n + 3$.
+!
+W zestawie litera l) występuje dwa razy. To jest drugi punkt l), stojący tam, gdzie powinien być punkt m).
+
+**Baza:** $n = 2$: $9 > 5$.
+
+**Krok:** jeśli $3^n > 2n + 1$, to $3^{n+1} = 3 \cdot 3^n > 6n + 3 > 2n + 3 = 2(n+1) + 1$, bo $4n > 0$.
+
++ Zadanie 1n
+Najmniejsza liczba ruchów wymagana do przestawienia __Wieży Hanoi__ złożonej z $n$ dysków wynosi $2^n - 1$.
+?
+Niech $h_n$ będzie najmniejszą liczbą ruchów. Największy dysk można przenieść tylko wtedy, gdy wszystkie pozostałe leżą na trzecim pręcie. Pokaż $h_n = 2 h_{n-1} + 1$ (oszacowanie z góry i z dołu), a potem indukcją $h_n = 2^n - 1$.
+!
+Niech $h_n$ oznacza najmniejszą liczbę ruchów dla $n$ dysków.
+
+**Ograniczenie z góry:** przenosimy $n - 1$ górnych dysków na pręt pomocniczy ($h_{n-1}$ ruchów), największy dysk na pręt docelowy (1 ruch), a potem $n - 1$ dysków na niego ($h_{n-1}$ ruchów). Zatem $h_n \le 2 h_{n-1} + 1$.
+
+**Ograniczenie z dołu:** największy dysk musi się ruszyć co najmniej raz. Przed jego pierwszym ruchem wszystkie mniejsze dyski muszą leżeć na jednym, trzecim pręcie, co wymaga co najmniej $h_{n-1}$ ruchów. Po jego ostatnim ruchu trzeba je przenieść na niego, znowu co najmniej $h_{n-1}$ ruchów. Zatem $h_n \ge 2 h_{n-1} + 1$.
+
+Stąd $h_1 = 1$ i $h_n = 2 h_{n-1} + 1$. **Indukcja:** $h_1 = 1 = 2^1 - 1$, a jeśli $h_n = 2^n - 1$, to $h_{n+1} = 2(2^n - 1) + 1 = 2^{n+1} - 1$.
+
++ Zadanie 1o
+$\sum_{k=1}^{n} (8k - 5) = 4n^2 - n$
+?
+W kroku dodaj $8(n+1) - 5 = 8n + 3$ i porównaj z rozwiniętym $4(n+1)^2 - (n+1)$.
+!
+**Baza:** $n = 1$: $8 - 5 = 3 = 4 - 1$.
+
+**Krok:** $4n^2 - n + 8(n+1) - 5 = 4n^2 + 7n + 3$, a $4(n+1)^2 - (n+1) = 4n^2 + 8n + 4 - n - 1 = 4n^2 + 7n + 3$. Obie strony są równe.
+
++ Zadanie 1p
+$\prod_{k=2}^{n} (1 - \frac{1}{k}) = \frac{1}{n}$
+?
+$1 - \frac{1}{k} = \frac{k-1}{k}$. W kroku pomnóż $\frac{1}{n}$ przez $\frac{n}{n+1}$. Bez indukcji: iloczyn jest teleskopowy.
+!
+Zestaw nie podaje zakresu $n$. Iloczyn ma czynniki dla $n \ge 2$, więc od tego zaczynamy. (Dla $n = 1$ iloczyn jest pusty, równy 1, i wzór też zachodzi.)
+
+**Baza:** $n = 2$: $1 - \frac{1}{2} = \frac{1}{2}$.
+
+**Krok:** $\frac{1}{n} \cdot (1 - \frac{1}{n+1}) = \frac{1}{n} \cdot \frac{n}{n+1} = \frac{1}{n+1}$.
+
+Bezpośrednio: $\frac{1}{2} \cdot \frac{2}{3} \cdot \frac{3}{4} \cdots \frac{n-1}{n} = \frac{1}{n}$, bo liczniki skracają się z mianownikami.
+
++ Zadanie 1r
+$\prod_{k=2}^{n} (1 - \frac{1}{k^2}) = \frac{n+1}{2n}$
+?
+$1 - \frac{1}{k^2} = \frac{(k-1)(k+1)}{k^2}$. W kroku: $\frac{n+1}{2n} \cdot \frac{n(n+2)}{(n+1)^2}$ i skróć.
+!
+Tak jak w punkcie p) zaczynamy od $n = 2$. (Dla $n = 1$ iloczyn jest pusty, a $\frac{1 + 1}{2 \cdot 1} = 1$, więc wzór też zachodzi.)
+
+**Baza:** $n = 2$: $1 - \frac{1}{4} = \frac{3}{4} = \frac{2 + 1}{2 \cdot 2}$.
+
+**Krok:**
+$$ \frac{n+1}{2n} \cdot (1 - \frac{1}{(n+1)^2}) = \frac{n+1}{2n} \cdot \frac{(n+1)^2 - 1}{(n+1)^2} = \frac{n+1}{2n} \cdot \frac{n(n+2)}{(n+1)^2} = \frac{n+2}{2(n+1)}. $$
+To jest teza dla $n + 1$.
+
+== 2. Udowodnij dowolną metodą
+
++ Zadanie 2a
+$\binom{n}{2} = \frac{n(n-1)}{2}$
+?
+Definicja $\binom{n}{k} = \frac{n!}{k! (n-k)!}$ i skrócenie silni. Albo kombinatorycznie: par uporządkowanych różnych elementów jest $n(n-1)$, a każda para nieuporządkowana odpowiada dwóm uporządkowanym.
+!
+Z definicji, dla $n \ge 2$:
+$$ \binom{n}{2} = \frac{n!}{2! \, (n-2)!} = \frac{n (n-1) \cdot (n-2)!}{2 \cdot (n-2)!} = \frac{n(n-1)}{2}. $$
+Kombinatorycznie: pierwszy element pary wybieramy na $n$ sposobów, drugi na $n - 1$, a każdy dwuelementowy podzbiór policzyliśmy dwa razy. (Dla $n = 0, 1$ obie strony są równe 0.)
+
++ Zadanie 2b
+$\sum_{k=0}^{n} \binom{n}{k} = 2^n$
+?
+Dwumian Newtona $(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^k b^{n-k}$ dla $a = b = 1$. Albo kombinatorycznie: policz podzbiory zbioru $n$-elementowego według ich liczności (zadanie 1f).
+!
+Z dwumianu Newtona dla $a = b = 1$:
+$$ 2^n = (1 + 1)^n = \sum_{k=0}^{n} \binom{n}{k} 1^k 1^{n-k} = \sum_{k=0}^{n} \binom{n}{k}. $$
+Kombinatorycznie: $\binom{n}{k}$ to liczba $k$-elementowych podzbiorów zbioru $n$-elementowego, więc suma po $k$ to liczba wszystkich podzbiorów, czyli $2^n$.
+
++ Zadanie 2c
+Jeśli $3n + 2$ jest liczbą parzystą, to $n$ też jest liczbą parzystą, dla wszystkich $n \in \Z$.
+?
+Dowód przez kontrapozycję: zamiast $p \to q$ dowodzimy $\neg q \to \neg p$, czyli „jeśli $n$ nieparzyste, to $3n + 2$ nieparzyste”. Zapisz $n = 2m + 1$.
+!
+Dowodzimy kontrapozycji. Niech $n$ będzie nieparzyste, $n = 2m + 1$, $m \in \Z$. Wtedy
+$$ 3n + 2 = 6m + 3 + 2 = 6m + 5 = 2(3m + 2) + 1, $$
+czyli $3n + 2$ jest nieparzyste. Na mocy prawa kontrapozycji $(p \to q) \equiv (\neg q \to \neg p)$ teza jest udowodniona.
+
++ Zadanie 2d
+Dla wszystkich $n \in \N$, liczba o formie $n^2 + 3n + 2$ nie jest liczbą pierwszą.
+?
+Rozłóż trójmian na czynniki. Liczba pierwsza nie jest iloczynem dwóch liczb większych od 1. Uważaj na najmniejsze $n$.
+!
+$n^2 + 3n + 2 = (n + 1)(n + 2)$. Dla $n \ge 1$ oba czynniki są co najmniej równe 2, więc liczba ma dzielnik $n + 1$ spełniający $1 < n + 1 < (n+1)(n+2)$ i nie jest pierwsza.
+
+Uwaga: dla $n = 0$ otrzymujemy $2$, a to jest liczba pierwsza. Twierdzenie jest więc prawdziwe przy $\N = \{1, 2, \ldots\}$; przy $\N = \{0, 1, 2, \ldots\}$ trzeba wyłączyć $n = 0$.
+
++ Zadanie 2e
+$\binom{n}{k} = \binom{n-1}{k} + \binom{n-1}{k-1}$
+?
+Rachunkowo: sprowadź prawą stronę do wspólnego mianownika $k! \, (n-k)!$. Kombinatorycznie: ustal jeden element zbioru i podziel $k$-elementowe podzbiory na te, które go zawierają, i te, które go nie zawierają.
+!
+**Dowód kombinatoryczny.** Niech $|A| = n$ i $a \in A$. Podzbiory $k$-elementowe, które nie zawierają $a$, to $k$-elementowe podzbiory zbioru $A \setminus \{a\}$: jest ich $\binom{n-1}{k}$. Podzbiory zawierające $a$ wyznacza wybór pozostałych $k - 1$ elementów z $A \setminus \{a\}$: jest ich $\binom{n-1}{k-1}$.
+
+**Dowód rachunkowy** (dla $1 \le k \le n - 1$):
+$$ \binom{n-1}{k} + \binom{n-1}{k-1} = \frac{(n-1)!}{k! \, (n-1-k)!} + \frac{(n-1)!}{(k-1)! \, (n-k)!} = \frac{(n-1)! \, ((n-k) + k)}{k! \, (n-k)!} = \frac{n!}{k! \, (n-k)!}. $$
+
++ \textcolor{red}{Zadanie 2f}
+\textcolor{red}{Udowodnij $A \setminus B = A \setminus (A \cap B)$ dla dowolnych zbiorów $A$ i $B$.}
+?
+Pokaż, że $x$ należy do lewej strony wtedy i tylko wtedy, gdy należy do prawej. Przetłumacz działania na spójniki: $x \in A \setminus B \iff x \in A \land x \notin B$, a $x \notin A \cap B \iff x \notin A \lor x \notin B$. Potem prawo rozdzielności.
+!
+Dla dowolnego $x$:
+$$ x \in A \setminus (A \cap B) \iff x \in A \land \neg(x \in A \land x \in B) \iff x \in A \land (x \notin A \lor x \notin B) $$
+$$ \iff (x \in A \land x \notin A) \lor (x \in A \land x \notin B) \iff x \in A \land x \notin B \iff x \in A \setminus B. $$
+Pierwszy człon alternatywy jest zawsze fałszywy, więc znika. Zbiory mają te same elementy, czyli są równe.
+
++ Zadanie 2g
+Udowodnij $(A \cap B) \cup (A \cap B^c) = A$ dla dowolnych zbiorów $A$ i $B$.
+?
+Rozdzielność: $(x \in A \land x \in B) \lor (x \in A \land x \notin B) \iff x \in A \land (x \in B \lor x \notin B)$, a nawias w drugim członie jest tautologią (prawo wyłączonego środka).
+!
+Dla dowolnego $x$:
+$$ x \in (A \cap B) \cup (A \cap B^c) \iff (x \in A \land x \in B) \lor (x \in A \land x \notin B) $$
+$$ \iff x \in A \land (x \in B \lor x \notin B) \iff x \in A. $$
+Wykorzystaliśmy rozdzielność koniunkcji względem alternatywy i prawo wyłączonego środka.
+
++ Zadanie 2h
+Udowodnij prawa de Morgana dla zbiorów: $(A \cup B)^c = A^c \cap B^c$ oraz $(A \cap B)^c = A^c \cup B^c$
+?
+Przejdź na elementy i użyj praw de Morgana z logiki: $\neg(p \lor q) \equiv \neg p \land \neg q$ oraz $\neg(p \land q) \equiv \neg p \lor \neg q$.
+!
+Dla dowolnego $x$ (dopełnienie względem ustalonego uniwersum):
+$$ x \in (A \cup B)^c \iff \neg(x \in A \lor x \in B) \iff x \notin A \land x \notin B \iff x \in A^c \cap B^c, $$
+$$ x \in (A \cap B)^c \iff \neg(x \in A \land x \in B) \iff x \notin A \lor x \notin B \iff x \in A^c \cup B^c. $$
+W środkowych krokach użyto praw de Morgana rachunku zdań.

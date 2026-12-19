@@ -1,0 +1,169 @@
+= 4. Kombinatoryka i metody zliczania
+
+=== Prawo iloczynu i reguła dodawania
+
+**Prawo iloczynu** (reguła mnożenia). Jeśli operacja składa się z $k$ kroków, przy czym krok $i$ można wykonać na $n_i$ sposobów bez względu na to, jak wykonano kroki poprzednie, to całą operację można wykonać na
+$$ n_1 \cdot n_2 \cdot \ldots \cdot n_k $$
+sposobów. Przykład: trzy rzuty monetą dają $2 \cdot 2 \cdot 2 = 2^3$ wyników, a 10-cyfrowych haseł z samych cyfr jest $10^{10}$.
+
+**Reguła dodawania.** Jeśli zliczane obiekty dzielą się na rozłączne przypadki, ich liczba jest sumą liczb obiektów w poszczególnych przypadkach: $|A \cup B| = |A| + |B|$, gdy $A \cap B = \emptyset$.
+
+=== Permutacje i wariacje
+
+**Permutacja.** Permutacją zwykłą (krótko permutacją) $n$ elementów nazywamy każde ich uporządkowanie. Liczba wszystkich permutacji $n$ elementów to
+$$ P(n) = n! = 1 \cdot 2 \cdot \ldots \cdot n, \qquad 0! = 1. $$
+Permutację elementów zbioru $S$ można też traktować jako bijekcję $\sigma: S \to S$.
+
+**Wariacja bez powtórzeń.** Każdą permutację $k \le n$ różnych elementów wybranych ze zbioru $n$ różnych elementów nazywamy $k$-elementową wariacją bez powtórzeń (krótko wariacją) z $n$ elementów. Zasób elementów maleje przy każdym kroku, więc
+$$ V(n, k) = n(n-1)(n-2) \cdots (n-k+1) = \frac{n!}{(n-k)!}. $$
+Dla $k = n$ mamy $V(n, n) = P(n)$. W niektórych podręcznikach używa się oznaczenia $P(n, k)$.
+
+**Wariacja z powtórzeniami.** Gdy elementy mogą się powtarzać (zasób elementów nie maleje), $k$-elementowych wariacji z powtórzeniami z $n$ elementów jest
+$$ n^k. $$
+
+**Liczba funkcji.** Funkcja przypisuje wartość każdemu argumentowi po kolei, więc dla zbiorów skończonych $A$ i $B$:
+- wszystkich funkcji $f: A \to B$ jest $|B|^{|A|}$ (wariacje z powtórzeniami),
+- funkcji różnowartościowych $f: A \to B$ jest $V(|B|, |A|)$ (wariacje bez powtórzeń), a gdy $|A| > |B|$, nie ma żadnej.
+
+**Elementy, które mają stać razem.** Elementy, które muszą sąsiadować w ustalonej kolejności, sklejamy w jeden element. Przykład: ustawień liter słowa KOMPUTER, w których K i O stoją obok siebie w tej kolejności, jest tyle, ile permutacji 7 symboli KO, M, P, U, T, E, R, czyli $7!$. Prawdopodobieństwo, że losowe ustawienie ma tę własność, to liczba ustawień sprzyjających przez liczbę wszystkich: $\frac{7!}{8!} = \frac{1}{8}$.
+
+**Ustawienia przy okrągłym stole.** Gdy ustawienia różniące się tylko obrotem uznajemy za takie same, każde ustawienie przy stole odpowiada $n$ ustawieniom w rzędzie, więc $n$ osób można posadzić na $\frac{n!}{n} = (n-1)!$ sposobów.
+
+=== Permutacje z powtórzeniami
+
+**Permutacje równoważne.** Zbiór $n$ różnych elementów dzielimy na $m$ rozłącznych podzbiorów o licznościach $n_1, n_2, \ldots, n_m \ge 0$, gdzie $n_1 + n_2 + \ldots + n_m = n$. Dwie permutacje nazywamy równoważnymi, jeśli różnią się tylko rozmieszczeniem elementów należących do tego samego podzbioru. Przykład: dla podzbiorów $\{1, 3\}$ i $\{2, 4\}$ permutacje 1324 i 3142 są równoważne, a 1324 i 1234 nie są.
+
+**Permutacja z powtórzeniami.** Zbiór wszystkich permutacji wzajemnie równoważnych nazywamy permutacją z powtórzeniami.
+
+**Twierdzenie.** Liczba wszystkich permutacji wzajemnie nierównoważnych jest równa
+$$ P(n, m) = \frac{n!}{n_1! \, n_2! \cdots n_m!}. $$
+Z każdej permutacji można otrzymać $n_1! \, n_2! \cdots n_m!$ permutacji z nią równoważnych, stąd $n_1! \, n_2! \cdots n_m! \cdot P(n, m) = n!$. To samo wyrażenie jest współczynnikiem wielomianowym.
+
+Przykład: słowo ABRAKADABRA (A pięć razy, B i R po dwa razy, K i D po razie) ma $\frac{11!}{5! \, 2! \, 2!} = 83\,160$ różnych permutacji.
+
+=== Kombinacje i symbol Newtona
+
+**Symbol Newtona** (współczynnik dwumianowy Newtona) to funkcja dwóch argumentów całkowitych nieujemnych $n$ i $k$, $0 \le k \le n$:
+$$ \binom{n}{k} = \frac{n!}{k! \, (n-k)!}. $$
+
+**Kombinacja.** Kombinacja $k$ elementów ze zbioru $n$-elementowego nie uwzględnia kolejności, a tylko zawartość: to $k$-elementowy podzbiór. Każdy taki podzbiór można uporządkować na $k!$ sposobów, więc $V(n, k) = k! \binom{n}{k}$ i liczba $k$-elementowych podzbiorów zbioru $n$-elementowego to
+$$ C(n, k) = \frac{V(n, k)}{k!} = \frac{n!}{k! \, (n-k)!} = \binom{n}{k}. $$
+
+**Funkcja charakterystyczna.** Podzbiorowi $X \subseteq A$ odpowiada funkcja, która elementowi $x \in A$ przypisuje 1, gdy $x \in X$, i 0, gdy $x \in A \setminus X$. Jej wartości zapisane po kolei dla elementów $A$ tworzą ciąg binarny długości $|A|$, np. dla $A = \{a_1, a_2, a_3, a_4\}$ i $X = \{a_2, a_3\}$ jest to 0110. Stąd:
+- $k$-elementowych podzbiorów zbioru $n$-elementowego jest tyle, ile $n$-bitowych ciągów binarnych z $k$ jedynkami, czyli $\binom{n}{k}$,
+- wszystkich podzbiorów zbioru $n$-elementowego jest $2^n$,
+- wzór na symbol Newtona to szczególny przypadek wzoru na permutacje nierównoważne: $n_1 = k$ jedynek i $n_2 = n - k$ zer.
+
+**Typowe zastosowania.**
+- Zespoły i komisje: zespołów 5-osobowych z 12 osób jest $\binom{12}{5}$.
+- Wybór z kilku grup naraz z prawem iloczynu: 3 kobiety z 12 i 2 mężczyzn z 8 to $\binom{12}{3} \binom{8}{2}$ zespołów.
+- Pary (partie w turnieju, uściski dłoni): $\binom{n}{2} = \frac{n(n-1)}{2}$.
+- Wielokąty o wierzchołkach wśród $n$ punktów okręgu: wielokąt wyznacza wybór co najmniej 3 punktów, więc jest ich $\sum_{k=3}^{n} \binom{n}{k} = 2^n - 1 - n - \binom{n}{2}$.
+- Najkrótsze drogi w kratce, $a$ kroków w prawo i $b$ w górę: słowo z $a$ liter P i $b$ liter G, czyli $\binom{a + b}{b}$ dróg.
+
+=== Własności symbolu Newtona
+
+**Wartości brzegowe.** $\binom{n}{0} = \binom{n}{n} = 1$, $\binom{n}{1} = n$, $\binom{n}{2} = \frac{n(n-1)}{2}$.
+
+**Symetria.**
+$$ \binom{n}{k} = \binom{n}{n-k} $$
+Liczba $k$-elementowych podzbiorów zbioru $n$-elementowego jest równa liczbie ich dopełnień, czyli podzbiorów $(n-k)$-elementowych.
+
+**Zasada Pascala** (formuła Pascala). Symbol Newtona spełnia zależność rekurencyjną (trójkąt Pascala), dla $1 \le k \le n - 1$:
+$$ \binom{n}{k} = \binom{n-1}{k} + \binom{n-1}{k-1}. $$
+Podzbiory $k$-elementowe dzielimy na te, które nie zawierają ustalonego elementu $x$, i te, które go zawierają.
+
+**Suma symboli Newtona.**
+$$ \sum_{k=0}^{n} \binom{n}{k} = 2^n $$
+Lewa strona zlicza podzbiory zbioru $n$-elementowego według ich liczności, prawa wszystkie podzbiory naraz. Dowód indukcyjny korzysta z zasady Pascala.
+
+**Liczba wystąpień elementów we wszystkich podzbiorach.**
+$$ \sum_{k=1}^{n} k \binom{n}{k} = n \, 2^{n-1} $$
+Lewa strona sumuje liczności wszystkich podzbiorów. Prawa: każdy z $n$ elementów należy do $2^{n-1}$ podzbiorów.
+
+=== Zestawienie wzorów
+
+Liczba sposobów wyboru $k$ elementów ze zbioru $n$-elementowego:
+
+| wybór | bez powtórzeń | z powtórzeniami |
+| kolejność ważna | wariacje $\frac{n!}{(n-k)!}$ | wariacje $n^k$ |
+| kolejność nieważna | kombinacje $\binom{n}{k}$ | kombinacje $\binom{n+k-1}{k}$ |
+| wszystkie elementy | permutacje $n!$ | permutacje $\frac{n!}{n_1! \cdots n_m!}$ |
+
+=== Zliczanie przez dopełnienie
+
+**Dopełnienie.** Jeśli $U$ jest dowolnym zbiorem niepustym (zbiorem uniwersalnym), $A \subseteq U$, a $|X|$ oznacza moc zbioru $X$, to
+$$ |A| = |U| - |A^c|. $$
+Metoda przydaje się, gdy warunek brzmi „co najmniej jeden”: dopełnieniem jest wtedy „żaden”. Przykład: dodatnich liczb 4-cyfrowych z co najmniej jedną cyfrą 2 lub 3 jest $9 \cdot 10^3 - 7 \cdot 8^3 = 5416$, bo liczb bez cyfr 2 i 3 jest $7 \cdot 8^3$.
+
+Przykład z blokiem: ustawień liter słowa WARSZAWA, w których litery W nie sąsiadują, jest $\frac{8!}{2! \, 3!} - \frac{7!}{3!} = 3360 - 840 = 2520$: od wszystkich ustawień odejmujemy te, w których WW tworzy jeden blok.
+
+=== Zasada włączeń i wyłączeń
+
+**Zasada włączeń i wyłączeń.** Liczność sumy zbiorów obliczamy w dwóch krokach. Włączenia: dodajemy liczności zbiorów. Wyłączenia: odejmujemy liczności przecięć, aby żaden element nie był liczony wielokrotnie.
+$$ |A \cup B| = |A| + |B| - |A \cap B| $$
+$$ |A \cup B \cup C| = |A| + |B| + |C| - |A \cap B| - |A \cap C| - |B \cap C| + |A \cap B \cap C| $$
+Ogólnie dodajemy liczności przecięć nieparzystej liczby zbiorów i odejmujemy liczności przecięć parzystej liczby zbiorów.
+
+**Podzielność.** W zbiorze $\{1, 2, \ldots, n\}$ jest $\lfloor n/d \rfloor$ liczb podzielnych przez $d$. Liczby podzielne przez 3 i przez 5 to liczby podzielne przez 15, więc w $\{1, 2, \ldots, 100\}$ liczb podzielnych przez 3 lub 5 jest $33 + 20 - 6 = 47$.
+
+**Funkcje „na”.** Funkcji ze zbioru $k$-elementowego na zbiór $n$-elementowy (każda wartość jest przyjęta) jest, z zasady włączeń i wyłączeń dla zbiorów „wartość $i$ nie jest przyjęta”,
+$$ \sum_{i=0}^{n} (-1)^i \binom{n}{i} (n-i)^k. $$
+Przykład: funkcji ze zbioru 6-elementowego na zbiór 5-elementowy jest $5^6 - 5 \cdot 4^6 + 10 \cdot 3^6 - 10 \cdot 2^6 + 5 = 1800$.
+
+=== Elementy niesąsiadujące
+
+**Metoda luk.** Aby ustawić $k$ elementów jednego rodzaju i $m$ elementów drugiego rodzaju tak, by żadne dwa elementy pierwszego rodzaju nie sąsiadowały, ustawiamy najpierw $m$ elementów drugiego rodzaju. Tworzą one $m + 1$ luk: przed pierwszym, między kolejnymi i za ostatnim. Elementy pierwszego rodzaju wstawiamy w różne luki, co daje
+$$ \binom{m+1}{k} $$
+układów, gdy elementów tego samego rodzaju nie rozróżniamy, oraz $m! \, k! \binom{m+1}{k}$, gdy wszystkie elementy są różne. Przykład: cztery jabłka i siedem gruszek w rzędzie bez sąsiednich jabłek: 7 gruszek tworzy 8 luk, więc układów jest $\binom{8}{4} = 70$.
+
+**Ciągi binarne bez sąsiednich jedynek.** Ciągów binarnych długości $n$ z $k$ jedynkami, z których żadne dwie nie stoją obok siebie, jest $\binom{n-k+1}{k}$, bo $n - k$ zer tworzy $n - k + 1$ luk.
+
+=== Kombinacje z powtórzeniami
+
+**Wielozbiór.** Wielozbiór to zbiór, w którym element może wystąpić wielokrotnie. Zapisujemy go w nawiasach kątowych, np. $\langle a, a, a, a, b, b, c \rangle$. Wielozbiór charakteryzują nie tylko jego elementy, ale też krotności ich wystąpień: $\langle a, a, b \rangle \ne \langle a, b \rangle$, choć $\{a, a, b\} = \{a, b\}$.
+
+**Kombinacja z powtórzeniami.** $k$-elementowa kombinacja z powtórzeniami z $n$ elementów to $k$-elementowy wielozbiór o elementach z $n$-elementowego zbioru (wybór $k$ obiektów z $n$ rodzajów). Ich liczba to
+$$ \binom{n + k - 1}{k} = \binom{n + k - 1}{n - 1}. $$
+
+**Model gwiazdek i kresek** (stars & bars). Wybrane obiekty to $k$ gwiazdek, a $n - 1$ kresek oddziela rodzaje. Dla $n = 5$ rodzajów ciastek i $k = 12$ ciastek zapis
+$$ * * * \mid * \mid * * * * * \mid \mid * * * $$
+oznacza wielozbiór $\langle 1, 1, 1, 2, 3, 3, 3, 3, 3, 5, 5, 5 \rangle$. Każdy ciąg $k$ gwiazdek i $n - 1$ kresek odpowiada dokładnie jednemu wielozbiorowi, więc wystarczy wybrać miejsca kresek spośród $n + k - 1$ pozycji. Tuzinów ciastek z 5 rodzajów jest $\binom{16}{4} = 1820$.
+
+**Równanie diofantyczne.** Liczba rozwiązań równania $x_1 + x_2 + \ldots + x_n = k$ w liczbach całkowitych nieujemnych to $\binom{n + k - 1}{n - 1}$: zmienna $x_i$ to liczba gwiazdek w $i$-tym przedziale między kreskami. Przykład: równanie $x_1 + x_2 + x_3 + x_4 = 10$ ma $\binom{13}{3} = 286$ rozwiązań.
+
+**Ograniczenia zmiennych.**
+- Dolne ograniczenie $x_i \ge c_i$: podstawienie $y_i = x_i - c_i \ge 0$ zmniejsza prawą stronę o $c_i$. Rozwiązań w liczbach dodatnich ($x_i \ge 1$) jest $\binom{k - 1}{n - 1}$.
+- Górne ograniczenie $x_i \le c$: dopełnienie albo zasada włączeń i wyłączeń dla zbiorów rozwiązań, w których $x_i \ge c + 1$.
+
+**Wersja symetryczna.** Rozdawanie $k$ identycznych przedmiotów $n$ rozróżnialnym odbiorcom (dzieciom, skrzynkom, pudełkom) to to samo zadanie: odbiorca $i$ dostaje $x_i$ przedmiotów. Gdy przedmioty są różne, każdy z nich wybiera odbiorcę niezależnie, co daje $n^k$ sposobów.
+
+=== Podziały zbioru
+
+**Podział zbioru.** Podział zbioru $n$-elementowego to rozbicie go na rozłączne niepuste podzbiory (bloki), których suma jest całym zbiorem. Podziałowi na bloki $A, B, C, \ldots$ odpowiada ciąg długości $n$ nad alfabetem $\{A, B, C, \ldots\}$: litera na pozycji $i$ mówi, do którego bloku należy element $i$. Np. ciąg AAAABBBCCD odpowiada podziałowi $\{\{1, 2, 3, 4\}, \{5, 6, 7\}, \{8, 9\}, \{10\}\}$.
+
+**Podział uporządkowany.** Gdy bloki są rozróżnialne (np. każdy zespół ma inny temat), podziałów zbioru $n$-elementowego na bloki o licznościach $n_1, n_2, \ldots, n_m$, gdzie $n_1 + n_2 + \ldots + n_m = n$, jest tyle, ile permutacji z powtórzeniami:
+$$ \frac{n!}{n_1! \, n_2! \cdots n_m!} = \binom{n}{n_1} \binom{n - n_1}{n_2} \cdots \binom{n_m}{n_m}. $$
+
+**Podział nieuporządkowany.** Gdy bloki tego samego rozmiaru są nierozróżnialne, wynik dzielimy dodatkowo przez liczbę permutacji bloków o równych rozmiarach. Dla $a$ bloków rozmiaru $n_1$, $b$ bloków rozmiaru $n_2$, $c$ bloków rozmiaru $n_3$ i tak dalej:
+$$ \frac{n!}{a! \, (n_1!)^a \; b! \, (n_2!)^b \; c! \, (n_3!)^c \cdots} $$
+Przykład: zbiór 10-elementowy na bloki o rozmiarach 4, 2, 2, 2 dzielimy na $\frac{10!}{4! \, 2! \, 2! \, 2! \cdot 3!} = 3150$ sposobów. Podział 19 studentów na 2 zespoły 5-osobowe i 3 zespoły 3-osobowe: z różnymi tematami $\frac{19!}{(5!)^2 (3!)^3}$, z jednym tematem $\frac{19!}{(5!)^2 (3!)^3 \, 2! \, 3!}$.
+
+**Podział na pary.** Zbiór $2n$-elementowy można podzielić na $n$ par na
+$$ \frac{(2n)!}{n! \, 2^n} = (2n-1)(2n-3) \cdots 3 \cdot 1 $$
+sposobów, np. 16 drużyn można zestawić w 8 par na $2\,027\,025$ sposobów.
+
+=== Zasada szufladkowa Dirichleta
+
+**Zasada szufladkowa Dirichleta.** Jeśli $m$ przedmiotów umieścimy w $n$ pudełkach (szufladach) i $m > n$, to do jakiegoś pudełka trafi więcej niż jeden przedmiot.
+
+**Wersja funkcyjna.** Dla dowolnych zbiorów skończonych $A$ i $B$ takich, że $|A| > |B|$, żadna funkcja $f: A \to B$ nie jest różnowartościowa.
+
+**Uogólniona zasada szufladkowa.** Niech $f: A \to B$, gdzie $A$ i $B$ są zbiorami skończonymi spełniającymi nierówność $|A| > n |B|$. Wówczas co najmniej dla jednego $b \in B$ jego przeciwobraz $f^{-1}[b]$ ma więcej niż $n$ elementów. Równoważnie: jeśli $m$ przedmiotów rozłożymy do $n$ szuflad, to w pewnej szufladzie jest co najmniej $\lceil m/n \rceil$ przedmiotów.
+
+**Jak stosować.**
+- Ustal, co jest przedmiotem, a co szufladą: kolory, miesiące urodzenia, reszty z dzielenia, możliwe sumy, stopnie wierzchołków.
+- Różnica $a - b$ dzieli się przez $d$ wtedy i tylko wtedy, gdy $a$ i $b$ dają tę samą resztę z dzielenia przez $d$. Szufladami są wtedy reszty $0, 1, \ldots, d - 1$.
+- Pytanie „ile trzeba wyciągnąć, aby mieć pewność” rozwiązuje najgorszy przypadek: największy układ, który jeszcze nie spełnia warunku, plus 1. Przykład: przy skarpetach w dwóch kolorach 3 skarpety dają pewną parę w jednym kolorze.
+- Sumy częściowe $s_j = x_1 + \ldots + x_j$: jeśli dwie z nich dają tę samą resztę z dzielenia przez $n$, to ich różnica, czyli suma spójnego fragmentu ciągu, dzieli się przez $n$.
+- Stopnie wierzchołków grafu prostego o $n$ wierzchołkach należą do $\{0, 1, \ldots, n - 1\}$, a stopnie 0 i $n - 1$ nie występują jednocześnie, więc $n$ wierzchołków trafia do $n - 1$ szuflad.

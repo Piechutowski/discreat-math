@@ -1,0 +1,166 @@
+= 5. Relacje
+
+=== Relacja binarna
+
+**Iloczyn kartezjański** $A \times B$ to zbiór wszystkich par uporządkowanych $(a, b)$, takich że $a \in A$ oraz $b \in B$. Dla $B = A$ piszemy $A^2$. W parze liczy się kolejność: dla $a \ne b$ mamy $\{a, b\} = \{b, a\}$, ale $(a, b) \ne (b, a)$.
+
+**Relacja binarna** między zbiorami $A$ i $B$ to dowolny podzbiór $R \subseteq A \times B$. Zamiast $(x, y) \in R$ piszemy $xRy$ i mówimy, że $x$ jest w relacji $R$ z $y$. Jeśli $R \subseteq A \times A$, relacja jest **określona na zbiorze** $A$.
+
+**Dziedzina i obraz** relacji $R \subseteq A \times B$:
+$$ D_L(R) = \{a \in A : \exists_{b \in B} \; aRb\}, \qquad D_R(R) = \{b \in B : \exists_{a \in A} \; aRb\}. $$
+
+**Obraz elementu** $x$ to zbiór jego następników $R[x] = \{y \in A : xRy\}$. **Relacja ograniczona** do zbioru $B \subseteq A$ to $R \cap (B \times B)$.
+
+**Relacje szczególne** na zbiorze $A$:
+- pusta $R = \emptyset$,
+- pełna $R = A \times A$,
+- tożsamościowa $I_A = \{(x, x) : x \in A\}$,
+- odwrotna do $R$: $R^{-1} = \{(b, a) : (a, b) \in R\}$.
+
+=== Reprezentacje relacji
+
+**Graf skierowany**: wierzchołkami są elementy zbioru $A$. Para $(a, b) \in R$ to strzałka od $a$ do $b$, a para $(a, a) \in R$ to pętla przy $a$.
+
+**Macierz binarna** $M_R$: elementy zbioru ustawiamy w ustalonej kolejności, a pole $a_{i, j}$ odpowiada parze $(i, j) \in A \times A$. Jeśli $(i, j) \in R$, to $a_{i, j} = 1$, w przeciwnym razie $a_{i, j} = 0$. Relacja na zbiorze $n$-elementowym to macierz $n \times n$ z zerami i jedynkami.
+
+Przykład: $R = \{(a, a), (a, b), (b, c), (c, d), (d, c), (d, b)\}$ na zbiorze $A = \{a, b, c, d\}$.
+@rys 220 110
+w a 40 85 w $a$
+w d 170 85 e $d$
+w b 40 20 w $b$
+w c 170 20 e $c$
+ps a 90
+s a b 0
+s b c 0
+s c d 12
+s d c 12
+s d b 0
+@
+
+| $M_R$ | $a$ | $b$ | $c$ | $d$ |
+| $a$ | 1 | 1 | 0 | 0 |
+| $b$ | 0 | 0 | 1 | 0 |
+| $c$ | 0 | 0 | 0 | 1 |
+| $d$ | 0 | 1 | 1 | 0 |
+
+=== Pięć podstawowych własności
+
+Relacja $R$ na zbiorze $A$ jest:
+- **zwrotna**, gdy $\forall x \in A \; ((x, x) \in R)$,
+- **przeciwzwrotna**, gdy $\forall a \in A \; ((a, a) \notin R)$,
+- **symetryczna**, gdy $\forall a, b \in A \; ((a, b) \in R \to (b, a) \in R)$,
+- **antysymetryczna**, gdy $\forall a, b \in A \; ((a, b) \in R \land (b, a) \in R \to a = b)$, czyli równoważnie $\forall a, b \in A \; ((a, b) \in R \land a \ne b \to (b, a) \notin R)$,
+- **przechodnia**, gdy $\forall a, b, c \in A \; ((a, b) \in R \land (b, c) \in R \to (a, c) \in R)$.
+
+Przykłady: $=$, $\le$ i $\ge$ są zwrotne; $\ne$, $<$ i $>$ są przeciwzwrotne; równoległość prostych jest symetryczna; $\le$ jest antysymetryczna; „jest częścią” i $>$ są przechodnie.
+
+=== Dalsze własności
+
+- **Seryjna**: $\forall a \in A \; \exists b \in A \; ((a, b) \in R)$, czyli każdy element ma następnik, jak w funkcji pełnej. Przykład: $(m, n) \in R : n = m + 1$ na $\N$.
+- **Euklidesowa**: $\forall a, b, c \in A \; [((a, b) \in R \land (a, c) \in R) \to (b, c) \in R]$, czyli dwa następniki tego samego elementu są ze sobą w relacji (w obie strony). Dla $c = b$: jeśli $aRb$, to $bRb$, więc każdy element, który ma poprzednika, ma pętlę. Przykłady: należenie do tej samej grupy, kongruencja modulo $n$.
+- **Uniwersalna** na zbiorze $B$: każde dwa elementy $B$ są w relacji, $\forall a, b \in B \; ((a, b) \in R)$, czyli $R$ ograniczona do $B$ jest pełna.
+- **Asymetryczna**: $\forall a, b \in A \; ((a, b) \in R \to (b, a) \notin R)$. Relacja jest asymetryczna wtedy i tylko wtedy, gdy jest przeciwzwrotna i antysymetryczna.
+
+=== Zależności między własnościami
+
+- Symetria, antysymetria, przechodniość i euklidesowość są implikacjami: gdy poprzednik nigdy nie zachodzi, warunek jest spełniony. Relacja pusta jest więc symetryczna, antysymetryczna, przechodnia i przeciwzwrotna. Na zbiorze pustym jest też zwrotna.
+- Na zbiorze niepustym relacja nie może być jednocześnie zwrotna i przeciwzwrotna. Może nie być ani zwrotna, ani przeciwzwrotna, np. $A = \{a, b\}$, $R = \{(a, a)\}$.
+- Symetria i antysymetria się nie wykluczają: relacja ma obie te własności wtedy i tylko wtedy, gdy $R \subseteq I_A$. Może nie mieć żadnej z nich, np. $R = \{(a, b), (b, a), (a, c)\}$ na $\{a, b, c\}$.
+- Relacja pełna $A \times A$ jest zwrotna, symetryczna i przechodnia, a antysymetryczna tylko dla $|A| \le 1$.
+- Aby obalić własność, wystarczy jeden kontrprzykład: konkretne pary, dla których warunek nie zachodzi.
+
+=== Własności w grafie i w macierzy
+
+- **Zwrotna**: w grafie pętla przy każdym wierzchołku, w macierzy same jedynki na przekątnej.
+- **Przeciwzwrotna**: w grafie żadnej pętli, w macierzy same zera na przekątnej.
+- **Symetryczna**: każda strzałka ma strzałkę powrotną, a macierz jest symetryczna względem przekątnej, $a_{i, j} = a_{j, i}$.
+- **Antysymetryczna**: między dwoma różnymi wierzchołkami jest najwyżej jedna strzałka, a dla $i \ne j$ najwyżej jedno z pól $a_{i, j}$, $a_{j, i}$ jest równe 1.
+- **Przechodnia**: po każdych dwóch strzałkach $a \to b \to c$ jest też strzałka $a \to c$, czyli z $a_{i, k} = a_{k, j} = 1$ wynika $a_{i, j} = 1$.
+- **Równoważności**: graf rozpada się na rozłączne grupy, w każdej są wszystkie strzałki i pętle; po ustawieniu elementów klasami obok siebie macierz ma bloki jedynek na przekątnej, a poza nimi zera.
+
+=== Liczba relacji na zbiorze n-elementowym
+
+Relację zliczamy jako macierz $n \times n$: na przekątnej jest $n$ pól, a poza nią $n^2 - n$ pól, które tworzą $\binom{n}{2} = \frac{n^2 - n}{2}$ par pól symetrycznych $\{(x, y), (y, x)\}$. Liczymy, które pola są wymuszone, a które wolne, i mnożymy liczby możliwości. Para pól poza przekątną ma bez ograniczeń 4 stany, przy symetrii 2 stany (oba pola 0 albo oba 1), a przy antysymetrii 3 stany (żadne, tylko $(x, y)$, tylko $(y, x)$).
+
+| relacje | przekątna | para pól | liczba relacji |
+| wszystkie | dowolna | 4 stany | $2^{n^2}$ |
+| zwrotne | jedynki | 4 stany | $2^{n^2 - n}$ |
+| przeciwzwrotne | zera | 4 stany | $2^{n^2 - n}$ |
+| symetryczne | dowolna | 2 stany | $2^n \cdot 2^{\binom{n}{2}} = 2^{\frac{n^2 + n}{2}}$ |
+| antysymetryczne | dowolna | 3 stany | $2^n \cdot 3^{\binom{n}{2}}$ |
+| asymetryczne | zera | 3 stany | $3^{\binom{n}{2}}$ |
+| równoważności | jedynki | według podziału | $B_n$ |
+
+=== Domknięcia
+
+**Domknięcie** relacji $R$ względem własności to najmniejsza relacja z tą własnością, która zawiera $R$.
+
+**Domknięcie przechodnie** $R^+$ to najmniejsza relacja przechodnia zawierająca $R$. Para $(a, c)$ należy do $R^+$ wtedy i tylko wtedy, gdy w grafie da się dojść z $a$ do $c$ co najmniej jedną strzałką, czyli gdy $(a, c) \in R$ albo istnieje ścieżka przez elementy $b_1, b_2, \ldots, b_n$, taka że $(a, b_1), (b_1, b_2), \ldots, (b_n, c) \in R$. Jeśli $x R^k y$ oznacza ścieżkę długości dokładnie $k$, to
+$$ R^+ = R \cup R^2 \cup R^3 \cup \cdots $$
+Metoda: dla każdych $(a, b), (b, c)$ dokładaj $(a, c)$, aż nic nowego nie przybywa. Jeśli $R$ jest przechodnia, to $R^+ = R$. Obraz $R^+[x] = \{y : x R^+ y\}$ to zbiór elementów osiągalnych z $x$.
+
+**Domknięcie zwrotne** to $R \cup I_A$, **domknięcie symetryczne** to $R \cup R^{-1}$, a **domknięcie równoważnościowe** (najmniejsza relacja równoważności zawierająca $R$) to $(R \cup R^{-1} \cup I_A)^+$.
+
+=== Relacja równoważności
+
+**Relacja równoważności** to relacja zwrotna, symetryczna i przechodnia. Często zapisujemy ją jako $a \sim b$. Przykłady: równoległość prostych w $\R^3$, urodziny tego samego dnia, $R = \{(1, 1), (2, 2), (3, 3), (2, 3), (3, 2)\}$ na $\{1, 2, 3\}$.
+
+**Relacja postaci** $f(a) = f(b)$: dla dowolnej funkcji $f$ relacja $a \sim b \iff f(a) = f(b)$ jest relacją równoważności, bo równość jest zwrotna, symetryczna i przechodnia. Jej klasy to zbiory elementów o tej samej wartości $f$. Przykład: „ta sama liczba elementów” $|A| = |B|$.
+
+=== Kongruencja modulo n
+
+**Podzielność**: $n \mid d$, gdy istnieje $k \in \Z$, takie że $kn = d$.
+
+**Kongruencja modulo** $n$ na zbiorze $\Z$: $a \equiv b \; (\text{mod } n)$, gdy $n \mid a - b$. Czytamy „$a$ przystaje do $b$ modulo $n$”: $a$ i $b$ różnią się o wielokrotność $n$. Przykłady: $5 \equiv 20 \; (\text{mod } 5)$, $7 \equiv 22 \; (\text{mod } 5)$, $-1 \equiv 4 \; (\text{mod } 5)$.
+
+Kongruencja jest relacją równoważności:
+- zwrotność: $n \mid a - a$, bo $0 \cdot n = 0$,
+- symetria: z $kn = a - b$ wynika $(-k)n = b - a$,
+- przechodniość: z $kn = a - b$ i $ln = b - c$ wynika $(k + l)n = a - c$.
+
+Dla $n \ge 1$ każdą liczbę całkowitą, także ujemną, zapisujemy jednoznacznie jako $a = qn + r$, gdzie $q \in \Z$ i $0 \le r < n$, np. $-4 = 3 \cdot (-2) + 2$. Klas jest dokładnie $n$:
+$$ [r]_{\equiv} = \{kn + r : k \in \Z\}, \qquad r = 0, 1, \ldots, n - 1. $$
+Dla $n = 5$: $[0]_{\equiv} = \{\ldots, -10, -5, 0, 5, 10, \ldots\}$, $[1]_{\equiv} = \{\ldots, -9, -4, 1, 6, 11, \ldots\}$, i tak dalej do $[4]_{\equiv}$.
+
+=== Klasy abstrakcji i przestrzeń ilorazowa
+
+**Klasa abstrakcji** elementu $a$ względem relacji równoważności $\sim$ na zbiorze $A$:
+$$ [a] = \{b \in A : b \sim a\}. $$
+- $a \in [a]$, więc żadna klasa nie jest pusta,
+- $[a] = [b]$ wtedy i tylko wtedy, gdy $a \sim b$,
+- dwie klasy są równe albo rozłączne, a ich suma to cały zbiór $A$.
+
+**Przestrzeń ilorazowa** $A/_{\sim}$ to zbiór wszystkich klas abstrakcji. Przykład dla kongruencji modulo 5: $\Z/_{\equiv} = \{[0]_{\equiv}, [1]_{\equiv}, [2]_{\equiv}, [3]_{\equiv}, [4]_{\equiv}\}$.
+
+**Indeks** relacji równoważności to liczba jej klas abstrakcji.
+
+=== Podział zbioru
+
+**Podział** (rozbicie, partycja) zbioru $X$ to rodzina $\{A_j\}_{j \in J}$ niepustych, parami rozłącznych zbiorów, których suma jest równa $X$.
+
+**Twierdzenie**: niech $X$ będzie zbiorem niepustym, a $\{A_j\}_{j \in J}$ jego podziałem. Relacja
+$$ \forall x, y \in X, \quad (x, y) \in R_A \leftrightarrow \exists j \in J : x \in A_j \land y \in A_j $$
+jest relacją równoważności, a jej klasy abstrakcji to dokładnie zbiory $A_j$. Odwrotnie, klasy abstrakcji każdej relacji równoważności tworzą podział. Relacje równoważności na $X$ odpowiadają więc wzajemnie jednoznacznie podziałom $X$, np. $\Z = [0]_{\equiv} \cup [1]_{\equiv}$ dla kongruencji modulo 2 (liczby parzyste i nieparzyste).
+
+**Liczba relacji równoważności** na zbiorze $n$-elementowym to liczba jego podziałów, czyli liczba Bella $B_n$. Podziały można liczyć według typu, czyli rozmiarów bloków; bloków tej samej wielkości nie rozróżniamy, więc dzielimy przez liczbę ich ustawień. Dla $n = 3$: typ $1 + 1 + 1$ daje 1 podział, typ $2 + 1$ daje $\binom{3}{2} = 3$, typ $3$ daje 1, razem $B_3 = 5$. Ogólnie
+$$ B_0 = 1, \qquad B_{n+1} = \sum_{k=0}^{n} \binom{n}{k} B_k, $$
+skąd $B_1 = 1$, $B_2 = 2$, $B_3 = 5$.
+
+=== Relacja indukowana przez język
+
+**Słowa**: $\Sigma$ to skończony niepusty alfabet, $\Sigma^*$ to zbiór wszystkich skończonych słów nad $\Sigma$ razem ze słowem pustym $\varepsilon$, a $uz$ to słowo $u$ z dopisanym na końcu słowem $z$. Język to dowolny zbiór $L \subseteq \Sigma^*$. Zapis $0^m$ oznacza $m$ zer, $0^*$ zbiór słów z samych zer (także $\varepsilon$), a $0^+$ zbiór niepustych słów z samych zer.
+
+**Relacja indukowana przez język** $L$:
+$$ (\forall u, v \in \Sigma^*) \; (u R_L v \iff ((\forall z \in \Sigma^*) \; (uz \in L \iff vz \in L))) $$
+Słowa są w relacji, gdy mają tę samą „przyszłość”, czyli zbiór końcówek $\{z : uz \in L\}$. To relacja postaci $f(u) = f(v)$, więc jest relacją równoważności. Jej **indeks** to liczba klas abstrakcji.
+
+Metoda wyznaczania klas:
+- grupuj przedrostki według tego, czego jeszcze brakuje do słowa z $L$,
+- słowa, których żadne przedłużenie nie należy do $L$, tworzą jedną klasę „martwą”,
+- słowo z $L$ i słowo spoza $L$ nigdy nie są w relacji (końcówka $z = \varepsilon$),
+- jeśli $u R_L v$, to $uw R_L vw$ dla każdego słowa $w$,
+- aby pokazać, że dwie klasy są różne, podaj jedną końcówkę $z$, dla której $uz \in L$, a $vz \notin L$.
+
+Przykład: niech $L$ będzie zbiorem słów nad $\{0, 1\}$, które kończą się na 1. Klasy są dwie: słowa kończące się na 1 oraz pozostałe słowa, razem z $\varepsilon$. Rozróżnia je końcówka $\varepsilon$, więc indeks wynosi 2.
+
+**Twierdzenie Myhilla-Nerode'a**: język $L$ jest regularny wtedy i tylko wtedy, gdy indeks $R_L$ jest skończony. Indeks jest wtedy równy liczbie stanów minimalnego deterministycznego automatu skończonego dla $L$ (razem ze stanem martwym, jeśli istnieje).

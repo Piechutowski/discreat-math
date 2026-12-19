@@ -1,0 +1,227 @@
+= 1. Elementy logiki (KRZ)
+
++ Zadanie 0
+Niech $s$ będzie ciągiem o długości 2 złożonym ze znaków $\{0, 1, 2\}$ i zdefiniujmy zdania $a, b, c, d$ w następujący sposób: $a$ = „pierwszy znak $s$ jest 0”, $b$ = „pierwszy znak $s$ jest 1”, $c$ = „drugi znak $s$ jest 1”, $d$ = „drugi znak $s$ jest 2”. Ustal zbiory $A_1$, $A_2$ oraz $A_3$, które kolejno zawierają ciągi spełniające warunki 1, 2 i 3.
+$$ (1)\;\; (a \lor b) \land (c \lor d), \qquad (2)\;\; \neg(a \lor b) \land (c \lor d), \qquad (3)\;\; (\neg a \lor b) \land (c \lor \neg d) $$
+?
+Wszystkich ciągów jest $3^2 = 9$. Każde zdanie atomowe mówi coś tylko o jednej pozycji, więc koniunkcja rozpada się na warunek dla pierwszego znaku i warunek dla drugiego znaku. Przetłumacz każdy nawias na zbiór dopuszczalnych cyfr na danej pozycji, a negację na dopełnienie tego zbioru w $\{0, 1, 2\}$.
+!
+Wypisujemy warunek osobno dla każdej pozycji.
+- (1) $a \lor b$: pierwszy znak należy do $\{0, 1\}$. $c \lor d$: drugi znak należy do $\{1, 2\}$. Zatem $A_1 = \{01, 02, 11, 12\}$.
+- (2) $\neg(a \lor b)$: pierwszy znak nie jest ani 0, ani 1, czyli jest równy 2. Drugi znak jak wyżej należy do $\{1, 2\}$. Zatem $A_2 = \{21, 22\}$.
+- (3) $\neg a \lor b$: pierwszy znak jest różny od 0 albo równy 1, czyli należy do $\{1, 2\}$. $c \lor \neg d$: drugi znak jest równy 1 albo różny od 2, czyli należy do $\{0, 1\}$. Zatem $A_3 = \{10, 11, 20, 21\}$.
+
++ Zadanie 1
+Zbadaj wartości poniższych formuł dla podanych wartościowań.
+- $(p \lor q) \to (p \land q)$ dla $v(p) = 1$, $v(q) = 0$,
+- $((p \lor q) \land \neg p) \to \neg q$ dla $v(p) = v(q) = 1$,
+- $(p \lor q) \to \neg(p \land q)$ dla $v(p) = v(q) = 0$,
+- $(p \to q) \equiv (\neg q \to \neg p)$ dla $v(p) = 0$, $v(q) = 1$.
+?
+Licz od najbardziej wewnętrznych nawiasów na zewnątrz. Zapamiętaj: $v(\alpha \to \beta) = 0$ tylko wtedy, gdy $v(\alpha) = 1$ i $v(\beta) = 0$. Równoważność ma wartość 1 dokładnie wtedy, gdy obie strony mają tę samą wartość.
+!
+- $v(p \lor q) = 1$, $v(p \land q) = 0$, więc $v((p \lor q) \to (p \land q)) = v(1 \to 0) = 0$.
+- $v(p \lor q) = 1$, $v(\neg p) = 0$, więc poprzednik ma wartość $1 \land 0 = 0$ i cała implikacja ma wartość $1$.
+- $v(p \lor q) = 0$, więc implikacja o fałszywym poprzedniku ma wartość $1$.
+- $v(p \to q) = v(0 \to 1) = 1$ oraz $v(\neg q \to \neg p) = v(0 \to 1) = 1$, więc równoważność ma wartość $1$.
+
+Wyniki kolejno: $0, 1, 1, 1$.
+
++ Zadanie 2
+Zbadaj wartości poniższych formuł dla wszystkich wartościowań. Czyli ustal i wskaż metodą tabelek prawdziwościowych, które z poniższych formuł KRZ są tautologiami, sprzecznościami, spełnialne.
+$$ (p \lor q) \to p, \qquad \textcolor{red}{p \to (p \land q)}, \qquad (p \to (p \land q)) \to (\neg p \lor (p \land q)) $$
+$$ \textcolor{red}{((p \to p) \to p) \equiv \neg p}, \qquad \textcolor{red}{(((p \to r) \land (q \to r)) \land (p \lor q)) \to r} $$
+?
+Tautologia ma wartość 1 w każdym wierszu tabelki, sprzeczność ma wartość 0 w każdym wierszu, formuła spełnialna ma wartość 1 w co najmniej jednym wierszu. Przy dwóch zmiennych tabelka ma 4 wiersze, przy trzech 8. Przyda się prawo $(\alpha \to \beta) \equiv (\neg\alpha \lor \beta)$ oraz to, że implikacja jest fałszywa tylko w przypadku $1 \to 0$.
+!
+**Pierwsze dwie formuły.**
+| $p$ | $q$ | $(p \lor q) \to p$ | $p \land q$ | $p \to (p \land q)$ |
+| 1 | 1 | 1 | 1 | 1 |
+| 1 | 0 | 1 | 0 | 0 |
+| 0 | 1 | 0 | 0 | 1 |
+| 0 | 0 | 1 | 0 | 1 |
+Obie formuły są spełnialne, ale nie są tautologiami: $(p \lor q) \to p$ jest fałszywa dla $v(p) = 0, v(q) = 1$, a $p \to (p \land q)$ dla $v(p) = 1, v(q) = 0$.
+
+**Trzecia formuła.** Oznaczmy $\alpha = p \to (p \land q)$ i $\beta = \neg p \lor (p \land q)$.
+| $p$ | $q$ | $p \land q$ | $\alpha$ | $\beta$ | $\alpha \to \beta$ |
+| 1 | 1 | 1 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 0 | 0 | 1 |
+| 0 | 1 | 0 | 1 | 1 | 1 |
+| 0 | 0 | 0 | 1 | 1 | 1 |
+Formuła jest tautologią. Wynika to też od razu z prawa $(\gamma \to \delta) \equiv (\neg \gamma \lor \delta)$, bo $\beta$ to dokładnie rozpisana implikacja $\alpha$.
+
+**Czwarta formuła.**
+| $p$ | $p \to p$ | $(p \to p) \to p$ | $\neg p$ | $((p \to p) \to p) \equiv \neg p$ |
+| 1 | 1 | 1 | 0 | 0 |
+| 0 | 1 | 0 | 1 | 0 |
+Formuła jest sprzecznością: $(p \to p) \to p$ ma zawsze wartość $p$, a $p \equiv \neg p$ jest zawsze fałszywe.
+
+**Piąta formuła** (dylemat konstrukcyjny). Oznaczmy $\gamma = ((p \to r) \land (q \to r)) \land (p \lor q)$.
+| $p$ | $q$ | $r$ | $p \to r$ | $q \to r$ | $p \lor q$ | $\gamma$ | $\gamma \to r$ |
+| 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| 1 | 1 | 0 | 0 | 0 | 1 | 0 | 1 |
+| 1 | 0 | 1 | 1 | 1 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 0 | 1 | 1 | 0 | 1 |
+| 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| 0 | 1 | 0 | 1 | 0 | 1 | 0 | 1 |
+| 0 | 0 | 1 | 1 | 1 | 0 | 0 | 1 |
+| 0 | 0 | 0 | 1 | 1 | 0 | 0 | 1 |
+Formuła jest tautologią.
+
+Podsumowanie: formuły 1 i 2 są spełnialne (nie są tautologiami ani sprzecznościami), formuły 3 i 5 są tautologiami, formuła 4 jest sprzecznością.
+
++ Zadanie 3
+Ustal i wskaż metodą tabelek prawdziwościowych relację logiczną pomiędzy poniższymi parami formuł $\alpha, \beta$ (czy są sprzeczne, przeciwieństwami, równoważne, czy pierwsza logicznie implikuje drugą lub na odwrót, czy żadna z tych relacji nie zachodzi).
+- \textcolor{red}{$\alpha: p \to q$, $\beta: \neg q \to \neg p$},
+- $\alpha: \neg(p \to (p \land q))$, $\beta: p \land (\neg p \lor \neg q)$,
+- \textcolor{red}{$\alpha: p \land q$, $\beta: \neg p \lor \neg q$},
+- \textcolor{red}{$\alpha: p \land q$, $\beta: p \lor q$},
+- $\alpha: p \land (p \to q)$, $\beta: p \land \neg q$.
+?
+Zrób wspólną tabelkę dla $\alpha$ i $\beta$ i porównaj kolumny.
+- Równoważne: w każdym wierszu ta sama wartość.
+- Sprzeczne: w każdym wierszu różne wartości, czyli $\alpha \equiv \neg\beta$.
+- Przeciwne (przeciwieństwa): nigdy nie są jednocześnie prawdziwe, ale bywają jednocześnie fałszywe.
+- $\alpha$ implikuje $\beta$: w każdym wierszu, w którym $\alpha$ ma wartość 1, także $\beta$ ma wartość 1.
+!
+**Para 1.**
+| $p$ | $q$ | $\alpha = p \to q$ | $\neg q$ | $\neg p$ | $\beta = \neg q \to \neg p$ |
+| 1 | 1 | 1 | 0 | 0 | 1 |
+| 1 | 0 | 0 | 1 | 0 | 0 |
+| 0 | 1 | 1 | 0 | 1 | 1 |
+| 0 | 0 | 1 | 1 | 1 | 1 |
+Kolumny są identyczne: formuły są **równoważne** (prawo kontrapozycji).
+
+**Para 2.**
+| $p$ | $q$ | $p \to (p \land q)$ | $\alpha$ | $\neg p \lor \neg q$ | $\beta$ |
+| 1 | 1 | 1 | 0 | 0 | 0 |
+| 1 | 0 | 0 | 1 | 1 | 1 |
+| 0 | 1 | 1 | 0 | 1 | 0 |
+| 0 | 0 | 1 | 0 | 1 | 0 |
+Kolumny są identyczne: formuły są **równoważne** (obie mówią $p \land \neg q$).
+
+**Para 3.**
+| $p$ | $q$ | $\alpha = p \land q$ | $\beta = \neg p \lor \neg q$ |
+| 1 | 1 | 1 | 0 |
+| 1 | 0 | 0 | 1 |
+| 0 | 1 | 0 | 1 |
+| 0 | 0 | 0 | 1 |
+W każdym wierszu wartości są różne: formuły są **sprzeczne** (prawo de Morgana: $\beta \equiv \neg\alpha$).
+
+**Para 4.**
+| $p$ | $q$ | $\alpha = p \land q$ | $\beta = p \lor q$ |
+| 1 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 1 |
+| 0 | 1 | 0 | 1 |
+| 0 | 0 | 0 | 0 |
+Jedyny wiersz z $\alpha = 1$ ma też $\beta = 1$, więc **$\alpha$ logicznie implikuje $\beta$**. Odwrotnie nie zachodzi (wiersz 2).
+
+**Para 5.**
+| $p$ | $q$ | $p \to q$ | $\alpha = p \land (p \to q)$ | $\beta = p \land \neg q$ |
+| 1 | 1 | 1 | 1 | 0 |
+| 1 | 0 | 0 | 0 | 1 |
+| 0 | 1 | 1 | 0 | 0 |
+| 0 | 0 | 1 | 0 | 0 |
+Formuły nigdy nie są jednocześnie prawdziwe, a w dwóch ostatnich wierszach są jednocześnie fałszywe: są **przeciwne** (przeciwieństwa), ale nie sprzeczne.
+
++ Zadanie 4
+Niech symbole $\alpha$ i $\beta$ oznaczają formuły zdaniowe KRZ. Które z poniższych zdań są prawdziwe? Uzasadnij swoją odpowiedź.
+- (i) Jeśli $\alpha \to \beta$ jest tautologią i $\alpha$ jest tautologią, to $\beta$ jest tautologią.
+- (ii) Jeśli $\alpha \to \beta$ jest spełnialna i $\alpha$ jest spełnialna, to $\beta$ jest spełnialna.
+- (iii) Jeśli $\alpha \to \beta$ jest tautologią i $\alpha$ jest spełnialna, to $\beta$ jest spełnialna.
+- (iv) Jeśli $\alpha \to \beta$ jest spełnialna i $\alpha$ jest tautologią, to $\beta$ jest spełnialna.
+- (v) Jeśli $\alpha \to \beta$ jest tautologią i $\beta$ jest spełnialna, to $\alpha$ jest spełnialna.
+?
+Pracuj na pojedynczym wartościowaniu $v$. Jeśli $v(\alpha) = 1$ i $v(\alpha \to \beta) = 1$, to $v(\beta) = 1$ (modus ponens w jednym wierszu tabelki). Gdy jakaś własność ma zachodzić tylko „w pewnym wierszu”, sprawdź, czy chodzi o ten sam wiersz. Kontrprzykłady buduj z formuł $p$, $q$, $p \land \neg p$.
+!
+- (i) **Prawda.** Weźmy dowolne $v$. Wtedy $v(\alpha) = 1$ i $v(\alpha \to \beta) = 1$, więc $v(\beta) = 1$. Skoro $v$ było dowolne, $\beta$ jest tautologią.
+- (ii) **Fałsz.** Niech $\alpha = p$, $\beta = q \land \neg q$. Wtedy $\alpha$ jest spełnialna, $\alpha \to \beta \equiv \neg p$ jest spełnialna (dla $v(p) = 0$), a $\beta$ jest sprzecznością. Problem polega na tym, że $\alpha$ i $\alpha \to \beta$ są prawdziwe w różnych wierszach.
+- (iii) **Prawda.** Istnieje $v$ z $v(\alpha) = 1$. Ponieważ $\alpha \to \beta$ jest tautologią, $v(\alpha \to \beta) = 1$, więc $v(\beta) = 1$.
+- (iv) **Prawda.** Istnieje $v$ z $v(\alpha \to \beta) = 1$. Ponieważ $\alpha$ jest tautologią, $v(\alpha) = 1$, więc $v(\beta) = 1$.
+- (v) **Fałsz.** Niech $\alpha = p \land \neg p$, $\beta = q$. Implikacja o zawsze fałszywym poprzedniku jest tautologią, $\beta$ jest spełnialna, a $\alpha$ nie jest.
+
++ Zadanie 5
+Ustal, czy następujące zbiory formuł KRZ są spójne.
+$$ \{p, p \to \neg p\}, \qquad \{p, p \to q, q\}, \qquad \{p \to r, q \to r, p \lor q, \neg r\} $$
+?
+Zbiór jest spójny (niesprzeczny), gdy istnieje jedno wartościowanie, przy którym **wszystkie** formuły zbioru są prawdziwe. Zacznij od formuł, które wymuszają wartość zmiennej (pojedyncza zmienna lub jej negacja), i sprawdź, czy reszta da się wtedy spełnić.
+!
+- $\{p, p \to \neg p\}$: musi być $v(p) = 1$, wtedy $v(p \to \neg p) = v(1 \to 0) = 0$. Zbiór **nie jest spójny**.
+- $\{p, p \to q, q\}$: wartościowanie $v(p) = v(q) = 1$ spełnia wszystkie trzy formuły. Zbiór **jest spójny**.
+- $\{p \to r, q \to r, p \lor q, \neg r\}$: z $\neg r$ mamy $v(r) = 0$. Wtedy $p \to r$ wymusza $v(p) = 0$, a $q \to r$ wymusza $v(q) = 0$, więc $v(p \lor q) = 0$. Zbiór **nie jest spójny**.
+
++ Zadanie 6
+Ustal, czy następujące wyrażenia są prawdziwe. (Podpowiedź: mówią one, że formuła KRZ po prawej stronie $\models$ logicznie wynika ze zbioru formuł po lewej stronie $\models$). Jeśli relacja wynikania logicznego nie zachodzi, wskaż kontrprzykład.
+$$ \{p \to q, \neg q\} \models \neg p, \qquad \{p \to r, q \to r, p \lor q\} \models r \land p $$
+$$ \{p \to q, q \to r\} \models p \to r, \qquad \{p \to q, \neg q, (\neg p \lor r) \to \neg r\} \models \neg r $$
+?
+$\Gamma \models \varphi$ znaczy: każde wartościowanie, które spełnia wszystkie formuły z $\Gamma$, spełnia też $\varphi$. Najszybciej szukać kontrprzykładu: załóż, że wniosek jest fałszywy, a przesłanki prawdziwe, i sprawdź, czy to możliwe. Znane schematy: modus tollens, sylogizm hipotetyczny.
+!
+- $\{p \to q, \neg q\} \models \neg p$: **prawda** (modus tollens). Gdyby $v(\neg p) = 0$, to $v(p) = 1$, a z $v(\neg q) = 1$ mamy $v(q) = 0$, więc $v(p \to q) = 0$, sprzeczność.
+- $\{p \to r, q \to r, p \lor q\} \models r \land p$: **fałsz**. Kontrprzykład: $v(p) = 0$, $v(q) = 1$, $v(r) = 1$. Przesłanki: $0 \to 1 = 1$, $1 \to 1 = 1$, $0 \lor 1 = 1$, a wniosek $v(r \land p) = 0$. (Wynika natomiast samo $r$.)
+- $\{p \to q, q \to r\} \models p \to r$: **prawda** (sylogizm hipotetyczny). Gdyby $v(p \to r) = 0$, to $v(p) = 1$, $v(r) = 0$. Z $p \to q$ dostajemy $v(q) = 1$, a wtedy $v(q \to r) = 0$, sprzeczność.
+- $\{p \to q, \neg q, (\neg p \lor r) \to \neg r\} \models \neg r$: **prawda**. Z pierwszych dwóch przesłanek $v(p) = 0$, więc $v(\neg p \lor r) = 1$ i trzecia przesłanka daje $v(\neg r) = 1$.
+
++ Zadanie 5.1
+Ustal, czy następujący zbiór zdań jest spójny. {Jeśli proces tworzenia kopii zapasowej zakończył się pomyślnie, to baza danych znajduje się w bezpiecznym stanie. Jeśli kontrole konserwacyjne zakończyły się pomyślnie, to baza danych znajduje się w bezpiecznym stanie. Proces tworzenia kopii zapasowej lub kontrole konserwacyjne zakończyły się pomyślnie. Baza danych nie znajduje się w bezpiecznym stanie.}
+?
+Najpierw sformalizuj: wybierz zmienne zdaniowe dla zdań prostych i zapisz cztery formuły. Porównaj otrzymany zbiór z trzecim zbiorem z zadania 5.
+!
+Oznaczmy: $k$ = „kopia zapasowa zakończyła się pomyślnie”, $s$ = „kontrole konserwacyjne zakończyły się pomyślnie”, $b$ = „baza danych jest w bezpiecznym stanie”. Zbiór ma postać
+$$ \{k \to b, \; s \to b, \; k \lor s, \; \neg b\}. $$
+Z $\neg b$ mamy $v(b) = 0$. Wtedy $k \to b$ wymusza $v(k) = 0$, a $s \to b$ wymusza $v(s) = 0$, co daje $v(k \lor s) = 0$. Żadne wartościowanie nie spełnia wszystkich zdań, więc zbiór **nie jest spójny**. To ten sam schemat co ostatni zbiór z zadania 5.
+
++ Zadanie 7
+Rozważmy następujący ciąg formuł KRZ dla $n \in \N$: $\alpha_0 = p$, $\alpha_{n+1} = (\alpha_n) \to p$. Dla jakich $n \in \N$ zdanie $\alpha_n$ jest tautologią?
+?
+Policz kilka pierwszych wyrazów i uprość je. Przydatne fakty: $\alpha \to \alpha$ jest tautologią, a implikacja o zawsze prawdziwym poprzedniku ma wartość następnika, czyli $v(1 \to p) = v(p)$. Potem udowodnij zauważoną prawidłowość indukcją.
+!
+Mamy $\alpha_0 = p$, $\alpha_1 = p \to p$, co jest tautologią. Dalej $\alpha_2 = (p \to p) \to p$; ponieważ $v(p \to p) = 1$, mamy $v(\alpha_2) = v(1 \to p) = v(p)$, czyli $\alpha_2 \equiv p$. Następnie $\alpha_3 = \alpha_2 \to p \equiv p \to p$, znowu tautologia.
+
+**Twierdzenie.** Dla parzystych $n$ zachodzi $\alpha_n \equiv p$, a dla nieparzystych $n$ formuła $\alpha_n$ jest tautologią.
+
+Dowód indukcyjny. Dla $n = 0$ mamy $\alpha_0 = p$. Jeśli $n$ jest parzyste i $\alpha_n \equiv p$, to $\alpha_{n+1} \equiv p \to p$, tautologia. Jeśli $n$ jest nieparzyste i $\alpha_n$ jest tautologią, to $v(\alpha_{n+1}) = v(1 \to p) = v(p)$, więc $\alpha_{n+1} \equiv p$.
+
+**Odpowiedź:** $\alpha_n$ jest tautologią dokładnie dla nieparzystych $n$.
+
++ Zadanie 8
+Jeśli $\{\alpha_1, \alpha_2, \ldots, \alpha_n\}$ jest spójnym zbiorem formuł KRZ, a $\{\alpha_1, \alpha_2, \ldots, \alpha_n, \neg\beta\}$ jest niespójnym zbiorem, to co możemy powiedzieć o formule $(\alpha_1 \land \alpha_2 \land \ldots \land \alpha_n) \to \beta$?
+?
+Niespójność zbioru $\Gamma \cup \{\neg\beta\}$ jest równoważna temu, że $\Gamma \models \beta$ (dowód nie wprost). Z kolei $\{\alpha_1, \ldots, \alpha_n\} \models \beta$ wtedy i tylko wtedy, gdy $(\alpha_1 \land \ldots \land \alpha_n) \to \beta$ jest tautologią (twierdzenie o dedukcji).
+!
+Weźmy dowolne wartościowanie $v$. Jeśli $v(\alpha_1 \land \ldots \land \alpha_n) = 0$, implikacja jest prawdziwa. Jeśli $v(\alpha_1 \land \ldots \land \alpha_n) = 1$, to $v$ spełnia wszystkie $\alpha_i$. Gdyby $v(\beta) = 0$, to $v(\neg\beta) = 1$ i $v$ spełniałoby cały zbiór $\{\alpha_1, \ldots, \alpha_n, \neg\beta\}$, wbrew jego niespójności. Zatem $v(\beta) = 1$ i implikacja znowu jest prawdziwa.
+
+**Odpowiedź:** $(\alpha_1 \land \ldots \land \alpha_n) \to \beta$ jest **tautologią**, czyli $\{\alpha_1, \ldots, \alpha_n\} \models \beta$. Spójność zbioru $\{\alpha_1, \ldots, \alpha_n\}$ dodatkowo gwarantuje, że nie jest to tautologia „pusta”: istnieje wartościowanie, w którym poprzednik jest prawdziwy, więc $\beta$ jest spełnialna.
+
++ Zadanie 9
+Czy istnieje taki nieskończony ciąg formuł $\alpha_1, \alpha_2, \alpha_3, \ldots$ KRZ, że wszystkie formuły $\alpha_i \to \alpha_{i+1}$ są tautologiami, zaś żadna z formuł $\alpha_{i+1} \to \alpha_i$ nie jest tautologią?
+?
+Potrzebny jest ciąg formuł coraz słabszych: każda następna wynika z poprzedniej, ale nie odwrotnie. Pomyśl o alternatywie, do której dokładamy kolejną nową zmienną. Zauważ też, że przy skończenie wielu zmiennych jest tylko skończenie wiele nierównoważnych formuł.
+!
+**Tak.** Niech $p_1, p_2, p_3, \ldots$ będą różnymi zmiennymi zdaniowymi i niech
+$$ \alpha_i = p_1 \lor p_2 \lor \ldots \lor p_i . $$
+- $\alpha_i \to \alpha_{i+1}$ jest tautologią, bo $\alpha_{i+1} = \alpha_i \lor p_{i+1}$, a $\gamma \to (\gamma \lor \delta)$ jest tautologią.
+- $\alpha_{i+1} \to \alpha_i$ nie jest tautologią: wartościowanie $v(p_{i+1}) = 1$, $v(p_1) = \ldots = v(p_i) = 0$ daje $v(\alpha_{i+1}) = 1$ i $v(\alpha_i) = 0$.
+
+Uwaga: nowe zmienne są konieczne. Formuł z $k$ zmiennymi jest z dokładnością do równoważności tylko $2^{2^k}$, więc ściśle słabnący ciąg w skończenie wielu zmiennych musiałby się kiedyś skończyć.
+
++ Zadanie 10*
+Niech $p^0$ oznacza $\neg p$ oraz niech $p^1$ oznacza $p$. Dla jakich ciągów $(i_1, \ldots, i_n) \in \{0, 1\}^n$ formuła KRZ
+$$ (\ldots((p^{i_1} \to p^{i_2}) \to p^{i_3}) \to \ldots) \to p^{i_n} $$
+jest tautologią?
+?
+Jest tylko jedna zmienna, więc wystarczy sprawdzić dwa wartościowania: $v(p) = 1$ i $v(p) = 0$. Oznacz przez $F_k$ wartość formuły zbudowanej z pierwszych $k$ literałów. Zauważ, że $F_k = 1$, gdy $k$-ty literał jest prawdziwy, a gdy jest fałszywy, to $F_k = \neg F_{k-1}$ (bo $(x \to 0) \equiv \neg x$). Patrz więc na końcowy blok fałszywych literałów.
+!
+Ustalmy wartościowanie i oznaczmy przez $l_k$ wartość literału $p^{i_k}$, a przez $F_k$ wartość formuły dla pierwszych $k$ literałów: $F_1 = l_1$, $F_k = (F_{k-1} \to l_k)$.
+- Jeśli $l_k = 1$, to $F_k = 1$.
+- Jeśli $l_k = 0$, to $F_k = \neg F_{k-1}$.
+
+Niech $t$ oznacza liczbę końcowych fałszywych literałów (długość maksymalnego bloku zer na końcu ciągu $l_1, \ldots, l_n$). Jeśli przed tym blokiem jest literał prawdziwy, to w nim $F = 1$, a potem wartość jest negowana $t$ razy. Jeśli wszystkie literały są fałszywe, to $F_1 = 0$ i negujemy $n - 1 = t - 1$ razy. W obu przypadkach
+$$ F_n = 1 \iff t \text{ jest parzyste}. $$
+Teraz dwa wartościowania:
+- $v(p) = 1$: literał $p^{i}$ jest prawdziwy dokładnie dla $i = 1$, więc $t$ to liczba końcowych zer w ciągu $(i_1, \ldots, i_n)$.
+- $v(p) = 0$: literał $p^{i}$ jest prawdziwy dokładnie dla $i = 0$, więc $t$ to liczba końcowych jedynek w tym ciągu.
+
+Jedna z tych liczb jest zawsze równa 0 (ciąg kończy się zerem albo jedynką), a druga to długość ostatniego bloku równych symboli.
+
+**Odpowiedź:** formuła jest tautologią wtedy i tylko wtedy, gdy ostatni maksymalny blok jednakowych symboli w ciągu $(i_1, \ldots, i_n)$ ma **parzystą długość**. Na przykład dla $n = 2$ tautologiami są $p \to p$ oraz $\neg p \to \neg p$ (ciągi $11$ i $00$), a $p \to \neg p$ i $\neg p \to p$ nie są. Dla $n = 1$ żaden ciąg nie daje tautologii.

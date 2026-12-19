@@ -1,0 +1,104 @@
+= 2. Elementy logiki (KRP)
+
+=== Język KRP
+Oprócz spójników i zmiennych zdaniowych KRZ język rachunku predykatów zawiera:
+- **zmienne nazwowe** (indywiduowe): $x, y, z, u, v, w, x_1, y_1, z_1, \ldots$,
+- **stałe nazwowe** (indywiduowe): $a, b, c, \ldots, 1, 2, 3, \ldots$, Warszawa, Sokrates, $\ldots$,
+- **predykaty** (symbole relacyjne): $P, Q, R, P_1, Q_1, R_1, \ldots$,
+- **symbole funkcyjne**: $f, g, h, \ldots$,
+- **kwantyfikatory**: $\forall$ (ogólny) i $\exists$ (egzystencjalny).
+
+$\forall x$ czytamy „dla każdego $x$”, a $\exists x$ czytamy „dla pewnego $x$”, „istnieje co najmniej jeden $x$”. Zmienne zdaniowe odnoszą się do zdań, a zmienne nazwowe do obiektów dziedziny.
+
+**Formuła atomowa** to predykat zastosowany do stałych, zmiennych lub wyrażeń funkcyjnych, np. $2 < 5$, $F(s)$, $L(p, m)$, $m = f(ch)$. Z formuł atomowych budujemy formuły złożone za pomocą spójników KRZ, np. $\neg(s(2, 3) = 7)$ albo $P(2) \land E(2)$. Można pisać $Fx$ lub $F(x)$ oraz $xRy$ lub $R(x, y)$, byle trzymać się jednej konwencji.
+
+=== Zbiór formuł KRP
+Zbiór formuł $\text{For}^*$ definiuje się tak jak zbiór $\text{For}$ w KRZ, traktując formuły atomowe tak jak zmienne zdaniowe, i dodając warunek:
+- (N) jeśli $\varphi \in \text{For}^*$ i $x$ jest zmienną nazwową, to $\forall x (\varphi), \exists x (\varphi) \in \text{For}^*$.
+
+Kwantyfikatory wiążą silniej niż spójniki: $\forall x P(x) \land p$ czytamy jako $(\forall x (P(x))) \land p$. Nawiasy wokół zasięgu pomijamy, gdy zasięgiem jest formuła atomowa: $\forall x P(x)$ zamiast $\forall x (P(x))$.
+
+=== Zasięg kwantyfikatora, zmienne wolne i związane
+**Zasięg kwantyfikatora** to formuła w nawiasach po kwantyfikatorze. Każde wystąpienie zmiennej $x$ w zasięgu kwantyfikatora $\forall x$ lub $\exists x$ jest **wystąpieniem związanym**.
+
+Zmienna $x$ jest **zmienną związaną** w formule $\varphi$, jeśli każde wystąpienie $x$ w $\varphi$ jest związane, bądź też gdy $x$ w $\varphi$ nie występuje. Zmienna, która nie jest związana, czyli choć raz występuje poza zasięgiem wiążącego ją kwantyfikatora, jest **zmienną wolną**.
+
+Przykład: w formule $\forall x S(x, y) \to \forall y (A(y) \to \exists z (R(x, y, z) \land \neg S(x, z)))$ wolne są $x$ i $y$, a $z$ jest związana.
+
+**Formuła otwarta** zawiera zmienne wolne. **Formuła zamknięta** (zdanie) ma wszystkie zmienne związane. Tylko formuła zamknięta ma ustaloną wartość logiczną w każdej interpretacji. Np. w $\N$ formuła $0 \le x$ nie ma wartości, a zdanie $\forall x (0 \le x)$ jest prawdziwe.
+
+=== Schematy tłumaczenia
+Zdania kategoryczne, dla predykatów $S$ (podmiot) i $P$ (orzecznik):
+| Rodzaj | Zdanie | Schemat |
+| ogólno-twierdzące | Każde $S$ jest $P$. | $\forall x (S(x) \to P(x))$ |
+| szczegółowo-twierdzące | Niektóre $S$ są $P$. | $\exists x (S(x) \land P(x))$ |
+| ogólno-przeczące | Żadne $S$ nie jest $P$. | $\forall x (S(x) \to \neg P(x))$ |
+| szczegółowo-przeczące | Niektóre $S$ nie są $P$. | $\exists x (S(x) \land \neg P(x))$ |
+W schematach zdań ogólnych występuje implikacja, a w schematach zdań szczegółowych koniunkcja.
+
+Przykłady: „Każdy kogoś kocha” to $\forall x \exists y K(x, y)$. „Nikt nikogo nie kocha” to $\forall x \forall y \neg K(x, y)$, równoważnie $\neg \exists x \exists y K(x, y)$. „Nie istnieje największa liczba” to $\neg \exists x \forall y (y < x)$.
+
+**Kolejność kwantyfikatorów** ma znaczenie: w $\forall x \exists y$ wartość $y$ można dobrać osobno do każdego $x$, a w $\exists y \forall x$ jedno $y$ musi być wspólne dla wszystkich $x$.
+
+**Kwantyfikatory ograniczone**:
+$$ \forall_{x \in A} \varphi \;\equiv\; \forall x (x \in A \to \varphi), \qquad \exists_{x \in A} \varphi \;\equiv\; \exists x (x \in A \land \varphi) $$
+
+**Liczba obiektów** o własności $P$:
+| Ile | Schemat |
+| co najmniej jeden | $\exists x P(x)$ |
+| dokładnie jeden | $\exists x (P(x) \land \forall y (P(y) \to y = x))$ |
+| co najwyżej jeden | $\forall x \forall y ((P(x) \land P(y)) \to x = y)$ |
+| co najmniej dwa | $\exists x \exists y (P(x) \land P(y) \land \neg(x = y))$ |
+| dokładnie dwa | $\exists x \exists y (P(x) \land P(y) \land \neg(x = y) \land \forall z (P(z) \to (z = x \lor z = y)))$ |
+| co najwyżej dwa | $\forall x \forall y \forall z ((P(x) \land P(y) \land P(z)) \to (x = y \lor x = z \lor y = z))$ |
+„Istnieje co najmniej jedna rzecz” to $\exists x (x = x)$, a „istnieje tylko jedna rzecz” to $\exists x \forall y (y = x)$.
+
+=== Interpretacja i model
+**Interpretacja** w KRP to przypisanie znaczeń symbolom języka, czyli określenie:
+- **dziedziny** (uniwersum), czyli zbioru obiektów, o których mówimy,
+- obiektów dziedziny przypisanych stałym,
+- funkcji na obiektach dziedziny przypisanych symbolom funkcyjnym,
+- relacji (zbiorów krotek obiektów dziedziny) przypisanych predykatom.
+
+Przykład: dziedzina $\N$, $a$ to 2, $b$ to 3, $P(x)$ to „$x$ jest liczbą parzystą”, $R(x, y)$ to „$x$ jest mniejsze od $y$”. Wtedy $P(a)$ jest prawdziwe, $P(b)$ fałszywe, a spośród $R(a, b), R(b, a), R(a, a), R(b, b)$ prawdziwe jest tylko $R(a, b)$.
+
+**Model** formuły to interpretacja, w której formuła jest prawdziwa. To samo zdanie może być prawdziwe w jednej dziedzinie i fałszywe w innej: $\forall x \exists y (x = y^2)$ jest fałszywe w $\N$, $\Z$ i $\Q$, a prawdziwe w zbiorze nieujemnych liczb rzeczywistych.
+
+Zdanie $\forall x \varphi(x)$ jest prawdziwe, gdy $\varphi$ zachodzi dla każdego obiektu dziedziny, więc do jego obalenia wystarczy jeden kontrprzykład. Zdanie $\exists x \varphi(x)$ jest prawdziwe, gdy $\varphi$ zachodzi dla pewnego obiektu dziedziny, więc do jego wykazania wystarczy jeden przykład.
+
+=== Dziedziny liczbowe
+- $\N$ jest **półpierścieniem** z dodawaniem i mnożeniem, bez elementów odwrotnych względem dodawania i mnożenia.
+- $\Z$ jest **pierścieniem przemiennym z jedynką**: ma elementy odwrotne względem dodawania, ale nie każdy element ma odwrotność względem mnożenia.
+- $\Q$ jest **ciałem**: dodawanie i mnożenie mają elementy odwrotne, z wyjątkiem 0 w przypadku mnożenia. Tak samo $\R$.
+
+=== Prawa logiczne kwantyfikatorów
+**Prawo logiki** to formuła prawdziwa w każdej dopuszczalnej interpretacji, dla wszystkich możliwych wartości zmiennych wolnych.
+
+**Prawa De Morgana dla kwantyfikatorów**
+$$ \neg \forall x \varphi(x) \equiv \exists x \neg \varphi(x), \qquad \neg \exists x \varphi(x) \equiv \forall x \neg \varphi(x) $$
+**Definiowanie jednego kwantyfikatora przez drugi**
+$$ \forall x \varphi(x) \equiv \neg \exists x \neg \varphi(x), \qquad \exists x \varphi(x) \equiv \neg \forall x \neg \varphi(x) $$
+**Prawa przestawiania kwantyfikatorów**
+$$ \forall x \forall y \varphi(x, y) \equiv \forall y \forall x \varphi(x, y), \qquad \exists x \exists y \varphi(x, y) \equiv \exists y \exists x \varphi(x, y) $$
+$$ \exists x \forall y \varphi(x, y) \to \forall y \exists x \varphi(x, y) $$
+Implikacja odwrotna $\forall y \exists x \varphi(x, y) \to \exists x \forall y \varphi(x, y)$ nie jest prawem. Kontrprzykład w $\Z$: $\forall y \exists x (x > y) \to \exists x \forall y (x > y)$.
+
+**Rozdzielność kwantyfikatorów**
+$$ \forall x (P(x) \land Q(x)) \equiv (\forall x P(x) \land \forall x Q(x)) $$
+$$ \exists x (P(x) \lor Q(x)) \equiv (\exists x P(x) \lor \exists x Q(x)) $$
+$$ (\forall x P(x) \lor \forall x Q(x)) \to \forall x (P(x) \lor Q(x)) $$
+$$ \exists x (P(x) \land Q(x)) \to (\exists x P(x) \land \exists x Q(x)) $$
+W dwóch ostatnich prawach implikacji nie można odwrócić.
+
+**Sylogizm** (prawo modus ponens): $\forall x (P(x) \to Q(x)) \land P(a) \to Q(a)$.
+
+**Prawo zasięgu**: $\forall x (\varphi \to P(x)) \to (\varphi \to \forall x P(x))$, jeśli $x$ nie jest zmienną wolną w $\varphi$.
+
+**EI** (Existential introduction): $\varphi(a) \to \exists x \varphi(x)$, np. $7 \ge 2 \to \exists x (x \ge 2)$.
+
+**UI** (Universal instantiation): $\forall x \varphi(x) \to \varphi(a)$, np. $\forall x (x = x) \to 42 = 42$.
+
+=== Przykładowe języki teorii
+**Arytmetyka** $\{0, s, +, \times, <, =\}$: $s$ to funkcja następnika, $s(x) = x + 1$, więc $1 = s(0)$, $2 = s(s(0))$. Wzór z zajęć na liczbę pierwszą:
+$$ P(x) \equiv x > s(0) \land \neg \exists y \exists z (y > s(0) \land z > s(0) \land y \times z = x) $$
+**Teoria mnogości** $\{\in, =\}$: dwa zbiory są równe, gdy mają te same elementy, $x = y \equiv \forall t (t \in x \equiv t \in y)$, a $x$ jest podzbiorem $y$, gdy $\forall t (t \in x \to t \in y)$.

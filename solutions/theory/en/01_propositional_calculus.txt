@@ -1,0 +1,122 @@
+= 1. Logic: propositional calculus
+
+=== Sentence in the logical sense
+A **sentence in the logical sense** is a declarative sentence that is assigned exactly one of two truth values: truth (1) or falsehood (0). We do not have to know this value, it is enough that the sentence has it. Questions, normative sentences, imperative sentences and evaluative sentences are not sentences in the logical sense.
+
+=== Sentential connectives
+| Connective | Notation | Reading |
+| negation | $\neg \alpha$ | it is not true that $\alpha$ |
+| implication | $\alpha \to \beta$ | if $\alpha$, then $\beta$ |
+| disjunction | $\alpha \lor \beta$ | $\alpha$ or $\beta$ |
+| conjunction | $\alpha \land \beta$ | $\alpha$ and $\beta$ |
+| equivalence | $\alpha \equiv \beta$ | $\alpha$ if and only if $\beta$ |
+In the implication $\alpha \to \beta$ the sentence $\alpha$ is called the **antecedent**, and the sentence $\beta$ the **consequent**.
+
+A **simple sentence** does not contain a connective in the role of the main functor. A **compound sentence** contains a connective in the role of the main functor and is, accordingly, a negation, an implication, a disjunction, a conjunction or an equivalence. The sentential variables $p, q, r, \ldots$ are used only to represent simple sentences.
+
+=== The set of formulas (recursive definition)
+Let $P = \{p_n : n \in \N\}$ be the set of sentential variables. **The set of all formulas** $\text{For}$ is defined as follows:
+- (i) sentential variables are formulas, $P \subseteq \text{For}$,
+- (ii) if $\alpha \in \text{For}$, then $(\neg \alpha) \in \text{For}$,
+- (iii) if $\alpha, \beta \in \text{For}$, then $((\alpha) \to (\beta)), ((\alpha) \lor (\beta)), ((\alpha) \land (\beta)), ((\alpha) \equiv (\beta)) \in \text{For}$,
+- (iv) nothing other than the elements given in points (i) to (iii) is a formula of propositional calculus.
+
+A formula can be built step by step from the variables, numbering the steps and giving the rule: e.g. $\neg q$ from $q$, then $\neg q \lor \neg r$ from $\neg q$ and $\neg r$, then $p \to (\neg q \lor \neg r)$.
+
+=== Binding strength of connectives
+From the most strongly to the most weakly binding:
+- 1. $\neg$,
+- 2. $\land$ and $\lor$, binding equally; the order is decided by the position in the formula, from left to right,
+- 3. $\to$,
+- 4. $\equiv$.
+
+Examples: $\neg p \land q$ is $(\neg p) \land q$, $p \land q \lor r$ is $(p \land q) \lor r$, $p \land q \to r$ is $(p \land q) \to r$, $p \equiv q \to r$ is $p \equiv (q \to r)$. The connective that acts last is the **main connective** of the formula.
+
+=== Truth tables
+| $\alpha$ | $\beta$ | $\neg \alpha$ | $\alpha \to \beta$ | $\alpha \lor \beta$ | $\alpha \land \beta$ | $\alpha \equiv \beta$ |
+| 1 | 1 | 0 | 1 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 0 | 1 | 0 | 0 |
+| 0 | 1 | 1 | 1 | 1 | 0 | 0 |
+| 0 | 0 | 1 | 1 | 0 | 0 | 1 |
+- $\neg \alpha$ is true if and only if $\alpha$ is false.
+- $\alpha \to \beta$ is false if and only if $\alpha$ is true and $\beta$ is false.
+- $\alpha \lor \beta$ is false if and only if $\alpha$ and $\beta$ are false.
+- $\alpha \land \beta$ is true if and only if $\alpha$ and $\beta$ are true.
+- $\alpha \equiv \beta$ is true if and only if $\alpha$ and $\beta$ have the same truth value.
+
+Consequences of the implication table: an implication with a true antecedent has the value of its consequent, $v(1 \to \beta) = v(\beta)$, and an implication with a false consequent has the value of the negation of its antecedent, $v(\alpha \to 0) = v(\neg \alpha)$.
+
+**Modus ponens** (the rule of detachment): from $\alpha \to \beta$ and $\alpha$ follows $\beta$. **Modus tollens**: from $\alpha \to \beta$ and $\neg \beta$ follows $\neg \alpha$. The schema “from $\alpha \to \beta$ and $\beta$ follows $\alpha$” is **not** reliable.
+
+=== Valuation and interpretation
+A **valuation** is a function $v : P \to \{0, 1\}$ that gives values to the sentential variables. For $n$ variables there are $2^n$ different valuations, that is, $2^n$ rows of the truth table.
+
+An **interpretation** is the extension of a valuation (by induction) to a function $v : \text{For} \to \{0, 1\}$:
+- $v(\neg \alpha) = 1$ if and only if $v(\alpha) = 0$,
+- $v(\alpha \to \beta) = 0$ if and only if $v(\alpha) = 1$ and $v(\beta) = 0$,
+- $v(\alpha \lor \beta) = 0$ if and only if $v(\alpha) = 0$ and $v(\beta) = 0$,
+- $v(\alpha \land \beta) = 1$ if and only if $v(\alpha) = 1$ and $v(\beta) = 1$,
+- $v(\alpha \equiv \beta) = 1$ if and only if $v(\alpha) = v(\beta)$.
+
+Every valuation extends to exactly one interpretation.
+
+=== The truth table method (zero-one method)
+- Write down all the different sentential variables of the formula.
+- Write down all $2^n$ combinations of their values.
+- Write down the subformulas in the order in which the formula is built, from the simplest to the whole formula.
+- Compute the values of the subformulas only according to the tables of the connectives.
+
+Example for $\neg p \to (p \lor q)$:
+| $p$ | $q$ | $\neg p$ | $p \lor q$ | $\neg p \to (p \lor q)$ |
+| 1 | 1 | 0 | 1 | 1 |
+| 0 | 1 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 1 | 1 |
+| 0 | 0 | 1 | 0 | 0 |
+
+=== Semantic properties of formulas
+A formula is:
+- **satisfied** under a given valuation if it takes the value 1 under it,
+- **satisfiable** if there exists a valuation under which it is satisfied,
+- **a tautology** (always true) if it is satisfied under every valuation; we write $\models \alpha$,
+- **contradictory** (always false) if there is no valuation under which it is satisfied.
+
+Examples: $p \land q$ is satisfiable, $p \lor \neg p$ is a tautology, $p \land \neg p$ is contradictory.
+
+**Proof by contradiction** that $\models \alpha$: we assume that there exists a $v$ with $v(\alpha) = 0$, and show that this leads to a contradiction. If such a $v$ exists, it is a **counterexample** and $\alpha$ is not a tautology. E.g. $v(p \to (p \lor q)) = 0$ requires $v(p) = 1$ and $v(p \lor q) = 0$, and the latter gives $v(p) = 0$, a contradiction. Hence $\models p \to (p \lor q)$.
+
+=== Logical relations between formulas
+A pair of formulas $\alpha, \beta$ is:
+- **equivalent** if under every valuation both formulas have the same value, that is, $\alpha \equiv \beta$ is a tautology,
+- **contradictory** if under every valuation the two formulas have opposite values.
+
+**The contrary** of a formula $\alpha$ is a formula $\beta$ if and only if under no valuation are $\alpha$ and $\beta$ satisfied together, that is, they cannot be true together but can be false together.
+
+A formula $\alpha$ **logically implies** (tautologically implies) a formula $\beta$ if and only if every valuation satisfying $\alpha$ also satisfies $\beta$, that is, when $\alpha \to \beta$ is a tautology.
+
+Examples: $\neg(p \lor q)$ and $\neg p \land \neg q$ are equivalent, $p \lor q$ and $\neg p \land \neg q$ are contradictory, $p \land q$ logically implies $p \lor q$.
+
+Equivalent formulas can replace each other in any formula without changing its logical properties. E.g. $\alpha \to \beta$, $\neg \alpha \lor \beta$ and $\neg(\alpha \land \neg \beta)$ are equivalent, so each of them can serve as a definition of implication. Every formula $\varphi(p_1, \ldots, p_n)$ determines an $n$-argument connective, described by one column of the truth table.
+
+=== Important laws (tautologies)
+| Name | Law |
+| De Morgan's law for disjunction | $\neg(p \lor q) \equiv (\neg p \land \neg q)$ |
+| De Morgan's law for conjunction | $\neg(p \land q) \equiv (\neg p \lor \neg q)$ |
+| implication as a disjunction | $(p \to q) \equiv (\neg p \lor q)$ |
+| implication as a conjunction | $(p \to q) \equiv \neg(p \land \neg q)$ |
+| contraposition | $(p \to q) \equiv (\neg q \to \neg p)$ |
+| double negation | $\neg \neg p \equiv p$ |
+| excluded middle | $p \lor \neg p$ |
+| non-contradiction | $\neg(p \land \neg p)$ |
+| modus ponens | $((p \to q) \land p) \to q$ |
+| modus tollens | $((p \to q) \land \neg q) \to \neg p$ |
+| hypothetical syllogism | $((p \to q) \land (q \to r)) \to (p \to r)$ |
+| constructive dilemma | $((p \to r) \land (q \to r) \land (p \lor q)) \to r$ |
+
+=== Consistency and logical entailment
+**A set of formulas is consistent** if and only if there exists a valuation under which all the formulas of this set are satisfied.
+
+**Logical entailment** (correct inference). The conclusion $q$ logically follows from the set of premises $\{p_1, p_2, \ldots, p_n\}$, which we write $\{p_1, p_2, \ldots, p_n\} \models q$, if and only if
+$$ \models (p_1 \land p_2 \land \ldots \land p_n) \to q . $$
+In other words: every valuation that satisfies all the premises also satisfies the conclusion.
+
+A **counterexample** to an inference is a situation (a valuation) in which all the premises are true and the conclusion is false. An inference is correct exactly when no counterexample exists. Hence $\Gamma \models \beta$ if and only if the set $\Gamma \cup \{\neg \beta\}$ is not consistent.

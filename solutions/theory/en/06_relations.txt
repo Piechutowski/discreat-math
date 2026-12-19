@@ -1,0 +1,166 @@
+= 5. Relations
+
+=== Binary relation
+
+**The Cartesian product** $A \times B$ is the set of all ordered pairs $(a, b)$ such that $a \in A$ and $b \in B$. For $B = A$ we write $A^2$. In a pair the order matters: for $a \ne b$ we have $\{a, b\} = \{b, a\}$, but $(a, b) \ne (b, a)$.
+
+**A binary relation** between the sets $A$ and $B$ is any subset $R \subseteq A \times B$. Instead of $(x, y) \in R$ we write $xRy$ and say that $x$ is in relation $R$ with $y$. If $R \subseteq A \times A$, the relation is **defined on the set** $A$.
+
+**The domain and the image** of a relation $R \subseteq A \times B$:
+$$ D_L(R) = \{a \in A : \exists_{b \in B} \; aRb\}, \qquad D_R(R) = \{b \in B : \exists_{a \in A} \; aRb\}. $$
+
+**The image of an element** $x$ is the set of its successors $R[x] = \{y \in A : xRy\}$. **The relation restricted** to a set $B \subseteq A$ is $R \cap (B \times B)$.
+
+**Special relations** on a set $A$:
+- the empty relation $R = \emptyset$,
+- the full relation $R = A \times A$,
+- the identity relation $I_A = \{(x, x) : x \in A\}$,
+- the inverse of $R$: $R^{-1} = \{(b, a) : (a, b) \in R\}$.
+
+=== Representations of relations
+
+**A directed graph**: the vertices are the elements of the set $A$. A pair $(a, b) \in R$ is an arrow from $a$ to $b$, and a pair $(a, a) \in R$ is a loop at $a$.
+
+**A binary matrix** $M_R$: the elements of the set are put in a fixed order, and the entry $a_{i, j}$ corresponds to the pair $(i, j) \in A \times A$. If $(i, j) \in R$, then $a_{i, j} = 1$, otherwise $a_{i, j} = 0$. A relation on an $n$-element set is an $n \times n$ matrix of zeros and ones.
+
+Example: $R = \{(a, a), (a, b), (b, c), (c, d), (d, c), (d, b)\}$ on the set $A = \{a, b, c, d\}$.
+@rys 220 110
+w a 40 85 w $a$
+w d 170 85 e $d$
+w b 40 20 w $b$
+w c 170 20 e $c$
+ps a 90
+s a b 0
+s b c 0
+s c d 12
+s d c 12
+s d b 0
+@
+
+| $M_R$ | $a$ | $b$ | $c$ | $d$ |
+| $a$ | 1 | 1 | 0 | 0 |
+| $b$ | 0 | 0 | 1 | 0 |
+| $c$ | 0 | 0 | 0 | 1 |
+| $d$ | 0 | 1 | 1 | 0 |
+
+=== The five basic properties
+
+A relation $R$ on a set $A$ is:
+- **reflexive** if $\forall x \in A \; ((x, x) \in R)$,
+- **irreflexive** if $\forall a \in A \; ((a, a) \notin R)$,
+- **symmetric** if $\forall a, b \in A \; ((a, b) \in R \to (b, a) \in R)$,
+- **antisymmetric** if $\forall a, b \in A \; ((a, b) \in R \land (b, a) \in R \to a = b)$, or equivalently $\forall a, b \in A \; ((a, b) \in R \land a \ne b \to (b, a) \notin R)$,
+- **transitive** if $\forall a, b, c \in A \; ((a, b) \in R \land (b, c) \in R \to (a, c) \in R)$.
+
+Examples: $=$, $\le$ and $\ge$ are reflexive; $\ne$, $<$ and $>$ are irreflexive; parallelism of lines is symmetric; $\le$ is antisymmetric; “is a part of” and $>$ are transitive.
+
+=== Further properties
+
+- **Serial**: $\forall a \in A \; \exists b \in A \; ((a, b) \in R)$, that is, every element has a successor, as in a total function. Example: $(m, n) \in R : n = m + 1$ on $\N$.
+- **Euclidean**: $\forall a, b, c \in A \; [((a, b) \in R \land (a, c) \in R) \to (b, c) \in R]$, that is, two successors of the same element are related to each other (in both directions). For $c = b$: if $aRb$, then $bRb$, so every element that has a predecessor has a loop. Examples: belonging to the same group, congruence modulo $n$.
+- **Universal** on a set $B$: any two elements of $B$ are related, $\forall a, b \in B \; ((a, b) \in R)$, that is, $R$ restricted to $B$ is full.
+- **Asymmetric**: $\forall a, b \in A \; ((a, b) \in R \to (b, a) \notin R)$. A relation is asymmetric if and only if it is irreflexive and antisymmetric.
+
+=== Relationships between the properties
+
+- Symmetry, antisymmetry, transitivity and the Euclidean property are implications: when the antecedent never holds, the condition is satisfied. So the empty relation is symmetric, antisymmetric, transitive and irreflexive. On the empty set it is also reflexive.
+- On a nonempty set a relation cannot be both reflexive and irreflexive. It can be neither reflexive nor irreflexive, e.g. $A = \{a, b\}$, $R = \{(a, a)\}$.
+- Symmetry and antisymmetry do not exclude each other: a relation has both properties if and only if $R \subseteq I_A$. It can have neither of them, e.g. $R = \{(a, b), (b, a), (a, c)\}$ on $\{a, b, c\}$.
+- The full relation $A \times A$ is reflexive, symmetric and transitive, and it is antisymmetric only for $|A| \le 1$.
+- To disprove a property, one counterexample is enough: concrete pairs for which the condition fails.
+
+=== Properties in the graph and in the matrix
+
+- **Reflexive**: in the graph a loop at every vertex, in the matrix all ones on the diagonal.
+- **Irreflexive**: in the graph no loop, in the matrix all zeros on the diagonal.
+- **Symmetric**: every arrow has a return arrow, and the matrix is symmetric about the diagonal, $a_{i, j} = a_{j, i}$.
+- **Antisymmetric**: between two different vertices there is at most one arrow, and for $i \ne j$ at most one of the entries $a_{i, j}$, $a_{j, i}$ equals 1.
+- **Transitive**: after any two arrows $a \to b \to c$ there is also an arrow $a \to c$, that is, $a_{i, k} = a_{k, j} = 1$ implies $a_{i, j} = 1$.
+- **Equivalence**: the graph falls apart into disjoint groups, each with all the arrows and loops; with the elements arranged class by class, the matrix has blocks of ones on the diagonal and zeros outside them.
+
+=== The number of relations on an n-element set
+
+We count a relation as an $n \times n$ matrix: there are $n$ entries on the diagonal and $n^2 - n$ entries off it, which form $\binom{n}{2} = \frac{n^2 - n}{2}$ pairs of symmetric entries $\{(x, y), (y, x)\}$. We count which entries are forced and which are free, and multiply the numbers of possibilities. A pair of entries off the diagonal has 4 states without restrictions, 2 states under symmetry (both entries 0 or both 1), and 3 states under antisymmetry (neither, only $(x, y)$, only $(y, x)$).
+
+| relations | diagonal | pair of entries | number of relations |
+| all | free | 4 states | $2^{n^2}$ |
+| reflexive | ones | 4 states | $2^{n^2 - n}$ |
+| irreflexive | zeros | 4 states | $2^{n^2 - n}$ |
+| symmetric | free | 2 states | $2^n \cdot 2^{\binom{n}{2}} = 2^{\frac{n^2 + n}{2}}$ |
+| antisymmetric | free | 3 states | $2^n \cdot 3^{\binom{n}{2}}$ |
+| asymmetric | zeros | 3 states | $3^{\binom{n}{2}}$ |
+| equivalence | ones | by the partition | $B_n$ |
+
+=== Closures
+
+**The closure** of a relation $R$ with respect to a property is the smallest relation with this property that contains $R$.
+
+**The transitive closure** $R^+$ is the smallest transitive relation containing $R$. A pair $(a, c)$ belongs to $R^+$ if and only if in the graph $c$ can be reached from $a$ by at least one arrow, that is, if $(a, c) \in R$ or there is a path through elements $b_1, b_2, \ldots, b_n$ such that $(a, b_1), (b_1, b_2), \ldots, (b_n, c) \in R$. If $x R^k y$ denotes a path of length exactly $k$, then
+$$ R^+ = R \cup R^2 \cup R^3 \cup \cdots $$
+Method: for all $(a, b), (b, c)$ add $(a, c)$ until nothing new appears. If $R$ is transitive, then $R^+ = R$. The image $R^+[x] = \{y : x R^+ y\}$ is the set of elements reachable from $x$.
+
+**The reflexive closure** is $R \cup I_A$, **the symmetric closure** is $R \cup R^{-1}$, and **the equivalence closure** (the smallest equivalence relation containing $R$) is $(R \cup R^{-1} \cup I_A)^+$.
+
+=== Equivalence relation
+
+**An equivalence relation** is a reflexive, symmetric and transitive relation. It is often written as $a \sim b$. Examples: parallelism of lines in $\R^3$, having a birthday on the same day, $R = \{(1, 1), (2, 2), (3, 3), (2, 3), (3, 2)\}$ on $\{1, 2, 3\}$.
+
+**A relation of the form** $f(a) = f(b)$: for any function $f$ the relation $a \sim b \iff f(a) = f(b)$ is an equivalence relation, because equality is reflexive, symmetric and transitive. Its classes are the sets of elements with the same value of $f$. Example: “the same number of elements” $|A| = |B|$.
+
+=== Congruence modulo n
+
+**Divisibility**: $n \mid d$ if there is a $k \in \Z$ such that $kn = d$.
+
+**Congruence modulo** $n$ on the set $\Z$: $a \equiv b \; (\text{mod } n)$ if $n \mid a - b$. It is read “$a$ is congruent to $b$ modulo $n$”: $a$ and $b$ differ by a multiple of $n$. Examples: $5 \equiv 20 \; (\text{mod } 5)$, $7 \equiv 22 \; (\text{mod } 5)$, $-1 \equiv 4 \; (\text{mod } 5)$.
+
+Congruence is an equivalence relation:
+- reflexivity: $n \mid a - a$, because $0 \cdot n = 0$,
+- symmetry: $kn = a - b$ implies $(-k)n = b - a$,
+- transitivity: $kn = a - b$ and $ln = b - c$ imply $(k + l)n = a - c$.
+
+For $n \ge 1$ every integer, negative ones included, can be written uniquely as $a = qn + r$, where $q \in \Z$ and $0 \le r < n$, e.g. $-4 = 3 \cdot (-2) + 2$. There are exactly $n$ classes:
+$$ [r]_{\equiv} = \{kn + r : k \in \Z\}, \qquad r = 0, 1, \ldots, n - 1. $$
+For $n = 5$: $[0]_{\equiv} = \{\ldots, -10, -5, 0, 5, 10, \ldots\}$, $[1]_{\equiv} = \{\ldots, -9, -4, 1, 6, 11, \ldots\}$, and so on up to $[4]_{\equiv}$.
+
+=== Equivalence classes and the quotient set
+
+**The equivalence class** of an element $a$ with respect to an equivalence relation $\sim$ on a set $A$:
+$$ [a] = \{b \in A : b \sim a\}. $$
+- $a \in [a]$, so no class is empty,
+- $[a] = [b]$ if and only if $a \sim b$,
+- two classes are either equal or disjoint, and their union is the whole set $A$.
+
+**The quotient set** $A/_{\sim}$ is the set of all equivalence classes. Example for congruence modulo 5: $\Z/_{\equiv} = \{[0]_{\equiv}, [1]_{\equiv}, [2]_{\equiv}, [3]_{\equiv}, [4]_{\equiv}\}$.
+
+**The index** of an equivalence relation is the number of its equivalence classes.
+
+=== Partition of a set
+
+**A partition** of a set $X$ is a family $\{A_j\}_{j \in J}$ of nonempty, pairwise disjoint sets whose union equals $X$.
+
+**Theorem**: let $X$ be a nonempty set, and $\{A_j\}_{j \in J}$ a partition of it. The relation
+$$ \forall x, y \in X, \quad (x, y) \in R_A \leftrightarrow \exists j \in J : x \in A_j \land y \in A_j $$
+is an equivalence relation, and its equivalence classes are exactly the sets $A_j$. Conversely, the equivalence classes of any equivalence relation form a partition. So the equivalence relations on $X$ correspond one to one to the partitions of $X$, e.g. $\Z = [0]_{\equiv} \cup [1]_{\equiv}$ for congruence modulo 2 (the even and the odd numbers).
+
+**The number of equivalence relations** on an $n$-element set is the number of its partitions, that is, the Bell number $B_n$. Partitions can be counted by type, that is, by the sizes of the blocks; blocks of the same size are not distinguished, so we divide by the number of their orderings. For $n = 3$: the type $1 + 1 + 1$ gives 1 partition, the type $2 + 1$ gives $\binom{3}{2} = 3$, the type $3$ gives 1, together $B_3 = 5$. In general
+$$ B_0 = 1, \qquad B_{n+1} = \sum_{k=0}^{n} \binom{n}{k} B_k, $$
+hence $B_1 = 1$, $B_2 = 2$, $B_3 = 5$.
+
+=== The relation induced by a language
+
+**Words**: $\Sigma$ is a finite nonempty alphabet, $\Sigma^*$ is the set of all finite words over $\Sigma$ together with the empty word $\varepsilon$, and $uz$ is the word $u$ with the word $z$ appended at the end. A language is any set $L \subseteq \Sigma^*$. The notation $0^m$ means $m$ zeros, $0^*$ the set of words made of zeros only (including $\varepsilon$), and $0^+$ the set of nonempty words made of zeros only.
+
+**The relation induced by a language** $L$:
+$$ (\forall u, v \in \Sigma^*) \; (u R_L v \iff ((\forall z \in \Sigma^*) \; (uz \in L \iff vz \in L))) $$
+Words are related when they have the same “future”, that is, the same set of suffixes $\{z : uz \in L\}$. This is a relation of the form $f(u) = f(v)$, so it is an equivalence relation. Its **index** is the number of equivalence classes.
+
+A method for finding the classes:
+- group the prefixes by what is still missing to reach a word of $L$,
+- the words none of whose extensions belongs to $L$ form one “dead” class,
+- a word of $L$ and a word outside $L$ are never related (the suffix $z = \varepsilon$),
+- if $u R_L v$, then $uw R_L vw$ for every word $w$,
+- to show that two classes are different, give one suffix $z$ for which $uz \in L$ and $vz \notin L$.
+
+Example: let $L$ be the set of words over $\{0, 1\}$ that end with 1. There are two classes: the words ending with 1 and all the other words, $\varepsilon$ included. The suffix $\varepsilon$ distinguishes them, so the index is 2.
+
+**The Myhill-Nerode theorem**: a language $L$ is regular if and only if the index of $R_L$ is finite. The index then equals the number of states of the minimal deterministic finite automaton for $L$ (including the dead state, if there is one).

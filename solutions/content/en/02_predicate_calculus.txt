@@ -1,0 +1,186 @@
+= 2. Logic: predicate calculus
+
+We take $\N = \{0, 1, 2, \ldots\}$. Where the answer depends on whether $0 \in \N$, we say so separately.
+
+== Syntax of predicate calculus (syntax/grammar, translations)
+
++ Exercise 1
+Using the name constants $b$: Bolesław Chrobry, $m$: Mieszko I, the function $f(x)$: the father of person $x$, and the predicates $Z(x)$: $x$ is green, $D(x)$: $x$ is made of wood, $M(x)$: $x$ is made of metal, $P(x, y)$: $x$ is the cause of $y$, $L(x, y)$: $x$ likes $y$, $LT(x, y, z)$: $x$ likes $y$ at the moment $z$, $P(x)$: $x$ is a doughnut, $x = y$: $x$ is equal to $y$ (or $x$ is $y$), express the following sentences in the language of predicate calculus:
+- \textcolor{blue}{a) Everything is green.}
+- \textcolor{blue}{b) Some things are made of wood.}
+- \textcolor{blue}{c) Every green thing is made of wood.}
+- \textcolor{blue}{d) Some wooden things are not green.}
+- \textcolor{purple}{e) Everything has some cause.}
+- \textcolor{purple}{f) Some green things have no cause.}
+- \textcolor{purple}{g) If there is a cause of everything, then everything has some cause.}
+- \textcolor{purple}{h) If everything has some cause, then there is a cause of everything.}
+- \textcolor{green}{i) Every person who is liked returns the feeling.}
+- \textcolor{green}{j) Every person who is liked also likes someone.}
+- \textcolor{green}{k) (*) Every person who is liked also likes someone, but without reciprocation.}
+- l) Mieszko I is the father of Bolesław Chrobry.
+- m) Everybody has liked somebody at some time.
+- n) Nobody has ever liked anybody.
+- o) There is at least one doughnut.
+- p) There is only one doughnut.
+- q) There are at least two doughnuts.
+- r) There are exactly two doughnuts.
+- s) There are at most two doughnuts.
+?
+Translation patterns:
+- “Every $A$ is $B$”: $\forall x (A(x) \to B(x))$. Under the universal quantifier there is usually an implication.
+- “Some $A$ are $B$”: $\exists x (A(x) \land B(x))$. Under the existential quantifier there is usually a conjunction.
+- The order of quantifiers matters: $\forall x \exists y$ (“everyone has their own”) is not the same as $\exists y \forall x$ (“one common for all”).
+- “At least two”: two different objects. “Exactly one”: there is an $x$, and every other object with this property is equal to $x$. “At most two”: among any three objects some two are equal.
+!
+In items e) to h) we read $P(y, x)$ as: “$y$ is the cause of $x$”.
+- a) $\forall x \, Z(x)$
+- b) $\exists x \, D(x)$
+- c) $\forall x \, (Z(x) \to D(x))$
+- d) $\exists x \, (D(x) \land \neg Z(x))$
+- e) $\forall x \exists y \, P(y, x)$
+- f) $\exists x \, (Z(x) \land \neg \exists y \, P(y, x))$
+- g) $\exists y \forall x \, P(y, x) \to \forall x \exists y \, P(y, x)$ (this is a law of logic, see exercise 4c)
+- h) $\forall x \exists y \, P(y, x) \to \exists y \forall x \, P(y, x)$ (this is not a law of logic)
+- i) $\forall x \forall y \, (L(x, y) \to L(y, x))$
+- j) $\forall y \, (\exists x \, L(x, y) \to \exists z \, L(y, z))$
+- k) $\forall y \, (\exists x \, L(x, y) \to \exists z \, (L(y, z) \land \neg L(z, y)))$, that is, everyone who is liked likes someone who does not like them.
+- l) $m = f(b)$
+- m) $\forall x \exists y \exists z \, LT(x, y, z)$
+- n) $\neg \exists x \exists y \exists z \, LT(x, y, z)$, equivalently $\forall x \forall y \forall z \, \neg LT(x, y, z)$
+- o) $\exists x \, P(x)$
+- p) $\exists x \, (P(x) \land \forall y \, (P(y) \to y = x))$
+- q) $\exists x \exists y \, (P(x) \land P(y) \land \neg(x = y))$
+- r) $\exists x \exists y \, (P(x) \land P(y) \land \neg(x = y) \land \forall z \, (P(z) \to (z = x \lor z = y)))$
+- s) $\forall x \forall y \forall z \, ((P(x) \land P(y) \land P(z)) \to (x = y \lor x = z \lor y = z))$
+
+== Semantics of predicate calculus (satisfiability, models)
+
++ Exercise 2
+Give the truth values of the following expressions, where the domain is the set $\N$.
+- (a) $\forall m \exists n (2n = m)$, (b) $\exists n \forall m (2m = n)$, (c) $\forall m \exists n (2m = n)$, (d) $\exists n \forall m (2m = n)$,
+- \textcolor{blue}{(e′) $\neg \exists m \exists n (2n = m)$}, (e) $\forall m \forall n \neg(2n = m)$, \textcolor{red}{(f) $\forall n \exists m (n < m)$}, \textcolor{red}{(g) $\exists m \forall n (n < m)$}.
+
+Give the truth values of the following expressions, where the domain is the set $\R$.
+- (a) $\forall x \exists y (xy = 1)$, (b) $\exists y \forall x (xy = 1)$, (c) $\exists x \exists y (xy = 1)$, (d) $\forall x \forall y [(x + y)^2 = x^2 + y^2]$,
+- (e) $\forall x \exists y [(x + y)^2 = x^2 + y^2]$, (f) $\exists y \forall x [(x + y)^2 = x^2 + y^2]$,
+- (g) $\exists x \exists y [(x + 2y = 4) \land (2x - y = 2)]$, (h) $\exists x \exists y [x^2 + y^2 + 1 = 2xy]$ \textcolor{grey}{(not in $\R$)}.
+?
+To refute $\forall$, one counterexample is enough. To show $\exists$, one example is enough. With $\forall x \exists y$ you may choose $y$ depending on $x$, with $\exists y \forall x$ one $y$ must work for all $x$. Useful: $(x + y)^2 = x^2 + 2xy + y^2$ and $x^2 - 2xy + y^2 = (x - y)^2 \ge 0$.
+!
+**Domain $\N$.**
+- (a) False: for $m = 1$ there is no $n \in \N$ with $2n = 1$.
+- (b) False: for $m = 0$ and $m = 1$ we would need $n = 0$ and $n = 2$ at the same time.
+- (c) True: for every $m$ we take $n = 2m$.
+- (d) False: the set prints exactly the same sentence here as in (b).
+- (e′) False: for $m = 2$, $n = 1$ we have $2n = m$, so $\exists m \exists n (2n = m)$ is true.
+- (e) False: the sentence is equivalent to (e′) by De Morgan's law for quantifiers.
+- (f) True: $m = n + 1$.
+- (g) False: for $n = m$ the inequality $n < m$ does not hold; no number is greater than all numbers, itself included.
+
+**Domain $\R$.**
+- (a) False: for $x = 0$ we have $xy = 0 \ne 1$.
+- (b) False: as above, $x = 0$ spoils every $y$.
+- (c) True: $x = y = 1$.
+- (d) False: $x = y = 1$ gives $4 \ne 2$. The equality holds only when $2xy = 0$.
+- (e) True: $y = 0$.
+- (f) True: $y = 0$ works for every $x$.
+- (g) True: from the first equation $x = 4 - 2y$, and after substitution $8 - 5y = 2$, so $y = \frac{6}{5}$, $x = \frac{8}{5}$.
+- (h) False: the equation is $(x - y)^2 = -1$, and the square of a real number is non-negative. (In the complex numbers a solution would exist.)
+
++ Exercise 3
+Determine the truth of the following sentences.
+- (a) $\exists_{x < 0} (x^2 > 1000)$,
+- (b) $\forall_{x \in \Z \setminus \{0\}} \exists_{y \in \Z \setminus \{0\}} (xy = 1)$,
+- (c) $\exists_{b \in \N} \forall_{a \in \N} (a + b = a)$,
+- (d) $\forall_{x \in \Q} [x \ne 0 \to \exists_{y \in \Q} (xy = 1)]$,
+- (e) $\exists_{x \in \R} \forall_{y \in \R} \exists_{z \in \R} (z = y^2 \land xyz = 1)$.
+?
+A bounded quantifier: $\exists_{x \in A} \varphi$ means $\exists x (x \in A \land \varphi)$, and $\forall_{x \in A} \varphi$ means $\forall x (x \in A \to \varphi)$. Think about which numbers have an inverse in the given set and whether there is a neutral element of addition. In (e) check a “nasty” value of $y$.
+!
+- (a) **True:** $x = -100$ gives $x^2 = 10000 > 1000$.
+- (b) **False:** for $x = 2$ the only number with $2y = 1$ is $y = \frac{1}{2} \notin \Z$. Only $\pm 1$ have an inverse in $\Z$.
+- (c) **True** when $0 \in \N$: $b = 0$ is the neutral element of addition. If $\N = \{1, 2, \ldots\}$, the sentence would be false, because $a + b > a$ for $b \ge 1$.
+- (d) **True:** for $x \ne 0$ we take $y = \frac{1}{x} \in \Q$.
+- (e) **False:** for any $x$ take $y = 0$. Then $z = 0$ and $xyz = 0 \ne 1$.
+
++ Exercise 4
+The following expressions are laws of the calculus of quantifiers. Give examples showing that the implications cannot be replaced by equivalences. That is, give counterexamples to the converse implications.
+- (a) $\models [(\forall x P(x)) \lor (\forall x Q(x))] \to [\forall x (P(x) \lor Q(x))]$ \textcolor{grey}{(but not conversely)},
+- (b) $\models [\exists x (P(x) \land Q(x))] \to [(\exists x P(x)) \land (\exists x Q(x))]$ \textcolor{grey}{(but not conversely)},
+- (c) $\models [\exists x \forall y \varphi(x, y)] \to [\forall y \exists x \varphi(x, y)]$ (the law of swapping quantifiers).
+?
+A counterexample is an interpretation: a domain and a meaning of the predicates under which the converse implication has a true antecedent and a false consequent. A good domain is $\N$ with the predicates “even” and “odd”, and for (c) the order relation $<$ or $>$.
+!
+First, briefly, why the implications are laws. In (a), if all $x$ have $P$ (or all have $Q$), then every $x$ has $P$ or $Q$. In (b) a witness $x$ with $P(x) \land Q(x)$ is a witness for both conjuncts. In (c) one $x_0$ that works for all $y$ is a good choice for every $y$.
+
+Counterexamples to the converse implications (domain $\N$, $P(x)$: “$x$ is even”, $Q(x)$: “$x$ is odd”):
+- (a) $\forall x (P(x) \lor Q(x))$ is true, because every number is even or odd. However, $\forall x P(x)$ and $\forall x Q(x)$ are false, so their disjunction is false.
+- (b) $(\exists x P(x)) \land (\exists x Q(x))$ is true (for example 2 and 3), but $\exists x (P(x) \land Q(x))$ is false, because no number is both even and odd.
+- (c) Let $\varphi(x, y)$: “$x > y$” in $\N$. Then $\forall y \exists x (x > y)$ is true (for example $x = y + 1$), while $\exists x \forall y (x > y)$ is false, because for $y = x$ we do not have $x > x$.
+
++ Exercise 10
+Consider the sentence $\forall m \exists n [m + n = 7]$. (a) Is this sentence true if each domain is the set $\N$? (b) Is this sentence true if each domain is the set $\Z$?
+?
+For a given $m$ the only candidate is $n = 7 - m$. Check whether this candidate always belongs to the domain.
+!
+For a given $m$ the only solution is $n = 7 - m$.
+- (a) **False:** for $m = 8$ we would need $n = -1 \notin \N$.
+- (b) **True:** $7 - m \in \Z$ for every $m \in \Z$.
+
++ Exercise 11
+Repeat exercise 10 for the sentence $\forall n \exists m [m + 1 = n]$.
+?
+The candidate is $m = n - 1$. Is there an element of the domain that has no predecessor?
+!
+- (a) $\N$: **false.** For $n = 0$ we would need $m = -1 \notin \N$ (with $\N = \{1, 2, \ldots\}$ the problem is $n = 1$, because $m = 0 \notin \N$). The least element of $\N$ has no predecessor.
+- (b) $\Z$: **true**, $m = n - 1 \in \Z$.
+
++ Exercise 12
+Consider the sentence $\forall x \exists y [(x^2 + 1) y = 1]$. (a) Is this sentence true if each domain is the set $\N$? (b) Is this sentence true if each domain is the set $\Q$? (c) Is this sentence true if each domain is the set $\R$?
+?
+The only candidate is $y = \frac{1}{x^2 + 1}$, and the denominator is never zero. Check in which set this fraction always lies.
+!
+Since $x^2 + 1 \ge 1 > 0$, the only solution is $y = \frac{1}{x^2 + 1}$.
+- (a) $\N$: **false.** For $x = 1$ we have $2y = 1$, and $\frac{1}{2} \notin \N$.
+- (b) $\Q$: **true.** For $x \in \Q$ also $x^2 + 1 \in \Q$, and it is non-zero, so its inverse belongs to $\Q$.
+- (c) $\R$: **true**, for the same reason.
+
++ Exercise 5
+Using the language of arithmetic with equality $\{0, s, +, \times, <, =\}$, express the following properties and sentences:
+- a) Every number is equal to itself.
+- b) $P(x)$: $x$ is a prime number.
+- c) $Q(x)$: $x$ is an even number.
+- d) $D(x, y)$: $x$ divides $y$ (without remainder).
+- e) $R(x)$: $x$ is an odd number.
+- f) There are infinitely many prime numbers.
+- g) Every even number greater than 2 is the sum of two prime numbers (Goldbach's conjecture).
+?
+Here $s$ is the successor function, $s(x) = x + 1$, so we write numbers with it: $1 = s(0)$, $2 = s(s(0))$. “Even” means “equal to $y + y$ for some $y$”, “divides” means “there is a quotient”. “Infinitely many” is expressed as “above every number there is another such number”. In class the following formula for a prime number was shown: $P(x) \equiv x > s(0) \land \forall y \forall z (y \times z = x \to (y = s(0) \lor z = s(0)))$.
+!
+- a) $\forall x \, (x = x)$
+- b) $P(x) \equiv s(0) < x \land \forall y \forall z \, (y \times z = x \to (y = s(0) \lor z = s(0)))$. Equivalently: $s(0) < x \land \neg \exists y \exists z \, (s(0) < y \land s(0) < z \land y \times z = x)$.
+- c) $Q(x) \equiv \exists y \, (x = y + y)$
+- d) $D(x, y) \equiv \exists z \, (y = x \times z)$
+- e) $R(x) \equiv \exists y \, (x = s(y + y))$, or more briefly $R(x) \equiv \neg Q(x)$.
+- f) $\forall x \exists y \, (x < y \land P(y))$, where $P$ is expanded as in item b).
+- g) $\forall x \, ((Q(x) \land s(s(0)) < x) \to \exists y \exists z \, (P(y) \land P(z) \land x = y + z))$
+
++ Exercise 6
+Using the language of set theory with equality, i.e. $\{\in, =\}$, and a universe of discourse consisting of sets only, express the following properties and sentences:
+- a) $P(x)$: $x$ is the empty set.
+- b) There is only one empty set.
+- c) $P(x, y)$: $x$ is a subset of $y$.
+- d) $S(x, y)$: the union of the sets $x$ and $y$.
+- e) $W(x, y)$: the intersection of the sets $x$ and $y$.
+- f) Every set has its power set.
+- g) Only sets exist.
+?
+We express everything with membership. Two sets are equal when they have the same elements. “Union” and “intersection” are not predicates but operations: we express them as a ternary relation “$z$ is the union of $x$ and $y$”, describing a condition on an arbitrary element $t$ of the set $z$. The power set of $x$ is the set whose elements are exactly the subsets of $x$.
+!
+- a) $P(x) \equiv \forall y \, \neg(y \in x)$
+- b) $\exists x \, (\forall y \, \neg(y \in x) \land \forall z \, (\forall y \, \neg(y \in z) \to z = x))$
+- c) $P(x, y) \equiv \forall z \, (z \in x \to z \in y)$
+- d) “$z$ is the union of $x$ and $y$”: $S(x, y, z) \equiv \forall t \, (t \in z \equiv (t \in x \lor t \in y))$. Existence of the union: $\forall x \forall y \exists z \, S(x, y, z)$.
+- e) “$z$ is the intersection of $x$ and $y$”: $W(x, y, z) \equiv \forall t \, (t \in z \equiv (t \in x \land t \in y))$.
+- f) $\forall x \exists y \forall z \, (z \in y \equiv \forall t \, (t \in z \to t \in x))$
+- g) Since the universe consists of sets only by assumption, every object is a set and this sentence is true in every model. In the language $\{\in, =\}$ any tautology expresses it, for example $\forall x \, (x = x)$. Nothing stronger can be written here, because the language has no predicate “is a set” that could tell sets apart from other objects.

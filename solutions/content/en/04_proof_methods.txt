@@ -1,0 +1,274 @@
+= 4. Proof methods
+
+- The direct method (direct proof)
+- Indirect methods: contraposition, reduction to a contradiction (__reductio ad absurdum__)
+- Mathematical induction (exercises from the notebook)
+
+The scheme of mathematical induction: (1) the base case, that is checking the claim for the smallest $n_0$; (2) the inductive step, that is a proof that if the claim holds for $n$ (the inductive hypothesis), then it holds for $n + 1$. For divisibility we usually write the expression for $n + 1$ as (a multiple of the expression for $n$) plus (something obviously divisible).
+
+== 1. Prove the following theorems by mathematical induction
+
++ Exercise 1a
+Exercises from the notebook
+?
+This item refers to the exercises solved in class in the notebook. The set gives no statement here.
+!
+The set gives no task to solve here. Examples of proofs by induction are in the following items, from b) to r).
+
++ Exercise 1b
+A number of the form $n^3 - n$ is divisible by 3, for all $n \in \N$.
+$$ n(n^2 - 1) = n(n - 1)(n + 1) = (n - 1)n(n + 1) $$
+?
+Expand $(n+1)^3 - (n+1)$ and separate $n^3 - n$ from it. The rest has the form $3(\ldots)$. The factorisation given in the set shows that $n^3 - n$ is a product of three consecutive numbers.
+!
+**Base case:** $n = 0$: $0^3 - 0 = 0$, divisible by 3.
+
+**Step:** we assume $3 \mid n^3 - n$. Then
+$$ (n+1)^3 - (n+1) = n^3 + 3n^2 + 3n + 1 - n - 1 = (n^3 - n) + 3(n^2 + n). $$
+The first term is divisible by 3 by the hypothesis, the second is a multiple of 3, so the sum is divisible by 3.
+
+A direct proof, matching the factorisation in the set: $n^3 - n = (n-1) n (n+1)$, and among three consecutive integers one is divisible by 3.
+
++ Exercise 1c
+A number of the form $7^n - 1$ is divisible by 6, for all $n \in \N$.
+?
+Write $7^{n+1} - 1 = 7(7^n - 1) + 6$.
+!
+**Base case:** $n = 0$: $7^0 - 1 = 0$.
+
+**Step:** if $6 \mid 7^n - 1$, then $7^{n+1} - 1 = 7 \cdot 7^n - 7 + 6 = 7(7^n - 1) + 6$, and both terms are divisible by 6.
+
++ Exercise 1d
+A number of the form $2^{2n} - 1$ is divisible by 3, for all $n \in \N$.
+?
+$2^{2n} = 4^n$. Write $4^{n+1} - 1 = 4(4^n - 1) + 3$.
+!
+**Base case:** $n = 0$: $2^0 - 1 = 0$.
+
+**Step:** if $3 \mid 4^n - 1$, then $2^{2(n+1)} - 1 = 4 \cdot 4^n - 1 = 4(4^n - 1) + 3$, and both terms are divisible by 3.
+
++ Exercise 1e
+A number of the form $3^n + 7^n$ is divisible by 10, for all __odd__ $n \in \N$.
+?
+Induction over the odd numbers: base case $n = 1$, step $n \to n + 2$. Write $3^{n+2} + 7^{n+2} = 9 \cdot 3^n + 49 \cdot 7^n = 9(3^n + 7^n) + 40 \cdot 7^n$.
+!
+**Base case:** $n = 1$: $3 + 7 = 10$.
+
+**Step** $n \to n + 2$: if $10 \mid 3^n + 7^n$, then
+$$ 3^{n+2} + 7^{n+2} = 9 \cdot 3^n + 49 \cdot 7^n = 9(3^n + 7^n) + 40 \cdot 7^n, $$
+and both terms are divisible by 10. Since consecutive odd numbers differ by 2, the claim holds for all odd $n$.
+
++ Exercise 1f
+The number of all subsets of an $n$-element set is $2^n$.
+?
+In the step, add a new element $a$ to the set. The subsets of the new set split into those without $a$ and those with $a$; there are as many of each kind as there are subsets of the old set.
+!
+**Base case:** $n = 0$: the empty set has one subset ($\emptyset$), and $2^0 = 1$.
+
+**Step:** let $|A| = n$ and $A' = A \cup \{a\}$, $a \notin A$. Every subset $X \subseteq A'$ either does not contain $a$ (then $X \subseteq A$, and there are $2^n$ of them by the hypothesis), or contains $a$ (then $X = Y \cup \{a\}$ for a unique $Y \subseteq A$, also $2^n$ possibilities). Together $2^n + 2^n = 2^{n+1}$.
+
++ Exercise 1g
+Having coins with denominations of 2 grosz and 5 grosz, one can form any sum of $n$ grosz, for $n \ge 4$.
+?
+You can use induction with step 2 (two base cases: 4 and 5, and then we add a 2 grosz coin). Or ordinary induction: if the representation of $n$ uses a 5, replace it with three 2's; if it does not, replace two 2's with a 5.
+!
+**Method 1 (induction with step 2).** Base cases: $4 = 2 + 2$ and $5 = 5$. If $n$ can be paid, then so can $n + 2$: we add a 2 grosz coin. Every number $n \ge 4$ arises from 4 or from 5 by adding 2's.
+
+**Method 2 (ordinary induction).** Base case $n = 4 = 2 + 2$. Assume that $n \ge 4$ has been paid.
+- If at least one 5 grosz coin was used, we replace it with three 2 grosz coins: the sum grows by 1.
+- If no 5 was used, then the 2's alone give $n \ge 4$, so there are at least two of them. We replace two 2's with one 5: the sum grows by 1.
+
+In both cases we obtain $n + 1$.
+
++ Exercise 1h
+We have a collection of $3^n$ identical gold coins, except for one counterfeit (lighter) coin made of lead and painted gold. We also have a balance scale. Show that the counterfeit coin can be found by making $n$ weighings.
+?
+Divide the coins into three equal groups of $3^{n-1}$. One weighing of two groups shows the group with the counterfeit coin (the lighter pan or, if the scale balances, the group set aside). Then the inductive hypothesis does the rest.
+!
+In the set this paragraph has no letter. It stands between items g) and i), so we label it h).
+
+**Base case:** $n = 0$: there is $3^0 = 1$ coin, it is the counterfeit one, 0 weighings. (For $n = 1$: we put one coin on each pan; the lighter one is counterfeit, and if the scale balances, the third one is counterfeit.)
+
+**Step:** we have $3^{n+1}$ coins. We divide them into three groups $G_1, G_2, G_3$ of $3^n$ coins each and put $G_1$ on one pan and $G_2$ on the other.
+- If one pan is lighter, the counterfeit coin is in that group.
+- If the scale balances, the counterfeit coin is in $G_3$.
+
+After one weighing a group of $3^n$ coins with one lighter coin remains, and by the inductive hypothesis we find the counterfeit coin in it in $n$ weighings. Together $n + 1$ weighings.
+
++ Exercise 1i
+$\sum_{k=1}^{n} (2k - 1) = n^2$. A similar example: $2 + 6 + 10 + \cdots + (4n - 2) = 2n^2$.
+?
+In the step, add the next term $2(n+1) - 1$ to the sum for $n$ and check that you get $(n+1)^2$. The square of a sum: $(n+1)^2 = n^2 + 2n + 1$.
+!
+**Base case:** $n = 1$: $2 \cdot 1 - 1 = 1 = 1^2$.
+
+**Step:**
+$$ \sum_{k=1}^{n+1} (2k - 1) = n^2 + 2(n+1) - 1 = n^2 + 2n + 1 = (n+1)^2. $$
+The similar example: base case $2 = 2 \cdot 1^2$; step $2n^2 + (4(n+1) - 2) = 2n^2 + 4n + 2 = 2(n+1)^2$.
+
++ Exercise 1j
+$\sum_{k=1}^{n} k \cdot k! = (n+1)! - 1$
+?
+In the step, add $(n+1) \cdot (n+1)!$ and take $(n+1)!$ out as a common factor. Remember that $(n+2) \cdot (n+1)! = (n+2)!$.
+!
+**Base case:** $n = 1$: $1 \cdot 1! = 1 = 2! - 1$.
+
+**Step:**
+$$ \sum_{k=1}^{n+1} k \cdot k! = (n+1)! - 1 + (n+1)(n+1)! = (n+1)! \, (1 + n + 1) - 1 = (n+2)! - 1. $$
+
++ Exercise 1k
+$2^n > 2n$ for all $n > 2$.
+?
+Base case $n = 3$. In the step: $2^{n+1} = 2 \cdot 2^n > 2 \cdot 2n = 4n$, and then show that $4n \ge 2(n+1)$.
+!
+**Base case:** $n = 3$: $8 > 6$.
+
+**Step:** if $2^n > 2n$, then $2^{n+1} = 2 \cdot 2^n > 4n = 2n + 2n \ge 2n + 2 = 2(n+1)$, because $2n \ge 2$.
+
+(The inequality also holds for $n = 1$ and fails for $n = 2$, where $4 = 4$.)
+
++ Exercise 1l
+$2^n < n!$ for all $n > 3$
+?
+Base case $n = 4$: $16 < 24$. In the step: $2^{n+1} = 2 \cdot 2^n < 2 \cdot n!$, and $2 < n + 1$.
+!
+**Base case:** $n = 4$: $2^4 = 16 < 24 = 4!$.
+
+**Step:** if $2^n < n!$, then $2^{n+1} = 2 \cdot 2^n < 2 \cdot n! < (n+1) \cdot n! = (n+1)!$, because $n + 1 > 2$.
+
++ Exercise 1l
+$3^n > 2n + 1$ for all $n > 1$
+?
+Base case $n = 2$. In the step $3^{n+1} = 3 \cdot 3^n > 3(2n + 1) = 6n + 3$; compare it with $2(n+1) + 1 = 2n + 3$.
+!
+In the set the letter l) appears twice. This is the second item l), standing where item m) should be.
+
+**Base case:** $n = 2$: $9 > 5$.
+
+**Step:** if $3^n > 2n + 1$, then $3^{n+1} = 3 \cdot 3^n > 6n + 3 > 2n + 3 = 2(n+1) + 1$, because $4n > 0$.
+
++ Exercise 1n
+The smallest number of moves required to move a __Tower of Hanoi__ made of $n$ disks is $2^n - 1$.
+?
+Let $h_n$ be the smallest number of moves. The largest disk can be moved only when all the other disks lie on the third peg. Show that $h_n = 2 h_{n-1} + 1$ (an upper and a lower bound), and then prove $h_n = 2^n - 1$ by induction.
+!
+Let $h_n$ denote the smallest number of moves for $n$ disks.
+
+**Upper bound:** we move the top $n - 1$ disks to the auxiliary peg ($h_{n-1}$ moves), the largest disk to the target peg (1 move), and then the $n - 1$ disks onto it ($h_{n-1}$ moves). Hence $h_n \le 2 h_{n-1} + 1$.
+
+**Lower bound:** the largest disk must move at least once. Before its first move all smaller disks must lie on one peg, the third one, which takes at least $h_{n-1}$ moves. After its last move they must be moved onto it, again at least $h_{n-1}$ moves. Hence $h_n \ge 2 h_{n-1} + 1$.
+
+So $h_1 = 1$ and $h_n = 2 h_{n-1} + 1$. **Induction:** $h_1 = 1 = 2^1 - 1$, and if $h_n = 2^n - 1$, then $h_{n+1} = 2(2^n - 1) + 1 = 2^{n+1} - 1$.
+
++ Exercise 1o
+$\sum_{k=1}^{n} (8k - 5) = 4n^2 - n$
+?
+In the step, add $8(n+1) - 5 = 8n + 3$ and compare with the expanded $4(n+1)^2 - (n+1)$.
+!
+**Base case:** $n = 1$: $8 - 5 = 3 = 4 - 1$.
+
+**Step:** $4n^2 - n + 8(n+1) - 5 = 4n^2 + 7n + 3$, and $4(n+1)^2 - (n+1) = 4n^2 + 8n + 4 - n - 1 = 4n^2 + 7n + 3$. Both sides are equal.
+
++ Exercise 1p
+$\prod_{k=2}^{n} (1 - \frac{1}{k}) = \frac{1}{n}$
+?
+$1 - \frac{1}{k} = \frac{k-1}{k}$. In the step, multiply $\frac{1}{n}$ by $\frac{n}{n+1}$. Without induction: the product telescopes.
+!
+The set gives no range for $n$. The product has factors for $n \ge 2$, so we start there. (For $n = 1$ the product is empty, equal to 1, and the formula holds as well.)
+
+**Base case:** $n = 2$: $1 - \frac{1}{2} = \frac{1}{2}$.
+
+**Step:** $\frac{1}{n} \cdot (1 - \frac{1}{n+1}) = \frac{1}{n} \cdot \frac{n}{n+1} = \frac{1}{n+1}$.
+
+Directly: $\frac{1}{2} \cdot \frac{2}{3} \cdot \frac{3}{4} \cdots \frac{n-1}{n} = \frac{1}{n}$, because the numerators cancel with the denominators.
+
++ Exercise 1r
+$\prod_{k=2}^{n} (1 - \frac{1}{k^2}) = \frac{n+1}{2n}$
+?
+$1 - \frac{1}{k^2} = \frac{(k-1)(k+1)}{k^2}$. In the step: $\frac{n+1}{2n} \cdot \frac{n(n+2)}{(n+1)^2}$, and cancel.
+!
+As in item p) we start at $n = 2$. (For $n = 1$ the product is empty, and $\frac{1 + 1}{2 \cdot 1} = 1$, so the formula holds as well.)
+
+**Base case:** $n = 2$: $1 - \frac{1}{4} = \frac{3}{4} = \frac{2 + 1}{2 \cdot 2}$.
+
+**Step:**
+$$ \frac{n+1}{2n} \cdot (1 - \frac{1}{(n+1)^2}) = \frac{n+1}{2n} \cdot \frac{(n+1)^2 - 1}{(n+1)^2} = \frac{n+1}{2n} \cdot \frac{n(n+2)}{(n+1)^2} = \frac{n+2}{2(n+1)}. $$
+This is the claim for $n + 1$.
+
+== 2. Prove by any method
+
++ Exercise 2a
+$\binom{n}{2} = \frac{n(n-1)}{2}$
+?
+The definition $\binom{n}{k} = \frac{n!}{k! (n-k)!}$ and cancelling the factorials. Or combinatorially: there are $n(n-1)$ ordered pairs of distinct elements, and every unordered pair corresponds to two ordered ones.
+!
+By the definition, for $n \ge 2$:
+$$ \binom{n}{2} = \frac{n!}{2! \, (n-2)!} = \frac{n (n-1) \cdot (n-2)!}{2 \cdot (n-2)!} = \frac{n(n-1)}{2}. $$
+Combinatorially: the first element of a pair can be chosen in $n$ ways, the second in $n - 1$ ways, and every two-element subset has been counted twice. (For $n = 0, 1$ both sides are equal to 0.)
+
++ Exercise 2b
+$\sum_{k=0}^{n} \binom{n}{k} = 2^n$
+?
+The binomial theorem $(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^k b^{n-k}$ for $a = b = 1$. Or combinatorially: count the subsets of an $n$-element set by their size (exercise 1f).
+!
+From the binomial theorem for $a = b = 1$:
+$$ 2^n = (1 + 1)^n = \sum_{k=0}^{n} \binom{n}{k} 1^k 1^{n-k} = \sum_{k=0}^{n} \binom{n}{k}. $$
+Combinatorially: $\binom{n}{k}$ is the number of $k$-element subsets of an $n$-element set, so the sum over $k$ is the number of all subsets, that is $2^n$.
+
++ Exercise 2c
+If $3n + 2$ is an even number, then $n$ is also an even number, for all $n \in \Z$.
+?
+A proof by contraposition: instead of $p \to q$ we prove $\neg q \to \neg p$, that is “if $n$ is odd, then $3n + 2$ is odd”. Write $n = 2m + 1$.
+!
+We prove the contrapositive. Let $n$ be odd, $n = 2m + 1$, $m \in \Z$. Then
+$$ 3n + 2 = 6m + 3 + 2 = 6m + 5 = 2(3m + 2) + 1, $$
+so $3n + 2$ is odd. By the law of contraposition $(p \to q) \equiv (\neg q \to \neg p)$ the claim is proved.
+
++ Exercise 2d
+For all $n \in \N$, a number of the form $n^2 + 3n + 2$ is not a prime number.
+?
+Factor the quadratic. A prime number is not a product of two numbers greater than 1. Be careful with the smallest $n$.
+!
+$n^2 + 3n + 2 = (n + 1)(n + 2)$. For $n \ge 1$ both factors are at least 2, so the number has the divisor $n + 1$ with $1 < n + 1 < (n+1)(n+2)$ and is not prime.
+
+Remark: for $n = 0$ we get $2$, which is a prime number. So the theorem is true with $\N = \{1, 2, \ldots\}$; with $\N = \{0, 1, 2, \ldots\}$ the case $n = 0$ must be excluded.
+
++ Exercise 2e
+$\binom{n}{k} = \binom{n-1}{k} + \binom{n-1}{k-1}$
+?
+By calculation: bring the right-hand side to the common denominator $k! \, (n-k)!$. Combinatorially: fix one element of the set and split the $k$-element subsets into those that contain it and those that do not.
+!
+**A combinatorial proof.** Let $|A| = n$ and $a \in A$. The $k$-element subsets that do not contain $a$ are the $k$-element subsets of the set $A \setminus \{a\}$: there are $\binom{n-1}{k}$ of them. A subset containing $a$ is determined by the choice of the remaining $k - 1$ elements from $A \setminus \{a\}$: there are $\binom{n-1}{k-1}$ of them.
+
+**A proof by calculation** (for $1 \le k \le n - 1$):
+$$ \binom{n-1}{k} + \binom{n-1}{k-1} = \frac{(n-1)!}{k! \, (n-1-k)!} + \frac{(n-1)!}{(k-1)! \, (n-k)!} = \frac{(n-1)! \, ((n-k) + k)}{k! \, (n-k)!} = \frac{n!}{k! \, (n-k)!}. $$
+
++ \textcolor{red}{Exercise 2f}
+\textcolor{red}{Prove $A \setminus B = A \setminus (A \cap B)$ for arbitrary sets $A$ and $B$.}
+?
+Show that $x$ belongs to the left-hand side if and only if it belongs to the right-hand side. Translate the operations into connectives: $x \in A \setminus B \iff x \in A \land x \notin B$, and $x \notin A \cap B \iff x \notin A \lor x \notin B$. Then use the distributive law.
+!
+For any $x$:
+$$ x \in A \setminus (A \cap B) \iff x \in A \land \neg(x \in A \land x \in B) \iff x \in A \land (x \notin A \lor x \notin B) $$
+$$ \iff (x \in A \land x \notin A) \lor (x \in A \land x \notin B) \iff x \in A \land x \notin B \iff x \in A \setminus B. $$
+The first disjunct is always false, so it disappears. The sets have the same elements, so they are equal.
+
++ Exercise 2g
+Prove $(A \cap B) \cup (A \cap B^c) = A$ for arbitrary sets $A$ and $B$.
+?
+Distributivity: $(x \in A \land x \in B) \lor (x \in A \land x \notin B) \iff x \in A \land (x \in B \lor x \notin B)$, and the bracket in the second part is a tautology (the law of excluded middle).
+!
+For any $x$:
+$$ x \in (A \cap B) \cup (A \cap B^c) \iff (x \in A \land x \in B) \lor (x \in A \land x \notin B) $$
+$$ \iff x \in A \land (x \in B \lor x \notin B) \iff x \in A. $$
+We used the distributivity of conjunction over disjunction and the law of excluded middle.
+
++ Exercise 2h
+Prove De Morgan's laws for sets: $(A \cup B)^c = A^c \cap B^c$ and $(A \cap B)^c = A^c \cup B^c$
+?
+Pass to elements and use De Morgan's laws from logic: $\neg(p \lor q) \equiv \neg p \land \neg q$ and $\neg(p \land q) \equiv \neg p \lor \neg q$.
+!
+For any $x$ (the complement is taken with respect to a fixed universe):
+$$ x \in (A \cup B)^c \iff \neg(x \in A \lor x \in B) \iff x \notin A \land x \notin B \iff x \in A^c \cap B^c, $$
+$$ x \in (A \cap B)^c \iff \neg(x \in A \land x \in B) \iff x \notin A \lor x \notin B \iff x \in A^c \cup B^c. $$
+In the middle steps we used De Morgan's laws of propositional calculus.

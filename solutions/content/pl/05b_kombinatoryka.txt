@@ -1,0 +1,158 @@
+= 4. Kombinatoryka i metody zliczania
+
+== Podziały zbioru i kombinacje z powtórzeniami
+
++ Zadanie 1
+Pola ma wybrać na swój talerz sześć ciastek ze stołu zawierającego tylko ciasteczka czekoladowe, owsiane i orzechowe. Na stole jest co najmniej po sześć każdego z tych trzech rodzajów ciastek. Ile różnych zestawów sześciu ciastek Pola może wybrać?
+?
+Zestaw jest wyznaczony przez liczby ciastek każdego rodzaju: $x_1 + x_2 + x_3 = 6$, $x_i \ge 0$. Kombinacje z powtórzeniami: $k$ elementów z $n$ rodzajów to $\binom{n + k - 1}{k}$.
+!
+Liczba rozwiązań $x_1 + x_2 + x_3 = 6$ w liczbach nieujemnych to (6 gwiazdek, 2 kreski)
+$$ \binom{6 + 3 - 1}{2} = \binom{8}{2} = 28. $$
+
++ Zadanie 2
+Ile istnieje rozwiązań (w całkowitych liczbach nieujemnych) następującego równania diofantycznego:
+$$ x_1 + x_2 + x_3 + x_4 + x_5 = 13 $$
+- a) jeśli każde $x_i \ge 0$?
+- b) jeśli każde $x_i \ge 1$? Jeśli jedno $x_i \ge 1$?
+- c) jeśli jedno $x_i \ge 5$?
+- d) jeśli trzy $x_i, x_j, x_k \ge 2$
+?
+Bez ograniczeń: $\binom{n + k - 1}{k - 1}$ rozwiązań dla sumy $n$ i $k$ zmiennych. Dolne ograniczenie $x_i \ge c$ usuwamy podstawieniem $y_i = x_i - c \ge 0$, co zmniejsza prawą stronę o $c$. „Jedno $x_i$” rozumiemy jako jedną ustaloną zmienną (np. $x_1$).
+!
+- a) $\binom{13 + 4}{4} = \binom{17}{4} = 2380$.
+- b) Podstawienie $y_i = x_i - 1$ daje sumę 8: $\binom{12}{4} = 495$. Dla jednej ustalonej zmiennej $x_1 \ge 1$ suma spada do 12: $\binom{16}{4} = 1820$. (Gdyby chodziło o „co najmniej jedna zmienna dodatnia”, wynik to wszystkie 2380 rozwiązań, bo suma 13 wyklucza same zera.)
+- c) Ustalona $x_1 \ge 5$: suma 8, $\binom{12}{4} = 495$.
+- d) Trzy ustalone zmienne $\ge 2$: suma $13 - 6 = 7$, $\binom{11}{4} = 330$.
+
++ Zadanie 3
+Dwanaście identycznych listów ma zostać wrzuconych do czterech różnych skrzynek pocztowych. (a) Na ile sposobów można to zrobić? (b) Ile jest możliwych sposobów, jeśli do każdej ze skrzynek muszą trafić co najmniej dwa listy?
+?
+Identyczne obiekty, rozróżnialne pojemniki: gwiazdki i kreski. W (b) najpierw włóż do każdej skrzynki po dwa listy.
+!
+- (a) $x_1 + x_2 + x_3 + x_4 = 12$: $\binom{15}{3} = 455$.
+- (b) Po wrzuceniu po dwa listy zostają 4 do dowolnego podziału: $\binom{7}{3} = 35$.
+
++ Zadanie 4
+Ile można otrzymać różnych mieszanek po 10 cukierków, jeśli mamy do dyspozycji 4 rodzaje cukierków w nieograniczonych ilościach?
+?
+Mieszanka to multizbiór: liczy się tylko, ile jest cukierków każdego rodzaju.
+!
+$x_1 + x_2 + x_3 + x_4 = 10$: $\binom{13}{3} = 286$ mieszanek.
+
++ Zadanie \textcolor{red}{5 (Fajne pytanie: Praca domowa)}
+\textcolor{red}{(a) Na ile sposobów można rozmieścić 14 przedmiotów w 3 pudełkach tak, by w jednym z pudełek znalazło się co najmniej 8 przedmiotów? (b) Na ile sposobów można rozmieścić 14 przedmiotów w 3 pudełkach tak, by w żadnym z pudełek nie znalazło się więcej niż 7 przedmiotów? (Wskazówka: odpowiedź z części (a) może się przydać.) (c) Ile jest liczb między 0 a 999, których suma cyfr jest równa 20? (Wskazówka: każda z cyfr musi być co najmniej 2. Można zastosować strategię z części (b).)}
+?
+- Przedmioty traktuj jako identyczne: liczy się tylko, ile przedmiotów trafia do każdego pudełka.
+- (a) Dwa pudełka nie mogą mieć po co najmniej 8 przedmiotów ($16 > 14$), więc przypadki „to pudełko ma co najmniej 8” są rozłączne. Wybierz pudełko, włóż do niego 8, resztę rozdziel dowolnie.
+- (b) Dopełnienie zbioru z części (a).
+- (c) Liczba to trzy cyfry $d_1 d_2 d_3$ (z zerami wiodącymi). Ponieważ $d_i \le 9$, każda cyfra jest co najmniej $20 - 18 = 2$. Podstaw $f_i = d_i - 2$.
+!
+- (a) Wybór pudełka: 3 sposoby. Po włożeniu do niego 8 przedmiotów zostaje 6 do rozdzielenia na 3 pudełka: $\binom{8}{2} = 28$. Razem $3 \cdot 28 = 84$.
+- (b) Wszystkich rozmieszczeń jest $\binom{16}{2} = 120$. Odejmujemy te z części (a): $120 - 84 = 36$.
+- (c) $d_1 + d_2 + d_3 = 20$, $0 \le d_i \le 9$. Podstawienie $f_i = d_i - 2$ daje $f_1 + f_2 + f_3 = 14$ z warunkiem $f_i \le 7$, czyli dokładnie sytuację z części (b): **36** liczb. (Sprawdzenie innym podstawieniem: $e_i = 9 - d_i$ daje $e_1 + e_2 + e_3 = 7$, a to $\binom{9}{2} = 36$.)
+
+Zestaw podaje przy częściach (a) i (b) te same odpowiedzi, $\binom{8}{2} \cdot 3 = 84$ oraz $\binom{16}{2} - 84 = 36$, czyli też traktuje przedmioty jako nierozróżnialne.
+
++ Zadanie 6
+Mamy 6 identycznych kulek i 6 (różnych) pudełek ponumerowanych od 1 do 6. Na ile sposobów może te 6 kulek być rozdystrybuowane w tych pudełkach? Zakładamy, że pudełka mogą być puste.
+?
+Gwiazdki i kreski: 6 gwiazdek, 5 kresek.
+!
+$\binom{6 + 6 - 1}{5} = \binom{11}{5} = 462$.
+
++ Zadanie 7
+Grześ na swoje urodziny szykuje paczki z zabawkami dla swoich przyjaciół. Jeśli sklep zabawkowy sprzedaje tylko 4 rodzaje zabawek, a Grześ zamierza oddać 6 paczek, z jedną zabawką w każdej paczce, ile różnych kombinacji zapakowanych zabawek może on przygotować?
+?
+Paczki są jednakowe, więc liczy się tylko, ile zabawek każdego rodzaju kupi Grześ: multizbiór 6 elementów z 4 rodzajów.
+!
+$x_1 + x_2 + x_3 + x_4 = 6$: $\binom{9}{3} = 84$ kombinacje. Gdyby paczki były przypisane konkretnym przyjaciołom (rozróżnialne), byłoby ich $4^6 = 4096$.
+
++ Zadanie 8
+Rzucamy jednocześnie czterema kostkami do gry. Ile różnych układów liczb możemy otrzymać? (Uwaga: w zadaniu poprzednim ciągi (2,5,5,5) i (5,5,2,5) są różne, tutaj mamy ten sam układ liczb: jedna „dwójka” i trzy „piątki”.)
+?
+Układ to multizbiór 4 liczb z $\{1, \ldots, 6\}$. Policz, ile razy wypadła każda z sześciu liczb.
+!
+$x_1 + \cdots + x_6 = 4$: $\binom{4 + 5}{5} = \binom{9}{4} = 126$ układów.
+
++ Zadanie \textcolor{red}{9*. Praca domowa}
+\textcolor{red}{Ile ciągów (i) binarnych oraz (ii) ternarnych długości 200 zawiera dokładnie 100 zer w 7 seriach? Seria zer to ciąg zer, przed którym nie stoi zero i po którym nie stoi zero.}
+?
+Rozbij zadanie na dwa niezależne wybory. Długości 7 serii to rozkład liczby 100 na 7 dodatnich składników. Pozostałe 100 symboli niezerowych dzieli się na 8 grup: przed pierwszą serią, między seriami (6 grup, każda niepusta) i za ostatnią serią. W przypadku ternarnym każdy symbol niezerowy to 1 albo 2.
+!
+**Długości serii zer:** $z_1 + \cdots + z_7 = 100$, $z_i \ge 1$: $\binom{99}{6}$ sposobów.
+
+**Rozmieszczenie symboli niezerowych:** $g_0 + g_1 + \cdots + g_7 = 100$, gdzie $g_1, \ldots, g_6 \ge 1$ (separatory między seriami), $g_0, g_7 \ge 0$. Po odjęciu 6 jedynek: $\binom{94 + 7}{7} = \binom{101}{7}$ sposobów.
+
+- (i) Ciągi binarne: symbole niezerowe to jedynki, więc wynik to $\binom{99}{6} \binom{101}{7}$.
+- (ii) Ciągi ternarne: dodatkowo każdy ze 100 symboli niezerowych wybieramy z $\{1, 2\}$: $\binom{99}{6} \binom{101}{7} \cdot 2^{100}$.
+
+== Podziały zbiorów
+
++ Zadanie \textcolor{red}{1}
+\textcolor{red}{Ile jest (a) podziałów uporządkowanych i (b) podziałów nieuporządkowanych zbioru złożonego z $2n$ elementów na dwa zbiory, po $n$ elementów w każdym?}
+?
+Uporządkowany podział to para (pierwszy zbiór, drugi zbiór): wystarczy wybrać pierwszy zbiór. W podziale nieuporządkowanym zamiana zbiorów miejscami daje ten sam podział.
+!
+- (a) $\binom{2n}{n} = \frac{(2n)!}{n! \, n!}$.
+- (b) Każdy podział nieuporządkowany odpowiada dokładnie dwóm uporządkowanym (bo $n \ge 1$ i oba zbiory są różne): $\frac{1}{2} \binom{2n}{n} = \frac{(2n)!}{n! \, n! \, 2!}$.
+
++ Zadanie \textcolor{red}{2}
+\textcolor{red}{Na ile sposobów da się utworzyć 4 rozłączne komisje (do różnych spraw) z osób wybranych z 15-osobowej grupy, jeśli dwie z nich muszą być 3-osobowe, jedna 5-osobowa i jedna 4-osobowa?}
+?
+Komisje mają różne zadania, więc są rozróżnialne (także dwie trzyosobowe). Rozmiary sumują się do 15, więc każda osoba trafia do dokładnie jednej komisji. Współczynnik wielomianowy.
+!
+$$ \binom{15}{3} \binom{12}{3} \binom{9}{5} \binom{4}{4} = \frac{15!}{3! \, 3! \, 5! \, 4!} = 12\,612\,600. $$
+Uporządkowanie wynika z tego, że każda komisja odpowiada za co innego, więc zamiana składów dwóch komisji trzyosobowych daje inny wynik.
+
++ Zadanie \textcolor{red}{3}
+\textcolor{red}{W turnieju bierze udział 16 drużyn. Ile jest sposobów zestawienia tych drużyn w 8 par?}
+?
+Pary są nieuporządkowane i kolejność par też nie ma znaczenia. Policz podziały uporządkowane na 8 dwuelementowych bloków, a potem podziel przez $8!$ (kolejność par).
+!
+Podziałów na 8 ponumerowanych par jest $\frac{16!}{(2!)^8}$, a każde zestawienie liczyliśmy $8!$ razy:
+$$ \frac{16!}{8! \, (2!)^8} = 15 \cdot 13 \cdot 11 \cdot 9 \cdot 7 \cdot 5 \cdot 3 \cdot 1 = 2\,027\,025. $$
+Inaczej: drużyna nr 1 wybiera rywala na 15 sposobów, najmniejsza wolna drużyna na 13 sposobów, itd. (W zestawie widnieje $\frac{15!}{8! \, (2!)^8}$, co wygląda na pomyłkę: w liczniku powinno być $16!$.)
+
++ Zadanie 4
+Ile różnych sygnałów można utworzyć, umieszczając obok siebie w pionowej kolumnie dziewięć flag, z których 3 są białe, 2 czerwone, a 4 niebieskie?
+?
+Permutacje z powtórzeniami: flagi tego samego koloru są nierozróżnialne.
+!
+$\frac{9!}{3! \, 2! \, 4!} = 1260$ sygnałów.
+
++ Zadanie \textcolor{blue}{22}
+\textcolor{blue}{Z grona 15 osób mają być wybrane 3 komisje składające się odpowiednio z 3, 4 i 5 osób. (a) Ile takich zbiorów komisji można utworzyć, jeśli żadna z osób nie może pracować w więcej niż jednej komisji? (b) Ile takich zbiorów komisji można utworzyć, jeśli nie ma ograniczeń?}
+?
+Komisje mają różne rozmiary, więc są rozróżnialne. (a) wybieraj kolejno z malejącej puli osób. (b) każdą komisję wybieraj niezależnie z całej piętnastki.
+!
+- (a) $\binom{15}{3} \binom{12}{4} \binom{8}{5} = 455 \cdot 495 \cdot 56 = 12\,612\,600$. (Trzy osoby nie trafiają do żadnej komisji.)
+- (b) $\binom{15}{3} \binom{15}{4} \binom{15}{5} = 455 \cdot 1365 \cdot 3003 = 1\,865\,088\,225$.
+
++ Zadanie 23
+Ile można stworzyć komitetów 10-osobowych z subkomitetami 3-osobowymi z grupy 20 osób?
+?
+Najpierw wybierz komitet, potem subkomitet spośród członków komitetu (reguła mnożenia).
+!
+$\binom{20}{10} \binom{10}{3} = 184\,756 \cdot 120 = 22\,170\,720$.
+
++ Zadanie 24\*\*
+Ile jest ciągów binarnych długości $n$, w których występuje dokładnie $k$ jedynek takich, że żadne dwie jedynki nie stoją obok siebie? (Zakładamy, że zer jest więcej niż jedynek.) Analogiczne zadanie do poprzedniego (z jabłkami i gruszkami), uogólnienie.
+?
+Jak z jabłkami i gruszkami: ustaw $n - k$ zer, powstaje $n - k + 1$ luk, w które wstawiasz jedynki, co najwyżej jedną w lukę.
+!
+Zera tworzą $n - k + 1$ luk (przed pierwszym, między kolejnymi i za ostatnim). Wybieramy $k$ z nich na jedynki:
+$$ \binom{n - k + 1}{k}. $$
+Dla $n = 11$, $k = 4$ dostajemy $\binom{8}{4} = 70$, jak w zadaniu z jabłkami i gruszkami.
+
++ Zadanie 25\*\*
+Oblicz, ile jest wszystkich siedmiocyfrowych liczb naturalnych, w których zapisie dziesiętnym występują dokładnie trzy cyfry 1 i dokładnie dwie cyfry 2. (Podpowiedź: uwzględnij 3 główne przypadki.)
+?
+Przypadki według pierwszej cyfry: 1, 2 albo inna cyfra niezerowa (od 3 do 9). W każdym przypadku rozmieść pozostałe jedynki i dwójki na 6 pozycjach, a na wolnych miejscach wstaw cyfry różne od 1 i 2 (jest ich 8, łącznie z zerem).
+!
+Na pozycjach innych niż jedynki i dwójki stoją cyfry ze zbioru $\{0, 3, 4, \ldots, 9\}$ (8 możliwości).
+- Pierwsza cyfra 1: na 6 pozycjach dwie jedynki, dwie dwójki i dwie inne cyfry: $\binom{6}{2} \binom{4}{2} \cdot 8^2 = 15 \cdot 6 \cdot 64 = 5760$.
+- Pierwsza cyfra 2: trzy jedynki, jedna dwójka, dwie inne: $\binom{6}{3} \binom{3}{1} \cdot 8^2 = 20 \cdot 3 \cdot 64 = 3840$.
+- Pierwsza cyfra od 3 do 9 (7 możliwości): trzy jedynki, dwie dwójki, jedna inna: $7 \cdot \binom{6}{3} \binom{3}{2} \cdot 8 = 7 \cdot 480 = 3360$.
+
+Razem $5760 + 3840 + 3360 = 12\,960$. Sprawdzenie dopełnieniem: ciągów 7 cyfr (z zerem na początku) jest $\binom{7}{3} \binom{4}{2} 8^2 = 13\,440$, z zerem na początku $\binom{6}{3} \binom{3}{2} \cdot 8 = 480$, a $13\,440 - 480 = 12\,960$.
