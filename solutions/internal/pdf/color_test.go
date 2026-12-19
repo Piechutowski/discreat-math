@@ -3,11 +3,13 @@ package pdf
 import (
 	"bytes"
 	"compress/zlib"
+	"fmt"
 	"io"
 	"strings"
 	"testing"
 
 	"github.com/Piechutowski/discreat-math/solutions/internal/draw"
+	"github.com/Piechutowski/discreat-math/solutions/internal/fonts"
 	"github.com/Piechutowski/discreat-math/solutions/internal/layout"
 	"github.com/Piechutowski/discreat-math/solutions/internal/markup"
 )
@@ -47,7 +49,7 @@ func pagesContent(t *testing.T, book draw.Book, theme draw.Theme) string {
 	return all.String()
 }
 
-func TestColouredTextAccentsFractionBarsAndRadicalsUseTheirColour(t *testing.T) {
+func TestColouredTextPolishLettersFractionBarsAndRadicalsUseTheirColour(t *testing.T) {
 	document, err := markup.Parse(sourceColored)
 	if err != nil {
 		t.Fatalf("the coloured sample does not parse: %v", err)
@@ -66,7 +68,6 @@ func TestColouredTextAccentsFractionBarsAndRadicalsUseTheirColour(t *testing.T) 
 		want string
 	}{
 		{"red glyphs", red + "BT "},
-		{"red accent of a composite letter", red + "/Span << /ActualText"},
 		{"green exercise title", green + "BT "},
 		{"blue radical", blue},
 	}
@@ -74,6 +75,16 @@ func TestColouredTextAccentsFractionBarsAndRadicalsUseTheirColour(t *testing.T) 
 		if !strings.Contains(content, expectation.want) {
 			t.Fatalf("%s: the content stream lacks %q", expectation.name, expectation.want)
 		}
+	}
+	letter, _ := fonts.GlyphFind(fonts.FaceRegular, 'ż')
+	letterHex := fmt.Sprintf("%X", letter.Bytes())
+	letterFound := false
+	for _, part := range strings.Split(content, red)[1:] {
+		shown, _, _ := strings.Cut(part, "ET\n")
+		letterFound = letterFound || strings.Contains(shown, letterHex)
+	}
+	if !letterFound {
+		t.Fatalf("the red ż is not shown in red")
 	}
 	barFound := false
 	for _, line := range strings.Split(content, red) {

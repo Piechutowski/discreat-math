@@ -32,19 +32,9 @@ func textBox(content string, face fonts.Face, size float64, role draw.Role) (box
 	runStart := 0.0
 	width := 0.0
 	for _, character := range content {
-		if composite, ok := fonts.CompositeFind(face, character); ok {
-			if len(codes) > 0 {
-				ops = append(ops, draw.TextOp{Face: runFace, Size: size, X: runStart, Codes: codes, Role: role})
-				codes = []byte{}
-			}
-			ops = append(ops, accentOp(composite, character, size, width, role))
-			width += composite.Base.Width * size
-			runStart = width
-			continue
-		}
 		glyph, ok := fonts.GlyphFind(face, character)
 		if !ok {
-			return box{}, fmt.Errorf("znak %q nie ma glifu w fontach wbudowanych", character)
+			return box{}, fmt.Errorf("znak %q nie ma glifu ani w kroju Poppins, ani w kroju Symbol", character)
 		}
 		if len(codes) > 0 && glyph.Face != runFace {
 			ops = append(ops, draw.TextOp{Face: runFace, Size: size, X: runStart, Codes: codes, Role: role})
@@ -55,7 +45,7 @@ func textBox(content string, face fonts.Face, size float64, role draw.Role) (box
 			runStart = width
 		}
 		runFace = glyph.Face
-		codes = append(codes, glyph.Code)
+		codes = append(codes, glyph.Bytes()...)
 		width += glyph.Width * size
 	}
 	if len(codes) > 0 {
@@ -63,22 +53,6 @@ func textBox(content string, face fonts.Face, size float64, role draw.Role) (box
 	}
 	assert.That(width >= 0, "text width must not be negative")
 	return box{width: width, ascent: size * textAscent, descent: size * textDescent, ops: ops}, nil
-}
-
-func accentOp(composite fonts.Composite, character rune, size float64, x float64, role draw.Role) draw.AccentOp {
-	assert.That(composite.Base.Face == composite.Accent.Face, "a composite stays in one face")
-	assert.That(x >= 0, "an accent op starts inside its box")
-	return draw.AccentOp{
-		Face:    composite.Base.Face,
-		Size:    size,
-		X:       x,
-		Base:    composite.Base.Code,
-		Accent:  composite.Accent.Code,
-		OffsetX: composite.OffsetX * size,
-		OffsetY: composite.OffsetY * size,
-		Actual:  character,
-		Role:    role,
-	}
 }
 
 func styleFace(style markup.Style) fonts.Face {

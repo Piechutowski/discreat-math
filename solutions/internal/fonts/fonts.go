@@ -1,6 +1,16 @@
 package fonts
 
 import (
+	_ "embed"
+	"encoding/binary"
+	"fmt"
+	"hash/fnv"
+	"slices"
+	"strings"
+	"unicode"
+	"unicode/utf16"
+
+	"github.com/Piechutowski/discreat-math/solutions/internal/truetype"
 	"github.com/Piechutowski/volt/assert"
 )
 
@@ -21,125 +31,214 @@ const (
 	CodeLast  = 255
 	CodeCount = CodeLast - CodeFirst + 1
 
-	unitsPerEm = 1000
+	symbolUnitsPerEm = 1000
+	pdfUnitsPerEm    = 1000
+	subsetTagLength  = 6
+	flagSymbolic     = 4
+	flagItalic       = 64
+	stemRegular      = 80
+	stemBold         = 140
+)
+
+var (
+	//go:embed poppins/Poppins-Regular.ttf
+	poppinsRegular []byte
+	//go:embed poppins/Poppins-Bold.ttf
+	poppinsBold []byte
+	//go:embed poppins/Poppins-Italic.ttf
+	poppinsItalic []byte
+	//go:embed poppins/Poppins-BoldItalic.ttf
+	poppinsBoldItalic []byte
 )
 
 type Glyph struct {
 	Face  Face
-	Code  byte
+	Code  uint16
 	Width float64
 }
 
-type Difference struct {
-	Code byte
-	Name string
-}
-
-type latinEntry struct {
-	character    rune
-	code         byte
-	name         string
-	widthRegular uint16
-	widthBold    uint16
-}
-
-type symbolEntry struct {
-	character rune
-	code      byte
-	width     uint16
+type embeddedFace struct {
+	font       truetype.Font
+	characters map[uint16]rune
 }
 
 var (
-	latinByRune  = latinIndex()
-	symbolByRune = symbolIndex()
+	embeddedFaces = facesLoad()
+	symbolByRune  = symbolIndex()
 )
 
-func FaceName(face Face) string {
-	switch face {
-	case FaceRegular:
-		return "Helvetica"
-	case FaceBold:
-		return "Helvetica-Bold"
-	case FaceItalic:
-		return "Helvetica-Oblique"
-	case FaceBoldItalic:
-		return "Helvetica-BoldOblique"
-	case FaceSymbol:
-		return "Symbol"
+func facesLoad() [FaceSymbol]embeddedFace {
+	faces := [FaceSymbol]embeddedFace{}
+	for face, data := range [FaceSymbol][]byte{poppinsRegular, poppinsBold, poppinsItalic, poppinsBoldItalic} {
+		font, err := truetype.Parse(data)
+		assert.That(err == nil, "an embedded font parses")
+		characters := map[uint16]rune{}
+		for _, character := range font.Characters() {
+			glyph, _ := font.GlyphOf(character)
+			if _, seen := characters[glyph]; !seen {
+				characters[glyph] = character
+			}
+		}
+		faces[face] = embeddedFace{font: font, characters: characters}
 	}
-	assert.Fail("unknown face %d", face)
-	return ""
+	return faces
+}
+
+func (face Face) Embedded() bool {
+	assert.That(face < FaceCount, "face must be known")
+	return face != FaceSymbol
+}
+
+func FaceName(face Face) string {
+	names := [FaceCount]string{"Poppins-Regular", "Poppins-Bold", "Poppins-Italic", "Poppins-BoldItalic", "Symbol"}
+	assert.That(face < FaceCount, "face must be known")
+	return names[face]
+}
+
+func (glyph Glyph) Bytes() []byte {
+	if glyph.Face.Embedded() {
+		return binary.BigEndian.AppendUint16(nil, glyph.Code)
+	}
+	assert.That(glyph.Code >= CodeFirst && glyph.Code <= CodeLast, "a symbol code is one printable byte")
+	return []byte{byte(glyph.Code)}
+}
+
+func CodeBytes(face Face) int {
+	if face.Embedded() {
+		return 2
+	}
+	return 1
 }
 
 func GlyphFind(face Face, character rune) (Glyph, bool) {
 	assert.That(face < FaceCount, "face must be known")
-	if face != FaceSymbol {
-		entry, ok := latinByRune[character]
-		if ok {
-			return Glyph{Face: face, Code: entry.code, Width: latinWidth(entry, face)}, true
+	if face.Embedded() && !unicode.Is(unicode.Greek, character) {
+		font := embeddedFaces[face].font
+		if code, ok := font.GlyphOf(character); ok {
+			width := float64(font.Advance(code)) / float64(font.UnitsPerEm)
+			return Glyph{Face: face, Code: code, Width: width}, true
 		}
 	}
 	entry, ok := symbolByRune[character]
 	if !ok {
 		return Glyph{}, false
 	}
-	glyph := Glyph{Face: FaceSymbol, Code: entry.code, Width: float64(entry.width) / unitsPerEm}
+	glyph := Glyph{Face: FaceSymbol, Code: uint16(entry.code), Width: float64(entry.width) / symbolUnitsPerEm}
 	assert.That(glyph.Width > 0, "symbol glyph must have a width")
 	return glyph, true
 }
 
-func latinWidth(entry latinEntry, face Face) float64 {
-	assert.That(face != FaceSymbol, "latin width needs a latin face")
-	assert.That(entry.widthRegular > 0, "latin glyph must have a width")
-	if face == FaceBold || face == FaceBoldItalic {
-		return float64(entry.widthBold) / unitsPerEm
-	}
-	return float64(entry.widthRegular) / unitsPerEm
-}
-
-func Widths(face Face) [CodeCount]uint16 {
-	assert.That(face < FaceCount, "face must be known")
+func SymbolWidths() [CodeCount]uint16 {
 	widths := [CodeCount]uint16{}
-	if face == FaceSymbol {
-		for _, entry := range symbolEntries {
-			widths[int(entry.code)-CodeFirst] = entry.width
-		}
-		return widths
+	listed := 0
+	for _, entry := range symbolEntries {
+		widths[int(entry.code)-CodeFirst] = entry.width
+		listed++
 	}
-	bold := face == FaceBold || face == FaceBoldItalic
-	for _, entry := range latinEntries() {
-		width := entry.widthRegular
-		if bold {
-			width = entry.widthBold
-		}
-		widths[int(entry.code)-CodeFirst] = width
-	}
-	assert.That(widths[0] > 0, "space must have a width")
+	assert.That(listed == len(symbolByRune), "every symbol has a width")
 	return widths
 }
 
-func Differences() []Difference {
-	differences := []Difference{}
-	for _, entry := range latinEntries() {
-		if entry.name != "" {
-			differences = append(differences, Difference{Code: entry.code, Name: entry.name})
-		}
-	}
-	assert.That(len(differences) > 0, "the encoding must differ from its base")
-	return differences
+type GlyphWidth struct {
+	Code  uint16
+	Width int
 }
 
-func latinIndex() map[rune]latinEntry {
-	entries := latinEntries()
-	index := make(map[rune]latinEntry, len(entries))
-	codes := map[byte]bool{}
-	for _, entry := range entries {
-		assert.That(!codes[entry.code], "latin codes must be unique")
-		codes[entry.code] = true
-		index[entry.character] = entry
+type Program struct {
+	Name        string
+	Data        []byte
+	Widths      []GlyphWidth
+	Unicode     []byte
+	Ascent      int
+	Descent     int
+	CapHeight   int
+	ItalicAngle float64
+	Box         [4]int
+	Flags       int
+	StemV       int
+}
+
+func ProgramBuild(face Face, codes []uint16) (Program, error) {
+	assert.That(face.Embedded(), "only an embedded face has a program")
+	embedded := embeddedFaces[face]
+	font := embedded.font
+	sorted := slices.Compact(slices.Sorted(slices.Values(codes)))
+	data, err := font.Subset(sorted)
+	if err != nil {
+		return Program{}, err
 	}
-	assert.That(len(index) == len(entries), "latin runes must be unique")
-	return index
+	scale := func(value int) int { return value * pdfUnitsPerEm / font.UnitsPerEm }
+	program := Program{
+		Name:        subsetTag(face, sorted) + "+" + FaceName(face),
+		Data:        data,
+		Ascent:      scale(font.Ascender),
+		Descent:     scale(font.Descender),
+		CapHeight:   scale(font.CapHeight),
+		ItalicAngle: font.ItalicAngle,
+		Box:         [4]int{scale(font.Box[0]), scale(font.Box[1]), scale(font.Box[2]), scale(font.Box[3])},
+		Flags:       flagSymbolic,
+		StemV:       stemRegular,
+	}
+	if face == FaceItalic || face == FaceBoldItalic {
+		program.Flags |= flagItalic
+	}
+	if face == FaceBold || face == FaceBoldItalic {
+		program.StemV = stemBold
+	}
+	for _, code := range sorted {
+		if int(code) < font.GlyphCount {
+			program.Widths = append(program.Widths, GlyphWidth{Code: code, Width: scale(font.Advance(code))})
+		}
+	}
+	program.Unicode = unicodeMap(embedded.characters, sorted)
+	return program, nil
+}
+
+func subsetTag(face Face, codes []uint16) string {
+	hash := fnv.New32a()
+	hash.Write([]byte{byte(face)})
+	for _, code := range codes {
+		hash.Write(binary.BigEndian.AppendUint16(nil, code))
+	}
+	value := hash.Sum32()
+	tag := make([]byte, 0, subsetTagLength)
+	for range subsetTagLength {
+		tag = append(tag, byte('A'+value%26))
+		value /= 26
+	}
+	return string(tag)
+}
+
+func unicodeMap(characters map[uint16]rune, codes []uint16) []byte {
+	lines := []string{}
+	for _, code := range codes {
+		character, ok := characters[code]
+		if !ok {
+			continue
+		}
+		units := []string{}
+		for _, unit := range utf16.Encode([]rune{character}) {
+			units = append(units, fmt.Sprintf("%04X", unit))
+		}
+		lines = append(lines, fmt.Sprintf("<%04X> <%s>", code, strings.Join(units, "")))
+	}
+	var builder strings.Builder
+	builder.WriteString("/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n")
+	builder.WriteString("/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n")
+	builder.WriteString("/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n")
+	builder.WriteString("1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n")
+	for start := 0; start < len(lines); start += 100 {
+		chunk := lines[start:min(start+100, len(lines))]
+		builder.WriteString(fmt.Sprintf("%d beginbfchar\n%s\nendbfchar\n", len(chunk), strings.Join(chunk, "\n")))
+	}
+	builder.WriteString("endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n")
+	return []byte(builder.String())
+}
+
+type symbolEntry struct {
+	character rune
+	code      byte
+	width     uint16
 }
 
 func symbolIndex() map[rune]symbolEntry {
@@ -153,151 +252,6 @@ func symbolIndex() map[rune]symbolEntry {
 	}
 	assert.That(len(index) == len(symbolEntries), "symbol runes must be unique")
 	return index
-}
-
-func latinEntries() []latinEntry {
-	entries := make([]latinEntry, 0, len(asciiWidthsRegular)+len(latinExtra))
-	for index := range asciiWidthsRegular {
-		code := byte(CodeFirst + index)
-		entries = append(entries, latinEntry{
-			character:    rune(code),
-			code:         code,
-			widthRegular: asciiWidthsRegular[index],
-			widthBold:    asciiWidthsBold[index],
-		})
-	}
-	entries = append(entries, latinExtra...)
-	assert.That(len(entries) <= CodeCount, "latin entries must fit the code range")
-	return entries
-}
-
-var asciiWidthsRegular = [95]uint16{
-	278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278,
-	556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556,
-	1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778,
-	667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556,
-	333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556,
-	556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584,
-}
-
-var asciiWidthsBold = [95]uint16{
-	278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278,
-	556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611,
-	975, 722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778,
-	667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 333, 278, 333, 584, 556,
-	333, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556, 278, 889, 611, 611,
-	611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584,
-}
-
-var latinExtra = []latinEntry{
-	{character: '„', code: 0x84, widthRegular: 333, widthBold: 500},
-	{character: '…', code: 0x85, widthRegular: 1000, widthBold: 1000},
-	{character: '“', code: 0x93, widthRegular: 333, widthBold: 500},
-	{character: '”', code: 0x94, widthRegular: 333, widthBold: 500},
-	{character: '•', code: 0x95, widthRegular: 350, widthBold: 350},
-	{character: '§', code: 0xA7, widthRegular: 556, widthBold: 556},
-	{character: '°', code: 0xB0, widthRegular: 400, widthBold: 400},
-	{character: '±', code: 0xB1, widthRegular: 584, widthBold: 584},
-	{character: '·', code: 0xB7, widthRegular: 278, widthBold: 278},
-	{character: 'Ó', code: 0xD3, widthRegular: 778, widthBold: 778},
-	{character: '×', code: 0xD7, widthRegular: 584, widthBold: 584},
-	{character: 'ó', code: 0xF3, widthRegular: 556, widthBold: 611},
-	{character: '´', code: 0xB4, widthRegular: 333, widthBold: 333},
-	{character: '˛', code: 0xC0, name: "ogonek", widthRegular: 333, widthBold: 333},
-	{character: '˙', code: 0xC1, name: "dotaccent", widthRegular: 333, widthBold: 333},
-	{character: 'Ł', code: 0xC3, name: "Lslash", widthRegular: 556, widthBold: 611},
-	{character: '−', code: 0xC8, name: "minus", widthRegular: 584, widthBold: 584},
-	{character: 'ł', code: 0xE3, name: "lslash", widthRegular: 222, widthBold: 278},
-	{character: '‚', code: 0x82, widthRegular: 222, widthBold: 278},
-	{character: '‘', code: 0x91, widthRegular: 222, widthBold: 278},
-	{character: '’', code: 0x92, widthRegular: 222, widthBold: 278},
-	{character: '–', code: 0x96, widthRegular: 556, widthBold: 556},
-	{character: '—', code: 0x97, widthRegular: 1000, widthBold: 1000},
-	{character: '€', code: 0x80, widthRegular: 556, widthBold: 556},
-	{character: '™', code: 0x99, widthRegular: 1000, widthBold: 1000},
-	{character: '«', code: 0xAB, widthRegular: 556, widthBold: 556},
-	{character: '»', code: 0xBB, widthRegular: 556, widthBold: 556},
-	{character: '©', code: 0xA9, widthRegular: 737, widthBold: 737},
-	{character: '®', code: 0xAE, widthRegular: 737, widthBold: 737},
-	{character: '¹', code: 0xB9, widthRegular: 333, widthBold: 333},
-	{character: '²', code: 0xB2, widthRegular: 333, widthBold: 333},
-	{character: '³', code: 0xB3, widthRegular: 333, widthBold: 333},
-	{character: '½', code: 0xBD, widthRegular: 834, widthBold: 834},
-	{character: 'é', code: 0xE9, widthRegular: 556, widthBold: 556},
-	{character: 'É', code: 0xC9, widthRegular: 667, widthBold: 667},
-	{character: 'ä', code: 0xE4, widthRegular: 556, widthBold: 556},
-	{character: 'ö', code: 0xF6, widthRegular: 556, widthBold: 611},
-	{character: 'ü', code: 0xFC, widthRegular: 556, widthBold: 611},
-	{character: 'ß', code: 0xDF, widthRegular: 611, widthBold: 611},
-}
-
-const (
-	accentRaise = 0.218
-	ogonekShift = 0.03
-	obliqueRate = 0.2126
-)
-
-type compositeEntry struct {
-	character rune
-	base      rune
-	accent    rune
-	right     bool
-	raised    bool
-}
-
-var compositeEntries = []compositeEntry{
-	{'ą', 'a', '˛', true, false}, {'ę', 'e', '˛', true, false},
-	{'ć', 'c', '´', false, false}, {'ń', 'n', '´', false, false},
-	{'ś', 's', '´', false, false}, {'ź', 'z', '´', false, false},
-	{'ż', 'z', '˙', false, false},
-	{'Ą', 'A', '˛', true, false}, {'Ę', 'E', '˛', true, false},
-	{'Ć', 'C', '´', false, true}, {'Ń', 'N', '´', false, true},
-	{'Ś', 'S', '´', false, true}, {'Ź', 'Z', '´', false, true},
-	{'Ż', 'Z', '˙', false, true},
-}
-
-var compositeByRune = compositeIndex()
-
-type Composite struct {
-	Base    Glyph
-	Accent  Glyph
-	OffsetX float64
-	OffsetY float64
-}
-
-func compositeIndex() map[rune]compositeEntry {
-	index := make(map[rune]compositeEntry, len(compositeEntries))
-	for _, entry := range compositeEntries {
-		_, baseKnown := latinByRune[entry.base]
-		_, accentKnown := latinByRune[entry.accent]
-		assert.That(baseKnown, "a composite base must be a latin glyph")
-		assert.That(accentKnown, "a composite accent must be a latin glyph")
-		index[entry.character] = entry
-	}
-	return index
-}
-
-func CompositeFind(face Face, character rune) (Composite, bool) {
-	assert.That(face < FaceCount, "face must be known")
-	entry, ok := compositeByRune[character]
-	if !ok || face == FaceSymbol {
-		return Composite{}, false
-	}
-	base, baseOk := GlyphFind(face, entry.base)
-	accent, accentOk := GlyphFind(face, entry.accent)
-	assert.That(baseOk, "a composite base has a glyph")
-	assert.That(accentOk, "a composite accent has a glyph")
-	composite := Composite{Base: base, Accent: accent, OffsetX: (base.Width - accent.Width) / 2}
-	if entry.right {
-		composite.OffsetX = base.Width - accent.Width + ogonekShift
-	}
-	if entry.raised {
-		composite.OffsetY = accentRaise
-	}
-	if face == FaceItalic || face == FaceBoldItalic {
-		composite.OffsetX += composite.OffsetY * obliqueRate
-	}
-	return composite, true
 }
 
 var symbolEntries = []symbolEntry{

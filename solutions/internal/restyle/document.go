@@ -64,14 +64,10 @@ func DocumentRestyle(document pdffile.Document) (pdffile.Document, Summary, erro
 		return pdffile.Document{}, Summary{}, errors.New("zbyt duży numer obiektu PDF")
 	}
 	faceReferences := [fonts.FaceCount]pdfobject.Object{}
-	encodingNumber := summary.numbersHighest + 1
-	objects[encodingNumber] = sansEncoding()
 	for face := range fonts.FaceCount {
-		number := encodingNumber + 1 + uint32(face)
-		objects[number] = sansFont(face, pdfobject.Reference{Number: encodingNumber})
-		faceReferences[face] = pdfobject.Reference{Number: number}
+		faceReferences[face] = pdfobject.Reference{Number: summary.numbersHighest + 1 + uint32(face)}
 	}
-	next := encodingNumber + 1 + uint32(fonts.FaceCount)
+	next := summary.numbersHighest + 1 + uint32(fonts.FaceCount)
 	fontCache := map[uint32]Font{}
 	forms := []formVisit{}
 	for index, page := range pages {
@@ -94,6 +90,11 @@ func DocumentRestyle(document pdffile.Document) (pdffile.Document, Summary, erro
 	maps.Copy(objects, formObjects)
 	summary.Forms = len(formObjects)
 	summary.Report = summary.Report.Merged(formReport)
+	fontObjects, err := facesBuild(summary.Report, faceReferences, next)
+	if err != nil {
+		return pdffile.Document{}, Summary{}, err
+	}
+	maps.Copy(objects, fontObjects)
 	images, kept := imagesRestyle(&document)
 	maps.Copy(objects, images)
 	summary.Images, summary.ImagesKept = len(images), kept
@@ -124,37 +125,109 @@ func fontsListed(cache map[uint32]Font) ([]string, []string) {
 	return slices.Sorted(maps.Keys(replaced)), slices.Sorted(maps.Keys(kept))
 }
 
-func sansEncoding() pdfobject.Dictionary {
-	differences := pdfobject.Array{}
-	for _, difference := range fonts.Differences() {
-		differences = append(differences, pdfobject.Integer(difference.Code), pdfobject.Name(difference.Name))
+func facesBuild(
+	report Report, references [fonts.FaceCount]pdfobject.Object, next uint32,
+) (map[uint32]pdfobject.Object, error) {
+	objects := map[uint32]pdfobject.Object{}
+	for face := range fonts.FaceCount {
+		if !report.FaceUsed(face) {
+			continue
+		}
+		reference, ok := references[face].(pdfobject.Reference)
+		assert.That(ok, "a face reference points at an object")
+		if !face.Embedded() {
+			objects[reference.Number] = symbolFont()
+			continue
+		}
+		parts, err := embeddedFont(face, report.GlyphsOf(face), next)
+		if err != nil {
+			return nil, err
+		}
+		objects[reference.Number] = parts[0]
+		for index, part := range parts[1:] {
+			objects[next+uint32(index)] = part
+		}
+		next += uint32(len(parts) - 1)
 	}
-	assert.That(len(differences) > 0, "the encoding has differences")
-	return pdfobject.DictionaryNew(map[string]pdfobject.Object{
-		"Type":         pdfobject.Name("Encoding"),
-		"BaseEncoding": pdfobject.Name("WinAnsiEncoding"),
-		"Differences":  differences,
-	})
+	return objects, nil
 }
 
-func sansFont(face fonts.Face, encoding pdfobject.Reference) pdfobject.Dictionary {
+func symbolFont() pdfobject.Dictionary {
 	widths := pdfobject.Array{}
-	for _, width := range fonts.Widths(face) {
+	for _, width := range fonts.SymbolWidths() {
 		widths = append(widths, pdfobject.Integer(width))
 	}
 	assert.That(len(widths) == fonts.CodeCount, "every code has a width")
-	entries := map[string]pdfobject.Object{
+	return pdfobject.DictionaryNew(map[string]pdfobject.Object{
 		"Type":      pdfobject.Name("Font"),
 		"Subtype":   pdfobject.Name("Type1"),
-		"BaseFont":  pdfobject.Name(fonts.FaceName(face)),
+		"BaseFont":  pdfobject.Name(fonts.FaceName(fonts.FaceSymbol)),
 		"FirstChar": pdfobject.Integer(fonts.CodeFirst),
 		"LastChar":  pdfobject.Integer(fonts.CodeLast),
 		"Widths":    widths,
+	})
+}
+
+func embeddedFont(face fonts.Face, codes []uint16, first uint32) ([]pdfobject.Object, error) {
+	program, err := fonts.ProgramBuild(face, codes)
+	if err != nil {
+		return nil, err
 	}
-	if face != fonts.FaceSymbol {
-		entries["Encoding"] = encoding
+	widths := pdfobject.Array{}
+	for _, width := range program.Widths {
+		widths = append(widths, pdfobject.Integer(width.Code), pdfobject.Array{pdfobject.Integer(width.Width)})
 	}
-	return pdfobject.DictionaryNew(entries)
+	name := pdfobject.Name(program.Name)
+	box := pdfobject.Array{}
+	for _, value := range program.Box {
+		box = append(box, pdfobject.Integer(value))
+	}
+	descendant, descriptor, file, unicode := first, first+1, first+2, first+3
+	return []pdfobject.Object{
+		pdfobject.DictionaryNew(map[string]pdfobject.Object{
+			"Type":            pdfobject.Name("Font"),
+			"Subtype":         pdfobject.Name("Type0"),
+			"BaseFont":        name,
+			"Encoding":        pdfobject.Name("Identity-H"),
+			"DescendantFonts": pdfobject.Array{pdfobject.Reference{Number: descendant}},
+			"ToUnicode":       pdfobject.Reference{Number: unicode},
+		}),
+		pdfobject.DictionaryNew(map[string]pdfobject.Object{
+			"Type":     pdfobject.Name("Font"),
+			"Subtype":  pdfobject.Name("CIDFontType2"),
+			"BaseFont": name,
+			"CIDSystemInfo": pdfobject.DictionaryNew(map[string]pdfobject.Object{
+				"Registry":   pdfobject.String{Bytes: []byte("Adobe")},
+				"Ordering":   pdfobject.String{Bytes: []byte("Identity")},
+				"Supplement": pdfobject.Integer(0),
+			}),
+			"CIDToGIDMap":    pdfobject.Name("Identity"),
+			"FontDescriptor": pdfobject.Reference{Number: descriptor},
+			"DW":             pdfobject.Integer(1000),
+			"W":              widths,
+		}),
+		pdfobject.DictionaryNew(map[string]pdfobject.Object{
+			"Type":        pdfobject.Name("FontDescriptor"),
+			"FontName":    name,
+			"Flags":       pdfobject.Integer(program.Flags),
+			"FontBBox":    box,
+			"ItalicAngle": pdfobject.Real(program.ItalicAngle),
+			"Ascent":      pdfobject.Integer(program.Ascent),
+			"Descent":     pdfobject.Integer(program.Descent),
+			"CapHeight":   pdfobject.Integer(program.CapHeight),
+			"StemV":       pdfobject.Integer(program.StemV),
+			"FontFile2":   pdfobject.Reference{Number: file},
+		}),
+		deflatedStream(program.Data, map[string]pdfobject.Object{"Length1": pdfobject.Integer(len(program.Data))}),
+		deflatedStream(program.Unicode, map[string]pdfobject.Object{}),
+	}, nil
+}
+
+func deflatedStream(data []byte, entries map[string]pdfobject.Object) pdfobject.Stream {
+	dictionary := pdfobject.DictionaryNew(entries).With("Filter", pdfobject.Name("FlateDecode"))
+	stream := pdfobject.Stream{Dictionary: dictionary, Data: pdffile.Deflate(data)}
+	assert.That(len(stream.Data) > 0, "a deflated stream has bytes")
+	return stream
 }
 
 func pageRestyle(
@@ -295,7 +368,7 @@ func resourcesRestyled(
 		}
 	}
 	for face := range fonts.FaceCount {
-		if report.FacesUsed[face] {
+		if report.FaceUsed(face) {
 			entries[FaceResourceNames[face]] = faces[face]
 		}
 	}

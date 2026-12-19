@@ -75,19 +75,6 @@ type TextOp struct {
 	Role  Role
 }
 
-type AccentOp struct {
-	Face    fonts.Face
-	Size    float64
-	X       float64
-	Y       float64
-	Base    byte
-	Accent  byte
-	OffsetX float64
-	OffsetY float64
-	Actual  rune
-	Role    Role
-}
-
 type RectOp struct {
 	X      float64
 	Y      float64
@@ -104,10 +91,9 @@ type PathOp struct {
 	Closed   bool
 }
 
-func (TextOp) op()   {}
-func (AccentOp) op() {}
-func (RectOp) op()   {}
-func (PathOp) op()   {}
+func (TextOp) op() {}
+func (RectOp) op() {}
+func (PathOp) op() {}
 
 type Link struct {
 	X          float64
@@ -155,10 +141,6 @@ func OpTranslate(op Op, deltaX float64, deltaY float64) Op {
 	assert.That(op != nil, "an op must not be nil")
 	switch typed := op.(type) {
 	case TextOp:
-		typed.X += deltaX
-		typed.Y += deltaY
-		return typed
-	case AccentOp:
 		typed.X += deltaX
 		typed.Y += deltaY
 		return typed

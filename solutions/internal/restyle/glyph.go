@@ -50,20 +50,14 @@ var characterSubstitutes = map[rune]rune{
 }
 
 type piece struct {
-	face        fonts.Face
-	glyph       fonts.Glyph
-	composite   fonts.Composite
-	isComposite bool
-	character   rune
+	face      fonts.Face
+	glyph     fonts.Glyph
+	character rune
 }
 
 func pieceFind(character rune, face fonts.Face) (piece, bool) {
 	assert.That(face < fonts.FaceSymbol, "a replacement starts from a latin face")
 	normalized, normalizedFace := characterNormalize(character, face)
-	if composite, ok := fonts.CompositeFind(normalizedFace, normalized); ok {
-		assert.That(composite.Base.Face == normalizedFace, "a composite keeps its face")
-		return piece{face: normalizedFace, composite: composite, isComposite: true, character: character}, true
-	}
 	glyph, ok := fonts.GlyphFind(normalizedFace, normalized)
 	if !ok {
 		return piece{}, false

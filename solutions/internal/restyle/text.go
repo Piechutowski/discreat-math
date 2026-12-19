@@ -2,7 +2,6 @@ package restyle
 
 import (
 	"math"
-	"unicode/utf16"
 
 	"github.com/Piechutowski/discreat-math/solutions/internal/content"
 	"github.com/Piechutowski/discreat-math/solutions/internal/fonts"
@@ -13,6 +12,8 @@ import (
 const (
 	scaleRatioMin = 0.75
 	scaleRatioMax = 1.25
+
+	embeddedSizeRatio = 0.9
 
 	wordRatioShrink  = 1.15
 	wordRatioGrow    = 1.03
@@ -299,14 +300,16 @@ func segmentOperations(part segment, font Font, text textState, position matrix)
 		return append(operations, originalShow(part)), report
 	}
 	report.GlyphsReplaced = glyphCount
-	report.FacesUsed[part.face] = true
-	scale := replacedScale(part, text)
-	wordSpacing := 0.0
-	if font.kind != fontComposite {
-		wordSpacing = text.wordSpacing
+	for _, pieces := range part.pieces {
+		for _, item := range pieces {
+			report.glyphsUsed[part.face][item.glyph.Code] = true
+		}
 	}
-	operations := textSetOperations(position, text, FaceResourceNames[part.face], scale, wordSpacing, text.rise)
-	return append(operations, replacedShow(part, text, scale, position)...), report
+	replaced := text
+	replaced.size = text.size * faceSizeRatio(part.face)
+	scale := replacedScale(part, replaced)
+	operations := textSetOperations(position, replaced, FaceResourceNames[part.face], scale, 0, text.rise)
+	return append(operations, replacedShow(part, replaced, scale, position)...), report
 }
 
 func charactersMissing(part segment, font Font) map[rune]int {
@@ -368,10 +371,14 @@ func replacedScale(part segment, text textState) float64 {
 }
 
 func pieceWidth(item piece) float64 {
-	if item.isComposite {
-		return item.composite.Base.Width
-	}
 	return item.glyph.Width
+}
+
+func faceSizeRatio(face fonts.Face) float64 {
+	if face.Embedded() {
+		return embeddedSizeRatio
+	}
+	return 1
 }
 
 type replacedRun struct {
@@ -474,50 +481,10 @@ func replacedShow(part segment, text textState, scale float64, position matrix) 
 		}}
 		for index := word.first; index < word.last; index++ {
 			for _, item := range part.pieces[index] {
-				if item.isComposite {
-					state = state.closed()
-					state.operations = append(state.operations, compositeOperations(item, text)...)
-					continue
-				}
-				state.run = append(state.run, item.glyph.Code)
+				state.run = append(state.run, item.glyph.Bytes()...)
 			}
 		}
 		operations = append(operations, state.closed().operations...)
 	}
 	return operations
-}
-
-func compositeOperations(item piece, text textState) []content.Operation {
-	composite := item.composite
-	base := pdfobject.String{Bytes: []byte{composite.Base.Code}}
-	accent := pdfobject.String{Bytes: []byte{composite.Accent.Code}}
-	if text.size == 0 {
-		return []content.Operation{{Operator: "TJ", Operands: []pdfobject.Object{pdfobject.Array{base}}}}
-	}
-	spacing := text.charSpacing / text.size
-	first := pdfobject.Real(1000 * (composite.Base.Width + spacing - composite.OffsetX))
-	second := pdfobject.Real(-1000 * (composite.Base.Width - composite.OffsetX - composite.Accent.Width))
-	units := utf16.Encode([]rune{item.character})
-	actual := []byte{0xFE, 0xFF}
-	for _, unit := range units {
-		actual = append(actual, byte(unit>>8), byte(unit))
-	}
-	properties := pdfobject.DictionaryNew(map[string]pdfobject.Object{
-		"ActualText": pdfobject.String{Bytes: actual, Hex: true},
-	})
-	span := content.Operation{Operator: "BDC", Operands: []pdfobject.Object{pdfobject.Name("Span"), properties}}
-	end := content.Operation{Operator: "EMC"}
-	if composite.OffsetY == 0 {
-		show := pdfobject.Array{base, first, accent, second}
-		return []content.Operation{span, {Operator: "TJ", Operands: []pdfobject.Object{show}}, end}
-	}
-	raised := pdfobject.Real(text.rise + composite.OffsetY*text.size)
-	return []content.Operation{
-		span,
-		{Operator: "TJ", Operands: []pdfobject.Object{pdfobject.Array{base, first}}},
-		{Operator: "Ts", Operands: []pdfobject.Object{raised}},
-		{Operator: "TJ", Operands: []pdfobject.Object{pdfobject.Array{accent, second}}},
-		{Operator: "Ts", Operands: []pdfobject.Object{pdfobject.Real(text.rise)}},
-		end,
-	}
 }

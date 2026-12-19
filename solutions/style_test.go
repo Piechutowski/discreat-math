@@ -49,8 +49,12 @@ func TestEveryFunctionFitsInSeventyLinesAndCarriesNoComment(t *testing.T) {
 		if err != nil {
 			t.Fatalf("%s does not parse: %v", path, err)
 		}
-		if len(file.Comments) > 0 {
-			t.Errorf("%s: carries a comment at line %d", path, files.Position(file.Comments[0].Pos()).Line)
+		for _, group := range file.Comments {
+			for _, comment := range group.List {
+				if !strings.HasPrefix(comment.Text, "//go:embed ") {
+					t.Errorf("%s: carries a comment at line %d", path, files.Position(comment.Pos()).Line)
+				}
+			}
 		}
 		for _, declaration := range file.Decls {
 			function, ok := declaration.(*ast.FuncDecl)

@@ -8,9 +8,11 @@ import (
 	"testing"
 
 	"github.com/Piechutowski/discreat-math/solutions/internal/content"
+	"github.com/Piechutowski/discreat-math/solutions/internal/fonts"
 	"github.com/Piechutowski/discreat-math/solutions/internal/pdffile"
 	"github.com/Piechutowski/discreat-math/solutions/internal/pdfobject"
 	"github.com/Piechutowski/discreat-math/solutions/internal/restyle"
+	"github.com/Piechutowski/discreat-math/solutions/internal/truetype"
 )
 
 const sampleContent = "BT /F1 10 Tf 1 0 0 1 20 50 Tm [(Ala) -500 (ma kota)] TJ ET\n0 0 1 rg 10 10 50 20 re f\n"
@@ -127,12 +129,56 @@ func TestRestyleReplacesTheSerifFontAndKeepsEveryWordAtItsOriginalPlace(t *testi
 	if !slices.Equal(starts, []float64{20, 40, 52.5}) {
 		t.Fatalf("the words start at %v, want 20, 40 and 52.5", starts)
 	}
-	if strings.Join(shown, "|") != "Ala|ma |kota" {
-		t.Fatalf("the shown text is %q", strings.Join(shown, "|"))
+	words := []string{}
+	for _, word := range []string{"Ala", "ma ", "kota"} {
+		encoded := []byte{}
+		for _, character := range word {
+			glyph, _ := fonts.GlyphFind(fonts.FaceRegular, character)
+			encoded = append(encoded, glyph.Bytes()...)
+		}
+		words = append(words, string(encoded))
 	}
-	fonts, _ := page.Resources.Get("Font")
-	if dictionary, ok := fonts.(pdfobject.Dictionary); !ok || slices.Index(dictionary.Keys(), "SansRegular") < 0 {
-		t.Fatalf("the page resources lack the sans font: %v", fonts)
+	if strings.Join(shown, "|") != strings.Join(words, "|") {
+		t.Fatalf("the shown text is %q, want %q", strings.Join(shown, "|"), strings.Join(words, "|"))
+	}
+	resources, _ := page.Resources.Get("Font")
+	if dictionary, ok := resources.(pdfobject.Dictionary); !ok || slices.Index(dictionary.Keys(), "SansRegular") < 0 {
+		t.Fatalf("the page resources lack the sans font: %v", resources)
+	}
+}
+
+func TestRestyleEmbedsASubsetOfPoppins(t *testing.T) {
+	document, err := pdffile.Read(sampleDocument())
+	if err != nil {
+		t.Fatalf("the sample does not read: %v", err)
+	}
+	restyled, _, err := restyle.DocumentRestyle(document)
+	if err != nil {
+		t.Fatalf("the sample does not restyle: %v", err)
+	}
+	programs := 0
+	for _, object := range restyled.Objects {
+		stream, ok := object.(pdfobject.Stream)
+		if _, embedded := stream.Dictionary.Get("Length1"); !ok || !embedded {
+			continue
+		}
+		data, err := pdffile.StreamDecode(stream)
+		if err != nil {
+			t.Fatalf("the font program does not decode: %v", err)
+		}
+		font, err := truetype.Parse(data)
+		if err != nil {
+			t.Fatalf("the font program does not parse: %v", err)
+		}
+		for _, character := range "Alamkot" {
+			if _, ok := font.GlyphOf(character); !ok {
+				t.Fatalf("the font program lacks %q", character)
+			}
+		}
+		programs++
+	}
+	if programs != 1 {
+		t.Fatalf("the document embeds %d font programs, want one", programs)
 	}
 }
 

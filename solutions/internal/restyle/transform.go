@@ -70,11 +70,25 @@ type Report struct {
 	ShowsUnknownFont  int
 	CharactersMissing map[rune]int
 	FontsOriginalUsed map[string]bool
-	FacesUsed         [fonts.FaceCount]bool
+	glyphsUsed        [fonts.FaceCount]map[uint16]bool
 }
 
 func ReportNew() Report {
-	return Report{CharactersMissing: map[rune]int{}, FontsOriginalUsed: map[string]bool{}}
+	report := Report{CharactersMissing: map[rune]int{}, FontsOriginalUsed: map[string]bool{}}
+	for face := range fonts.FaceCount {
+		report.glyphsUsed[face] = map[uint16]bool{}
+	}
+	return report
+}
+
+func (report Report) FaceUsed(face fonts.Face) bool {
+	assert.That(face < fonts.FaceCount, "face must be known")
+	return len(report.glyphsUsed[face]) > 0
+}
+
+func (report Report) GlyphsOf(face fonts.Face) []uint16 {
+	assert.That(face < fonts.FaceCount, "face must be known")
+	return slices.Sorted(maps.Keys(report.glyphsUsed[face]))
 }
 
 func (report Report) Merged(other Report) Report {
@@ -89,7 +103,8 @@ func (report Report) Merged(other Report) Report {
 	maps.Copy(merged.FontsOriginalUsed, report.FontsOriginalUsed)
 	maps.Copy(merged.FontsOriginalUsed, other.FontsOriginalUsed)
 	for face := range fonts.FaceCount {
-		merged.FacesUsed[face] = report.FacesUsed[face] || other.FacesUsed[face]
+		maps.Copy(merged.glyphsUsed[face], report.glyphsUsed[face])
+		maps.Copy(merged.glyphsUsed[face], other.glyphsUsed[face])
 	}
 	assert.That(merged.GlyphsReplaced >= report.GlyphsReplaced, "merging never loses glyphs")
 	return merged

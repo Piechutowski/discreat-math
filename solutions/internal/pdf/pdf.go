@@ -15,13 +15,14 @@ import (
 )
 
 const (
-	objectCatalog  = 1
-	objectPages    = 2
-	objectEncoding = 3
-	objectFontBase = 4
-	objectInfo     = objectFontBase + int(fonts.FaceCount)
-	objectOutlines = objectInfo + 1
-	objectFirstRow = objectOutlines + 1
+	objectCatalog   = 1
+	objectPages     = 2
+	objectFontBase  = 3
+	objectInfo      = objectFontBase + int(fonts.FaceCount)
+	objectOutlines  = objectInfo + 1
+	objectFontParts = objectOutlines + 1
+	fontPartCount   = 4
+	objectFirstRow  = objectFontParts + fontPartCount*int(fonts.FaceSymbol)
 
 	pageCountMax    = 5000
 	outlineCountMax = 20000
@@ -57,9 +58,17 @@ func Render(book draw.Book, theme draw.Theme) ([]byte, error) {
 	objects := make([][]byte, plan.total)
 	objects[objectCatalog] = []byte(catalogObject(len(book.Outline) > 0))
 	objects[objectPages] = []byte(pagesObject(plan, len(book.Pages), book))
-	objects[objectEncoding] = []byte(encodingObject())
-	for face := range fonts.FaceCount {
-		objects[objectFontBase+int(face)] = []byte(fontObject(face))
+	objects[objectFontBase+int(fonts.FaceSymbol)] = []byte(symbolFontObject())
+	used := glyphsUsed(book)
+	for face := range fonts.FaceSymbol {
+		parts, err := embeddedFontObjects(face, used[face])
+		if err != nil {
+			return nil, err
+		}
+		objects[objectFontBase+int(face)] = parts[0]
+		for index, part := range parts[1:] {
+			objects[fontPart(face, index)] = part
+		}
 	}
 	objects[objectInfo] = []byte("<< /Title " + textString(book.Title) + " >>")
 	outlines, err := outlineObjects(book.Outline, plan)
@@ -155,28 +164,95 @@ func pagesObject(plan layoutObjects, count int, book draw.Book) string {
 	) + "] /Count " + strconv.Itoa(count) + " /MediaBox " + box + " >>"
 }
 
-func encodingObject() string {
-	parts := []string{}
-	for _, difference := range fonts.Differences() {
-		parts = append(parts, strconv.Itoa(int(difference.Code))+" /"+difference.Name)
-	}
-	assert.That(len(parts) > 0, "the encoding has differences")
-	return "<< /Type /Encoding /BaseEncoding /WinAnsiEncoding /Differences [" + strings.Join(parts, " ") + "] >>"
+func fontPart(face fonts.Face, index int) int {
+	assert.That(face.Embedded(), "only an embedded face has parts")
+	assert.That(index >= 0 && index < fontPartCount, "a font part is one of four")
+	return objectFontParts + fontPartCount*int(face) + index
 }
 
-func fontObject(face fonts.Face) string {
-	widths := fonts.Widths(face)
+func symbolFontObject() string {
+	widths := fonts.SymbolWidths()
 	values := make([]string, 0, len(widths))
 	for _, width := range widths {
 		values = append(values, strconv.Itoa(int(width)))
 	}
-	font := "<< /Type /Font /Subtype /Type1 /BaseFont /" + fonts.FaceName(face)
-	if face != fonts.FaceSymbol {
-		font += " /Encoding " + reference(objectEncoding)
-	}
+	font := "<< /Type /Font /Subtype /Type1 /BaseFont /" + fonts.FaceName(fonts.FaceSymbol)
 	font += " /FirstChar " + strconv.Itoa(fonts.CodeFirst) + " /LastChar " + strconv.Itoa(fonts.CodeLast)
 	assert.That(len(values) == fonts.CodeCount, "every code has a width")
 	return font + " /Widths [" + strings.Join(values, " ") + "] >>"
+}
+
+func glyphsUsed(book draw.Book) [fonts.FaceSymbol][]uint16 {
+	used := [fonts.FaceSymbol][]uint16{}
+	for _, page := range book.Pages {
+		for _, op := range page.Ops {
+			text, ok := op.(draw.TextOp)
+			if !ok || !text.Face.Embedded() {
+				continue
+			}
+			assert.That(len(text.Codes)%2 == 0, "an embedded face has two bytes per glyph")
+			for index := 0; index+1 < len(text.Codes); index += 2 {
+				used[text.Face] = append(used[text.Face], uint16(text.Codes[index])<<8|uint16(text.Codes[index+1]))
+			}
+		}
+	}
+	return used
+}
+
+func embeddedFontObjects(face fonts.Face, codes []uint16) ([][]byte, error) {
+	program, err := fonts.ProgramBuild(face, codes)
+	if err != nil {
+		return nil, err
+	}
+	file, err := deflatedStream(program.Data, " /Length1 "+strconv.Itoa(len(program.Data)))
+	if err != nil {
+		return nil, err
+	}
+	unicode, err := deflatedStream(program.Unicode, "")
+	if err != nil {
+		return nil, err
+	}
+	widths := []string{}
+	for _, width := range program.Widths {
+		widths = append(widths, strconv.Itoa(int(width.Code))+" ["+strconv.Itoa(width.Width)+"]")
+	}
+	box := []string{}
+	for _, value := range program.Box {
+		box = append(box, strconv.Itoa(value))
+	}
+	name := "/" + program.Name
+	composite := "<< /Type /Font /Subtype /Type0 /BaseFont " + name + " /Encoding /Identity-H" +
+		" /DescendantFonts [" + reference(fontPart(face, 0)) + "] /ToUnicode " + reference(fontPart(face, 3)) + " >>"
+	descendant := "<< /Type /Font /Subtype /CIDFontType2 /BaseFont " + name +
+		" /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /CIDToGIDMap /Identity" +
+		" /FontDescriptor " + reference(fontPart(face, 1)) + " /DW 1000 /W [" + strings.Join(widths, " ") + "] >>"
+	descriptor := "<< /Type /FontDescriptor /FontName " + name + " /Flags " + strconv.Itoa(program.Flags) +
+		" /FontBBox [" + strings.Join(box, " ") + "] /ItalicAngle " + number(program.ItalicAngle) +
+		" /Ascent " + strconv.Itoa(program.Ascent) + " /Descent " + strconv.Itoa(program.Descent) +
+		" /CapHeight " + strconv.Itoa(program.CapHeight) + " /StemV " + strconv.Itoa(program.StemV) +
+		" /FontFile2 " + reference(fontPart(face, 2)) + " >>"
+	parts := [][]byte{[]byte(composite), []byte(descendant), []byte(descriptor), file, unicode}
+	assert.That(len(parts) == fontPartCount+1, "an embedded face is a font and its four parts")
+	return parts, nil
+}
+
+func deflatedStream(data []byte, extra string) ([]byte, error) {
+	var compressed bytes.Buffer
+	writer, err := zlib.NewWriterLevel(&compressed, zlib.BestCompression)
+	if err != nil {
+		return nil, err
+	}
+	if _, err := writer.Write(data); err != nil {
+		return nil, err
+	}
+	if err := writer.Close(); err != nil {
+		return nil, err
+	}
+	stream := "<< /Length " + strconv.Itoa(compressed.Len()) + " /Filter /FlateDecode" + extra + " >>\nstream\n"
+	result := append([]byte(stream), compressed.Bytes()...)
+	result = append(result, []byte("\nendstream")...)
+	assert.That(len(result) > compressed.Len(), "a stream wraps its data")
+	return result, nil
 }
 
 func pageObject(plan layoutObjects, index int, page draw.Page) string {
@@ -216,22 +292,7 @@ func contentStream(page draw.Page, theme draw.Theme, book draw.Book) ([]byte, er
 	for _, op := range page.Ops {
 		content.WriteString(opContent(op, theme))
 	}
-	var compressed bytes.Buffer
-	writer, err := zlib.NewWriterLevel(&compressed, zlib.BestCompression)
-	if err != nil {
-		return nil, err
-	}
-	if _, err := writer.Write([]byte(content.String())); err != nil {
-		return nil, err
-	}
-	if err := writer.Close(); err != nil {
-		return nil, err
-	}
-	stream := "<< /Length " + strconv.Itoa(compressed.Len()) + " /Filter /FlateDecode >>\nstream\n"
-	result := append([]byte(stream), compressed.Bytes()...)
-	result = append(result, []byte("\nendstream")...)
-	assert.That(len(result) > compressed.Len(), "a stream wraps its data")
-	return result, nil
+	return deflatedStream([]byte(content.String()), "")
 }
 
 func fillColor(color draw.Color) string {
@@ -260,8 +321,6 @@ func opContent(op draw.Op, theme draw.Theme) string {
 		font := "/F" + strconv.Itoa(int(typed.Face)) + " " + number(typed.Size) + " Tf "
 		position := number(typed.X) + " " + number(typed.Y) + " Td "
 		return fillColor(theme.Colors[typed.Role]) + "BT " + font + position + "<" + hex + "> Tj ET\n"
-	case draw.AccentOp:
-		return accentContent(typed, theme)
 	case draw.RectOp:
 		rect := number(typed.X) + " " + number(typed.Y) + " " + number(typed.Width) + " " + number(typed.Height)
 		return fillColor(theme.Colors[typed.Role]) + rect + " re f\n"
@@ -270,19 +329,6 @@ func opContent(op draw.Op, theme draw.Theme) string {
 	}
 	assert.Fail("unknown op %T", op)
 	return ""
-}
-
-func accentContent(accent draw.AccentOp, theme draw.Theme) string {
-	assert.That(accent.Size > 0, "an accent op has a size")
-	assert.That(accent.Actual != 0, "an accent op carries its letter")
-	span := "/Span << /ActualText " + textString(string(accent.Actual)) + " >> BDC "
-	font := "/F" + strconv.Itoa(int(accent.Face)) + " " + number(accent.Size) + " Tf "
-	base := number(accent.X) + " " + number(accent.Y) + " Td <" + fmt.Sprintf("%02X", accent.Base) + "> Tj "
-	mark := number(accent.OffsetX) + " " + number(accent.OffsetY) + " Td <" + fmt.Sprintf(
-		"%02X",
-		accent.Accent,
-	) + "> Tj "
-	return fillColor(theme.Colors[accent.Role]) + span + "BT " + font + base + mark + "ET EMC\n"
 }
 
 func pathContent(path draw.PathOp, theme draw.Theme) string {

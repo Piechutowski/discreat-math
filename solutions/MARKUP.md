@@ -1,6 +1,6 @@
 # Znaczniki plików z rozwiązaniami i teorią
 
-Program `solutions` czyta wszystkie pliki `*.txt` z katalogu podanego w `--source`, w kolejności nazw, i składa z nich jeden dokument. Z dokumentu powstaje jeden plik PDF w trybie ciemnym. Cztery opcje są obowiązkowe:
+Program `solutions` czyta wszystkie pliki `*.txt` z katalogu podanego w `--source`, w kolejności nazw, i składa z nich jeden dokument. Z dokumentu powstaje jeden plik PDF w trybie ciemnym. Tekst jest złożony krojem Poppins, osadzonym w pliku PDF jako podzbiór użytych glifów. Litery greckie i symbole logiczne, których Poppins nie ma, pochodzą ze standardowego kroju Symbol. Pliki kroju Poppins leżą w `internal/fonts/poppins` razem z jego licencją SIL Open Font License (`OFL.txt`). Cztery opcje są obowiązkowe:
 
 | opcja | znaczenie |
 | --- | --- |
@@ -41,7 +41,7 @@ go run . --kind theory --source theory/en --lang en --output ../00__theory_dark.
 
 ## Ciemne wersje gotowych plików PDF
 
-Program `cmd/darkpdf` przerabia gotowy, jasny plik PDF na wersję ciemną. Układ strony i tekst zostają te same. Strona dostaje ciemne tło, kolory tekstu, wypełnień, linii i obrazów są odwracane w jasności z zachowaniem odcienia, a tekst złożony krojem szeryfowym jest składany na nowo standardowym krojem Helvetica, który ma każdy czytnik PDF. Każde słowo zaczyna się w tym samym miejscu co w oryginale, a jego szerokość jest dopasowana skalą poziomą. Znaki, których Helvetica i Symbol nie mają, zostają w oryginalnym kroju. Kroje bezszeryfowe i o stałej szerokości zostają bez zmian. Obrazy, które już są ciemne, zostają bez zmian. Obie opcje są obowiązkowe:
+Program `cmd/darkpdf` przerabia gotowy, jasny plik PDF na wersję ciemną. Układ strony i tekst zostają te same. Strona dostaje ciemne tło, kolory tekstu, wypełnień, linii i obrazów są odwracane w jasności z zachowaniem odcienia, a tekst jest składany na nowo osadzonym krojem Poppins, tym samym co w plikach programu `solutions`. Każde słowo zaczyna się w tym samym miejscu co w oryginale, a jego szerokość jest dopasowana skalą poziomą. Litery greckie i symbole logiczne pochodzą z kroju Symbol. Znaki, których nie mają ani Poppins, ani Symbol, zostają w oryginalnym kroju. Kroje o stałej szerokości, używane do kodu, zostają bez zmian, żeby kolumny pozostały wyrównane. Obrazy, które już są ciemne, zostają bez zmian. Obie opcje są obowiązkowe:
 
 | opcja | znaczenie |
 | --- | --- |

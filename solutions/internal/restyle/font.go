@@ -89,7 +89,7 @@ func FontLoad(document *pdffile.Document, dictionary pdfobject.Dictionary) Font 
 	font.unicode = fontUnicode(document, dictionary, font.kind, descriptor)
 	font.face = faceDetect(font.name, document, descriptor)
 	font.replace = !font.opaque && len(font.unicode) > 0 &&
-		!sansNamed(font.name) && !monospaced(font.name, document, descriptor)
+		!poppinsNamed(font.name) && !monospaced(font.name, document, descriptor)
 	assert.That(font.widths != nil, "a font has a width table")
 	return font
 }
@@ -273,18 +273,8 @@ func faceDetect(name string, document *pdffile.Document, descriptor pdfobject.Di
 	return fonts.FaceRegular
 }
 
-func sansNamed(name string) bool {
-	lower := strings.ToLower(name)
-	markers := []string{
-		"sans", "arial", "helvetica", "arimo", "calibri", "carlito", "verdana", "tahoma",
-		"segoe", "roboto", "lato", "inter", "trebuchet", "candara", "corbel", "aptos",
-	}
-	for _, marker := range markers {
-		if strings.Contains(lower, marker) {
-			return true
-		}
-	}
-	return false
+func poppinsNamed(name string) bool {
+	return strings.Contains(strings.ToLower(name), "poppins")
 }
 
 func monospaced(name string, document *pdffile.Document, descriptor pdfobject.Dictionary) bool {
