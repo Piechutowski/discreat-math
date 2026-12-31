@@ -1,0 +1,333 @@
+= STEPS | shape | a * b * c | Multiply. Every choice of one step can follow every choice of the other. | and; first, then; choose these and also choose those
++ Example | 6 * 2 = 12
+Roll a die [and](STEPS) flip a coin. How many possible outcomes are there?
++ Perm 1a to c, part c | 2^10 * 6^10 * 52 = 3219702939648
+[Toss a coin 10 times, then roll a die 10 times, then pick a card](STEPS) from a deck. In how many ways?
++ Perm 23, part a | C(7, 2) * C(5, 3) = 210
+There are 7 women and 5 men. How many teams [contain 2 women](TEAM) [and](STEPS) [3 men](TEAM)?
++ Perm 16, through C | C(5, 2) * C(4, 2) = 60
+How many shortest paths from A to B [pass through the point C](STEPS)?
+> First from A to C, then from C to B.
++ Perm 25 triangles | C(9, 2) * 8 = 288
+How many triangles are there in the picture with 9 lines from one point and 8 horizontal lines?
+> A triangle is [two of the 9 lines](TEAM) [and](STEPS) one horizontal line.
++ Perm 15* | C(5, 3) * 4^3 = 640
+A bag has 20 numbered balls, 4 of each of 5 colours. In how many ways can 3 balls be taken out so that [each is of a different colour](STEPS)?
+> [Which 3 colours](TEAM), and then [one of 4 balls in each colour](ROW WITH REPEATS).
++ Part 22, part b | C(15, 3) * C(15, 4) * C(15, 5) = 1865088225
+[3 committees of 3, 4 and 5 people](TEAM) are chosen from 15 people, [with no restrictions](STEPS).
+> A person may sit on several committees, so each committee is a separate step.
++ Part 23 | C(20, 10) * C(10, 3) = 22170720
+How many [10-person committees](TEAM) [with](STEPS) [3-person subcommittees](TEAM) can be formed from 20 people?
+
+= ROW WITH REPEATS | shape | n^k | There are k places, and each has the same n choices. | password, sequence, digits, bits, dice; made of the symbols; all functions
++ Perm 1a to c, part b | 16^5 = 1048576
+How many [passwords of length 5 can be made from the 16 symbols](ROW WITH REPEATS) of the hexadecimal system?
++ Perm 1l i to iv, part i | 3^10 = 59049
+How many [sequences of length ten made of the digits 0, 1 and 2](ROW WITH REPEATS) are there?
++ Perm 4, part a | 5^4 = 625
+How many [four-digit numbers can be formed using only the digits](ROW WITH REPEATS) 3, 4, 5, 6 and 7?
++ Perm 5, part c | 8^3 = 512
+[How many functions in total](ROW WITH REPEATS) are there from a set of 3 elements to a set of 8 elements?
+
+= ROW | shape | n!/(n-k)! | The k places are filled one after another, and the choices run out. All n of them give n!. | people on chairs; arranged in a row; permutations; from one to another; injective
++ Mock V2 Q1 | 8! = 40320
+How many [permutations of the letters](ROW) of the word KOMPUTER are there?
++ Perm 1d, e, part d | 10! = 3628800
+In how many ways can [10 people be arranged on 10 chairs placed in a row](ROW)?
++ Perm 1d, e, part e | 10!/6! = 5040
+In how many ways can [10 people be arranged on 4 chairs](ROW)?
++ Perm 3 | 20 * 19 = 380
+Bolek and Lolek [take seats in a row](ROW) of 20 empty seats. In how many ways?
++ Perm 6 | 25 * 24 = 600
+There are 25 stations. How many different one-way tickets lead [from every station to every other station](ROW)?
++ Perm 5, part b | 8 * 7 * 6 = 336
+How many [injective functions](ROW) are there from a set of 3 elements to a set of 8 elements?
++ Perm 5, part a | 0, there are too few values
+How many [injective functions](ROW) are there from a set of 8 elements to a set of 3 elements?
+
+= TWINS | shape | n!/(n1! * ... * nm!) | Arrange all of them, then divide by the orders of every identical kind. | letters of a word with repeated letters; flags of three colours; exactly 3 of these, 4 of those and 3 of the rest
++ Perm 1f | 11!/(4! * 4! * 2!) = 34650
+How many different [permutations of the letters of the word MISSISSIPPI](TWINS) are there?
++ Perm 1l i to iv, part iii | 10!/(3! * 4! * 3!) = 4200
+How many sequences of length ten have [exactly 3 zeros, 4 ones and 3 twos](TWINS)?
++ Part 4 | 9!/(3! * 2! * 4!) = 1260
+How many signals can be formed from nine flags in a column, of which [3 are white, 2 are red and 4 are blue](TWINS)?
+
+= CIRCLE | shape | (n-1)! | Turning the table changes nothing, so divide n! by n. | round table; chairs in a circle
++ Perm 12* | 10!/10 = 362880
+In how many ways can 10 people be seated when [the chairs are placed in a circle](CIRCLE)?
+
+= TEAM | shape | C(n, k) | Choose k of the n. The order does not matter, and nobody is taken twice. | team, committee, subset; pair, game, handshake; triangle on points
++ Perm 21 | C(12, 7) = 792
+How many [teams of 7 people chosen from a group of 12](TEAM) can be formed?
++ Perm 13, part a | C(7, 3) = 35
+7 points are marked on a circle. How many [triangles have three of these points as vertices](TEAM)?
+
+= BAG | shape | C(n+k-1, k) | k identical objects go to n receivers, or k things are picked from n kinds. Only the amounts matter. | identical objects to children, boxes; kinds in unlimited quantities; mixes, sets of numbers; x1 + x2 + x3 = 13
++ Chocolates, part 1 | C(22, 2) = 231
+In how many ways can 20 [identical chocolates be distributed among](BAG) three children?
++ Chocolates, part 4 | C(23, 3) = 1771
+In how many ways can 20 [identical chocolates be distributed among](BAG) four children?
++ Chocolates, part 2 | 1, nothing is left to choose
+In how many ways can 20 [identical chocolates be distributed among](BAG) four children so that each gets exactly 5?
+> The amounts are all given and the chocolates look the same.
++ Rep 1 | C(8, 2) = 28
+There are chocolate, oatmeal and nut cookies. [How many different sets of six cookies](BAG) can Pola choose?
++ Rep 2, part a | C(17, 4) = 2380
+How many solutions does [x1 + x2 + x3 + x4 + x5 = 13](BAG) have, if every variable is at least 0?
++ Rep 3, part a | C(15, 3) = 455
+In how many ways can twelve [identical letters be dropped into four different post boxes](BAG)?
++ Rep 4 | C(13, 3) = 286
+How many [mixes of 10 sweets](BAG) can be obtained from [4 kinds available in unlimited quantities](BAG)?
++ Rep 6 | C(11, 5) = 462
+In how many ways can [6 identical balls be distributed among 6 numbered boxes](BAG), if boxes may be empty?
++ Rep 7 | C(9, 3) = 84
+A shop sells 4 kinds of toys. [How many combinations of toys](BAG) can be packed in 6 parcels, one toy in each?
++ Rep 8 | C(9, 4) = 126
+We roll four dice at the same time. How many different [sets of numbers](BAG) can we obtain?
+> For results in order, (2, 5, 5, 5) and (5, 5, 2, 5) would differ, and it would be a [row with repeats](ROW WITH REPEATS).
+
+= GROUPS | shape | n!/(n1! * ... * nm!) | Everybody is put into a group of a given size. If a groups have the same size and no names, divide by a! too. | committees; pairs of teams; different objects, 5 each; partition into sets
++ Chocolates, part 3 | 20!/(5!)^4 = 11732745024
+In how many ways can 20 [different chocolates](GROUPS) be distributed among four children so that [each receives exactly 5](GROUPS)?
++ Part 2 | 15!/(3! * 3! * 5! * 4!) = 12612600
+In how many ways can 4 [disjoint committees for different matters](GROUPS) of 3, 3, 5 and 4 members be formed from 15 people?
++ Part 22, part a | C(15, 3) * C(12, 4) * C(8, 5) = 12612600
+Committees of 3, 4 and 5 people are chosen from 15 people, and [no person may work on more than one](GROUPS).
++ Part 3 | 16!/(8! * 2^8) = 2027025
+In how many ways can [16 teams be put together into 8 pairs](GROUPS)?
+> The pairs have no names, so divide by 8! too.
++ Part 1, part a | C(2n, n)
+How many [ordered partitions](GROUPS) of a set with 2n elements into two sets of n elements are there?
++ Part 1, part b | C(2n, n)/2
+How many [unordered partitions](GROUPS) of a set with 2n elements into two sets of n elements are there?
+
+= FIXED PLACE | condition | strict place first | Fill the place with a condition first, then all the others. | a number, because it cannot start with 0; even, odd; first digit; greater than 5000
++ Perm 1a to c, part a | 9 * 10^4 = 90000
+How many [5-digit integers](FIXED PLACE) are there?
+> The first digit cannot be 0.
++ Perm 4, part c | 2 * 5^3 = 250
+How many four-digit numbers with the digits 3, 4, 5, 6 and 7 [are even](FIXED PLACE)?
++ Perm 4, part d | 3 * 5^3 = 375
+How many four-digit numbers with the digits 3, 4, 5, 6 and 7 are [greater than 5000](FIXED PLACE)?
++ Mock V1 Q4 | C(9, 4) * 9^6 = 66961566
+How many [10-digit numbers](FIXED PLACE) contain [exactly four zeros](EXACTLY)?
+> The first digit is not 0, so the zeros have only 9 places.
++ Perm 8 | 5 * C(7, 3) * 9^4 = 1148175
+In how many 8-digit numbers [the first digit is odd](FIXED PLACE) and [exactly three zeros](EXACTLY) appear?
+
+= EXACTLY | condition | C(places, k) * the rest | Choose the k places, then fill the others. | exactly 7 ones; appears three times; steps up and steps right
++ Perm 1g | C(16, 7) = 11440
+How many 16-bit binary strings contain [exactly 7 ones](EXACTLY)?
++ Perm 1l i to iv, part ii | C(10, 3) = 120
+How many sequences of length ten have [exactly 3 zeros and 7 ones](EXACTLY)?
++ Perm 1l i to iv, part iv | C(10, 3) * 2^7 = 15360
+How many sequences of length ten of the digits 0, 1 and 2 have [exactly 3 zeros](EXACTLY)?
+> The other 7 places have 2 choices each.
++ Perm 7 | C(10, 3) * 2^7 = 15360
+In how many ten-digit numbers of the digits 1, 2 and 3 does [the digit 1 appear exactly three times](EXACTLY)?
++ Perm 16, all paths | C(9, 4) = 126
+How many [shortest paths, only steps to the right and upwards](EXACTLY), are there from A to B?
+> A path is a row of 9 steps with exactly 4 steps up.
++ Part 25** | C(7, 3) * C(4, 2) * 8^2 - C(6, 3) * C(3, 2) * 8 = 12960
+How many [seven-digit numbers](TAKE AWAY) contain [exactly three digits 1](EXACTLY) and [exactly two digits 2](EXACTLY)?
+> All strings, minus those that start with 0.
+
+= TAKE AWAY | condition | all - bad | Count without the condition, then subtract the ones that break it. | at least one; some repeated; do not want to be together; do not share; none has more than
++ Perm 1h, i, part i | 2^16 - 1 = 65535
+How many 16-bit binary strings contain [at least 1 one](TAKE AWAY)?
++ Perm 4, part b | 5^4 - 5 * 4 * 3 * 2 = 505
+How many four-digit numbers with the digits 3, 4, 5, 6 and 7 [have some repeated digits](TAKE AWAY)?
++ Perm 23, part b | C(12, 5) - C(7, 5) = 771
+There are 7 women and 5 men. How many [5-person teams](TEAM) contain [at least 1 man](TAKE AWAY)?
++ Perm 22, part a | C(12, 5) - C(10, 3) = 672
+How many [teams of 5 from 12 people](TEAM) are there, if [two of them do not want to be in the same team](TAKE AWAY)?
++ Perm 13, part b | 2^7 - 1 - 7 - 21 = 99
+How many [polygons in total](TAKE AWAY) have their vertices among 7 points on a circle?
+> All subsets, minus those with 0, 1 or 2 points.
++ Perm 14 | C(9, 2) - 8 = 28
+How many [pairs of small squares](TEAM) are there that [do not share a side](TAKE AWAY)?
++ Rep 5, part b | C(16, 2) - 3 * C(8, 2) = 36
+In how many ways can [14 objects be placed in 3 boxes](BAG) so that [none of the boxes contains more than 7](TAKE AWAY)?
++ Rep 5, part c | C(16, 2) - 3 * C(8, 2) = 36
+How many numbers between 0 and 999 have [digit sum equal to 20](BAG)?
+> [Each digit is at least 2](GIVE FIRST), so 14 are left, and [no digit may be above 9](TAKE AWAY).
++ Add 7 | 18000 - 1800 = 16200
+How many five-digit [natural numbers](TAKE AWAY) consist of [three different digits](OVERLAP)?
+> The strings of Add 6, minus those that start with 0.
++ Add 9 | C(8, 3) * C(5, 3) * 8^2 * 5 - C(7, 3) * C(4, 3) * 8 * 5 = 173600
+In how many nine-digit [even](FIXED PLACE) [numbers](TAKE AWAY) does each of the digits 5 and 3 appear [exactly 3 times](EXACTLY)?
+> All strings, minus those that start with 0.
+
+= CASES | condition | a + b + c | Add. The cases cannot happen together. | or, between two separate actions; at most; both or neither; the sum of the digits is given
++ Example | 6 + 2 = 8
+Roll a die [or](CASES) flip a coin. How many possible outcomes are there?
++ Perm 1h, i, part h | C(16, 0) + C(16, 1) + C(16, 2) + C(16, 3) = 697
+How many 16-bit binary strings contain [at most 3 ones](CASES)?
+> Exactly 0, exactly 1, exactly 2, exactly 3.
++ Perm 23, part c | C(7, 5) + C(7, 4) * C(5, 1) = 196
+There are 7 women and 5 men. How many [5-person teams](TEAM) contain [at most 1 man](CASES)?
++ Perm 22, part b | C(10, 3) + C(10, 5) = 372
+How many [teams of 5 from 12 people](TEAM) contain [both Ania and Beata or neither](CASES)?
++ Add 1 | 5 * 4 * 5^3 + 3 * 5^4 = 4375
+In how many four-digit [numbers](FIXED PLACE) do [no two of the digits 1, 3, 5, 7, 9 stand next to each other](CASES)?
+> The number of odd digits is not given, so make a case for every allowed pattern of odd and even places.
++ Add 10 | 6!/(2! * 2!) + 6!/2! + 6!/(2! * 3!) = 600
+How many six-digit numbers have no zero, contain [two nines and one six](TWINS), and have [digits that add up to 30](CASES)?
+> 9 + 9 + 6 = 24, so the other three digits add up to 6. They are 4 1 1, or 3 2 1, or 2 2 2.
+
+= GLUE | condition | glued ones count as one | Glue them into one item and arrange. Multiply by the orders inside the glued part. | must stay together; next to each other; two things not next to each other, all - glued
++ Perm 2a to c, part a | 6! = 720
+In how many ways can the letters of KOMPUTER be arranged, if K, O and M [must stay next to each other in this order](GLUE)?
++ Perm 2a to c, part b | 6! * 3! = 4320
+In how many ways can the letters of KOMPUTER be arranged, if K, O and M [must stay next to each other in any order](GLUE)?
++ Perm 2a to c, part c | 8! - 2 * 7! = 30240
+In how many ways can the letters of KOMPUTER be arranged, if [K and O](GLUE) are [not next to each other](TAKE AWAY)?
++ Perm 2.1 | 12!/(2! * 2! * 2!) - 11!/(2! * 2!) = 49896000
+In how many ways can the letters of [WIELKOPOLSKA](TWINS) be arranged so that [the letters O](GLUE) are [not next to each other](TAKE AWAY)?
++ Perm 17 | 7!/2! - 6! = 1800
+In how many ways can the letters of [MRĄGOWO](TWINS) be arranged so that [the letters O](GLUE) are [not next to each other](TAKE AWAY)?
+
+= GAPS | condition | C(m+1, k) | Put down the m others first. They make m+1 gaps, and each gap takes at most one. | no two are next to each other, for three or more things
++ Perm 10* | C(8, 4) = 70
+Four apples and seven pears are arranged in a row. In how many arrangements is [no apple next to another apple](GAPS)?
++ Perm 2d | 5! * 6 * 5 * 4 = 14400
+In how many ways can the letters of KOMPUTER be arranged, if [no two of the letters K, O and M are next to each other](GAPS)?
++ Perm 11* | C(6, 3) * 3! * 5! = 14400
+From 1, 2, 3, 4, 5, 6, 7, 9 we form sequences [in which the numbers do not repeat](ROW). In how many are [no two even numbers next to each other](GAPS)?
++ Part 24** | C(n-k+1, k)
+How many binary sequences of length n have exactly k ones, such that [no two ones stand next to each other](GAPS)?
+
+= OVERLAP | condition | a + b - both | Add, then subtract what was counted twice. With three, add back what all three share. | or, between two properties of one thing; at least one of each; no drawer is empty, different objects
++ Perm 1j | 33 + 14 - 4 = 43
+How many numbers from 1 to 100 are [divisible by 3 or by 7](OVERLAP)?
+> 33 are divisible by 3, 14 by 7, and 4 by both.
++ Perm 1l v* | 3^10 - 3 * 2^10 + 3 = 55980
+How many [sequences of length ten of the digits 0, 1 and 2](ROW WITH REPEATS) have [at least 1 zero, at least 1 one and at least 1 two](OVERLAP)?
++ Add 12 | 5^6 - 5 * 4^6 + 10 * 3^6 - 10 * 2^6 + 5 = 1800
+In how many ways can [six numbered balls be placed in five numbered drawers](ROW WITH REPEATS) so that [every drawer contains at least one](OVERLAP)?
++ Add 6 | C(10, 3) * (3^5 - 3 * 2^5 + 3) = 18000
+How many five-digit strings consist of [three different digits](OVERLAP)?
+> [Which 3 digits](TEAM), and then [every one of them must appear](OVERLAP).
+
+= GIVE FIRST | condition | give the minimum, then BAG | Hand out the smallest amounts first, then share what is left freely. | each gets at least one, identical objects; x1 at least 5; digit sum, because the first digit is at least 1
++ Chocolates, one each | C(19, 3) = 969
+In how many ways can 20 [identical chocolates be distributed among](BAG) four children so that [each receives at least one](GIVE FIRST)?
+> 16 are left after giving one to each child.
++ Rep 2, part b, every one | C(12, 4) = 495
+How many solutions does [x1 + x2 + x3 + x4 + x5 = 13](BAG) have, if [every variable is at least 1](GIVE FIRST)?
++ Rep 2, part b, one | C(16, 4) = 1820
+How many solutions does [x1 + x2 + x3 + x4 + x5 = 13](BAG) have, if [x1 is at least 1](GIVE FIRST)?
++ Rep 2, part c | C(12, 4) = 495
+How many solutions does [x1 + x2 + x3 + x4 + x5 = 13](BAG) have, if [x1 is at least 5](GIVE FIRST)?
++ Rep 2, part d | C(11, 4) = 330
+How many solutions does [x1 + x2 + x3 + x4 + x5 = 13](BAG) have, if [x1, x2 and x3 are at least 2](GIVE FIRST)?
++ Rep 3, part b | C(7, 3) = 35
+In how many ways can twelve [identical letters be dropped into four post boxes](BAG), if [each must receive at least two](GIVE FIRST)?
++ Rep 5, part a | 3 * C(8, 2) = 84
+In how many ways can [14 objects be placed in 3 boxes](BAG) so that [one of the boxes](STEPS) [contains at least 8](GIVE FIRST)?
+> Choose the box, then give it 8.
++ Add 3 | C(14, 9) = 2002
+How many 10-digit [numbers](GIVE FIRST) have [digit sum equal to 6](BAG)?
+> Give 1 to the first digit, because it cannot be 0.
++ Add 5 | C(11, 2) - 1 = 54
+In how many nine-digit [numbers](GIVE FIRST) does [the sum of every three consecutive digits equal 10](BAG)?
+> The first three digits decide all the others. Take away the one case where the first digit would be 10.
++ Rep 9*, part i | C(99, 6) * C(101, 7)
+How many binary sequences of length 200 contain [exactly 100 zeros in 7 runs](GIVE FIRST)?
+> Each run gets at least one zero, [and](STEPS) the 7 runs go into 7 of the 101 [gaps](GAPS) around the ones.
++ Rep 9*, part ii | C(99, 6) * C(101, 7) * 2^100
+How many ternary sequences of length 200 contain [exactly 100 zeros in 7 runs](GIVE FIRST)?
+> The same, [and](STEPS) each other place is [1 or 2](ROW WITH REPEATS).
++ Add 2 | C(99, 6) * C(101, 7)
+The same question as Rep 9*: [exactly 100 zeros in 7 runs](GIVE FIRST).
+
+= FORCED ORDER | condition | C(n, k) or n!/2^p | The order is not a choice. Choose only the set, or divide by 2 for every pair with a fixed order. | decreasing, increasing; one stands before the other
++ Perm 9 | C(10, 8) = 45
+In how many 8-digit numbers do the digits [form a decreasing sequence](FORCED ORDER)?
++ Add 11 | 8!/2^4 = 2520
+In how many permutations of a, A, b, B, c, C, d, D does [each lowercase letter stand before its uppercase letter](FORCED ORDER)?
+
+= SOLVE FOR N | condition | formula = given number | Write the formula, set it equal to the given number of ways, then find n. | 120 games were played, how many players; there are 150 ways
++ Perm 18 | C(16, 2) = 120
+Every player played one [game against every other player](TEAM). [In total 120 games were played. How many players](SOLVE FOR N) took part?
++ Perm 19 | C(12, 2) = 66
+Everyone [shook hands with every other person](TEAM). [There were 66 handshakes. How many people](SOLVE FOR N) were at the party?
++ Perm 20 | C(5, 2) * C(6, 2) = 150
+A basket has n apples and 6 pears. [There are 150 ways](SOLVE FOR N) of choosing [two apples](TEAM) [together with](STEPS) [two pears](TEAM). Find n.
++ Add 4 | 19 + C(19, 2) = 190
+[Removing one or two elements](CASES) from a set, one can form [190 different sets. How many elements](SOLVE FOR N) does it have?
+
+= WORST CASE | certain | unlucky selection + 1 | Build the largest selection that still fails. One more must succeed. | how many must I take; to be sure; to guarantee
++ Perm 1k | 3 + 1 = 4
+There are white, red and green socks. [How many must you take out to be sure](WORST CASE) that you have a matching pair?
++ PH 6 socks, part a | 5 + 1 = 6
+There are 10 socks in each of 5 colours. [How many must be taken out to guarantee](WORST CASE) one pair of any colour?
++ PH 6 socks, part b | 10 + 1 = 11
+There are 10 socks in each of 5 colours. [How many must be taken out to guarantee](WORST CASE) two socks of different colours?
++ PH 6 socks, part c | 10 + 4 + 1 = 15
+There are 10 socks in each of 5 colours. [How many must be taken out to guarantee](WORST CASE) two pairs of different colours?
+> All 10 of one colour and one of each other colour still fail.
++ PH 6 socks, part d | 3 + 4 + 1 = 8
+There are 10 socks in each of 5 colours. [How many must be taken out to guarantee](WORST CASE) two pairs of any colours?
+> 3 of one colour and one of each other colour still fail.
++ PH 12 | 7 * 3 + 1 = 22
+There are four socks of each of 7 colours. [How many must we take out to be sure](WORST CASE) of four of the same colour?
+
+= FULLEST BOX | certain | ceil(objects/boxes) | Some box holds at least this many. | is there a set of nine; at least n of the same
++ PH 6 crates | ceil(35/4) = 9
+There are 35 crates with 4 varieties of apples. [Is there a set of nine crates of the same variety](FULLEST BOX)?
++ PH 15 | ceil(40/18) = 3
+40 students are 17 to 34 years old. What is the largest n such that [at least n students of the same age](FULLEST BOX) are certain?
+> The ages 17 to 34 are 18 boxes.
++ PH 10 crayons | ceil(82/9) = 10
+With 82 crayons, [can one always choose 10 crayons of the same colour](FULLEST BOX) [or of all different colours](CASES)?
+> With at most 9 colours, some colour has 10. With more colours, take 10 different ones.
++ PH 9* | ceil(5/2) = 3
+[How many people must be at a party to guarantee that 3 of them](FULLEST BOX) all know each other or all do not know each other?
+> One of 6 people looks at the other 5. The boxes are "I know them" and "I do not". The answer is 6.
+
+= CHOOSE BOXES | certain | objects > boxes | Invent boxes so that sharing a box proves the claim. Then there are more objects than boxes. | show that there are two; must there be a pair; divisible difference; the same number of
++ PH 4 | 11 > 10
+[Show that among any 11 natural numbers there are two](CHOOSE BOXES) whose units digits are equal.
+> The boxes are the 10 digits.
++ PH 8 difference | 6 > 5
+If we choose any 6 numbers from 1 to 100, does [at least one of the pairs always give a difference divisible by 5](CHOOSE BOXES)?
+> The boxes are the 5 remainders.
++ PH 10 probability | 5 > 4
+Five integers are chosen at random. What is the probability that [two of them give a difference divisible by 4](CHOOSE BOXES)?
+> The boxes are the 4 remainders. It is certain, so the probability is 1.
++ PH 16 | n > n-1
+None of n integers is divisible by n. [Prove that two of them have a difference divisible by n](CHOOSE BOXES).
+> The boxes are the remainders 1 to n - 1.
++ PH 9 | 3 > 2
+[Show that at least one of the numbers](CHOOSE BOXES) n1, n2, n3, n1 + n2, n2 + n3 or n1 + n2 + n3 [is divisible by 3](CHOOSE BOXES).
+> The objects are the partial sums n1, n1 + n2 and n1 + n2 + n3. The boxes are the remainders 1 and 2.
++ PH 13 mod 3 | 3 > 2
+The same question as PH 9: [show that at least one of the numbers is divisible by 3](CHOOSE BOXES).
++ PH 12* | n > n-1
+[Show that every sequence of n integers has a consecutive subsequence](CHOOSE BOXES) whose [sum is divisible by n](CHOOSE BOXES).
+> The objects are the partial sums. The boxes are the remainders 1 to n - 1.
++ PH 13 sum 15 | 6 > 5
+6 numbers are chosen from 3 to 12. [Must there be a pair whose sum is 15](CHOOSE BOXES)?
+> The boxes are the pairs 3 and 12, 4 and 11, 5 and 10, 6 and 9, 7 and 8.
++ PH 7 | 300 > 297
+25 numbers are chosen from 1 to 150. [Show that there are two pairs having the same sum](CHOOSE BOXES).
+> The objects are the C(25, 2) pairs. The boxes are the sums 3 to 299.
++ PH 8 people | 2024 > 2023
+[Prove that in a group of 2024 people at least 2 have the same number of acquaintances](CHOOSE BOXES).
+> The numbers 0 and 2023 cannot both appear, so there are only 2023 boxes.
++ PH 8.1 | n > n-1
+[Is there a graph with n vertices in which every vertex has a different degree](CHOOSE BOXES)?
+> For n of at least 2 there is none. The degrees 0 and n - 1 cannot both appear.
+
+= LIMITS | certain | (a-1) + (b-1) + ... | Assume that every limit fails, add the largest amounts, compare with the total. | at least 10 red, or 8 green, or 8 blue; among any 13 there is at least one
++ PH 11 | 9 + 7 + 7 + 6 = 29
+Prove that in a set of 30 crayons there must be [at least 10 red, or 8 green, or 8 blue, or 7 orange](LIMITS).
+> 29 is less than 30, so not all the limits can fail.
++ Perm 25 urn | 12 + 15 = 27
+An urn has 27 balls. [Among any 13 there is at least one black, and among any 16 at least one white](LIMITS). How many are white?
+> At most 12 white and at most 15 black make exactly 27, so 12 are white.
++ Add 8 | 12 + 15 = 27
+The same question as Perm 25 urn: [among any 13 there is at least one black](LIMITS).

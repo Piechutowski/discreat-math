@@ -1,6 +1,6 @@
 # Combinatorics key
 
-Read a question, answer a few short tests, arrive at the formula. Every combinatorics question of the exercise set is sorted at the end of this file, with the path that solves it.
+Read a question, answer a few short tests, arrive at the formula. Every combinatorics question of the exercise set is sorted at the end of this file, with the path that solves it. The same questions with the deciding words in colour are in `combinatorics_words.html`.
 
 ## What this is called
 
