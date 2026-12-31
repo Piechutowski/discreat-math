@@ -1,6 +1,6 @@
 # Combinatorics key
 
-Read a question, answer a few short tests, arrive at the formula. Every combinatorics question of the exercise set is sorted at the end of this file, with the path that solves it. The same tree is clickable in `exercise_map.html#solver`, where you type the numbers and get the result.
+Read a question, answer a few short tests, arrive at the formula. Every combinatorics question of the exercise set is sorted at the end of this file, with the path that solves it.
 
 ## What this is called
 

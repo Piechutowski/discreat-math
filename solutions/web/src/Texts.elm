@@ -57,10 +57,6 @@ type alias Texts =
     , press : String
     , pressText : String
     , languageKey : String
-    , solver : String
-    , solverText : String
-    , solverTitle : String
-    , solverReset : String
     }
 
 
@@ -153,10 +149,6 @@ english =
     , press = "Press L"
     , pressText = " anywhere, also in an open exercise, to switch between English and Polish. Escape closes a window."
     , languageKey = "Switch the language (key L)"
-    , solver = "Solver"
-    , solverText = " finds the pattern of a combinatorics question. Click an answer or press its number, Backspace goes back."
-    , solverTitle = "Combinatorics solver"
-    , solverReset = "Start again"
     }
 
 
@@ -220,8 +212,4 @@ polish =
     , press = "Naciśnij L"
     , pressText = " w dowolnym miejscu, także w otwartym zadaniu, aby przełączyć język między polskim a angielskim. Escape zamyka okno."
     , languageKey = "Zmień język (klawisz L)"
-    , solver = "Solver"
-    , solverText = " znajduje wzorzec zadania z kombinatoryki. Kliknij odpowiedź lub naciśnij jej numer, Backspace cofa."
-    , solverTitle = "Solver zadań z kombinatoryki"
-    , solverReset = "Od nowa"
     }
