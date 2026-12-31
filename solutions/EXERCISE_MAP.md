@@ -44,6 +44,14 @@ The **EN** and **PL** buttons at the bottom right switch the whole page, the exe
 
 Every section has a **Theory** button next to its title. It opens all the theory of that section, with each topic folding open and closed, and **Open all** and **Close all** buttons. Every exercise also shows **Theory you need**: the topics it uses, each one opening in place above the exercise. Escape closes the theory panel.
 
+## Solver
+
+The **Solver** button at the bottom right, and next to the title of the combinatorics section, opens the decision tree of `combinatorics_key.md` as a list of questions. Click an answer or press its number, and Backspace goes one question back. A click on an earlier answer returns to that question. The last step shows the pattern, its formula and one field for each number. The result is exact, however long it is.
+
+Under the formula are the exercises with the same pattern: the name fills in the numbers of the exercise, the arrow opens the exercise. When a question has several parts, solve each part, then press **This is only a part of the question** and join them.
+
+The questions and the answers are in `web/src/SolverTree.elm`, the formulas in `web/src/Recipe.elm`, how a formula is computed and drawn in `web/src/Formula.elm`, and the long numbers in `web/src/Big.elm`. A test checks that the solver names only exercises of the map and that it covers every exercise of the combinatorics section.
+
 ## Links
 
-A link such as `exercise_map.html#comb.p8` opens that exercise, and `exercise_map.html#comb.p8/solution` opens it with its theory, hint and solution shown. `exercise_map.html#theory/5` opens the theory of a section with every topic open, where the sections are numbered from 0 in the order of the page.
+A link such as `exercise_map.html#comb.p8` opens that exercise, and `exercise_map.html#comb.p8/solution` opens it with its theory, hint and solution shown. `exercise_map.html#theory/5` opens the theory of a section with every topic open, where the sections are numbered from 0 in the order of the page. `exercise_map.html#solver` opens the solver.

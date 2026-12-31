@@ -2,17 +2,20 @@ port module Main exposing (main)
 
 import Array exposing (Array)
 import Browser
+import Browser.Dom
 import Browser.Events
 import Data exposing (Data, Edge, Entry, Exercise, NodeBox, Section, Topic)
 import Dict exposing (Dict)
 import Html exposing (Html, button, div, h1, h2, input, label, li, p, span, text, textarea, ul)
-import Html.Attributes exposing (checked, class, readonly, rows, style, type_, value)
+import Html.Attributes exposing (checked, class, id, readonly, rows, style, type_, value)
 import Html.Events exposing (onClick, onMouseEnter, onMouseLeave, stopPropagationOn)
 import Json.Decode as D
 import Render
 import Set exposing (Set)
+import Solver
 import Svg
 import Svg.Attributes as SvgA
+import Task
 import Texts exposing (Language(..), Texts)
 
 
@@ -46,6 +49,8 @@ type alias State =
     , copied : Maybe Bool
     , theorySection : Maybe Int
     , theoryOpen : Set Int
+    , solverOpen : Bool
+    , solver : Solver.State
     }
 
 
@@ -68,6 +73,10 @@ type Msg
     | TheoryClose
     | TopicToggle Int
     | TopicsSet (Set Int)
+    | SolverOpen
+    | SolverClose
+    | SolverReset
+    | SolverGot Solver.Msg
     | Ignore
 
 
@@ -171,6 +180,8 @@ stateNew flags =
 
             Nothing ->
                 Set.empty
+    , solverOpen = flags.opening == "#solver"
+    , solver = Solver.new
     }
 
 
@@ -292,10 +303,26 @@ updateState msg state =
 
         KeyPressed key ->
             if key == "Escape" then
-                ( { state | selected = Nothing, exportOpen = False, resetAsk = False, theorySection = Nothing }, Cmd.none )
+                ( { state
+                    | selected = Nothing
+                    , exportOpen = False
+                    , resetAsk = False
+                    , theorySection = Nothing
+                    , solverOpen = state.solverOpen && state.selected /= Nothing
+                  }
+                , Cmd.none
+                )
 
             else if key == "l" || key == "L" then
                 updateState (LanguageSet (languageOther state.language)) state
+
+            else if state.solverOpen && state.selected == Nothing then
+                case Solver.keyMsg state.solver key of
+                    Just inner ->
+                        updateState (SolverGot inner) state
+
+                    Nothing ->
+                        ( state, Cmd.none )
 
             else
                 ( state, Cmd.none )
@@ -316,8 +343,40 @@ updateState msg state =
         TopicsSet open ->
             ( { state | theoryOpen = open }, Cmd.none )
 
+        SolverOpen ->
+            ( { state | solverOpen = True }, Cmd.none )
+
+        SolverClose ->
+            ( { state | solverOpen = False }, Cmd.none )
+
+        SolverReset ->
+            ( { state | solver = Solver.new }, solverScroll )
+
+        SolverGot inner ->
+            let
+                solver =
+                    Solver.update inner state.solver
+            in
+            ( { state | solver = solver }
+            , if solver.path == state.solver.path then
+                Cmd.none
+
+              else
+                solverScroll
+            )
+
         Ignore ->
             ( state, Cmd.none )
+
+
+solverPanel : String
+solverPanel =
+    "solver-panel"
+
+
+solverScroll : Cmd Msg
+solverScroll =
+    Task.attempt (\_ -> Ignore) (Browser.Dom.setViewportOf solverPanel 0 0)
 
 
 doneIds : Data -> Set String -> List String
@@ -428,7 +487,7 @@ view model =
             div [ class "min-h-screen bg-[#1c1c20] px-10 pt-8 pb-28 font-sans text-[#e4e4ee]" ]
                 (introView state
                     :: List.indexedMap (sectionView state) state.data.sections
-                    ++ [ toolbarView state, overlayView state, theoryView state, exportView state, resetView state ]
+                    ++ [ toolbarView state, solverView state, overlayView state, theoryView state, exportView state, resetView state ]
                 )
 
 
@@ -454,6 +513,7 @@ introView state =
             , li [] [ Html.b [] [ text t.tick ], text t.tickText ]
             , li [] [ Html.b [] [ text t.export ], text t.exportText ]
             , li [] [ Html.b [] [ text t.press ], text t.pressText ]
+            , li [] [ Html.b [] [ text t.solver ], text t.solverText ]
             ]
         , div [ class "my-4 flex flex-wrap gap-4 text-sm" ]
             [ chip "bg-[#4c4f8c]" (t.legendLecture ++ countAt 0 state.data.counts)
@@ -521,6 +581,11 @@ sectionView state index section =
 
               else
                 button [ class buttonClass, onClick (TheoryShow index) ] [ text t.theory ]
+            , if Just index == solverSection state then
+                button [ class buttonClass, onClick SolverOpen ] [ text t.solver ]
+
+              else
+                text ""
             ]
         , p [ class "mb-3" ]
             [ text (t.countsLine (countValue 0 section.counts) (countValue 1 section.counts) (countValue 2 section.counts)) ]
@@ -717,6 +782,7 @@ toolbarView state =
     in
     div [ class "fixed bottom-4 right-5 z-30 flex items-center gap-3 rounded-lg border border-[#4a4a58] bg-[#2a2a33] px-3 py-2 text-sm" ]
         [ span [] [ text (t.done (Set.size state.done) (List.length state.data.exercises)) ]
+        , button [ class buttonClass, onClick SolverOpen ] [ text t.solver ]
         , button [ class buttonClass, onClick ExportOpen ] [ text t.export ]
         , button [ class buttonClass, onClick ResetAsk ] [ text t.reset ]
         , languageSwitch state
@@ -925,6 +991,61 @@ entryView state index heading =
                     text ""
                 ]
             ]
+
+
+solverSection : State -> Maybe Int
+solverSection state =
+    Dict.get "comb.p1abc" state.byId |> Maybe.map .section
+
+
+solverConfig : State -> Solver.Config Msg
+solverConfig state =
+    { polish = inPolish state
+    , exerciseName = \found -> Dict.get found state.byId |> Maybe.map (solverName state)
+    , exerciseOpen = Open
+    , wrap = SolverGot
+    }
+
+
+solverName : State -> Exercise -> String
+solverName state item =
+    if Just item.section == solverSection state then
+        exerciseName state item
+
+    else
+        sectionShort state item.section ++ " " ++ exerciseName state item
+
+
+solverView : State -> Html Msg
+solverView state =
+    let
+        t =
+            words state
+    in
+    if state.solverOpen then
+        div
+            [ id solverPanel
+            , class "fixed inset-0 z-40 flex justify-center overflow-y-auto bg-black/70 px-4"
+            , onClick SolverClose
+            ]
+            [ div
+                [ class "my-10 h-fit w-full max-w-3xl rounded-xl border border-[#4a4a58] bg-[#26262e] p-6 shadow-2xl"
+                , stopPropagationOn "click" (D.succeed ( Ignore, True ))
+                ]
+                [ div [ class "mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#4a4a58] pb-4" ]
+                    [ h2 [ class "text-lg font-bold text-[#b9bcff]" ] [ text t.solverTitle ]
+                    , div [ class "flex shrink-0 items-center gap-2" ]
+                        [ languageSwitch state
+                        , button [ class buttonClass, onClick SolverReset ] [ text t.solverReset ]
+                        , button [ class buttonClass, onClick SolverClose ] [ text t.close ]
+                        ]
+                    ]
+                , Solver.view (solverConfig state) state.solver
+                ]
+            ]
+
+    else
+        text ""
 
 
 topicTitle : State -> Topic -> String
